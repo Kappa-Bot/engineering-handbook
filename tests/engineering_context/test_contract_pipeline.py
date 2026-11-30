@@ -1233,6 +1233,23 @@ class PipelineContractTests(unittest.TestCase):
                     self.assertEqual(profile["detected"]["landmarks"]["pwa"], [name])
                     indicator.unlink()
 
+    def test_profile_excludes_env_basenames_with_platform_case_rules(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            tests = root / "tests"
+            tests.mkdir()
+            (tests / ".env.fixture").touch()
+            baseline = profile_repo(root)
+            self.assertFalse(baseline["detected"]["verification"]["tests"])
+
+            (tests / ".EnV.marker").touch()
+            mixed = profile_repo(root)
+            self.assertEqual(mixed["detected"]["verification"]["tests"], os.name != "nt")
+            self.assertEqual(mixed["profile_hash"] == baseline["profile_hash"], os.name == "nt")
+
+            (tests / ".outline").touch()
+            self.assertTrue(profile_repo(root)["detected"]["verification"]["tests"])
+
     def test_repo_profile_directory_hash_changes_with_file_content(self):
         with tempfile.TemporaryDirectory() as td:
             root=Path(td); workflows=root/".github/workflows"; workflows.mkdir(parents=True)

@@ -94,7 +94,9 @@ def _walk_files(root: Path, start: Path, max_depth: int | None = None) -> list[P
             dirs[:] = []
         for name in sorted(names):
             path = current_path / name
-            if not _walk_entry_in_root(root, path) or name.startswith(".env") or name.endswith((".pyc", ".pyo")):
+            if (not _walk_entry_in_root(root, path)
+                    or os.path.normcase(name).startswith(".env")
+                    or name.endswith((".pyc", ".pyo"))):
                 continue
             try:
                 relative_depth = len(path.relative_to(root).parts)

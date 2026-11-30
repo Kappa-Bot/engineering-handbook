@@ -3,7 +3,7 @@ id: pat-editorial-reading-navigation
 kind: pattern
 status: active
 owner: engineering
-version: "0.5"
+version: "0.6"
 applies_to:
   - long-form-web-documents
   - editorial-reference-surfaces
@@ -14,6 +14,7 @@ sources:
   - src-whatwg-html-document-base-url
   - src-w3c-css-scroll-snap-1-offsets
   - src-whatwg-html-fragment-scroll-focus
+  - src-whatwg-html-hidden-until-found
   - src-w3c-css-overflow-3-print
   - src-playwright-page-pdf-print-media
 last_verified: 2026-11-30
@@ -57,6 +58,16 @@ fragment-only `href` can resolve to another document on the same origin.
 Activate the link and verify the actual document, fragment and visible
 target. For a jump intended to stay in the current page, confirm that
 the document stays the same. See `src-whatwg-html-document-base-url` §2.4.3.
+
+When an editorial link targets content inside `hidden="until-found"`, activate
+the link by keyboard in a supported browser. Observe `beforematch` on the
+ancestor while it still has the attribute. After navigation, verify that
+the ancestor lost `hidden`, the intended text is in view, and the next Tab
+continues from the destination. Record which element received focus. Where
+readers can open the link without page scripts, repeat the landing checks
+by opening its URL directly with scripting disabled. Even an element inside
+an ordinary `hidden` section can match `:target` while remaining invisible.
+See `src-whatwg-html-hidden-until-found` and `src-whatwg-html-fragment-scroll-focus`.
 
 When an existing fragment jump lands inside a scroll panel with sticky
 controls, activate the link by keyboard and identify the container that

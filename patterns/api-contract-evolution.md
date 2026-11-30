@@ -3,7 +3,7 @@ id: pat-api-contract-evolution
 kind: pattern
 status: active
 owner: engineering
-version: "0.34"
+version: "0.35"
 applies_to:
   - http-apis
   - external-integrations
@@ -193,6 +193,15 @@ selected representation data. If only the range and advertised fields are
 available, mark the whole-representation check unverified. Verify sender
 identity or artifact provenance separately when either is claimed.
 See `src-rfc-9530` §§2–3 and Appendix B.3.
+
+For an existing range consumer that automatically decodes content, test
+which bytes it exposes from a coded partial response. Check the actual
+body read as well as the `206` status. A reader can return a decoded
+fragment or fail while reading the body. Compare `Content-Digest` with the
+coded bytes of each returned range. Verify `Repr-Digest` after assembling
+the complete selected coded representation. Verify any separately
+promised decoded bytes with a complete control. See `src-rfc-9530`
+Appendix B.3, `src-rfc-9110` §14.1.2 and `src-whatwg-fetch-content-coding`.
 
 When an endpoint already returns a `206 (Partial Content)` response with
 `multipart/byteranges`, verify the boundary parameter and confirm that

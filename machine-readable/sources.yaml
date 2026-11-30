@@ -999,6 +999,19 @@ sources:
     volatility: medium
     reuse: synthesize-and-link
 
+  - id: src-python-312-spooled-tempfile-rollover
+    title: "Python 3.12 - SpooledTemporaryFile size and descriptor rollover"
+    tier: A
+    kind: official-documentation
+    url: https://docs.python.org/3.12/library/tempfile.html#tempfile.SpooledTemporaryFile
+    canonical_language: en
+    applies_to: [python, temporary-files, file-descriptors, performance, verification]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-python-312-direntry-stat-cache
     title: "Python 3.12 - DirEntry metadata cache and fresh stat"
     tier: A

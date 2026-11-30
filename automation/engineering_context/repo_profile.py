@@ -198,6 +198,10 @@ def _pwa_evidence(root: Path, markers: list[str]) -> tuple[list[str], dict[str, 
     return paths, manifest_hashes
 
 
+def _reject_package_number_constant(value: str) -> None:
+    raise json.JSONDecodeError("Unexpected JSON numeric constant", value, 0)
+
+
 def _package_info(root: Path) -> tuple[dict[str, str], dict[str, Any], str | None, str | None]:
     package = _contained_path(root, root / "package.json")
     scripts: dict[str, str] = {}
@@ -212,7 +216,8 @@ def _package_info(root: Path) -> tuple[dict[str, str], dict[str, Any], str | Non
             return scripts, dependencies, _PACKAGE_JSON_READ_ERROR, None
         digest = hashlib.sha256(data).hexdigest()
         try:
-            payload = json.loads(data.decode("utf-8").removeprefix("\ufeff"))
+            payload = json.loads(data.decode("utf-8").removeprefix("\ufeff"),
+                                 parse_constant=_reject_package_number_constant)
         except json.JSONDecodeError:
             return scripts, dependencies, "invalid JSON in package.json", digest
         if not isinstance(payload, dict):

@@ -1323,7 +1323,15 @@ class PipelineContractTests(unittest.TestCase):
             (root / "tests").mkdir()
             (root / "tests/sample.py").write_text("# Inert source fixture", encoding="utf-8")
             package = root / "package.json"
-            for content in ('{"scripts":{', " ", '{"scripts":{},}'):
+            invalid_manifests = (
+                '{"scripts":{',
+                " ",
+                '{"scripts":{},}',
+                '{"scripts":{"fixture":"node --test"},"sample":NaN}',
+                '{"scripts":{"fixture":"node --test"},"sample":Infinity}',
+                '{"scripts":{"fixture":"node --test"},"sample":-Infinity}',
+            )
+            for content in invalid_manifests:
                 with self.subTest(content=content):
                     package.write_text(content, encoding="utf-8")
                     profile = profile_repo(root)

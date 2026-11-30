@@ -3,7 +3,7 @@ id: pat-risk-based-verification-matrix
 kind: pattern
 status: active
 owner: engineering
-version: "0.20"
+version: "0.21"
 applies_to:
   - verification-plans
   - test-strategies
@@ -30,6 +30,8 @@ sources:
   - src-nodejs-24-string-decoder-finalization
   - src-whatwg-streams-tee-cancellation
   - src-whatwg-default-stream-reader-release-lock
+  - src-rust-195-vec-drain
+  - src-rust-195-vec-extract-if
   - src-microsoft-csharp-async-exception-observation
 last_verified: 2026-09-03
 review_due: 2027-03-03
@@ -200,6 +202,15 @@ hold the source while reads are pending. Check that those reads reject with
 cancellation separately. Acquire another reader and verify the next expected
 chunks through end of stream. Include a handoff with unread data already in
 the queue and an explicit cancellation control. See `src-whatwg-default-stream-reader-release-lock` §4.4.3.
+
+When an existing Rust consumer can stop early while removing part of a
+`Vec`, check the items it received and the items left in the vector after
+the iterator is dropped. A `drain` removes the selected range and drops
+its unconsumed values. A partially consumed `extract_if` retains unvisited
+items. Include a middle range with retained values on either side. If
+cleanup matters to the contract, observe the drops of unread values and
+of values held by the consumer separately. See `src-rust-195-vec-drain`
+and `src-rust-195-vec-extract-if`.
 
 When an existing JavaScript consumer waits on a shared value with
 `Atomics.waitAsync()`, exercise the immediate result and the pending

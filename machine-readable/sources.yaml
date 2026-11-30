@@ -331,6 +331,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-dotnet-10-cancellation-token-register
+    title: "Microsoft .NET 10 CancellationToken Register - late synchronous callback"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken.register?view=net-10.0
+    canonical_language: en
+    applies_to: [dotnet, cancellation, verification]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-whatwg-dom-abort-signals
     title: "WHATWG DOM Standard - Aborting ongoing activities"
     tier: A
@@ -2840,6 +2853,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-w3c-accname-12-description-computation
+    title: "W3C AccName 1.2 - Description computation (4 November 2026 Working Draft)"
+    tier: A
+    kind: official-working-draft
+    url: https://www.w3.org/TR/2026/WD-accname-1.2-20261104/#mapping_additional_nd_description
+    canonical_language: en
+    applies_to: [web, accessibility, control-description, verification]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: medium
+    reuse: synthesize-and-link
+
   - id: src-w3c-accname-12-hidden-references
     title: "W3C AccName 1.2 - Hidden reference traversal (4 November 2026 Working Draft)"
     tier: A
@@ -3081,6 +3107,19 @@ sources:
     url: https://html.spec.whatwg.org/multipage/interactive-elements.html#attr-dialog-closedby
     canonical_language: en
     applies_to: [html, browser-platform, interaction, verification]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: medium
+    reuse: synthesize-and-link
+
+  - id: src-whatwg-html-custom-element-form-entries
+    title: "WHATWG HTML Living Standard - Entry construction for form-associated custom elements"
+    tier: A
+    kind: official-standard
+    url: https://html.spec.whatwg.org/multipage/custom-elements.html#face-entry-construction
+    canonical_language: en
+    applies_to: [web, forms, custom-elements, verification]
     status: active
     last_verified: 2026-11-30
     review_due: 2027-05-30
@@ -5548,6 +5587,32 @@ sources:
     url: https://doc.rust-lang.org/std/sync/struct.OnceLock.html#method.get_or_init
     canonical_language: en
     applies_to: [rust, initialization, verification]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-rust-195-vec-drain
+    title: "Rust 1.95.0 standard library - Vec drain selected range and normal drop"
+    tier: A
+    kind: official-documentation
+    url: https://github.com/rust-lang/rust/blob/1.95.0/library/alloc/src/vec/mod.rs#L2889-L2893
+    canonical_language: en
+    applies_to: [rust, collection-lifecycle, iterators, verification]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-rust-195-vec-extract-if
+    title: "Rust 1.95.0 standard library - Vec extract_if retained unvisited entries"
+    tier: A
+    kind: official-documentation
+    url: https://github.com/rust-lang/rust/blob/1.95.0/library/alloc/src/vec/mod.rs#L4073-L4083
+    canonical_language: en
+    applies_to: [rust, collection-lifecycle, iterators, verification]
     status: active
     last_verified: 2026-11-30
     review_due: 2027-05-30

@@ -3,7 +3,7 @@ id: std-code-quality-organization-baseline
 kind: standard
 status: active
 owner: engineering
-version: "0.54"
+version: "0.55"
 applies_to:
   - application-repositories
   - services
@@ -20,6 +20,8 @@ sources:
   - src-rust-std-iterator-map-while
   - src-rust-std-oncelock-init-panic
   - src-rust-195-option-take-if
+  - src-powershell-51-write-output-noenumerate
+  - src-powershell-76-write-output-noenumerate
   - src-rust-std-hashmap-entry-default
   - src-rust-std-lazylock-poisoning
   - src-rust-195-atomic-try-update
@@ -488,6 +490,16 @@ Follow [Reuse First § Minimum complete change](../policies/reuse-first.md#minim
   a later read can evaluate the factory again. Include an initially
   successful factory as a control. See
   `src-dotnet-10-lazy-thread-safety-factory-errors`.
+
+When an existing PowerShell pipeline passes a collection as one object
+through `Write-Output -NoEnumerate`, read the downstream records and
+their values. Wrapping the command in parentheses can enumerate the
+collection again. In Windows PowerShell 5.1, explicitly naming
+`-InputObject` can also enumerate it. Verify the positional argument on
+that edition and check the same contract on each supported edition.
+Include ordinary enumeration as a control.
+See `src-powershell-51-write-output-noenumerate` and
+`src-powershell-76-write-output-noenumerate`.
 
 When a refactor reuses a native JavaScript `RegExp` in a predicate for
 independent records, run the same inputs twice and verify which records

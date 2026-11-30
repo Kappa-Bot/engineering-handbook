@@ -6308,6 +6308,32 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-powershell-51-write-output-noenumerate
+    title: "Windows PowerShell 5.1 Write-Output -NoEnumerate - positional and parenthesized behavior"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/write-output?view=powershell-5.1#-noenumerate
+    canonical_language: en
+    applies_to: [powershell, pipelines, code-quality]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-powershell-76-write-output-noenumerate
+    title: "PowerShell 7.6 Write-Output -NoEnumerate - native pipeline input shape"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/write-output?view=powershell-7.6#-noenumerate
+    canonical_language: en
+    applies_to: [powershell, pipelines, code-quality]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-rust-std-hashmap-entry-default
     title: "Rust standard library HashMap Entry - eager and factory defaults"
     tier: A

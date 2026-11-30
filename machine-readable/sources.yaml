@@ -3412,6 +3412,19 @@ sources:
     volatility: medium
     reuse: synthesize-and-link
 
+  - id: src-whatwg-html-modal-dialog-inert-subtrees
+    title: "WHATWG HTML Living Standard - Modal dialogs and inert subtrees"
+    tier: A
+    kind: official-standard
+    url: https://html.spec.whatwg.org/multipage/interaction.html#modal-dialogs-and-inert-subtrees
+    canonical_language: en
+    applies_to: [html, native-dialog, inert-subtrees, keyboard]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-whatwg-html-inert-subtrees
     title: "WHATWG HTML Living Standard - Inert subtrees and keyboard interaction"
     tier: A

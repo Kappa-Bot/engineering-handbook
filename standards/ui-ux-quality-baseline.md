@@ -3,7 +3,7 @@ id: std-ui-ux-quality-baseline
 kind: standard
 status: active
 owner: engineering
-version: "0.29"
+version: "0.30"
 applies_to:
   - user-facing-web-surfaces
 sources:
@@ -11,6 +11,7 @@ sources:
   - src-w3c-wcag-label-in-name
   - src-w3c-accname-11
   - src-w3c-accname-12-hidden-references
+  - src-w3c-accname-12-description-computation
   - src-w3c-wcag-accessible-authentication-minimum
   - src-w3c-html-language-declarations
   - src-ecma402-locale-collation-comparison
@@ -267,6 +268,15 @@ A `display:none` descendant of a visible referenced label is skipped in that
 traversal. Compare the exact browser-exposed name in each supported case,
 with a visible label as a control. See the AccName 1.2 Working Draft
 `src-w3c-accname-12-hidden-references` §4.3.2.
+
+When a control uses `aria-describedby`, compare its computed description
+with the help visible on screen. Valid references contribute text in the
+order listed in the attribute. Directly referenced hidden help can contribute
+too. If `aria-description` also supplies a string, check that the text from
+the valid references takes precedence. Compare with the string alone and
+with a missing reference. Record the accessible name separately and exercise
+the next keyboard action. See `src-w3c-accname-12-description-computation`
+§4.2 and `src-w3c-accname-12-hidden-references` §4.3.2.
 
 ### Language of the page and passages
 

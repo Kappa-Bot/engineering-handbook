@@ -1580,6 +1580,24 @@ class PipelineContractTests(unittest.TestCase):
         self.assertEqual(ir.schema, "planning-ir/v999")
         self.assertIn("unsupported-planning-ir-schema", {i.code for i in validate_planning_ir(ir)})
 
+    def test_planning_ir_v1_context_id_is_text(self):
+        for value in (None, [], {}, False, 24, 0.5):
+            with self.subTest(value=value):
+                with self.assertRaisesRegex(ValueError, "field 'context_id' must be a string"):
+                    planning_ir_from_dict({"context_id": value})
+
+        self.assertEqual(planning_ir_from_dict({}).context_id, "")
+        for value in ("", "  contexto-árbol-🌱  "):
+            with self.subTest(text=value):
+                ir = planning_ir_from_dict({"context_id": value})
+                self.assertEqual(ir.to_dict()["context_id"], value)
+
+        future = planning_ir_from_dict({"schema": "planning-ir/v999", "context_id": {"name": "draft"}})
+        self.assertEqual(
+            [issue.code for issue in validate_planning_ir(future)],
+            ["unsupported-planning-ir-schema"],
+        )
+
     def test_planning_ir_checks_only_the_consumed_state_and_delivery_flags(self):
         for field, flag in (("state", "migration"), ("delivery", "production_effect")):
             with self.subTest(field=field):

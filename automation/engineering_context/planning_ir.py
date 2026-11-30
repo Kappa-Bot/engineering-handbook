@@ -239,8 +239,12 @@ def planning_ir_from_dict(payload: dict[str, Any]) -> PlanningIR:
     affected = payload.get("affected", {})
     if not isinstance(affected, dict):
         raise ValueError("Planning IR field 'affected' must be a JSON object.")
+    schema = payload.get("schema", "planning-ir/v1")
+    context_id = payload.get("context_id", "")
+    if schema == "planning-ir/v1" and not isinstance(context_id, str):
+        raise ValueError("Planning IR field 'context_id' must be a string.")
     return PlanningIR(
-        schema=payload.get("schema", "planning-ir/v1"), context_id=payload.get("context_id", ""),
+        schema=schema, context_id=context_id,
         task=task, affected=affected,
         decisions=tuple(records["decisions"]),
         invariants=tuple(records["invariants"]),

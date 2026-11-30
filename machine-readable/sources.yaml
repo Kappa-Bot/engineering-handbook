@@ -1669,6 +1669,32 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-git-244-diff-check-comparison
+    title: "Git v2.44.0 - diff comparison endpoints and whitespace check"
+    tier: A
+    kind: official-documentation
+    url: https://git-scm.com/docs/git-diff/2.44.0
+    canonical_language: en
+    applies_to: [git, workspace-hygiene, index, verification]
+    status: active
+    last_verified: 2026-11-24
+    review_due: 2027-05-24
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-git-244-core-whitespace
+    title: "Git v2.44.0 - core.whitespace configuration"
+    tier: A
+    kind: official-documentation
+    url: https://git-scm.com/docs/git-config/2.44.0#Documentation/git-config.txt-corewhitespace
+    canonical_language: en
+    applies_to: [git, workspace-hygiene, whitespace, verification]
+    status: active
+    last_verified: 2026-11-24
+    review_due: 2027-05-24
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-git-244-status-untracked-scope
     title: "Git v2.44.0 - status untracked modes and porcelain path output"
     tier: A

@@ -2974,7 +2974,7 @@ sources:
     title: "WHATWG HTML Living Standard - Form entry list and multipart encoding"
     tier: A
     kind: official-standard
-    url: https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#constructing-the-entry-list
+    url: https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#constructing-form-data-set
     canonical_language: en
     applies_to: [web, forms, native-submission, multipart]
     status: active
@@ -5623,7 +5623,7 @@ sources:
     title: "Rust 1.95.0 standard library - integer atomic try_update proposals and retries"
     tier: A
     kind: official-documentation
-    url: https://github.com/rust-lang/rust/blob/1.95.0/library/core/src/sync/atomic.rs#L3233-L3299
+    url: https://github.com/rust-lang/rust/blob/1.95.0/library/core/src/sync/atomic.rs#L3327-L3335
     canonical_language: en
     applies_to: [rust, atomics, concurrency, verification]
     status: active

@@ -4853,6 +4853,32 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-sqlite-pragma-table-xinfo
+    title: "SQLite - complete table column inventory with table_xinfo"
+    tier: A
+    kind: official-documentation
+    url: https://www.sqlite.org/pragma.html#pragma_table_xinfo
+    canonical_language: en
+    applies_to: [sqlite, data-integrity, backup-recovery]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-sqlite-generated-columns
+    title: "SQLite - stored and virtual generated columns"
+    tier: A
+    kind: official-documentation
+    url: https://www.sqlite.org/gencol.html
+    canonical_language: en
+    applies_to: [sqlite, schema, data-integrity]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-rfc-5545-calendar-recurrence
     title: "RFC 5545 - iCalendar recurrence and nominal durations"
     tier: A

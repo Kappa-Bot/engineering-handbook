@@ -3,7 +3,7 @@ id: std-production-operability-baseline
 kind: standard
 status: active
 owner: engineering
-version: "0.12"
+version: "0.13"
 applies_to:
   - production-applications
   - production-services
@@ -24,6 +24,8 @@ sources:
   - src-sqlite-wal-checkpoint
   - src-sqlite-online-backup
   - src-sqlite-pragma-integrity-checks
+  - src-sqlite-pragma-table-xinfo
+  - src-sqlite-generated-columns
 last_verified: 2026-11-21
 review_due: 2027-02-19
 ---
@@ -202,6 +204,15 @@ in scope alongside `PRAGMA integrity_check`. The structural check can
 return `ok` with an orphaned reference. A completed foreign-key check with
 no reported violations covers only the declared constraints it examined.
 See `src-sqlite-pragma-integrity-checks`.
+
+When an existing SQLite restore must provide generated columns, examine
+`PRAGMA table_xinfo` on the already authorized isolated copy. `table_info`
+omits generated columns. Check the expected names and generated column
+kinds, then read the derived values through the existing consumer query.
+Where the contract includes changing the inputs, check representative
+results after that write and reopening the copy. Column inventory can
+match while the expression computes different values. See `src-sqlite-pragma-table-xinfo`
+and `src-sqlite-generated-columns`.
 
 ## 8. Production configuration
 

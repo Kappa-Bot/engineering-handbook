@@ -3,7 +3,7 @@ id: std-code-quality-organization-baseline
 kind: standard
 status: active
 owner: engineering
-version: "0.32"
+version: "0.33"
 applies_to:
   - application-repositories
   - services
@@ -15,6 +15,8 @@ sources:
   - src-ecma262-promise-race
   - src-python-312-asyncio-wait-for
   - src-python-312-asyncio-task-group
+  - src-python-312-concurrent-future-cancel
+  - src-python-312-executor-shutdown
   - src-python-312-exception-group-handlers
   - src-python-312-builtin-zip
   - src-python-pep-618-strict-zip
@@ -115,6 +117,15 @@ Follow [Reuse First § Minimum complete change](../policies/reuse-first.md#minim
   that handles cancellation and returns a value can deliver that value to
   the caller. Check any cleanup exception separately and use completion
   before the timeout as a control. See `src-python-312-asyncio-wait-for`.
+- When an existing Python `ThreadPoolExecutor` cancellation promises
+  to prevent an effect, hold one entered callable and queue another.
+  Check `Future.cancel()` and the actual caller outcome for each.
+  In the tested case, the queued future became cancelled and its
+  callable never ran. The entered callable continued through its own
+  completion. If the workflow uses `shutdown(cancel_futures=True)`,
+  verify the queue and the active worker separately and confirm their
+  final effects. See `src-python-312-concurrent-future-cancel` and
+  `src-python-312-executor-shutdown`.
 - When an existing Python `asyncio.TaskGroup` reports failures, hold a sibling
   in cancellation cleanup after another task fails. Check that the group waits
   for cleanup. Compare a sibling that propagates cancellation with one whose

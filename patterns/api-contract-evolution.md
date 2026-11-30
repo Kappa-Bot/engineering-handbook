@@ -3,7 +3,7 @@ id: pat-api-contract-evolution
 kind: pattern
 status: active
 owner: engineering
-version: "0.48"
+version: "0.49"
 applies_to:
   - http-apis
   - external-integrations
@@ -16,6 +16,7 @@ sources:
   - src-ajv-v6-default-assignment
   - src-typescript-narrowing-exhaustive-unions
   - src-rfc-9110
+  - src-whatwg-default-stream-writer-release-lock
   - src-node-2414-writable-cork
   - src-node-2414-writable-uncork
   - src-node-24-http-trailers-distinct
@@ -174,6 +175,15 @@ If the contract distinguishes a blank value from an absent parameter, check
 both. A scalar lookup exposes only one occurrence in `URLSearchParams`.
 Verify the full list when a client or receiver projects tuples into an
 object with one property per name. See `src-whatwg-url-search-params`.
+
+When an existing `WritableStream` hands off its writer with `releaseLock()`,
+hold an in-flight write at the sink while `ready` and `closed` are pending.
+Check that those two promises reject with `TypeError` on release. Observe
+the write promise separately because the write can still complete. Acquire a
+new writer and queue another chunk before unblocking the first. Verify both
+write results, the order the sink receives the chunks, and closure through
+the new writer. See `src-whatwg-default-stream-writer-release-lock` and the
+[writer release algorithm](https://streams.spec.whatwg.org/#writable-stream-default-writer-release).
 
 When a Node.js write path nests `cork()`, record which chunks the sink
 actually receives. Check an intermediate `uncork()`, the final matching

@@ -3,7 +3,7 @@ id: std-code-quality-organization-baseline
 kind: standard
 status: active
 owner: engineering
-version: "0.34"
+version: "0.35"
 applies_to:
   - application-repositories
   - services
@@ -11,6 +11,7 @@ applies_to:
   - engineering-tooling
 sources:
   - src-nist-ssdf-11
+  - src-rust-std-mutex-poison-recovery
   - src-ponytail
   - src-ecma262-promise-race
   - src-python-312-asyncio-wait-for
@@ -101,6 +102,14 @@ Follow [Reuse First § Minimum complete change](../policies/reuse-first.md#minim
 ## 4. Functions, errors, state and comments
 
 - Keep externally observable behavior explicit: validate inputs at the right trust boundary, represent invalid states/errors deliberately, and preserve typed/validated interfaces where the local ecosystem supports them. Do not quietly swallow an exception, return fake success, broaden privileges, or hide a broken contract under a fallback.
+- When a Rust caller promises to recover data protected by a `Mutex` after
+  a panic, interrupt a test worker between two related field updates and
+  join it. Inspect both fields through the guard returned by
+  `PoisonError::into_inner()`. Compare clearing the poison flag alone with
+  restoring and checking the required invariant under the guard before
+  calling `clear_poison()`. Have the next caller acquire the lock and verify
+  the values it uses. A successful lock can expose partially updated data
+  after the flag is cleared. See `src-rust-std-mutex-poison-recovery`.
 - When an existing text field has a length contract, identify the unit at
   each boundary that enforces it. A limit in UTF-8 bytes, Unicode code points,
   UTF-16 code units or extended grapheme clusters can produce different

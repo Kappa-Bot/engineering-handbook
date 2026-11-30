@@ -3086,6 +3086,32 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-git-244-assume-unchanged
+    title: "Git 2.44 update-index - assumed unchanged path state"
+    tier: A
+    kind: official-tool-implementation
+    url: https://github.com/git/git/blob/v2.44.0/Documentation/git-update-index.txt#L88-L105
+    canonical_language: en
+    applies_to: [git, work-preservation, workspace-hygiene]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-git-244-ls-files-lowercase
+    title: "Git 2.44 ls-files - lowercase flags for assumed unchanged paths"
+    tier: A
+    kind: official-tool-implementation
+    url: https://github.com/git/git/blob/v2.44.0/Documentation/git-ls-files.txt#L166-L170
+    canonical_language: en
+    applies_to: [git, work-preservation, workspace-hygiene]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-git-244-status-untracked-scope
     title: "Git v2.44.0 - status untracked modes and porcelain path output"
     tier: A

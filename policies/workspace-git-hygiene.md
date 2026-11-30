@@ -3,7 +3,7 @@ id: pol-workspace-git-hygiene
 kind: policy
 status: active
 owner: engineering
-version: "0.15"
+version: "0.16"
 applies_to:
   - all-repositories
 sources:
@@ -16,6 +16,8 @@ sources:
   - src-git-244-check-attr-source
   - src-git-checkout-line-endings
   - src-git-apply-targets
+  - src-git-244-assume-unchanged
+  - src-git-244-ls-files-lowercase
   - src-git-244-status-untracked-scope
   - src-git-stash-apply-index
   - src-git-check-ignore-records
@@ -93,6 +95,14 @@ untracked directory. When the check needs individual untracked files, use
 explicit `--untracked-files=all` and `--porcelain=v1 -z` for scripted path
 readback. Check ignored paths separately when they are in scope. See
 `src-git-244-status-untracked-scope`.
+
+When an existing Git handoff relies on `git status` to inventory tracked
+work, inspect relevant index flags. `git ls-files -v` lowercases the status
+tag for a path marked assume unchanged. Changes to that path can be
+absent from ordinary status. Compare the indexed and working bytes of
+an affected path. If clearing an owned flag is authorized, recheck the
+status and preserve the working bytes.
+See `src-git-244-assume-unchanged` and `src-git-244-ls-files-lowercase`.
 
 When a Git handoff reports a clean `git diff --check`, name the comparison
 that was actually checked. Plain `git diff --check` examines unstaged changes

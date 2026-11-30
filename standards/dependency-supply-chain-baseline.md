@@ -3,7 +3,7 @@ id: std-dependency-supply-chain-baseline
 kind: standard
 status: active
 owner: engineering
-version: "0.15"
+version: "0.16"
 applies_to:
   - repositories-with-third-party-dependencies
   - ci-cd
@@ -24,12 +24,13 @@ sources:
   - src-rfc-1952-gzip-members
   - src-pkware-zip-member-name-encoding
   - src-python-312-zipfile-entries
+  - src-python-312-zipfile-full-crc-readback
   - src-dotnet-ziparchive-getentry
   - src-w3c-subresource-integrity
   - src-spdx-2-3-license-expressions
   - src-github-actions-security
   - src-ecc
-last_verified: 2026-11-22
+last_verified: 2026-11-30
 review_due: 2027-02-21
 ---
 
@@ -159,6 +160,17 @@ content digest. Compare those results with the lookup by name in each
 supported reader. Two entries can have identical bytes and still fail the
 one-entry requirement. Use an archive with one matching entry as a control.
 See `src-python-312-zipfile-entries` and `src-dotnet-ziparchive-getentry`.
+
+When a ZIP delivery promises complete readable content, record member
+inventory separately from a full-byte read of the required members. In a
+CPython reader, opening the archive and reading a prefix can succeed
+before a later CRC failure. Use a damaged later byte and an intact
+member as controls for full readback. For archives with unique member
+names, use `ZipFile.testzip()` to check headers and CRCs. When names
+repeat, read each required occurrence through its own `ZipInfo` object
+until EOF. Keep established artifact digest and provenance verification
+where required. See
+`src-python-312-zipfile-full-crc-readback`.
 
 When signed build provenance is part of distribution acceptance, match the
 digest computed from the received artifact bytes to the attestation subject.

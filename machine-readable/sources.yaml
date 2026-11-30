@@ -349,6 +349,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-python-312-zipfile-full-crc-readback
+    title: "Python 3.12 zipfile - full member CRC and header check"
+    tier: A
+    kind: official-documentation
+    url: https://docs.python.org/3.12/library/zipfile.html#zipfile.ZipFile.testzip
+    canonical_language: en
+    applies_to: [python, zip, artifact-integrity, verification]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: medium
+    reuse: synthesize-and-link
+
   - id: src-python-312-zipfile-entries
     title: "Python 3.12 - Reading individual ZIP members with ZipInfo"
     tier: A

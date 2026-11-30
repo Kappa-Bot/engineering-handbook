@@ -231,14 +231,20 @@ def validate_routes(registry: object) -> dict:
         raise ValueError("invalid discovery route map")
     if "schema" in registry and registry["schema"] != "discovery-routes/v1":
         raise ValueError("routes.v1.json: unsupported schema (expected discovery-routes/v1)")
+    fields = ("inspect_first", "avoid")
     for name, route in routes.items():
         location = f"routes.v1.json: routes[{name!r}]"
         if not isinstance(route, dict):
             raise ValueError(f"{location} must be an object")
-        for field in ("inspect_first", "avoid"):
+        for field in fields:
             labels = route.get(field, [])
             if not isinstance(labels, list) or not all(isinstance(label, str) for label in labels):
                 raise ValueError(f"{location}.{field} must be an array of strings")
+    # Keep existing route-shape diagnostics ahead of blank-label errors.
+    for name, route in routes.items():
+        for field in fields:
+            if any(not label.strip() for label in route.get(field, [])):
+                raise ValueError(f"routes.v1.json: routes[{name!r}].{field} must not contain blank labels")
     return routes
 
 

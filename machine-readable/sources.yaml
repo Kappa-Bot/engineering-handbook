@@ -2410,6 +2410,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-git-stash-apply-index
+    title: "Git - Stash apply and index restoration"
+    tier: A
+    kind: official-documentation
+    url: https://git-scm.com/docs/git-stash
+    canonical_language: en
+    applies_to: [git, workspace-hygiene, verification]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-git-244-status-untracked-scope
     title: "Git v2.44.0 - status untracked modes and porcelain path output"
     tier: A

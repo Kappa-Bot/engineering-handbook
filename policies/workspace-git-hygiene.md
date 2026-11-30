@@ -3,7 +3,7 @@ id: pol-workspace-git-hygiene
 kind: policy
 status: active
 owner: engineering
-version: "0.8"
+version: "0.9"
 applies_to:
   - all-repositories
 sources:
@@ -13,6 +13,7 @@ sources:
   - src-git-literal-pathspec-selection
   - src-git-apply-targets
   - src-git-244-status-untracked-scope
+  - src-git-stash-apply-index
   - src-git-244-diff-check-comparison
   - src-git-244-core-whitespace
   - src-git-sparse-checkout-worktree-selection
@@ -104,6 +105,14 @@ represent omitted files by a sparse directory entry. See
 - Do not commit logs, ad-hoc dumps, temporary patches, screenshots, or analysis files unless the repository explicitly treats them as durable evidence.
 
 ## Cleanup safety
+
+When recovering a stash and its staged changes matter for resuming work,
+check the saved index and working-tree versions separately. A plain
+`git stash apply` can recover the working files while returning an existing
+tracked file's staged edit as unstaged. `git stash apply --index` requests
+restoration of the saved index as well. For a conflict-free recovery,
+compare the restored cached diff and working-tree diff with the recorded
+state before continuing. See `src-git-stash-apply-index`.
 
 Agents MUST NOT:
 

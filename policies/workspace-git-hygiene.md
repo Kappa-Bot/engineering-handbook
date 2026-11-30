@@ -3,7 +3,7 @@ id: pol-workspace-git-hygiene
 kind: policy
 status: active
 owner: engineering
-version: "0.13"
+version: "0.14"
 applies_to:
   - all-repositories
 sources:
@@ -19,6 +19,7 @@ sources:
   - src-git-stash-apply-index
   - src-git-check-ignore-records
   - src-git-ignore-negated-patterns
+  - src-git-244-patch-id-whitespace
   - src-git-244-diff-check-comparison
   - src-git-244-core-whitespace
   - src-git-sparse-checkout-worktree-selection
@@ -75,6 +76,14 @@ both. For `--index`, compare the affected staged and working copies.
 Divergence can block `--index` even if the patch is applicable to each
 copy in isolation. If the workflow proceeds, read back the affected
 index entries and file contents. See `src-git-apply-targets`.
+
+When a Git handoff uses `git patch-id --stable` to group related work,
+check whether whitespace in the diff changes the delivered behavior.
+The stable option ignores patch whitespace. Exercise a whitespace change
+that matters to the receiver and compare the affected content. Use
+`--verbatim` when the patch comparison must include whitespace. For exact
+publication, verify the expected commit, tree and affected file contents.
+See `src-git-244-patch-id-whitespace`.
 
 When an existing check uses `git status` to account for work to preserve,
 record the untracked mode. `--untracked-files=no` limits the receipt to

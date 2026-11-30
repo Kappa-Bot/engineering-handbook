@@ -3,7 +3,7 @@ id: std-code-quality-organization-baseline
 kind: standard
 status: active
 owner: engineering
-version: "0.53"
+version: "0.54"
 applies_to:
   - application-repositories
   - services
@@ -19,6 +19,7 @@ sources:
   - src-rust-std-file-try-clone
   - src-rust-std-iterator-map-while
   - src-rust-std-oncelock-init-panic
+  - src-rust-195-option-take-if
   - src-rust-std-hashmap-entry-default
   - src-rust-std-lazylock-poisoning
   - src-rust-195-atomic-try-update
@@ -513,6 +514,14 @@ the buffer and requires one slice. Compare the receiver's full order and
 length. If the returned mutable slice is used, read back its effect on the
 deque. See `src-rust-195-vecdeque-as-slices` and
 `src-rust-195-vecdeque-make-contiguous`.
+
+When Rust code uses `Option::take_if()` with a mutable predicate, exercise
+a false predicate that changes a stored value. The option can retain the
+changed value while the caller receives `None`. Verify both retained state
+and consumer output. If rejection must preserve the value, evaluate the
+condition through an immutable borrow and take it only after the condition
+passes. Include an empty option and a successful take as controls.
+See `src-rust-195-option-take-if`.
 
 ## 5. Libraries and toolchain are not style accessories
 

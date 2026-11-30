@@ -726,6 +726,19 @@ sources:
     volatility: medium
     reuse: synthesize-and-link
 
+  - id: src-dotnet-10-cancellation-source-tryreset
+    title: ".NET 10 CancellationTokenSource.TryReset - prior registration and token scope"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtokensource.tryreset?view=net-10.0
+    canonical_language: en
+    applies_to: [dotnet, cancellation, production-operability]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-dotnet-10-cancellation-source-cancel
     title: "Microsoft .NET 10 - CancellationTokenSource.Cancel request and errors"
     tier: A
@@ -1464,6 +1477,19 @@ sources:
     status: active
     last_verified: 2026-11-21
     review_due: 2027-02-21
+    volatility: medium
+    reuse: synthesize-and-link
+
+  - id: src-whatwg-default-stream-writer-release-lock
+    title: "WHATWG Streams Standard - default writer release and pending writes"
+    tier: A
+    kind: official-standard
+    url: https://streams.spec.whatwg.org/#default-writer-release-lock
+    canonical_language: en
+    applies_to: [web-streams, ownership, verification]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
     volatility: medium
     reuse: synthesize-and-link
 
@@ -2865,6 +2891,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-git-244-patch-id-whitespace
+    title: "Git 2.44 git patch-id - verbatim and stable whitespace semantics"
+    tier: A
+    kind: official-tool-implementation
+    url: https://github.com/git/git/blob/v2.44.0/Documentation/git-patch-id.txt#L33-L57
+    canonical_language: en
+    applies_to: [git, patch-comparison, source-control]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-git-244-diff-check-comparison
     title: "Git v2.44.0 - diff comparison endpoints and whitespace check"
     tier: A
@@ -3490,6 +3529,19 @@ sources:
     volatility: medium
     reuse: synthesize-and-link
 
+  - id: src-csswg-content-visibility-auto-state
+    title: "CSS Containment Level 2 - detecting content-visibility auto state changes"
+    tier: A
+    kind: official-draft-specification
+    url: https://drafts.csswg.org/css-contain-2/#content-visibility-auto-state-change
+    canonical_language: en
+    applies_to: [css, browser-rendering, scrolling]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: medium
+    reuse: synthesize-and-link
+
   - id: src-csswg-scrollbar-gutter
     title: "CSS Overflow Level 3 - scrollbar gutter reservation and geometry"
     tier: A
@@ -3643,6 +3695,19 @@ sources:
     status: active
     last_verified: 2026-11-21
     review_due: 2027-05-21
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-sqlite-explain-query-plan-sort
+    title: "SQLite EXPLAIN QUERY PLAN - temporary sorting B-trees"
+    tier: A
+    kind: official-documentation
+    url: https://www.sqlite.org/eqp.html#temporary_sorting_b_trees
+    canonical_language: en
+    applies_to: [sqlite, query-plans, performance-budgeting]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
     volatility: low
     reuse: synthesize-and-link
 
@@ -6188,6 +6253,19 @@ sources:
     status: active
     last_verified: 2026-11-21
     review_due: 2027-05-21
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-rust-195-option-take-if
+    title: "Rust 1.95 Option.take_if - mutable predicate and conditional extraction"
+    tier: A
+    kind: official-documentation
+    url: https://doc.rust-lang.org/1.95.0/std/option/enum.Option.html#method.take_if
+    canonical_language: en
+    applies_to: [rust, state-ownership, code-quality]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
     volatility: low
     reuse: synthesize-and-link
 

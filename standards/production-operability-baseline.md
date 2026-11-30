@@ -3,7 +3,7 @@ id: std-production-operability-baseline
 kind: standard
 status: active
 owner: engineering
-version: "0.15"
+version: "0.16"
 applies_to:
   - production-applications
   - production-services
@@ -17,6 +17,7 @@ sources:
   - src-nodejs-24-http-close
   - src-python-312-asyncio-queue-completion
   - src-dotnet-10-cancellation-source-dispose
+  - src-dotnet-10-cancellation-source-tryreset
   - src-dotnet-10-cancellation-source-cancel
   - src-node-24-timer-reference
   - src-nist-contingency-planning
@@ -156,6 +157,16 @@ without requesting cancellation. Compare disposal alone with an explicit
 completion separately if the shutdown contract allows it. See
 `src-dotnet-10-cancellation-source-dispose` and
 `src-dotnet-10-cancellation-source-cancel`.
+
+When an existing .NET owner reuses a `CancellationTokenSource` through
+`TryReset()`, verify the documented sole-owner boundary after the original
+operation has completed and when no other caller will try to cancel it.
+After a successful reset, check the previously issued token and callback
+receipts during cancellation of the reused source. Old registrations are
+removed, and an earlier token still observes that source's state. Compare
+with separate sources when operations require independent cancellation.
+Include an already-cancelled source as a control.
+See `src-dotnet-10-cancellation-source-tryreset`.
 
 For an HTTP client already authorized to retry the operation safely, check how it handles a 503 or 429 response carrying `Retry-After`. With a fixed clock, verify that an HTTP-date and an equivalent nonnegative integer delay in seconds from receipt give the same earliest retry time. Preserve the caller's backoff and attempt limit. If the requested wait would reach or exceed the caller's deadline, stop and return the outcome defined by its recovery policy. Otherwise, bound any next attempt by the time remaining after the wait. An absent or invalid field leaves the caller's bounded retry policy in effect. [RFC 9110 §10.2.3](https://www.rfc-editor.org/rfc/rfc9110.html#section-10.2.3) and [RFC 6585 §4](https://www.rfc-editor.org/rfc/rfc6585.html#section-4).
 

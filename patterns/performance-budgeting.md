@@ -3,7 +3,7 @@ id: pat-performance-budgeting
 kind: pattern
 status: active
 owner: engineering
-version: "0.25"
+version: "0.26"
 applies_to:
   - performance-sensitive-products
 sources:
@@ -11,6 +11,7 @@ sources:
   - src-chrome-devtools-rendering-performance
   - src-w3c-high-resolution-time
   - src-node-perf-hooks-time-origin
+  - src-sqlite-explain-query-plan-sort
   - src-rust-195-slice-sort-cached-key
   - src-rust-instant-checked-duration
   - src-node-24-event-loop-utilization
@@ -84,6 +85,15 @@ A review can be read-only; a request to measure or diagnose does not authorize d
 4. For UI measure actual content readiness and interaction, not only skeleton visibility or first paint. Check JavaScript, images/fonts/media, long tasks, layout/paint, memory, mobile CPU/network and motion as relevant; report field and controlled-lab evidence separately.
 5. Compare candidate changes under matched conditions with sample counts, dispersion and adverse metrics. A lower LCP with materially worse INP, correctness or backend workload is a trade-off, not a blanket victory.
 6. Set the repository's actual budget/cadence from its critical journey and risk; do not assume a universal Lighthouse score or run expensive browser/load gates on unrelated commits.
+
+When an existing SQLite query relies on an index for filtering and
+ordering, inspect the plan for the exact query and bound inputs. An index
+used to find matching rows can still leave a temporary sort for later
+`ORDER BY` terms. Include repeated ordering keys and compare the complete
+ordered receiver results when testing a candidate index. Measure elapsed
+consumer work separately when the decision depends on speed.
+`EXPLAIN QUERY PLAN` output is diagnostic and can change between SQLite
+versions. See `src-sqlite-explain-query-plan-sort` §1.2.
 
 For an existing elapsed-time budget, record the start signal, usable
 completion signal and observing clock. Prefer one observer measuring both

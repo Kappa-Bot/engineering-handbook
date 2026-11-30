@@ -3,7 +3,7 @@ id: std-architecture-data-integrity-baseline
 kind: standard
 status: active
 owner: engineering
-version: "0.39"
+version: "0.40"
 applies_to:
   - application-repositories
   - services
@@ -48,6 +48,8 @@ sources:
   - src-sqlite-null-membership
   - src-sqlite-savepoints
   - src-sqlite-wal-snapshot-isolation
+  - src-python-312-csv-dictreader-fields
+  - src-cpython-3122-csv-dictreader-zip
   - src-rfc-4180-csv-records
   - src-rfc-1952-gzip-members
 last_verified: 2026-11-30
@@ -326,6 +328,14 @@ header. Include a multiline field when the contract permits one. Record
 which consumer parsed the file when compatibility with that consumer is
 part of the claim. See `src-rfc-4180-csv-records` §§2–3 for the common CSV
 form and its header convention.
+
+When a Python CSV importer promises one value per named column, check
+name uniqueness before mapping the rows with `csv.DictReader`. Use the
+actual names, whether taken from a header or supplied explicitly. Repeated
+names can cause a later column to replace an earlier value. A short row
+can also apply `restval` to a repeated name. Exercise distinct values, a
+short row and a valid unique-column control, and verify which rows reach
+the consumer. See `src-python-312-csv-dictreader-fields` and `src-cpython-3122-csv-dictreader-zip`.
 
 When an existing `.gz` import or export permits concatenated gzip members,
 verify the promised output with the intended consumer. Use two members with

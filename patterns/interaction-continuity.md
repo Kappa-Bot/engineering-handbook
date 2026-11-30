@@ -3,7 +3,7 @@ id: pat-interaction-continuity
 kind: pattern
 status: active
 owner: engineering
-version: "0.13"
+version: "0.14"
 applies_to:
   - user-facing-web-surfaces
   - interactive-web-controls
@@ -21,6 +21,7 @@ sources:
   - src-whatwg-dom-node-move
   - src-whatwg-html-text-control-selection
   - src-whatwg-html-shadow-active-element
+  - src-csswg-overflow-clip
   - src-whatwg-html-focus-prevent-scroll
   - src-whatwg-dom-retargeting
   - src-whatwg-html-web-storage
@@ -131,6 +132,13 @@ ordinary `focus()` from the same starting position. If the handoff promises
 a visible control, exercise the reveal step, confirm the control is visible
 and use the next intended key to verify its action. See
 `src-whatwg-html-focus-prevent-scroll`.
+
+When an interaction must reveal an existing control through a clipped
+box, check the computed `overflow` on the intended axis. With `hidden`,
+programmatic scrolling can reveal the target. An axis computed as `clip`
+keeps its offset fixed. Try the actual scroll and read the container offset,
+control geometry and the next intended user action. Include mixed axis
+values when the layout uses them. See `src-csswg-overflow-clip` §3.1.
 
 ## Disclosures and search
 

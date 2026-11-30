@@ -3,7 +3,7 @@ id: std-code-quality-organization-baseline
 kind: standard
 status: active
 owner: engineering
-version: "0.51"
+version: "0.52"
 applies_to:
   - application-repositories
   - services
@@ -60,6 +60,9 @@ sources:
   - src-ecma262-regexp-cursor-state
   - src-ecma262-stable-array-order
   - src-ecma262-array-copy-sort-holes
+  - src-microsoft-windows-powershell-51-select-object-wait
+  - src-microsoft-powershell-76-select-object-wait
+  - src-microsoft-powershell-76-advanced-function-clean
   - src-microsoft-powershell-native-exit-preference
   - src-microsoft-powershell-last-exit-status
   - src-python-312-struct-field-representation
@@ -400,6 +403,16 @@ Follow [Reuse First § Minimum complete change](../policies/reuse-first.md#minim
   completion and a consumer interruption as controls. See
   `src-ecma262-async-from-sync-iterator`.
 
+- When a PowerShell pipeline selects its first record, verify what the receiver
+  gets and any work the producer promises to finish. With a streaming producer,
+  `Select-Object -First 1` can stop it before its `end` block runs. Compare
+  with `-First 1 -Wait`, which can deliver the same record while the producer
+  processes the remaining inputs. If the function owns a resource, check its
+  state after both paths. In PowerShell 7.3 or later a `clean` block runs
+  on this early stop. See
+  `src-microsoft-windows-powershell-51-select-object-wait`,
+  `src-microsoft-powershell-76-select-object-wait` and
+  `src-microsoft-powershell-76-advanced-function-clean`.
 - When a .NET helper checks the count of an `IEnumerable<T>` before
   delivering its items, test a collection with a count property and a source
   that permits one traversal. Record both outputs of `TryGetNonEnumeratedCount`.

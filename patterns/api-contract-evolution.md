@@ -3,7 +3,7 @@ id: pat-api-contract-evolution
 kind: pattern
 status: active
 owner: engineering
-version: "0.46"
+version: "0.47"
 applies_to:
   - http-apis
   - external-integrations
@@ -16,6 +16,8 @@ sources:
   - src-ajv-v6-default-assignment
   - src-typescript-narrowing-exhaustive-unions
   - src-rfc-9110
+  - src-node-2414-writable-cork
+  - src-node-2414-writable-uncork
   - src-node-24-http-trailers-distinct
   - src-rfc-9457
   - src-rfc-9530
@@ -169,6 +171,15 @@ If the contract distinguishes a blank value from an absent parameter, check
 both. A scalar lookup exposes only one occurrence in `URLSearchParams`.
 Verify the full list when a client or receiver projects tuples into an
 object with one property per name. See `src-whatwg-url-search-params`.
+
+When a Node.js write path nests `cork()`, record which chunks the sink
+actually receives. Check an intermediate `uncork()`, the final matching
+`uncork()` and a separate `end()` while buffering is still active. Include
+an optional final chunk if the producer uses one. A sink with `_writev()`
+can receive a batch. A sink with only `_write()` can receive individual
+calls. Hold the destination acknowledgement to verify the exact delivered
+order, callbacks and terminal `finish`. See `src-node-2414-writable-cork` and
+`src-node-2414-writable-uncork`.
 
 When an existing Node.js HTTP contract preserves separate trailer field
 values, check the receiver after the message ends. A single value with a

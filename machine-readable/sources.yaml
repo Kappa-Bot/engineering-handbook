@@ -1259,6 +1259,32 @@ sources:
     volatility: medium
     reuse: synthesize-and-link
 
+  - id: src-python-312-csv-dictreader-fields
+    title: "Python 3.12 csv.DictReader - fieldnames and short row filling"
+    tier: A
+    kind: official-documentation
+    url: https://docs.python.org/3.12/library/csv.html#csv.DictReader
+    canonical_language: en
+    applies_to: [python, csv, data-integrity, imports]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-cpython-3122-csv-dictreader-zip
+    title: "CPython 3.12.2 csv.DictReader - mapping and short row assignment"
+    tier: A
+    kind: official-tool-implementation
+    url: https://github.com/python/cpython/blob/v3.12.2/Lib/csv.py#L124-L132
+    canonical_language: en
+    applies_to: [python, csv, data-integrity, imports]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-rfc-4180-csv-records
     title: "RFC 4180 - CSV format and media type"
     tier: A
@@ -2063,6 +2089,45 @@ sources:
     last_verified: 2026-11-22
     review_due: 2027-05-22
     volatility: medium
+    reuse: synthesize-and-link
+
+  - id: src-microsoft-windows-powershell-51-select-object-wait
+    title: "Microsoft Windows PowerShell 5.1 - Select-Object -Wait"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/select-object?view=powershell-5.1#-wait
+    canonical_language: en
+    applies_to: [powershell, pipeline-delivery]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-microsoft-powershell-76-select-object-wait
+    title: "Microsoft PowerShell 7.6 - Select-Object -Wait"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/select-object?view=powershell-7.6#-wait
+    canonical_language: en
+    applies_to: [powershell, pipeline-delivery]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-microsoft-powershell-76-advanced-function-clean
+    title: "Microsoft PowerShell 7.6 - advanced function clean block"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_functions_advanced_methods?view=powershell-7.6#clean
+    canonical_language: en
+    applies_to: [powershell, resource-cleanup]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: low
     reuse: synthesize-and-link
 
   - id: src-microsoft-powershell-native-exit-preference
@@ -2904,6 +2969,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-git-244-check-attr-source
+    title: "Git 2.44 - check-attr working tree, index and pinned tree queries"
+    tier: A
+    kind: official-documentation
+    url: https://github.com/git/git/blob/v2.44.0/Documentation/git-check-attr.txt#L27-L61
+    canonical_language: en
+    applies_to: [git, workspace, source-provenance, verification]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-git-hash-object-filters
     title: "Git hash-object - Path-aware and unfiltered object identity"
     tier: A
@@ -3464,6 +3542,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-rust-195-slice-sort-cached-key
+    title: "Rust 1.95.0 slice - stable sorting with cached keys"
+    tier: A
+    kind: official-documentation
+    url: https://doc.rust-lang.org/1.95.0/std/primitive.slice.html#method.sort_by_cached_key
+    canonical_language: en
+    applies_to: [rust, sorting, algorithms, performance]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-rust-instant-checked-duration
     title: "Rust standard library - Instant duration and endpoint order"
     tier: A
@@ -3488,6 +3579,32 @@ sources:
     last_verified: 2026-11-21
     review_due: 2027-02-21
     volatility: medium
+    reuse: synthesize-and-link
+
+  - id: src-node-2414-writable-cork
+    title: "Node.js 24.14.1 streams - Writable cork and sink batching"
+    tier: A
+    kind: official-documentation
+    url: https://nodejs.org/download/release/v24.14.1/docs/api/stream.html#writablecork
+    canonical_language: en
+    applies_to: [nodejs, streams, delivery, batching]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-node-2414-writable-uncork
+    title: "Node.js 24.14.1 streams - Writable uncork and nested buffering"
+    tier: A
+    kind: official-documentation
+    url: https://nodejs.org/download/release/v24.14.1/docs/api/stream.html#writableuncork
+    canonical_language: en
+    applies_to: [nodejs, streams, delivery, batching]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: low
     reuse: synthesize-and-link
 
   - id: src-node-24-writable-write-backpressure
@@ -5694,6 +5811,19 @@ sources:
     status: active
     last_verified: 2026-11-22
     review_due: 2027-05-22
+    volatility: medium
+    reuse: synthesize-and-link
+
+  - id: src-csswg-overflow-clip
+    title: "CSS Overflow Level 3 - clip vs hidden scrolling"
+    tier: A
+    kind: official-draft-specification
+    url: https://drafts.csswg.org/css-overflow/#valdef-overflow-clip
+    canonical_language: en
+    applies_to: [web, scrolling, interaction, css]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
     volatility: medium
     reuse: synthesize-and-link
 

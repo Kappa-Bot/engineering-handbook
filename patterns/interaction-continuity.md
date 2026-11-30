@@ -3,7 +3,7 @@ id: pat-interaction-continuity
 kind: pattern
 status: active
 owner: engineering
-version: "0.8"
+version: "0.9"
 applies_to:
   - user-facing-web-surfaces
   - interactive-web-controls
@@ -13,6 +13,7 @@ sources:
   - src-w3c-css-view-transitions-1
   - src-w3c-css-animations-event-boundaries
   - src-w3c-web-animations-finished-promise
+  - src-w3c-cssom-view
   - src-w3c-css-ui-pointer-events
   - src-whatwg-dom-event-dispatch
   - src-whatwg-dom-node-move
@@ -90,6 +91,15 @@ a shadow root is accessible, check its `activeElement` and repeat for any
 nested accessible roots. Verify the control that receives the next key,
 its selection when relevant, and the resulting edit. See
 `src-whatwg-html-shadow-active-element` and `src-whatwg-dom-retargeting`.
+
+When an existing interaction waits for `scrollend` after a programmatic
+scroll, start from a settled position and request both a new position and
+the current position. Include a
+target clamped to the current boundary when that path can occur. A request
+that applies no scrolling has no scroll completion event of its own.
+Verify the effective destination and the usable state of the control in
+both cases. See `src-w3c-cssom-view`
+[§3.1](https://www.w3.org/TR/cssom-view/#scrolling).
 
 ## Disclosures and search
 

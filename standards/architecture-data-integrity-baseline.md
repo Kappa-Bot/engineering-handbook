@@ -3,7 +3,7 @@ id: std-architecture-data-integrity-baseline
 kind: standard
 status: active
 owner: engineering
-version: "0.27"
+version: "0.28"
 applies_to:
   - application-repositories
   - services
@@ -163,6 +163,14 @@ filter on the exclusion set against that contract. If candidate keys can
 be `NULL`, verify their agreed handling separately. See
 `src-sqlite-null-membership` §§8 and 10 and
 [SQLite's `WHERE` filtering](https://www.sqlite.org/lang_select.html#whereclause).
+
+When an existing SQLite report counts changed column values, include an
+`UPDATE` that selects a row already holding the assigned value. Verify the
+completed statement's count and any `RETURNING` rows. Compare the exact keys
+and values before and after successful commit. The statement count can
+include the row whose value stayed the same. Read any promised trigger
+effects separately. See `src-sqlite-direct-change-count` and the
+[limits of `RETURNING`](https://www.sqlite.org/lang_returning.html#limitations_and_caveats).
 
 When a SQLite reader supports cancellation through a progress handler,
 interrupt an ordered query after the consumer has received a few known

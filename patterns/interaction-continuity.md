@@ -3,7 +3,7 @@ id: pat-interaction-continuity
 kind: pattern
 status: active
 owner: engineering
-version: "0.11"
+version: "0.12"
 applies_to:
   - user-facing-web-surfaces
   - interactive-web-controls
@@ -73,6 +73,13 @@ from its own destination list. Another eligible instance in the same
 context can receive its message. Verify the initiating state and the
 actual receiver states separately. See
 `src-whatwg-html-broadcastchannel-destinations`.
+
+When an existing interaction targets a wrapped inline element, verify
+the native hit at representative fragment points and at a gap inside
+its bounding rectangle. `getBoundingClientRect()` can enclose space
+between fragments. Compare the geometry from `getClientRects()` with
+the actual pointer target and resulting action. Include an ordinary
+single-fragment control. See `src-w3c-cssom-view`.
 
 When a dismissed non-modal region stays in the DOM during its exit and its
 controls should be unavailable, click at the former control’s position and

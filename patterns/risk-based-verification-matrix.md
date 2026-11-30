@@ -3,7 +3,7 @@ id: pat-risk-based-verification-matrix
 kind: pattern
 status: active
 owner: engineering
-version: "0.14"
+version: "0.15"
 applies_to:
   - verification-plans
   - test-strategies
@@ -21,6 +21,8 @@ sources:
   - src-node-24-events-once-registration
   - src-node-24-queue-microtask-native-errors
   - src-node-24-uncaught-exception-monitor
+  - src-ecma262-atomics-waitasync
+  - src-ecma262-atomics-notify
   - src-whatwg-streams-tee-cancellation
   - src-microsoft-csharp-async-exception-observation
 last_verified: 2026-09-03
@@ -166,6 +168,14 @@ record the reasons received by the source and when the branch promises
 settle relative to its cleanup result. When the remaining branch drains
 to a normal source close, check its data and end-of-stream and whether
 the source's cancel callback ran. See `src-whatwg-streams-tee-cancellation`.
+
+When an existing JavaScript consumer waits on a shared value with
+`Atomics.waitAsync()`, exercise the immediate result and the pending
+promise. With a pending waiter, compare an `ok` notification that
+leaves the value unchanged with one followed by the required state.
+After the wake, read the shared value and verify the consumer decision.
+Include mismatch and timeout results where the workflow handles them.
+See `src-ecma262-atomics-waitasync` and `src-ecma262-atomics-notify`.
 
 ## Status vocabulary
 

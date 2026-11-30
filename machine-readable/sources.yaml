@@ -97,6 +97,32 @@ sources:
     volatility: medium
     reuse: synthesize-and-link
 
+  - id: src-ecma262-atomics-waitasync
+    title: "ECMAScript - Atomics.waitAsync immediate and pending results"
+    tier: A
+    kind: official-standard
+    url: https://tc39.es/ecma262/multipage/structured-data.html#sec-atomics.waitasync
+    canonical_language: en
+    applies_to: [javascript, shared-memory, concurrency, verification]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-ecma262-atomics-notify
+    title: "ECMAScript - Atomics.notify and waiter notification"
+    tier: A
+    kind: official-standard
+    url: https://tc39.es/ecma262/multipage/structured-data.html#sec-atomics.notify
+    canonical_language: en
+    applies_to: [javascript, shared-memory, concurrency, verification]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-ecma262-arraybuffer-resize
     title: "ECMAScript - Resizing an ArrayBuffer and retaining the surviving prefix"
     tier: A
@@ -156,6 +182,19 @@ sources:
     url: https://tc39.es/ecma262/#sec-keyed-collections
     canonical_language: en
     applies_to: [javascript, collections, object-integrity]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: medium
+    reuse: synthesize-and-link
+
+  - id: src-ecma262-array-copy-sort-holes
+    title: "ECMAScript - Array.prototype.toSorted and sparse indexed slots"
+    tier: A
+    kind: official-standard
+    url: https://tc39.es/ecma262/multipage/indexed-collections.html#sec-array.prototype.tosorted
+    canonical_language: en
+    applies_to: [javascript, arrays, refactoring, verification]
     status: active
     last_verified: 2026-11-30
     review_due: 2027-05-30
@@ -2395,6 +2434,19 @@ sources:
     last_verified: 2026-11-21
     review_due: 2027-05-21
     volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-microsoft-expand-archive-force
+    title: "Microsoft PowerShell - Expand-Archive Force and destination file overwrites"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.archive/expand-archive?view=powershell-7.5#-force
+    canonical_language: en
+    applies_to: [powershell, archive-extraction, release-verification]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: medium
     reuse: synthesize-and-link
 
   - id: src-microsoft-compress-archive-hidden-members

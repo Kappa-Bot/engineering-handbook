@@ -3,7 +3,7 @@ id: std-code-quality-organization-baseline
 kind: standard
 status: active
 owner: engineering
-version: "0.33"
+version: "0.34"
 applies_to:
   - application-repositories
   - services
@@ -43,6 +43,8 @@ sources:
   - src-ecma262-object-freeze
   - src-ecma262-keyed-collection-mutation
   - src-ecma262-regexp-cursor-state
+  - src-ecma262-stable-array-order
+  - src-ecma262-array-copy-sort-holes
   - src-microsoft-powershell-native-exit-preference
   - src-microsoft-powershell-last-exit-status
   - src-python-312-struct-field-representation
@@ -322,6 +324,15 @@ each call returns. Built-in `test()` with `g` or `y` uses the expression's
 Include repeated matches, a nonmatch and the next input. If the caller
 intentionally retains a cursor for scanning, verify the reported positions
 and the reset behavior for that contract. See `src-ecma262-regexp-cursor-state` §22.2.7.2.
+
+When an existing JavaScript change replaces `sort()` with `toSorted()`
+and the consumer distinguishes holes from explicit `undefined`, compare the
+length, ordered values and own indexed slots. For ordinary sparse arrays,
+`sort()` leaves holes at the end, while `toSorted()` fills those positions with
+`undefined` in its result. Check which indexes the real consumer visits and
+verify the copied sort leaves its input intact. Include a dense array with
+explicit `undefined` as a control. See `src-ecma262-stable-array-order` and
+`src-ecma262-array-copy-sort-holes`.
 
 ## 5. Libraries and toolchain are not style accessories
 

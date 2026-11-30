@@ -3,7 +3,7 @@ id: pat-performance-budgeting
 kind: pattern
 status: active
 owner: engineering
-version: "0.22"
+version: "0.23"
 applies_to:
   - performance-sensitive-products
 sources:
@@ -11,6 +11,7 @@ sources:
   - src-chrome-devtools-rendering-performance
   - src-w3c-high-resolution-time
   - src-node-perf-hooks-time-origin
+  - src-rust-instant-checked-duration
   - src-node-24-event-loop-utilization
   - src-dotnet-10-gc-thread-allocated-bytes
   - src-dotnet-10-gc-total-allocated-bytes
@@ -91,6 +92,15 @@ raw `performance.now()` readings from separate Node.js processes use their own
 time origins. If only separate stages are measurable, report those durations
 and keep the end-to-end duration unverified. See
 `src-w3c-high-resolution-time` and `src-node-perf-hooks-time-origin`.
+
+When a Rust duration report accepts zero-length spans, test equal
+`Instant` endpoints, a known positive interval and the same endpoints in
+reverse order. On Rust 1.95.0, `duration_since` and
+`saturating_duration_since` returned zero for both equal and reversed
+endpoints. `checked_duration_since` returned `Some(Duration::ZERO)` for
+equal endpoints and `None` for the reversed pair. Check which spans the
+report counts as zero and which it rejects. See
+`src-rust-instant-checked-duration`.
 
 When an existing Node.js performance review uses `eventLoopUtilization()`,
 identify the sampled loop and record its active and idle time over the

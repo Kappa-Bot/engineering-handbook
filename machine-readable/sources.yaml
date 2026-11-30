@@ -3269,6 +3269,19 @@ sources:
     volatility: medium
     reuse: synthesize-and-link
 
+  - id: src-w3c-css-position-3-sticky-scrollport
+    title: "W3C CSS Positioned Layout Level 3 - Sticky positioning (7 October 2025 Working Draft)"
+    tier: A
+    kind: official-working-draft
+    url: https://www.w3.org/TR/2025/WD-css-position-3-20251007/#sticky-pos
+    canonical_language: en
+    applies_to: [web, css, sticky-positioning, verification]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: medium
+    reuse: synthesize-and-link
+
   - id: src-playwright-page-pdf-print-media
     title: "Playwright - Page.pdf print media and PDF generation"
     tier: A

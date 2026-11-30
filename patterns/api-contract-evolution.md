@@ -3,7 +3,7 @@ id: pat-api-contract-evolution
 kind: pattern
 status: active
 owner: engineering
-version: "0.41"
+version: "0.42"
 applies_to:
   - http-apis
   - external-integrations
@@ -31,6 +31,7 @@ sources:
   - src-ecma262-json-reviver-property-presence
   - src-ecma262-groupby-key-coercion
   - src-microsoft-windows-powershell-convertto-json-depth
+  - src-dotnet-10-dateonly-addmonths
   - src-rfc-4180-csv-records
   - src-python-312-csv-null-quoting
   - src-python-312-text-io-resume-position
@@ -385,6 +386,16 @@ record, and check a shallow control. Capture warnings separately. PowerShell
 returned success without a warning.
 See `src-microsoft-powershell-convertto-json-depth` and
 `src-microsoft-windows-powershell-convertto-json-depth`.
+
+When an existing API returns an ordered list of Gregorian date-only monthly
+occurrences that preserve the original day when available and use the last
+day in shorter months, verify the dates after the supported consumer decodes
+them. Include a leap and non-leap February, the following month and a
+mid-month control. With `DateOnly.AddMonths`, compare calculating each
+occurrence from the original date with adding one month to the previous
+occurrence. The latter can carry February's shorter day into March. Check
+the full received sequence against the agreed recurrence rule. See
+`src-dotnet-10-dateonly-addmonths`.
 
 For a successful HTTP response whose contract distinguishes no content from
 JSON content, verify the status and received body before invoking the parser.

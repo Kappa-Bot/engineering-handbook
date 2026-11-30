@@ -856,6 +856,19 @@ sources:
     volatility: medium
     reuse: synthesize-and-link
 
+  - id: src-dotnet-10-dateonly-addmonths
+    title: ".NET 10 - DateOnly.AddMonths"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/dotnet/api/system.dateonly.addmonths?view=net-10.0
+    canonical_language: en
+    applies_to: [dotnet, date-only, api-contract, verification]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: medium
+    reuse: synthesize-and-link
+
   - id: src-dotnet-ziparchive-getentry
     title: "Microsoft .NET - ZipArchive.GetEntry and multiple matching member names"
     tier: A

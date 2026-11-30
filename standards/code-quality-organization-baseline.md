@@ -3,7 +3,7 @@ id: std-code-quality-organization-baseline
 kind: standard
 status: active
 owner: engineering
-version: "0.28"
+version: "0.29"
 applies_to:
   - application-repositories
   - services
@@ -39,6 +39,8 @@ sources:
   - src-ecma262-object-freeze
   - src-ecma262-keyed-collection-mutation
   - src-ecma262-regexp-cursor-state
+  - src-microsoft-powershell-native-exit-preference
+  - src-microsoft-powershell-last-exit-status
   - src-python-312-struct-field-representation
   - src-whatwg-url-search-params
   - src-nodejs-24-fs-positional-write
@@ -296,6 +298,19 @@ and the reset behavior for that contract. See `src-ecma262-regexp-cursor-state` 
 The canonical owner for dependency selection, lockfiles, security, license, provenance and upgrade lifecycle is [Dependency and Software Supply-Chain Baseline](dependency-supply-chain-baseline.md). For consequential or difficult choices use [External Solution Evaluation](../playbooks/external-solution-evaluation.md). Start from a suitable existing module, platform/standard library or already-installed package; choose a new one only for a demonstrated requirement. Confirm current official support, actual API/compatibility, transitive/security/licensing/maintenance implications and rollback path for the product's precise environment.
 
 Use repository-owned formatters, linters, typecheckers, build/test tools and package manager; don't add a competing formatter or package manager merely to enforce this Standard. Changing tool versions, lint policies or lockfiles is a separate affected scope with its own checks.
+
+When a portable PowerShell wrapper runs a native executable before a
+dependent step, verify a documented failure code and a success code in
+each supported host and preference setting. Capture `$LASTEXITCODE`
+immediately and check whether the dependent step ran. A later native call
+can overwrite `$LASTEXITCODE`. Use the saved value for the decision.
+Windows PowerShell 5.1 continued after a nonzero exit with
+`$ErrorActionPreference = 'Stop'`. The tested PowerShell 7 also continued
+with the native error preference disabled. Enabling
+`$PSNativeCommandUseErrorActionPreference` applied the configured error
+action. Apply the executable's documented exit contract. See
+`src-microsoft-powershell-native-exit-preference` and
+`src-microsoft-powershell-last-exit-status`.
 
 ## 6. Refactor/cleanup safely and prove the outcome
 

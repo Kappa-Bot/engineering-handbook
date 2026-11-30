@@ -1545,6 +1545,32 @@ sources:
     volatility: medium
     reuse: synthesize-and-link
 
+  - id: src-microsoft-powershell-native-exit-preference
+    title: "Microsoft PowerShell 7.6 - Native command error preference"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_preference_variables?view=powershell-7.6#psnativecommanduseerroractionpreference
+    canonical_language: en
+    applies_to: [powershell, toolchain, failure-handling]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: medium
+    reuse: synthesize-and-link
+
+  - id: src-microsoft-powershell-last-exit-status
+    title: "Microsoft PowerShell - LASTEXITCODE and native process status"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_automatic_variables?view=powershell-7.6#lastexitcode
+    canonical_language: en
+    applies_to: [powershell, toolchain, verification]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: medium
+    reuse: synthesize-and-link
+
   - id: src-microsoft-powershell-native-redirection
     title: "Microsoft PowerShell - about_Redirection, native command byte streams"
     tier: A

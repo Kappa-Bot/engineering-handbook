@@ -208,6 +208,13 @@ def _pwa_evidence(root: Path, markers: list[str]) -> tuple[list[str], dict[str, 
     return paths, manifest_hashes
 
 
+class _PackageJsonObject(dict[str, Any]):
+    def __init__(self, entries: list[tuple[str, Any]]) -> None:
+        super().__init__(entries)
+        self.has_repeated_members = len(self) != len(entries)
+        self.has_repeated_scripts = self.has_repeated_members and sum(name == "scripts" for name, _ in entries) > 1
+
+
 def _package_info(root: Path) -> tuple[dict[str, str], dict[str, Any], str | None, str | None]:
     package = _contained_path(root, root / "package.json")
     scripts: dict[str, str] = {}
@@ -223,7 +230,8 @@ def _package_info(root: Path) -> tuple[dict[str, str], dict[str, Any], str | Non
         digest = hashlib.sha256(data).hexdigest()
         try:
             payload = json.loads(data.decode("utf-8").removeprefix("\ufeff"),
-                                 parse_constant=_reject_json_number_constant)
+                                 parse_constant=_reject_json_number_constant,
+                                 object_pairs_hook=_PackageJsonObject)
         except json.JSONDecodeError:
             return scripts, dependencies, "invalid JSON in package.json", digest
         if not isinstance(payload, dict):
@@ -246,6 +254,10 @@ def _package_info(root: Path) -> tuple[dict[str, str], dict[str, Any], str | Non
                 return scripts, dependencies, f"package.json {field} values must be strings", digest
         if len(scripts) != len(declared_scripts):
             return scripts, dependencies, "package.json scripts values must be strings", digest
+        if payload.has_repeated_scripts or (
+            isinstance(declared_scripts, _PackageJsonObject) and declared_scripts.has_repeated_members
+        ):
+            return scripts, dependencies, "package.json repeats script declarations. Command hints may be ambiguous.", digest
     return scripts, dependencies, None, digest
 
 

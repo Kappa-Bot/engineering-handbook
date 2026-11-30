@@ -2424,6 +2424,32 @@ sources:
     volatility: medium
     reuse: synthesize-and-link
 
+  - id: src-whatwg-html-font-preload-request-key
+    title: "WHATWG HTML Living Standard - Preload cache matching for destination, mode and credentials"
+    tier: A
+    kind: official-standard
+    url: https://html.spec.whatwg.org/multipage/links.html#link-type-preload
+    canonical_language: en
+    applies_to: [web, typography, preload, performance]
+    status: active
+    last_verified: 2026-11-22
+    review_due: 2027-05-22
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-w3c-css-fonts-4-font-fetching-20261112
+    title: "W3C CSS Fonts Module Level 4 Working Draft - Font fetching requirements"
+    tier: A
+    kind: official-working-draft
+    url: https://www.w3.org/TR/2026/WD-css-fonts-4-20261112/#font-fetching-requirements
+    canonical_language: en
+    applies_to: [web, typography, preload, performance]
+    status: active
+    last_verified: 2026-11-22
+    review_due: 2027-05-22
+    volatility: medium
+    reuse: synthesize-and-link
+
   - id: src-whatwg-html-animation-frame-callbacks
     title: "WHATWG HTML Living Standard - Animation frame callbacks and shared frame timestamps"
     tier: A

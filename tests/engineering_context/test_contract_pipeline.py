@@ -242,6 +242,23 @@ class PipelineContractTests(unittest.TestCase):
             self.assertEqual(before, after)
             self.assertEqual(check_compiled_fresh(root,out), [])
 
+    def test_compiler_excludes_only_selected_root_compiled_output_subtree(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory) / "machine-readable/compiled-backup/source"
+            source = root / "machine-readable/compiled-backup/Source.MD"
+            source.parent.mkdir(parents=True)
+            source.write_text(source_doc("std-test", [unit("actual-source")]), encoding="utf-8")
+            output = root / "machine-readable/compiled"
+
+            compile_handbook(root, output)
+            marker = output / "Excluded.md"
+            marker.write_text(source_doc("std-test", [unit("generated-marker")]), encoding="utf-8")
+
+            self.assertEqual(compile_handbook(root, output).changed_files, ())
+            self.assertEqual(check_compiled_fresh(root, output), [])
+            view = json.loads((output / "planning.json").read_bytes())
+            self.assertEqual([row["id"] for row in view["units"]], ["actual-source"])
+
     def test_compiler_reads_markdown_inside_markdown_suffixed_directory(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

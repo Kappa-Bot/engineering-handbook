@@ -469,6 +469,22 @@ class PipelineContractTests(unittest.TestCase):
             with self.assertRaisesRegex(AgentContextError, "missing catalog for Handbook discovery"):
                 compile_handbook(root, catalog.parent / "compiled")
 
+    def test_profile_test_evidence_uses_directory_ancestry(self):
+        cases = (
+            ("tests", False),
+            ("guide/examples/tests", False),
+            ("e2e/checkout.spec.js", True),
+            ("src/tests/receipt_check.py", True),
+            ("guide/test/example.md", False),
+        )
+        for marker, expected in cases:
+            with self.subTest(marker=marker), tempfile.TemporaryDirectory() as directory:
+                root = Path(directory)
+                item = root / marker
+                item.parent.mkdir(parents=True, exist_ok=True)
+                item.write_text("fixture", encoding="utf-8")
+                self.assertEqual(profile_repo(root)["detected"]["verification"]["tests"], expected)
+
     def test_profile_migration_hints_require_directories(self):
         for hint in ("supabase/migrations", "migrations", "prisma/migrations"):
             with self.subTest(hint=hint), tempfile.TemporaryDirectory() as folder:

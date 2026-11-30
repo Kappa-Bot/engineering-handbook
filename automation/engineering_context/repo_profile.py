@@ -332,7 +332,8 @@ def profile_repo(
     workflow_prefix = ".github/workflows/"
     workflow_names = (marker.removeprefix(workflow_prefix) for marker in markers if marker.startswith(workflow_prefix))
     ci = any("/" not in name and name.endswith((".yml", ".yaml")) for name in workflow_names)
-    tests = any(marker.split("/", 1)[0] in TEST_HINTS or "/tests/" in f"/{marker}/" or marker.startswith("tests/") for marker in markers)
+    marker_directories = (marker.rpartition("/")[0].split("/") for marker in markers)
+    tests = any(parts[0] in TEST_HINTS or "tests" in parts[1:] for parts in marker_directories)
     auth = any(key.lower() in {"@clerk/nextjs", "clerk", "next-auth", "@auth/core", "supabase", "@supabase/supabase-js"} or "auth" in key.lower() for key in dependencies)
     declared, declared_hash = _declared_snapshot(root, excluded_file=excluded_file)
     discovered_landmarks = discover_landmarks(markers, registry=landmark_registry)

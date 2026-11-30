@@ -3930,6 +3930,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-sqlite-null-membership
+    title: "SQLite - NULL results for IN and NOT IN and row existence"
+    tier: A
+    kind: official-documentation
+    url: https://www.sqlite.org/lang_expr.html#the_in_and_not_in_operators
+    canonical_language: en
+    applies_to: [sqlite, sql-expressions, query-correctness, data-integrity]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-sqlite-foreign-keys
     title: "SQLite - Foreign Key Support"
     tier: A

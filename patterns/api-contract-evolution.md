@@ -3,7 +3,7 @@ id: pat-api-contract-evolution
 kind: pattern
 status: active
 owner: engineering
-version: "0.39"
+version: "0.40"
 applies_to:
   - http-apis
   - external-integrations
@@ -32,6 +32,7 @@ sources:
   - src-microsoft-windows-powershell-convertto-json-depth
   - src-rfc-4180-csv-records
   - src-python-312-csv-null-quoting
+  - src-python-312-text-io-resume-position
   - src-python-utf8-signature-codec
   - src-rfc-7396-json-merge-patch
   - src-ndjson-specification
@@ -260,6 +261,15 @@ pairs. Sending URLSearchParams directly from those entries can retain LF.
 Verify the actual body and decoded text for each supported path, with
 single-line and empty controls. See `src-whatwg-html-form-entry-list`
 §4.10.22.6 and `src-whatwg-url-search-params` §§5.2 and 6.2.
+
+When an existing Python text reader exposes a resume position, capture
+`tell()` after reading a known prefix and use that value with `seek()`
+on the same text stream. Verify the actual remaining text. The position
+is an opaque value that can retain decoding or newline state. If the
+consumer also needs a binary offset, verify the raw position and bytes
+separately. Include a control where the numbers coincide and a fixture
+with decoder or newline state that separates them. See
+`src-python-312-text-io-resume-position`.
 
 When an existing API delivers interoperable JSON, verify UTF-8 and check the
 start of the JSON bytes after any HTTP content decoding and before text parsing.

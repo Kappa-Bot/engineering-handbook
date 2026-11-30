@@ -3,7 +3,7 @@ id: std-architecture-data-integrity-baseline
 kind: standard
 status: active
 owner: engineering
-version: "0.30"
+version: "0.31"
 applies_to:
   - application-repositories
   - services
@@ -154,6 +154,14 @@ committed rows from a separate connection after the failed commit and again
 after the application's supported repair and successful commit or rollback.
 Record the statement result and committed result separately. See
 `src-sqlite-foreign-keys` §§2 and 4.2.
+
+When a SQLite workflow deletes a parent and its children in one deferred
+foreign-key transaction, test the declared `ON DELETE` action with an
+initially valid pair. With `RESTRICT`, deleting the parent first fails
+while the child references it. With `NO ACTION`, the parent delete can
+succeed and leave a reference that must be resolved before commit. Check
+both rows after the parent delete and after the transaction ends. Use a
+child-first deletion as a control. See `src-sqlite-foreign-keys` §4.3.
 
 When an existing SQLite reconciliation tests whether known keys are
 absent from an exclusion list, include a matching key, a nonmatch, an

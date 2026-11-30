@@ -3,7 +3,7 @@ id: pat-risk-based-verification-matrix
 kind: pattern
 status: active
 owner: engineering
-version: "0.15"
+version: "0.16"
 applies_to:
   - verification-plans
   - test-strategies
@@ -23,6 +23,7 @@ sources:
   - src-node-24-uncaught-exception-monitor
   - src-ecma262-atomics-waitasync
   - src-ecma262-atomics-notify
+  - src-nodejs-24-buffer-copy-overlap
   - src-whatwg-streams-tee-cancellation
   - src-microsoft-csharp-async-exception-observation
 last_verified: 2026-09-03
@@ -176,6 +177,14 @@ leaves the value unchanged with one followed by the required state.
 After the wake, read the shared value and verify the consumer decision.
 Include mismatch and timeout results where the workflow handles them.
 See `src-ecma262-atomics-waitasync` and `src-ecma262-atomics-notify`.
+
+When an existing Node.js `Buffer.copy()` path permits overlapping views of
+one backing buffer, exercise a destination that starts earlier, one that
+starts later and a disjoint control. Capture the source bytes before the
+copy. Check the returned byte count, the exact bytes delivered to the
+destination and the unchanged bytes outside that range. A replacement
+loop can make the same number of writes while reading bytes it has already
+overwritten. See `src-nodejs-24-buffer-copy-overlap`.
 
 ## Status vocabulary
 

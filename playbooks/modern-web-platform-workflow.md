@@ -3,7 +3,7 @@ id: pb-modern-web-platform-workflow
 kind: playbook
 status: active
 owner: engineering
-version: "1.16"
+version: "1.17"
 applies_to:
   - user-facing-web-surfaces
   - browser-platform-changes
@@ -23,6 +23,8 @@ sources:
   - src-w3c-intersection-observer-record-delivery
   - src-whatwg-html-modal-dialog-inert-subtrees
   - src-whatwg-html-dialog-closedby
+  - src-whatwg-html-popover-show-beforetoggle
+  - src-whatwg-html-popover-hide-beforetoggle
   - src-whatwg-html-popover-light-dismiss
   - src-whatwg-html-popover-hint
   - src-w3c-idle-callback-deadline
@@ -192,6 +194,15 @@ ignores `closedby`, and calling `preventDefault()` on its `cancel` event
 can keep the dialog open. Observe `cancel` and `close`, the rendered
 state and the next intended keyboard action. See
 `src-whatwg-html-dialog-closedby` §§4.11.4–4.11.5.
+
+When an existing popover listens for `beforetoggle`, exercise its show
+and hide controls. Opening fires a cancelable event. Call
+`preventDefault()` in the listener and check that the popover stays
+closed. The closing `beforetoggle` is noncancelable. Check
+`defaultPrevented`, `:popover-open` and which control receives the next
+action. For each allowed transition, observe its queued `toggle` before
+triggering another. See `src-whatwg-html-popover-show-beforetoggle` and
+`src-whatwg-html-popover-hide-beforetoggle`.
 
 When an existing native popover relies on outside dismissal, exercise a
 trusted pointer press and release outside and verify the rendered closed

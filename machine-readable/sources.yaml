@@ -5126,6 +5126,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-sqlite-compound-select-except
+    title: "SQLite SELECT - EXCEPT duplicate handling and null comparison in compound results"
+    tier: A
+    kind: official-documentation
+    url: https://www.sqlite.org/lang_select.html#compound_select_statements
+    canonical_language: en
+    applies_to: [sqlite, reconciliation, data-integrity]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-sqlite-pragma-data-version
     title: "SQLite - PRAGMA data_version on the observing connection"
     tier: A

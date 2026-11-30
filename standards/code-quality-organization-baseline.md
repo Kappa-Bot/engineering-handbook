@@ -3,7 +3,7 @@ id: std-code-quality-organization-baseline
 kind: standard
 status: active
 owner: engineering
-version: "0.21"
+version: "0.22"
 applies_to:
   - application-repositories
   - services
@@ -24,6 +24,8 @@ sources:
   - src-dotnet-10-stream-read-exactly
   - src-dotnet-10-timer-dispose
   - src-dotnet-10-timer-dispose-async
+  - src-python-312-mmap-close
+  - src-python-312-memoryview-release
   - src-ecma262-promise-aggregation
   - src-ecma262-async-from-sync-iterator
   - src-whatwg-dom-abort-signals
@@ -125,6 +127,13 @@ Follow [Reuse First § Minimum complete change](../policies/reuse-first.md#minim
   and the component's resource release. Include an already finished
   callback as a control. See `src-dotnet-10-timer-dispose` and
   `src-dotnet-10-timer-dispose-async`.
+- For a CPython component handing out a `memoryview` of an `mmap`, test
+  the last live export before closing the map. Keep a derived view after
+  releasing its parent and verify the bytes it still receives. Record
+  any `BufferError` and check that the mapping remains open. Release the
+  last view and verify effective close. If the API promises owned bytes,
+  read those bytes after closure as a control. See `src-python-312-mmap-close`
+  and `src-python-312-memoryview-release`.
 - When concurrent tasks share a resource that must remain available through their last use, hold one task just before a resource access in a controlled test and let a sibling fail. Record when the caller observes failure and when cleanup releases the resource. For example, `Promise.all()` can reject while a sibling is still running. Resume the held task and verify that its last use precedes release, or observe that cancellation ended its use. Include child work that still uses the resource after its parent's promise settles. Check the failure reported to the caller against the existing contract. See `src-ecma262-promise-aggregation`.
 - When an existing Node.js binary handoff sends an owned `ArrayBuffer`
   through a `MessagePort`, verify the receiver's promised bytes and view

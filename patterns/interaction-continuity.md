@@ -3,7 +3,7 @@ id: pat-interaction-continuity
 kind: pattern
 status: active
 owner: engineering
-version: "0.10"
+version: "0.11"
 applies_to:
   - user-facing-web-surfaces
   - interactive-web-controls
@@ -14,6 +14,7 @@ sources:
   - src-w3c-css-animations-event-boundaries
   - src-w3c-css-transitions-event-boundaries
   - src-w3c-web-animations-finished-promise
+  - src-whatwg-html-broadcastchannel-destinations
   - src-w3c-cssom-view
   - src-w3c-css-ui-pointer-events
   - src-whatwg-dom-event-dispatch
@@ -64,6 +65,14 @@ one is pending. In separate trials, finish the replay or cancel it before
 it finishes. Check the current promise’s fulfillment or `AbortError`
 rejection, the effect on the target, and the next intended keyboard or
 pointer action. See `src-w3c-web-animations-finished-promise` §§4.4.11–14.
+
+When an existing interface uses `BroadcastChannel` for notifications
+and also promises an update at the initiating surface, exercise both
+paths with distinct markers. The sending channel instance is excluded
+from its own destination list. Another eligible instance in the same
+context can receive its message. Verify the initiating state and the
+actual receiver states separately. See
+`src-whatwg-html-broadcastchannel-destinations`.
 
 When a dismissed non-modal region stays in the DOM during its exit and its
 controls should be unavailable, click at the former control’s position and

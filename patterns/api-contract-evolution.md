@@ -3,7 +3,7 @@ id: pat-api-contract-evolution
 kind: pattern
 status: active
 owner: engineering
-version: "0.38"
+version: "0.39"
 applies_to:
   - http-apis
   - external-integrations
@@ -251,6 +251,15 @@ state and the flow's omission path, such as a disabled field. Observe what
 the receiver gets and how it interprets a present or omitted value. See
 `src-whatwg-html-inert-subtrees` §6.3 and `src-whatwg-html-form-entry-list`
 §4.10.22.4.
+
+When an existing URL-encoded form contract depends on textarea line breaks,
+compare each supported submission path at the receiver. In the tested
+soft-wrapped textarea, the DOM value and the FormData entry held LF. Native
+form submission normalizes line breaks to CRLF when creating name-value
+pairs. Sending URLSearchParams directly from those entries can retain LF.
+Verify the actual body and decoded text for each supported path, with
+single-line and empty controls. See `src-whatwg-html-form-entry-list`
+§4.10.22.6 and `src-whatwg-url-search-params` §§5.2 and 6.2.
 
 When an existing API delivers interoperable JSON, verify UTF-8 and check the
 start of the JSON bytes after any HTTP content decoding and before text parsing.

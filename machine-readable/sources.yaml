@@ -856,6 +856,32 @@ sources:
     volatility: medium
     reuse: synthesize-and-link
 
+  - id: src-python-312-concurrent-future-cancel
+    title: "Python 3.12 concurrent.futures - Future cancellation before execution"
+    tier: A
+    kind: official-documentation
+    url: https://docs.python.org/3.12/library/concurrent.futures.html#concurrent.futures.Future.cancel
+    canonical_language: en
+    applies_to: [python, thread-pools, cancellation, verification]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-python-312-executor-shutdown
+    title: "Python 3.12 concurrent.futures - Executor shutdown and pending work"
+    tier: A
+    kind: official-documentation
+    url: https://docs.python.org/3.12/library/concurrent.futures.html#concurrent.futures.Executor.shutdown
+    canonical_language: en
+    applies_to: [python, concurrency, shutdown, verification]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-python-312-asyncio-task-group
     title: "Python 3.12 - Task groups, cancellation and grouped failures"
     tier: A
@@ -4876,6 +4902,19 @@ sources:
     last_verified: 2026-11-22
     review_due: 2027-02-22
     volatility: medium
+    reuse: synthesize-and-link
+
+  - id: src-whatwg-html-broadcastchannel-destinations
+    title: "WHATWG HTML - BroadcastChannel postMessage destination instances"
+    tier: A
+    kind: official-standard
+    url: https://html.spec.whatwg.org/multipage/web-messaging.html#dom-broadcastchannel-postmessage
+    canonical_language: en
+    applies_to: [html, browser-platform, messaging, interaction]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: low
     reuse: synthesize-and-link
 
   - id: src-w3c-web-animations-finished-promise

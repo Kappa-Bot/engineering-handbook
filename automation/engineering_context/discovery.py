@@ -645,6 +645,7 @@ def search(index: dict, query: str, *, limit: int = 8, historical: bool = False)
     }
     results = []
     average_length = max(1, avg)
+    coverage_denominator = max(1, len(query_terms))
     for doc, matched in matches:
         score = 0.0
         if matched:
@@ -654,7 +655,7 @@ def search(index: dict, query: str, *, limit: int = 8, historical: bool = False)
                 idf = inverse_frequencies[term]
                 score += idf * frequency * 2.2 / (frequency + document_norm)
         # Prefer satisfying a multi-word query over one ubiquitous term.
-        score *= len(matched) / max(1, len(query_terms))
+        score *= len(matched) / coverage_denominator
         hit = {key: doc[key] for key in ("id", "title", "path", "kind", "status", "excerpt")}
         hit["amended_by"] = [artifact for artifact in doc["amended_by"] if artifact not in hidden]
         results.append(hit | {"score": round(score, 6), "matched_terms": matched, "method": "local-lexical-bm25"})

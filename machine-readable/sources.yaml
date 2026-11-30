@@ -5528,6 +5528,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-rust-195-atomic-try-update
+    title: "Rust 1.95.0 standard library - integer atomic try_update proposals and retries"
+    tier: A
+    kind: official-documentation
+    url: https://github.com/rust-lang/rust/blob/1.95.0/library/core/src/sync/atomic.rs#L3233-L3299
+    canonical_language: en
+    applies_to: [rust, atomics, concurrency, verification]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-rust-std-lazylock-poisoning
     title: "Rust standard library - LazyLock initialization poisoning"
     tier: A

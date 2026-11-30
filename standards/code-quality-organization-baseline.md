@@ -3,7 +3,7 @@ id: std-code-quality-organization-baseline
 kind: standard
 status: active
 owner: engineering
-version: "0.44"
+version: "0.45"
 applies_to:
   - application-repositories
   - services
@@ -18,6 +18,7 @@ sources:
   - src-rust-std-iterator-map-while
   - src-rust-std-oncelock-init-panic
   - src-rust-std-lazylock-poisoning
+  - src-rust-195-atomic-try-update
   - src-ponytail
   - src-ecma262-promise-race
   - src-node-24-stream-finished-listener-cleanup
@@ -271,6 +272,14 @@ Follow [Reuse First § Minimum complete change](../policies/reuse-first.md#minim
   the exact value returned in the successful case. Include a successful
   first-access control. See
   `src-rust-std-oncelock-init-panic` and `src-rust-std-lazylock-poisoning`.
+- When an existing Rust integer atomic uses `try_update` with a closure,
+  hold its first proposal and let another thread change the observed value.
+  Resume the operation and record each closure input and the stored result.
+  A change can cause the closure to run again with a different input. Check
+  the returned prior value after a successful update and the competing
+  value retained when the retry returns `None` in the controlled case.
+  Observe completion effects separately from proposals in the closure.
+  Include an uncontended control. See `src-rust-195-atomic-try-update`.
 - When a Rust consumer must end a batch at the first delimiter, place valid
   records on both sides and poll the iterator again after its first `None`.
   `Iterator::map_while` leaves later results unspecified. With

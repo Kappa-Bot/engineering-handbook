@@ -1025,6 +1025,32 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-microsoft-powershell-process-jobs
+    title: "Microsoft PowerShell 7.5 - Local process-backed background jobs"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_jobs?view=powershell-7.5
+    canonical_language: en
+    applies_to: [powershell, verification, serialization]
+    status: active
+    last_verified: 2026-11-22
+    review_due: 2027-05-22
+    volatility: medium
+    reuse: synthesize-and-link
+
+  - id: src-microsoft-powershell-deserialized-output
+    title: "Microsoft PowerShell 7.5 - Deserialized output objects"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_remote_output?view=powershell-7.5#deserialized-objects
+    canonical_language: en
+    applies_to: [powershell, verification, serialization]
+    status: active
+    last_verified: 2026-11-22
+    review_due: 2027-05-22
+    volatility: medium
+    reuse: synthesize-and-link
+
   - id: src-microsoft-powershell-measure-command
     title: "Microsoft PowerShell 7.5 - Measure-Command output and scope"
     tier: A

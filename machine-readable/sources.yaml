@@ -2450,6 +2450,32 @@ sources:
     volatility: medium
     reuse: synthesize-and-link
 
+  - id: src-w3c-css-scroll-snap-1-offsets
+    title: "W3C CSS Scroll Snap Level 1 Candidate Recommendation Snapshot (2021-03-11) - Scroll padding and margin"
+    tier: A
+    kind: official-candidate-recommendation
+    url: https://www.w3.org/TR/2021/CR-css-scroll-snap-1-20210311/
+    canonical_language: en
+    applies_to: [web, document-navigation, editorial-links]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-whatwg-html-fragment-scroll-focus
+    title: "WHATWG HTML Living Standard - Scrolling to a fragment and focus"
+    tier: A
+    kind: official-standard
+    url: https://html.spec.whatwg.org/multipage/browsing-the-web.html#scroll-to-the-fragment
+    canonical_language: en
+    applies_to: [web, document-navigation, editorial-links]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-whatwg-html-page-transition-events
     title: "WHATWG HTML Living Standard - PageTransitionEvent and persisted history"
     tier: A

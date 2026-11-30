@@ -3,7 +3,7 @@ id: pat-editorial-reading-navigation
 kind: pattern
 status: active
 owner: engineering
-version: "0.3"
+version: "0.4"
 applies_to:
   - long-form-web-documents
   - editorial-reference-surfaces
@@ -12,7 +12,9 @@ sources:
   - src-w3c-aria-apg
   - src-rfc-9110
   - src-whatwg-html-document-base-url
-last_verified: 2026-11-13
+  - src-w3c-css-scroll-snap-1-offsets
+  - src-whatwg-html-fragment-scroll-focus
+last_verified: 2026-11-30
 review_due: 2027-05-13
 ---
 
@@ -53,6 +55,16 @@ fragment-only `href` can resolve to another document on the same origin.
 Activate the link and verify the actual document, fragment and visible
 target. For a jump intended to stay in the current page, confirm that
 the document stays the same. See `src-whatwg-html-document-base-url` §2.4.3.
+
+When an existing fragment jump lands inside a scroll panel with sticky
+controls, activate the link by keyboard and identify the container that
+moved. In the settled layout, check where the heading sits relative to the
+full sticky stack at each affected breakpoint. Observe focus and the next
+keyboard action separately. Both can succeed while a toolbar covers the
+heading. If the layout uses `scroll-padding` on the scroller or `scroll-margin`
+on the target, check the computed offset there and verify the resulting
+clearance through the actual jump. See `src-w3c-css-scroll-snap-1-offsets`
+§§4.2 and 5.1 and `src-whatwg-html-fragment-scroll-focus`.
 
 ## Agent context contract
 

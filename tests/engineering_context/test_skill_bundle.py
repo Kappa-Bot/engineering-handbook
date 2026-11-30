@@ -122,6 +122,46 @@ class SkillBundleTests(unittest.TestCase):
                     write_file(root / BUNDLE_SOURCE, json_bytes(value))
                     self.assertEqual(check_integrity(root), ["skill bundle root must be a JSON object"])
 
+    def test_source_bundle_integrity_requires_a_string_array_for_include(self) -> None:
+        from automation.engineering_context.discovery import check_integrity
+
+        visual = "machine-readable/visual-directions.v1.json"
+        registry = (ROOT / visual).read_bytes()
+        script = Path("automation/handbook/check-integrity.ps1")
+        shells = [shell for name in ("pwsh", "powershell") if (shell := shutil.which(name))]
+        cases = (
+            ([visual], None),
+            (visual, "expected-array"),
+            ({visual: True}, "expected-array"),
+            (None, "expected-array"),
+            ([visual, 17], "expected-string"),
+        )
+        with tempfile.TemporaryDirectory(prefix="source-bundle-include-") as temporary:
+            root = Path(temporary)
+            write_file(root / "machine-readable/catalog.yaml", b"documents:\n")
+            write_file(root / "machine-readable/sources.yaml", b"sources:\n")
+            write_file(root / visual, registry)
+            for direction in json.loads(registry)["directions"]:
+                write_file(root / direction["reference"], b"Inert visual reference")
+            if shells:
+                write_file(root / script, (ROOT / script).read_bytes())
+            for includes, diagnostic in cases:
+                with self.subTest(include=includes):
+                    write_file(root / BUNDLE_SOURCE, json_bytes({
+                        "schema_version": 1, "skill_name": "engineering-handbook", "include": includes,
+                    }))
+                    expected = ["skill bundle include must be an array of strings"] if diagnostic else []
+                    self.assertEqual(check_integrity(root), expected)
+                    for shell in shells:
+                        with self.subTest(shell=Path(shell).name):
+                            result = subprocess.run(
+                                [shell, "-NoProfile", "-NonInteractive", "-File", str(root / script)],
+                                capture_output=True, text=True, timeout=30,
+                            )
+                            self.assertEqual(result.returncode, int(bool(diagnostic)), result.stdout + result.stderr)
+                            if diagnostic:
+                                self.assertIn("ERROR invalid-skill-bundle-include:" + diagnostic, result.stdout)
+
     def test_source_bundle_requires_integer_version_one(self) -> None:
         from automation.engineering_context.discovery import check_integrity
 

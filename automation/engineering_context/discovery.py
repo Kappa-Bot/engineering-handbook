@@ -106,7 +106,10 @@ def read_catalog(root: Path) -> list[dict]:
 
 def require_visual_bundle(bundle: dict) -> None:
     """Keep the standalone visual registry in portable Codex skill snapshots."""
-    if "machine-readable/visual-directions.v1.json" not in bundle.get("include", []):
+    includes = bundle.get("include", [])
+    if not isinstance(includes, list) or any(not isinstance(entry, str) for entry in includes):
+        raise ValueError("skill bundle include must be an array of strings")
+    if "machine-readable/visual-directions.v1.json" not in includes:
         raise ValueError("portable bundle omits visual-direction catalog")
 
 

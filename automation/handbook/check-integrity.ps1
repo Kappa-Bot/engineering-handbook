@@ -468,8 +468,17 @@ else {
                 Add-IntegrityError "invalid-skill-bundle-header"
             }
 
-            foreach ($entry in @($bundle.include)) {
-                $entryPath = [string]$entry
+            $includes = $bundle.include
+            if ($includes -isnot [array]) {
+                Add-IntegrityError "invalid-skill-bundle-include:expected-array"
+                $includes = @()
+            }
+            foreach ($entry in $includes) {
+                if ($entry -isnot [string]) {
+                    Add-IntegrityError "invalid-skill-bundle-include:expected-string"
+                    continue
+                }
+                $entryPath = $entry
                 if ($entryPath -eq '' -or $entryPath.Contains('\') -or
                     ($entryPath -ne '.' -and $entryPath -match '(?:^|/)\.(?:/|$)|//|/$')) {
                     Add-IntegrityError ("noncanonical-skill-bundle-include:{0}" -f $entryPath)

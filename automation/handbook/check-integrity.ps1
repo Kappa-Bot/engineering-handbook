@@ -62,8 +62,12 @@ function Read-SimpleRegistryItems {
     $lines = $text -split '\r\n|\r|\n'
     $rootPattern = '^' + [regex]::Escape($RootKey) + ':\s*$'
     if ($RootKey -ceq 'documents') { $rootPattern = '^documents:' }
-    if (-not ($lines -match $rootPattern)) {
+    $rootMatches = @($lines -match $rootPattern)
+    if ($rootMatches.Count -eq 0) {
         throw "Registry root '$RootKey' not found: $Path"
+    }
+    if ($RootKey -ceq 'sources' -and $rootMatches.Count -gt 1) {
+        Add-IntegrityError "duplicate source registry root: $RootKey"
     }
 
     $items = @()

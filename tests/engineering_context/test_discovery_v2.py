@@ -1289,14 +1289,17 @@ class KnowledgeDiscoveryTests(unittest.TestCase):
             bundle = root / "agent-config/codex/skills/engineering-handbook/bundle.json"
             bundle.parent.mkdir(parents=True)
             bundle.write_text(json.dumps({"schema_version": 1, "skill_name": "engineering-handbook", "include": [visual]}), encoding="utf-8")
+            missing = "source registry root not found: sources"
+            repeated = "duplicate source registry root: sources"
             cases = (
-                ("", False), ("other:\n", False), ("  sources:\n", False), ("sources: []\n", False),
-                ("# a comment\nSoUrCeS: \t\n", True), ("\ufeffSOURCES:\n", True),
+                ("", [missing]), ("other:\n", [missing]), ("  sources:\n", [missing]), ("sources: []\n", [missing]),
+                ("# a comment\nSoUrCeS: \t\n", []), ("\ufeffSOURCES:\n", []),
+                ("sources:\nsources:\n", [repeated]),
+                ("\ufeffSoUrCeS:\n# comment\nsources:\t\n", [repeated]),
             )
-            for header, accepted in cases:
+            for header, expected in cases:
                 with self.subTest(header=header), patch("automation.engineering_context.discovery.load_visual_catalog"):
                     (registry / "sources.yaml").write_text(header, encoding="utf-8")
-                    expected = [] if accepted else ["source registry root not found: sources"]
                     self.assertEqual(check_integrity(root), expected)
 
     def test_source_registry_requires_nonblank_url(self):

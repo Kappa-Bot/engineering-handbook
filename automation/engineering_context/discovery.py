@@ -240,8 +240,11 @@ def check_integrity(root: Path) -> list[str]:
         catalog = read_catalog(root)
         source_text = (root / "machine-readable/sources.yaml").read_text(encoding="utf-8")
         # Match the manual reader's unindented, case-insensitive header.
-        if not re.search(r"^(?ai:sources):\s*$", source_text.removeprefix("\ufeff"), re.M):
+        roots = re.findall(r"^(?ai:sources):\s*$", source_text.removeprefix("\ufeff"), re.M)
+        if not roots:
             problems.append("source registry root not found: sources")
+        elif len(roots) > 1:
+            problems.append("duplicate source registry root: sources")
         source_ids = re.findall(r"^  - id: (\S+)\s*$", source_text, re.M)
         registered_source_ids = set(source_ids)
         if len(source_ids) != len(registered_source_ids):

@@ -3672,6 +3672,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-nodejs-2414-mark-untransferable
+    title: "Node.js 24.14.1 worker threads - mark an object as untransferable"
+    tier: A
+    kind: official-documentation
+    url: https://nodejs.org/download/release/v24.14.1/docs/api/worker_threads.html#worker_threadsmarkasuntransferableobject
+    canonical_language: en
+    applies_to: [nodejs, worker-messages, binary-data, ownership]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-nodejs-24-arraybuffer-messageport
     title: "Node.js 24.14.1 - MessagePort ArrayBuffer clone and transfer"
     tier: A

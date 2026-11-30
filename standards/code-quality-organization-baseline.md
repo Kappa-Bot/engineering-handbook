@@ -3,7 +3,7 @@ id: std-code-quality-organization-baseline
 kind: standard
 status: active
 owner: engineering
-version: "0.50"
+version: "0.51"
 applies_to:
   - application-repositories
   - services
@@ -50,6 +50,7 @@ sources:
   - src-whatwg-streams-pipe-to
   - src-whatwg-streams-async-iterator
   - src-nodejs-24-arraybuffer-messageport
+  - src-nodejs-2414-mark-untransferable
   - src-nodejs-24-buffer-range-views
   - src-ecma262-arraybuffer-resize
   - src-ecma262-typedarray-view-bounds
@@ -270,6 +271,11 @@ Follow [Reuse First § Minimum complete change](../policies/reuse-first.md#minim
   backing buffer detaches it for every sender view. Check detachment or actual
   usability, since an attached view can have zero length. See
   `src-nodejs-24-arraybuffer-messageport`.
+  If the sender marks its backing buffer with `markAsUntransferable()`,
+  exercise the explicit transfer list and its `DataCloneError`. Verify that
+  the expected sender views remain usable. Send without the transfer list
+  and compare the bytes actually delivered with the source at the time of
+  the send. See `src-nodejs-2414-mark-untransferable`.
 - When an existing Node.js binary consumer needs a stable snapshot or an
   intentionally shared range, verify the exact bytes at the consumer's read
   after mutations through the parent and the derived result.

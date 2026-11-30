@@ -3,7 +3,7 @@ id: std-code-quality-organization-baseline
 kind: standard
 status: active
 owner: engineering
-version: "0.48"
+version: "0.49"
 applies_to:
   - application-repositories
   - services
@@ -17,6 +17,7 @@ sources:
   - src-rust-std-file-try-clone
   - src-rust-std-iterator-map-while
   - src-rust-std-oncelock-init-panic
+  - src-rust-std-hashmap-entry-default
   - src-rust-std-lazylock-poisoning
   - src-rust-195-atomic-try-update
   - src-ponytail
@@ -284,6 +285,13 @@ Follow [Reuse First § Minimum complete change](../policies/reuse-first.md#minim
   format permits it. Check rejection when the field extends beyond the
   view, even if the backing buffer contains more bytes. Verify decoded
   values at the consumer. See `src-ecma262-dataview-field-bounds` and `src-python-312-struct-field-representation`.
+- When an existing Rust `HashMap` entry supplies a default, test an
+  occupied key and a vacant key. With `or_insert(value)`, argument work
+  can occur before the method inspects the entry. With `or_insert_with`
+  and `or_insert_with_key`, the default function runs for a vacant entry.
+  Observe the work performed, the value returned and the map's final
+  contents. Include the key-derived default if the caller uses it. See
+  `src-rust-std-hashmap-entry-default`.
 - When an existing Rust consumer depends on lazily initialized data, use
   a controlled unwind fixture to observe the first initialization panic
   and the next access. `OnceLock::get_or_init` leaves the cell uninitialized

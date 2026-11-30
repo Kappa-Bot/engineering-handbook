@@ -5736,6 +5736,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-rust-std-hashmap-entry-default
+    title: "Rust standard library HashMap Entry - eager and factory defaults"
+    tier: A
+    kind: official-documentation
+    url: https://doc.rust-lang.org/std/collections/hash_map/enum.Entry.html#method.or_insert_with
+    canonical_language: en
+    applies_to: [rust, hash-map, initialization, verification]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-rust-std-oncelock-init-panic
     title: "Rust standard library - OnceLock initializer panic and empty cell"
     tier: A

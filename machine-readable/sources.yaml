@@ -344,6 +344,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-dotnet-10-task-waitasync
+    title: "Microsoft .NET 10 Task<TResult>.WaitAsync - wait and operation outcomes"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1.waitasync?view=net-10.0
+    canonical_language: en
+    applies_to: [dotnet, task-completion, cancellation, verification]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-dotnet-10-cancellation-token-register
     title: "Microsoft .NET 10 CancellationToken Register - late synchronous callback"
     tier: A

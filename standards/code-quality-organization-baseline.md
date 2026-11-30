@@ -3,7 +3,7 @@ id: std-code-quality-organization-baseline
 kind: standard
 status: active
 owner: engineering
-version: "0.49"
+version: "0.50"
 applies_to:
   - application-repositories
   - services
@@ -46,6 +46,7 @@ sources:
   - src-ecma262-async-from-sync-iterator
   - src-whatwg-dom-abort-signals
   - src-dotnet-10-cancellation-token-register
+  - src-dotnet-10-task-waitasync
   - src-whatwg-streams-pipe-to
   - src-whatwg-streams-async-iterator
   - src-nodejs-24-arraybuffer-messageport
@@ -186,6 +187,13 @@ Follow [Reuse First § Minimum complete change](../policies/reuse-first.md#minim
   to verify whether the operation skipped admission. Use ordinary success and
   cancellation after work starts as controls. See `src-whatwg-dom-abort-signals`
   §3.3.
+- When an existing .NET caller limits a wait with `Task.WaitAsync()`, hold
+  the underlying operation pending. Cancel the wait token or use the
+  configured timeout, then record the wait result and the operation state
+  separately. Complete the original operation through its intended path and
+  observe its result or failure. Include an already-completed operation as a
+  control. If the flow cancels the underlying operation, verify that request
+  and the operation's terminal outcome separately. See `src-dotnet-10-task-waitasync`.
 - When existing .NET work calls `CancellationToken.Register(Action)`, test
   registration before and after cancellation. On an already canceled token,
   the callback can run synchronously on the registering thread before the

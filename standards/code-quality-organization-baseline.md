@@ -3,7 +3,7 @@ id: std-code-quality-organization-baseline
 kind: standard
 status: active
 owner: engineering
-version: "0.39"
+version: "0.40"
 applies_to:
   - application-repositories
   - services
@@ -14,6 +14,7 @@ sources:
   - src-rust-std-mutex-poison-recovery
   - src-rust-std-arc-make-mut
   - src-rust-std-read-exact-errors
+  - src-rust-std-file-try-clone
   - src-ponytail
   - src-ecma262-promise-race
   - src-python-312-asyncio-wait-for
@@ -239,6 +240,11 @@ Follow [Reuse First § Minimum complete change](../policies/reuse-first.md#minim
   format permits it. Check rejection when the field extends beyond the
   view, even if the backing buffer contains more bytes. Verify decoded
   values at the consumer. See `src-ecma262-dataview-field-bounds` and `src-python-312-struct-field-representation`.
+- When two Rust readers need independent positions in the same regular file,
+  check what each reads after the other reads or seeks. `File::try_clone`
+  shares the file position. Compare it with a separate `File::open` placed
+  at the same starting offset. Record both positions and the bytes each
+  reader receives when it resumes. See `src-rust-std-file-try-clone`.
 - When a Rust consumer uses `Read::read_exact` for a fixed-size record,
   have a test reader return `ErrorKind::Interrupted` between two fragments.
   The same `read_exact` call retries. Check that the consumer receives the

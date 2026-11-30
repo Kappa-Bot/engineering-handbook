@@ -5281,6 +5281,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-rust-std-file-try-clone
+    title: "Rust standard library - File::try_clone and the shared file position"
+    tier: A
+    kind: official-documentation
+    url: https://doc.rust-lang.org/std/fs/struct.File.html#method.try_clone
+    canonical_language: en
+    applies_to: [rust, io, verification]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-rust-std-read-exact-errors
     title: "Rust standard library - Read::read_exact and interrupted reads"
     tier: A

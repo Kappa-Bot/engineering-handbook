@@ -3,7 +3,7 @@ id: std-architecture-data-integrity-baseline
 kind: standard
 status: active
 owner: engineering
-version: "0.35"
+version: "0.36"
 applies_to:
   - application-repositories
   - services
@@ -33,6 +33,7 @@ sources:
   - src-sqlite-cte-materialization-hints
   - src-sqlite-aggregate-order
   - src-sqlite-left-join-null-extension
+  - src-sqlite-bare-aggregate-maximum
   - src-sqlite-344-aggregate-order-introduction
   - src-sqlite-expression-index-matching
   - src-sqlite-explain-query-plan
@@ -348,6 +349,13 @@ separately when they are part of the contract. `count(*)` includes all
 input rows. `count(label)` and `group_concat(label, ...)` skip null labels.
 See `src-sqlite-aggregate-order` and
 `src-sqlite-344-aggregate-order-introduction`.
+
+When a SQLite report promises a particular row for each group's maximum,
+test a unique maximum and two rows tied for the maximum. With a single
+built-in `max()`, a row ID selected as a bare column can come from either
+tied row. Check the ID and maximum the consumer receives. If the contract
+specifies a tie-breaker, apply it when selecting the row and verify the
+expected ID under both tested access orders. See `src-sqlite-bare-aggregate-maximum`.
 
 When an existing SQLite grouped count must keep parents with no eligible
 children, test a parent with no children, a parent with only filtered-out

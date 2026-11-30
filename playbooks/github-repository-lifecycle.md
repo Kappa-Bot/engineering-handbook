@@ -3,7 +3,7 @@ id: pb-github-repository-lifecycle
 kind: playbook
 status: active
 owner: engineering
-version: "0.3"
+version: "0.4"
 applies_to:
   - github-repositories
 sources:
@@ -98,7 +98,7 @@ Long-lived release/integration branches are a repository-specific design and sho
 
 ### Persistent branch closure gate
 
-For actively managed Kappa-Bot product repositories, apply the `pol-workspace-git-hygiene` default: persistent remote branches are `main` plus optional `qa` when QA/preproduction is a real delivery stage. Any other persistent branch requires explicit current repo-local authority.
+For actively managed Kappa-Bot product repositories, apply `pol-workspace-git-hygiene` with `main` as the default persistent remote branch. Require explicit owner approval before creating or retaining `qa` or `staging` as an environment boundary. Other persistent branches require explicit current repo-local authority.
 
 At initiative/release closure, perform a remote branch inventory rather than relying on branch names or age. For every non-persistent branch determine:
 

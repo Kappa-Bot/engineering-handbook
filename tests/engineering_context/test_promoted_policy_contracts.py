@@ -20,13 +20,17 @@ class PromotedPolicyContractTests(unittest.TestCase):
     def test_workspace_policy_requires_persistent_branch_closure(self):
         text = self.read("policies/workspace-git-hygiene.md")
         self.assertIn("## Persistent branch allowlist and initiative closure", text)
-        self.assertIn("`main` plus optional `qa`", text)
+        self.assertIn("`main` is the default persistent product branch", text)
+        self.assertIn("unless the owner explicitly approves that exception", text)
+        self.assertNotIn("`main` plus optional `qa`", text)
         self.assertIn("unexplained non-persistent remote branches", text)
         self.assertIn("unique work", text)
 
     def test_github_lifecycle_operationalizes_branch_inventory(self):
         text = self.read("playbooks/github-repository-lifecycle.md")
         self.assertIn("### Persistent branch closure gate", text)
+        self.assertIn("apply `pol-workspace-git-hygiene` with `main` as the default", text)
+        self.assertIn("Require explicit owner approval before creating or retaining `qa` or `staging`", text)
         self.assertIn("remote branch inventory", text)
         self.assertIn("open task PRs", text)
         self.assertIn("unique commits", text)

@@ -999,6 +999,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-python-312-asyncio-queue-completion
+    title: "Python 3.12 asyncio Queue - join and unfinished task acknowledgement"
+    tier: A
+    kind: official-documentation
+    url: https://docs.python.org/3.12/library/asyncio-queue.html#asyncio.Queue.join
+    canonical_language: en
+    applies_to: [python, workers, queue-completion, operability]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-python-312-asyncio-task-group
     title: "Python 3.12 - Task groups, cancellation and grouped failures"
     tier: A

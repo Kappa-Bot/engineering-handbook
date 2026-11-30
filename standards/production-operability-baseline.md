@@ -3,7 +3,7 @@ id: std-production-operability-baseline
 kind: standard
 status: active
 owner: engineering
-version: "0.13"
+version: "0.14"
 applies_to:
   - production-applications
   - production-services
@@ -15,6 +15,7 @@ sources:
   - src-rfc-6585
   - src-w3c-high-resolution-time
   - src-nodejs-24-http-close
+  - src-python-312-asyncio-queue-completion
   - src-dotnet-10-cancellation-source-dispose
   - src-dotnet-10-cancellation-source-cancel
   - src-node-24-timer-reference
@@ -112,6 +113,17 @@ For material production risks, know the practical recovery mechanism:
 Not every application needs a formal incident-management program. High-consequence operations do need recoverable procedures that are more concrete than “fix it manually”.
 
 External integrations SHOULD define failure/recovery at the call and consumer boundary even when the task does not include a deployment: bounded timeouts/retries, duplicate/replay handling where effects matter, safe diagnostics and an explicit distinction between accepted and completed work. Reuse the actual local contract rather than inventing universal retry counts. A browser error, queued job or provider failure must not be reported as successful persistence; a read-only review identifies missing behavior without exercising live effects.
+
+When an existing Python worker drains an `asyncio.Queue` on shutdown,
+interrupt a worker after it receives an item and before it records an
+outcome. Observe the queue size, pending `join()` and delivered results
+separately. An empty queue can have unfinished work because `join()`
+waits for the acknowledgements made through `task_done()`. Exercise the
+worker's retry or terminal-failure policy and check the recorded outcome
+as well as the queue drain. The counter covers the queue as a whole.
+Compare it with the outcomes recorded for each item. After all items are
+accounted for, verify the error from one additional acknowledgement. See
+`src-python-312-asyncio-queue-completion`.
 
 For an existing HTTP service with a graceful shutdown contract, hold one
 accepted request in an isolated fixture and start the supported stop path.

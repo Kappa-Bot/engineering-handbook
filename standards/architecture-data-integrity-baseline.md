@@ -3,7 +3,7 @@ id: std-architecture-data-integrity-baseline
 kind: standard
 status: active
 owner: engineering
-version: "0.25"
+version: "0.26"
 applies_to:
   - application-repositories
   - services
@@ -15,6 +15,8 @@ sources:
   - src-dotnet-10-enum-tryparse
   - src-dotnet-10-enum-isdefined
   - src-dotnet-10-datetimeoffset-equality
+  - src-python-312-datetime-fold-comparison
+  - src-python-312-zoneinfo-fold
   - src-postgresql-19-serialization-failures
   - src-sqlite-create-table-constraints
   - src-sqlite-strict-any
@@ -119,6 +121,16 @@ consumer keys or deduplicates the records, verify that both survive
 where the contract treats them as distinct. Check original text or zone
 identity separately when the contract requires it. See
 `src-dotnet-10-datetimeoffset-equality`.
+
+When an existing Python consumer uses `datetime` keys to deduplicate by
+instant, exercise both occurrences of a repeated local time. Use aware
+values with the same `tzinfo` object and distinct `fold` values. They
+can compare equal and share a dictionary key even when their UTC instants
+differ. Check the exact records the consumer keeps with its instant keys,
+for example by converting both values to UTC before comparison. Include
+an unambiguous control. If the contract preserves the local occurrence,
+verify that separately after conversion back to the intended zone. See
+`src-python-312-datetime-fold-comparison` and `src-python-312-zoneinfo-fold`.
 
 When a PostgreSQL Serializable operation already retries SQLSTATE `40001` (`serialization_failure`), start a fresh transaction and rerun the reads and application logic that choose statements and values. Use a controlled conflict that changes a read-dependent decision. Check the committed outcome and the failure reported when the caller reaches its attempt limit. If the operation triggers an external effect, verify that retrying an aborted attempt cannot duplicate it. Record delivery separately from the database commit. [PostgreSQL §13.5](https://www.postgresql.org/docs/19/mvcc-serialization-failure-handling.html).
 

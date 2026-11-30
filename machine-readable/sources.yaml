@@ -4514,6 +4514,19 @@ sources:
     volatility: medium
     reuse: synthesize-and-link
 
+  - id: src-whatwg-dom-mutation-observer-record-queue
+    title: "WHATWG DOM Living Standard - MutationObserver record queue and teardown"
+    tier: A
+    kind: official-standard
+    url: https://dom.spec.whatwg.org/#interface-mutationobserver
+    canonical_language: en
+    applies_to: [web, observability, verification]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: medium
+    reuse: synthesize-and-link
+
   - id: src-w3c-css-ui-pointer-events
     title: "W3C CSS Basic User Interface Level 4 - Pointer hit testing and sequential focus"
     tier: A

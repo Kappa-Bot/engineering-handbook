@@ -34,7 +34,7 @@ class InvalidRepositoryRoot(ValueError):
 
 
 class InvalidRepositoryProfileOutput(ValueError):
-    """A directory occupies the reserved repository profile file path."""
+    """The requested profile output has an incompatible filesystem shape."""
 
 
 def _repository_directory(root: Path) -> Path:
@@ -399,6 +399,8 @@ def profile_repo(
 
 def write_repo_profile(root: Path, output_dir: Path) -> dict:
     root = _repository_directory(root)
+    if output_dir.is_file():
+        raise InvalidRepositoryProfileOutput(f"Repository profile output path must be a directory ({output_dir.resolve()}).")
     output_dir.mkdir(parents=True, exist_ok=True)
     previous = None
     target = output_dir.resolve() / "repo.json"

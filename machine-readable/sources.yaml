@@ -414,6 +414,32 @@ sources:
     volatility: medium
     reuse: synthesize-and-link
 
+  - id: src-dotnet-10-stream-read
+    title: ".NET 10 - Stream.Read returned byte counts"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/dotnet/api/system.io.stream.read?view=net-10.0
+    canonical_language: en
+    applies_to: [dotnet, streams, binary-data, verification]
+    status: active
+    last_verified: 2026-11-24
+    review_due: 2027-05-24
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-dotnet-10-stream-read-exactly
+    title: ".NET 10 - Stream.ReadExactly and incomplete reads"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/dotnet/api/system.io.stream.readexactly?view=net-10.0
+    canonical_language: en
+    applies_to: [dotnet, streams, binary-data, verification]
+    status: active
+    last_verified: 2026-11-24
+    review_due: 2027-05-24
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-dotnet-10-linq-count
     title: ".NET 10 - Enumerable.Count and collection count lookup"
     tier: A

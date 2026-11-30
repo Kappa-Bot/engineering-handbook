@@ -3,7 +3,7 @@ id: std-code-quality-organization-baseline
 kind: standard
 status: active
 owner: engineering
-version: "0.43"
+version: "0.44"
 applies_to:
   - application-repositories
   - services
@@ -20,6 +20,7 @@ sources:
   - src-rust-std-lazylock-poisoning
   - src-ponytail
   - src-ecma262-promise-race
+  - src-node-24-stream-finished-listener-cleanup
   - src-python-312-asyncio-wait-for
   - src-python-312-asyncio-task-group
   - src-python-312-concurrent-future-cancel
@@ -139,6 +140,14 @@ Follow [Reuse First § Minimum complete change](../policies/reuse-first.md#minim
   `src-whatwg-html-text-field-length` and `src-unicode-uax29-text-segmentation`.
 - Make side effects legible. A query should not unexpectedly mutate; a retried mutation needs appropriate duplicate/atomicity semantics; async work must account for cancellation, timeouts, lifecycle cleanup and honest accepted-versus-completed states as applicable. Refer to [Production Operability](production-operability-baseline.md) for operational contracts.
 - When verifying cancellation of asynchronous work, observe the caller and the underlying operation separately. For example, a timeout winning `Promise.race()` settles the caller's wait. An `AbortSignal` requests cancellation. In a controlled test, hold work before an observable step, trigger the timeout or abort, then allow pending work to proceed. Check the operation's own outcome and whether the step ran after the caller stopped waiting. If only the caller is observable, record the underlying outcome as unverified.
+- When an existing Node.js caller observes a classic stream with
+  `node:stream/promises.finished()`, exercise normal completion and an
+  expected stream error. Verify the result and inspect listener ownership
+  before and after settlement. The default can leave observer listeners
+  registered. Where the caller chooses `{ cleanup: true }`, verify that
+  the observer's registrations are removed and explicitly owned handlers
+  still receive their expected events, including later errors. See
+  `src-node-24-stream-finished-listener-cleanup`.
 - When existing Python code directly awaits an unshielded task with
   `asyncio.wait_for()`, hold the task’s cleanup after it receives
   `CancelledError` from the timeout. Observe whether the caller is still

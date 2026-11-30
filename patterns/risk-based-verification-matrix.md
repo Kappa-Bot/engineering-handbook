@@ -3,7 +3,7 @@ id: pat-risk-based-verification-matrix
 kind: pattern
 status: active
 owner: engineering
-version: "0.24"
+version: "0.25"
 applies_to:
   - verification-plans
   - test-strategies
@@ -21,6 +21,7 @@ sources:
   - src-microsoft-dotnet-task-whenall
   - src-microsoft-dotnet-task-whenany
   - src-microsoft-csharp-async-stream-enumerator-cancellation
+  - src-dotnet-10-periodic-timer-delivery
   - src-node-24-events-once-registration
   - src-node-24-queue-microtask-native-errors
   - src-node-24-uncaught-exception-monitor
@@ -179,6 +180,14 @@ error returns with the bytes already appended still in the buffer. Compare
 the exact destination bytes with what the consumer accepts as complete.
 In a successful control, verify the count of newly read bytes and the
 completed consumer result. See `src-rust-195-read-to-end-partial-buffer`.
+
+When an existing .NET `PeriodicTimer` wakes a consumer, hold the consumer
+through several ticks and observe its actual work deliveries. Ticks between
+waits can coalesce into one. Verify that only one wait is active, then check
+a later tick, an individually canceled wait and disposal. A canceled wait
+can leave the timer running. Disposing the timer voids an unread tick.
+A pending or subsequent wait completes with `false`. If work requires one
+outcome per interval, check the operation's recorded outcomes separately. See `src-dotnet-10-periodic-timer-delivery`, “Remarks”.
 
 When a Node.js consumer awaits two named `EventEmitter` events with
 `events.once()`, emit both synchronously in a fixture. A second wait

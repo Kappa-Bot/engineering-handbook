@@ -1259,6 +1259,32 @@ sources:
     volatility: medium
     reuse: synthesize-and-link
 
+  - id: src-python-312-csv-dictreader-fields
+    title: "Python 3.12 csv.DictReader - fieldnames and short row filling"
+    tier: A
+    kind: official-documentation
+    url: https://docs.python.org/3.12/library/csv.html#csv.DictReader
+    canonical_language: en
+    applies_to: [python, csv, data-integrity, imports]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-cpython-3122-csv-dictreader-zip
+    title: "CPython 3.12.2 csv.DictReader - mapping and short row assignment"
+    tier: A
+    kind: official-tool-implementation
+    url: https://github.com/python/cpython/blob/v3.12.2/Lib/csv.py#L124-L132
+    canonical_language: en
+    applies_to: [python, csv, data-integrity, imports]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-rfc-4180-csv-records
     title: "RFC 4180 - CSV format and media type"
     tier: A

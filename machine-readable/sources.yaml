@@ -3795,6 +3795,19 @@ sources:
     volatility: high
     reuse: synthesize-and-link
 
+  - id: src-google-search-robots-response-header
+    title: "Google Search Central - X-Robots-Tag response rules and crawler scope"
+    tier: A
+    kind: official-search-engine-documentation
+    url: https://developers.google.com/search/docs/crawling-indexing/robots-meta-tag#xrobotstag
+    canonical_language: en
+    applies_to: [indexing-control, search-discoverability, http-headers]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-02-28
+    volatility: high
+    reuse: synthesize-and-link
+
   - id: src-google-block-indexing
     title: "Google Search Central - Block Search indexing with noindex"
     tier: A

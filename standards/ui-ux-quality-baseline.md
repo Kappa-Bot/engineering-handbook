@@ -3,7 +3,7 @@ id: std-ui-ux-quality-baseline
 kind: standard
 status: active
 owner: engineering
-version: "0.30"
+version: "0.31"
 applies_to:
   - user-facing-web-surfaces
 sources:
@@ -16,6 +16,7 @@ sources:
   - src-w3c-html-language-declarations
   - src-ecma402-locale-collation-comparison
   - src-ecma402-date-time-range-partition
+  - src-ecma402-numeric-range-partition
   - src-ecma262-stable-array-order
   - src-whatwg-html-form-submission
   - src-whatwg-html-custom-form-validity
@@ -141,6 +142,14 @@ one label. Check the rendered start and end separately, including their
 original machine-readable instants and visible offsets when needed to
 distinguish them. Verify the displayed pair even if the formatter accepts a
 time-zone name option. See `src-ecma402-date-time-range-partition`.
+
+When an existing interface formats a numeric range, exercise different
+endpoints that round to the same visible value and a range that displays
+both endpoints. `Intl.NumberFormat.formatRange()` can represent equal-looking
+endpoints as one approximate value. If the interface renders individual
+parts, verify that it preserves the locale's approximate indicator when
+present and both endpoint values in the distinct case. Keep exact values
+available where the user needs them. See `src-ecma402-numeric-range-partition`.
 
 ## 3. Interaction states
 

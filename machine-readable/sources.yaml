@@ -58,6 +58,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-ecma402-numeric-range-partition
+    title: "ECMA-402 - numeric range partition and approximate presentation"
+    tier: A
+    kind: official-documentation
+    url: https://tc39.es/ecma402/#sec-partitionnumberrangepattern
+    canonical_language: en
+    applies_to: [intl, numerical-ranges, localization, user-interface]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: medium
+    reuse: synthesize-and-link
+
   - id: src-ecma402-date-time-range-partition
     title: "ECMA-402 PartitionDateTimeRangePattern - localized range and shared date-time fields"
     tier: A

@@ -3035,6 +3035,19 @@ sources:
     volatility: medium
     reuse: synthesize-and-link
 
+  - id: src-whatwg-html-structured-deserialize
+    title: "WHATWG HTML Living Standard - StructuredDeserialize and own data properties"
+    tier: A
+    kind: official-standard
+    url: https://html.spec.whatwg.org/multipage/structured-data.html#structureddeserialize
+    canonical_language: en
+    applies_to: [javascript, structured-data, process-handoff, verification]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: medium
+    reuse: synthesize-and-link
+
   - id: src-nodejs-24-fs-positional-write
     title: "Node.js v24 - FileHandle writes, numeric position and append behavior"
     tier: A

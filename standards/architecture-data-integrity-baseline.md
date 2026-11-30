@@ -3,7 +3,7 @@ id: std-architecture-data-integrity-baseline
 kind: standard
 status: active
 owner: engineering
-version: "0.23"
+version: "0.24"
 applies_to:
   - application-repositories
   - services
@@ -27,6 +27,8 @@ sources:
   - src-sqlite-cte-materialization-hints
   - src-sqlite-aggregate-order
   - src-sqlite-344-aggregate-order-introduction
+  - src-sqlite-expression-index-matching
+  - src-sqlite-explain-query-plan
   - src-python-312-sqlite-progress-handler
   - src-sqlite-interrupted-operation
   - src-ecma262-json-stringify
@@ -263,6 +265,17 @@ separately when they are part of the contract. `count(*)` includes all
 input rows. `count(label)` and `group_concat(label, ...)` skip null labels.
 See `src-sqlite-aggregate-order` and
 `src-sqlite-344-aggregate-order-introduction`.
+
+When an existing SQLite query relies on an expression index, compare
+the expression in `CREATE INDEX` with the query's actual `WHERE` or
+`ORDER BY` term. SQLite matches the expression apart from minor syntax
+differences. For an index on `x+y`, test a query using `y+x` separately
+even when the integer results agree. Compare the exact ordered results
+and observed index use on the supported runtime and representative
+parameters. Recheck after a representative write when the application
+updates an indexed value. Use `EXPLAIN QUERY PLAN` as diagnostic
+evidence. See `src-sqlite-expression-index-matching` and
+`src-sqlite-explain-query-plan`.
 
 When a SQLite keyset query promises `NULLS LAST` on a nullable leading sort
 key, test a page ending just before the first `NULL` and another ending

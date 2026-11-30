@@ -3709,6 +3709,32 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-sqlite-expression-index-matching
+    title: "SQLite indexes on expressions - query expression matching"
+    tier: A
+    kind: official-documentation
+    url: https://www.sqlite.org/expridx.html
+    canonical_language: en
+    applies_to: [sqlite, query-planning, indexes, verification]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-sqlite-explain-query-plan
+    title: "SQLite EXPLAIN QUERY PLAN - observed index use and output scope"
+    tier: A
+    kind: official-documentation
+    url: https://www.sqlite.org/eqp.html
+    canonical_language: en
+    applies_to: [sqlite, query-planning, indexes, verification]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-sqlite-cte-materialization-hints
     title: "SQLite WITH Clause - CTE materialization hints"
     tier: A

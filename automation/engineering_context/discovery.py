@@ -628,17 +628,21 @@ def search(index: dict, query: str, *, limit: int = 8, historical: bool = False)
     hidden = set() if historical else {doc["id"] for doc in all_documents if doc["status"] in HISTORICAL}
     documents = [doc for doc in all_documents if doc["id"] not in hidden]
     avg = sum(doc["length"] for doc in documents) / max(1, len(documents))
-    frequencies = {term: sum(term in doc["terms"] for doc in documents) for term in query_terms}
+    frequencies = dict.fromkeys(query_terms, 0)
+    matches = []
+    for doc in documents:
+        matched = sorted(query_terms & doc["terms"].keys())
+        if matched or doc["id"] == exact_id:
+            matches.append((doc, matched))
+            for term in matched:
+                frequencies[term] += 1
     document_count = len(documents)
     inverse_frequencies = {
         term: math.log(1 + (document_count - frequency + 0.5) / (frequency + 0.5))
         for term, frequency in frequencies.items() if frequency
     }
     results = []
-    for doc in documents:
-        matched = sorted(query_terms & doc["terms"].keys())
-        if not matched and doc["id"] != exact_id:
-            continue
+    for doc, matched in matches:
         score = 0.0
         for term in matched:
             frequency = doc["terms"][term]

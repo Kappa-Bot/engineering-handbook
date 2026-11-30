@@ -2541,6 +2541,32 @@ sources:
     volatility: medium
     reuse: synthesize-and-link
 
+  - id: src-w3c-css-overflow-3-print
+    title: "W3C CSS Overflow Level 3 Working Draft (2025-10-07) - Overflow in print"
+    tier: A
+    kind: official-working-draft
+    url: https://www.w3.org/TR/2025/WD-css-overflow-3-20251007/#overflow-properties
+    canonical_language: en
+    applies_to: [web, editorial-documents, print, verification]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: medium
+    reuse: synthesize-and-link
+
+  - id: src-playwright-page-pdf-print-media
+    title: "Playwright - Page.pdf print media and PDF generation"
+    tier: A
+    kind: official-documentation
+    url: https://playwright.dev/docs/api/class-page#page-pdf
+    canonical_language: en
+    applies_to: [web, editorial-documents, print, verification]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: medium
+    reuse: synthesize-and-link
+
   - id: src-w3c-css-scroll-snap-1-offsets
     title: "W3C CSS Scroll Snap Level 1 Candidate Recommendation Snapshot (2021-03-11) - Scroll padding and margin"
     tier: A

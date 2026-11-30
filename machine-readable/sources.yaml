@@ -661,6 +661,32 @@ sources:
     volatility: medium
     reuse: synthesize-and-link
 
+  - id: src-dotnet-10-task-creation-continuations
+    title: ".NET 10 TaskCreationOptions - asynchronous continuations at task completion"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.taskcreationoptions?view=net-10.0
+    canonical_language: en
+    applies_to: [dotnet, concurrency, verification]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-dotnet-10-task-continuation-options
+    title: ".NET 10 TaskContinuationOptions - synchronous execution and completed antecedents"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.taskcontinuationoptions?view=net-10.0
+    canonical_language: en
+    applies_to: [dotnet, concurrency, verification]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-dotnet-10-semaphoreslim-waitasync
     title: ".NET 10 SemaphoreSlim.WaitAsync - acquisition, timeout and cancellation"
     tier: A

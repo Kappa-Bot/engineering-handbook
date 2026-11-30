@@ -3061,6 +3061,19 @@ sources:
     volatility: medium
     reuse: synthesize-and-link
 
+  - id: src-nodejs-24-buffer-copy-overlap
+    title: "Node.js 24.14.1 - Buffer.copy byte counts and overlapping ranges"
+    tier: A
+    kind: official-documentation
+    url: https://github.com/nodejs/node/blob/v24.14.1/doc/api/buffer.md#L1624-L1638
+    canonical_language: en
+    applies_to: [nodejs, binary-data, copying, verification]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-nodejs-24-buffer-range-views
     title: "Node.js 24.14.1 - Buffer and TypedArray range views and copies"
     tier: A

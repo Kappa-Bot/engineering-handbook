@@ -531,6 +531,32 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-dotnet-10-cancellation-source-dispose
+    title: "Microsoft .NET 10 - CancellationTokenSource.Dispose and resource lifetime"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtokensource.dispose?view=net-10.0#remarks
+    canonical_language: en
+    applies_to: [dotnet, shutdown, cancellation]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: medium
+    reuse: synthesize-and-link
+
+  - id: src-dotnet-10-cancellation-source-cancel
+    title: "Microsoft .NET 10 - CancellationTokenSource.Cancel request and errors"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtokensource.cancel?view=net-10.0#exceptions
+    canonical_language: en
+    applies_to: [dotnet, shutdown, cancellation]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: medium
+    reuse: synthesize-and-link
+
   - id: src-dotnet-10-semaphoreslim-waitasync
     title: ".NET 10 SemaphoreSlim.WaitAsync - acquisition, timeout and cancellation"
     tier: A

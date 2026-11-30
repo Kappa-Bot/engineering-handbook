@@ -175,6 +175,19 @@ sources:
     volatility: medium
     reuse: synthesize-and-link
 
+  - id: src-ecma262-array-fromasync-consumer
+    title: "ECMAScript - Array.fromAsync mapping and iterator closure"
+    tier: A
+    kind: official-standard
+    url: https://tc39.es/ecma262/multipage/indexed-collections.html#sec-array.fromasync
+    canonical_language: en
+    applies_to: [javascript, async-iterators, api-contract, verification]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-ecma262-groupby-key-coercion
     title: "ECMAScript - GroupBy property-key conversion and collection keys"
     tier: A

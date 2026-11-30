@@ -3,7 +3,7 @@ id: std-testing-release-quality-baseline
 kind: standard
 status: active
 owner: engineering
-version: "0.21"
+version: "0.22"
 applies_to:
   - application-repositories
   - services
@@ -13,6 +13,7 @@ sources:
   - src-owasp-asvs-500
   - src-github-deployment-environments
   - src-github-actions-pull-request-tested-source
+  - src-git-rev-parse-commit-peeling
   - src-github-actions-workflow-run-attempt
   - src-github-actions-workflow-attempt-jobs
   - src-playwright-test-retry-outcomes
@@ -346,6 +347,14 @@ A release/deployment flow SHOULD be able to identify:
 - rollback/forward-fix path where consequence justifies it.
 
 For higher-risk production promotion, expected commit/SHA or equivalent immutable build identity SHOULD be checked rather than deploying an ambiguous moving branch state.
+
+When a release is pinned to a Git tag and the gate requires an exact commit,
+record the raw tag ref and resolve its commit with `git rev-parse --verify`
+and the `^{commit}` suffix. Compare the resolved commit with the approved
+revision. Test an annotated tag, a lightweight tag and a tag pointing to
+a non-commit object. Include two commits with the same tree when source
+identity is consequential. Their file contents can agree while their
+commits differ. See `src-git-rev-parse-commit-peeling`.
 
 A repository MAY require a cheap successful CI record for the exact release SHA while keeping expensive release evidence outside that automatic workflow. Documentation-only commits SHOULD not be forced through unrelated runtime/browser/database work solely to obtain an exact-SHA quality marker.
 

@@ -2514,6 +2514,19 @@ sources:
     volatility: medium
     reuse: synthesize-and-link
 
+  - id: src-git-rev-parse-commit-peeling
+    title: "Git - rev-parse commit verification and tag peeling"
+    tier: A
+    kind: official-documentation
+    url: https://git-scm.com/docs/git-rev-parse
+    canonical_language: en
+    applies_to: [git, release, source-identity, verification]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-git-archive-attributes
     title: "Git archive - attributes for file inclusion and content substitution"
     tier: A

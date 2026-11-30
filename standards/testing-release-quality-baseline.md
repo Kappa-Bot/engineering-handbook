@@ -3,7 +3,7 @@ id: std-testing-release-quality-baseline
 kind: standard
 status: active
 owner: engineering
-version: "0.19"
+version: "0.20"
 applies_to:
   - application-repositories
   - services
@@ -29,6 +29,7 @@ sources:
   - src-microsoft-powershell-deserialized-output
   - src-typescript-tsconfig-emission
   - src-python-312-package-resources
+  - src-microsoft-expand-archive-force
   - src-postgresql-16-concurrent-indexes
   - src-postgresql-16-index-progress
 last_verified: 2026-11-22
@@ -75,6 +76,14 @@ Where setup/seed/migrations are part of the product:
 - test data MUST be non-production;
 - reset/seed commands MUST be prevented from targeting Production accidentally;
 - lockfiles/frozen dependency installation SHOULD be used where the ecosystem supports them.
+
+When a release promises that a reused directory contains exactly the files in
+the new ZIP after `Expand-Archive -Force`, test two fixture releases. Change
+one file, add one, and omit one from the earlier release. Extract the new ZIP
+over the earlier extraction and into a separate empty directory. Compare the
+relative paths and file hashes the consumer sees in each with the new release
+inventory. `-Force` can overwrite the changed file while the omitted file
+remains in the reused directory. See `src-microsoft-expand-archive-force`.
 
 When a Python release supports running a `.pyz` application that reads bundled
 package data, run that entry point from a working directory outside the source

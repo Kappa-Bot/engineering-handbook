@@ -2410,6 +2410,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-microsoft-expand-archive-force
+    title: "Microsoft PowerShell - Expand-Archive Force and destination file overwrites"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.archive/expand-archive?view=powershell-7.5#-force
+    canonical_language: en
+    applies_to: [powershell, archive-extraction, release-verification]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: medium
+    reuse: synthesize-and-link
+
   - id: src-microsoft-compress-archive-hidden-members
     title: "Microsoft PowerShell - Compress-Archive handling of hidden files and directories"
     tier: A

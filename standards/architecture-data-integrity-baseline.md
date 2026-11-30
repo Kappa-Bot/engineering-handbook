@@ -3,7 +3,7 @@ id: std-architecture-data-integrity-baseline
 kind: standard
 status: active
 owner: engineering
-version: "0.24"
+version: "0.25"
 applies_to:
   - application-repositories
   - services
@@ -265,6 +265,16 @@ separately when they are part of the contract. `count(*)` includes all
 input rows. `count(label)` and `group_concat(label, ...)` skip null labels.
 See `src-sqlite-aggregate-order` and
 `src-sqlite-344-aggregate-order-introduction`.
+
+When an existing SQLite result requires an exact integer total, verify
+`sum()` at the signed limits and read the result with a consumer that
+preserves the full integer. For all-integer or null input, `sum()` can
+report intermediate overflow even when the exact final sum fits. Include
+empty and all-null controls. Without non-null inputs, `sum()` returns
+`NULL` and `total()` returns `0.0`. `total()` uses floating-point
+arithmetic. Check the result type and value against the existing contract.
+See `src-sqlite-aggregate-order` §3,
+[`sum(X)` and `total(X)`](https://www.sqlite.org/lang_aggfunc.html#sumunc).
 
 When an existing SQLite query relies on an expression index, compare
 the expression in `CREATE INDEX` with the query's actual `WHERE` or

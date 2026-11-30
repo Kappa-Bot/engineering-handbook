@@ -3113,6 +3113,32 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-whatwg-html-user-invalid-selector
+    title: "WHATWG HTML - user-invalid state and constraint validation"
+    tier: A
+    kind: official-documentation
+    url: https://html.spec.whatwg.org/multipage/semantics-other.html#selector-user-invalid
+    canonical_language: en
+    applies_to: [html, native-forms, user-feedback]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: medium
+    reuse: synthesize-and-link
+
+  - id: src-whatwg-html-form-user-validity
+    title: "WHATWG HTML - control user validity and submission"
+    tier: A
+    kind: official-documentation
+    url: https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#user-validity
+    canonical_language: en
+    applies_to: [html, native-forms, user-feedback]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: medium
+    reuse: synthesize-and-link
+
   - id: src-whatwg-html-dialog-closedby
     title: "WHATWG HTML - Native dialog dismissal modes and close requests"
     tier: A

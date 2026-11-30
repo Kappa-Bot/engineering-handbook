@@ -3,7 +3,7 @@ id: pb-modern-web-platform-workflow
 kind: playbook
 status: active
 owner: engineering
-version: "1.8"
+version: "1.9"
 applies_to:
   - user-facing-web-surfaces
   - browser-platform-changes
@@ -13,12 +13,13 @@ sources:
   - src-ponytail
   - src-w3c-aria-apg
   - src-whatwg-html-dialog-close-result
+  - src-whatwg-html-custom-element-form-entries
   - src-whatwg-html-dialog-closedby
   - src-whatwg-html-popover-light-dismiss
   - src-whatwg-html-popover-hint
   - src-w3c-idle-callback-deadline
   - src-whatwg-html-native-image-lazy-loading
-last_verified: 2026-11-21
+last_verified: 2026-11-30
 review_due: 2027-02-17
 ---
 
@@ -118,6 +119,15 @@ that path using the keyboard, including a same-label replacement when the
 interface renders one. Record the actual focused element after dismissal.
 Check where the next `Tab` goes and exercise the intended next keyboard
 action. See `src-w3c-aria-apg`.
+
+When a form-associated custom element uses `ElementInternals.setFormValue()`,
+submit through the supported user action and compare the ordered names and
+values at the receiver, including an ordinary named control. A `FormData`
+value contributes its own entries in order, including repeated names, even
+if the host has no name. A string uses the host's nonempty name. Check that
+a null submission value omits the entry and that an empty string on a named
+host arrives as an empty value when those states are supported. See
+`src-whatwg-html-custom-element-form-entries`.
 
 When an existing workflow reads the `returnValue` of a reused native
 `dialog`, confirm once, reopen the same element and use each applicable

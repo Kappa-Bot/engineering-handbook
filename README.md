@@ -101,7 +101,9 @@ The `context` command returns a compact task descriptor, repo route, phase-speci
 `profile-repo` derives `detected.package_manager` from the first recognized
 root lockfile in its fixed order. With both `pnpm-lock.yaml` and `yarn.lock`,
 it reports `pnpm` even if `package.json` declares Yarn. With no recognized
-root lockfile, it reports `null`. When choosing a command during a migration,
+root lockfile, it reports `null`. When root lockfiles identify multiple managers,
+`meta.package_manager_lockfiles` lists all recognized root lockfile names in
+detection order. When choosing a command during a migration,
 check the repository's `packageManager` declaration and contributor
 instructions. Verify the installed tool separately when availability matters.
 

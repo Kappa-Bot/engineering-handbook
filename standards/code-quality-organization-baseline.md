@@ -3,7 +3,7 @@ id: std-code-quality-organization-baseline
 kind: standard
 status: active
 owner: engineering
-version: "0.25"
+version: "0.26"
 applies_to:
   - application-repositories
   - services
@@ -37,6 +37,7 @@ sources:
   - src-nodejs-24-buffer-range-views
   - src-ecma262-dataview-field-bounds
   - src-python-312-struct-field-representation
+  - src-whatwg-url-search-params
   - src-nodejs-24-fs-positional-write
   - src-python-312-open-modes
   - src-python-312-pathlib-file-identity
@@ -292,6 +293,14 @@ Before a behavior-preserving refactor, establish a meaningful existing test/char
 For a behavior change, test the new expected contract first when meaningful; for a pure rename, run the existing behavior tests and tooling that would catch broken references. Unit tests alone do not prove runtime registrations, package consumption, authorization, accessibility, device behavior or Production state. Choose the smallest reliable evidence set under [Testing and Release Quality](testing-release-quality-baseline.md) and [Verification Definition of Done](../policies/verification-definition-of-done.md); include relevant negative, edge and integration cases.
 
 Review with a concrete failure mode, effect and correction. Report what actually ran and what remains unverified. No blanket “everything correct” claim from lint, typecheck or a short test run.
+
+When refactoring a helper that passes through a URL with an exact query
+representation contract, compare both the received request target and the
+parsed parameter list. Mutating its `URLSearchParams` can reserialize the
+query even when the decoded values and their order stay equal. Include a
+space and a literal plus in the fixture. Check the bytes at the receiver
+for any promised pass-through behavior. See `src-whatwg-url-search-params`
+§§5 and 6.2.
 
 ## Applicability, exceptions and adoption
 

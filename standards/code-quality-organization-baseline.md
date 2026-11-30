@@ -3,7 +3,7 @@ id: std-code-quality-organization-baseline
 kind: standard
 status: active
 owner: engineering
-version: "0.30"
+version: "0.31"
 applies_to:
   - application-repositories
   - services
@@ -49,6 +49,7 @@ sources:
   - src-python-312-direntry-stat-cache
   - src-python-312-lru-cache-concurrent-miss
   - src-dotnet-10-lazy-thread-safety-factory-errors
+  - src-dotnet-10-json-element-clone
   - src-whatwg-html-structured-error-data
   - src-whatwg-html-text-field-length
   - src-unicode-uax29-text-segmentation
@@ -145,6 +146,13 @@ Follow [Reuse First § Minimum complete change](../policies/reuse-first.md#minim
   that a queued wait acquires a released permit and check capacity after its
   own release. If the semaphore has a fixed maximum, test excess release
   as a separate failure. See `src-dotnet-10-semaphoreslim-waitasync` and `src-dotnet-10-semaphoreslim-release`.
+- When an existing .NET method returns JSON data for use after its
+  `JsonDocument` is disposed, verify the promised consumer reads after
+  disposal. A borrowed `JsonElement` still uses the document.
+  `JsonElement.Clone()` made while the document is alive can preserve
+  the required element and its descendants. Compare with a live-document
+  read and verify any eagerly materialized scalar at its own boundary.
+  See `src-dotnet-10-json-element-clone`.
 - For a CPython component handing out a `memoryview` of an `mmap`, test
   the last live export before closing the map. Keep a derived view after
   releasing its parent and verify the bytes it still receives. Record

@@ -3,7 +3,7 @@ id: std-architecture-data-integrity-baseline
 kind: standard
 status: active
 owner: engineering
-version: "0.29"
+version: "0.30"
 applies_to:
   - application-repositories
   - services
@@ -19,6 +19,7 @@ sources:
   - src-python-312-zoneinfo-fold
   - src-postgresql-19-serialization-failures
   - src-sqlite-create-table-constraints
+  - src-sqlite-unique-partial-index
   - src-sqlite-strict-any
   - src-sqlite-built-in-collation
   - src-sqlite-conflict-algorithms
@@ -347,6 +348,14 @@ commit, read back the stored values and `typeof(column)` from another
 connection. In an ordinary table, `ANY` can convert both text spellings
 to the same integer. In a `STRICT` table, `ANY` preserves the text it
 receives. See `src-sqlite-strict-any` §3.
+
+When a SQLite unique partial index allows at most one eligible row per
+key, start with two rows that share a non-null key outside the index
+predicate. Make one eligible, then try to make the other eligible while
+the first still qualifies. Record how the configured write handles the
+conflict and read back both row IDs and states. Test the handoff by moving
+the first row out of scope before admitting the second. Verify which row
+qualifies after commit. See `src-sqlite-unique-partial-index` §2.1.
 
 When an existing SQLite contract depends on case-insensitive text equality,
 verify the collation used by the lookup and any uniqueness constraint. The

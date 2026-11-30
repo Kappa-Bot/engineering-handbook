@@ -27,11 +27,12 @@ def _discover_markdown(root: Path) -> list[Path]:
     roots = [root / name for name in CANONICAL_DIRS if (root / name).is_dir()]
     if not roots:
         roots = [root]
+    compiled_dir = root / "machine-readable/compiled"
     files: list[Path] = []
     for base in roots:
         files.extend(
             path for path in base.rglob("*.[mM][dD]")
-            if "machine-readable/compiled" not in path.as_posix() and not path.is_dir()
+            if not path.is_relative_to(compiled_dir) and not path.is_dir()
         )
     return sorted(set(files), key=lambda p: p.relative_to(root).as_posix())
 

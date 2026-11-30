@@ -3,7 +3,7 @@ id: pb-modern-web-platform-workflow
 kind: playbook
 status: active
 owner: engineering
-version: "1.5"
+version: "1.6"
 applies_to:
   - user-facing-web-surfaces
   - browser-platform-changes
@@ -13,6 +13,7 @@ sources:
   - src-ponytail
   - src-w3c-aria-apg
   - src-whatwg-html-dialog-close-result
+  - src-whatwg-html-popover-light-dismiss
   - src-w3c-idle-callback-deadline
   - src-whatwg-html-native-image-lazy-loading
 last_verified: 2026-11-21
@@ -122,6 +123,13 @@ dismissal path. `close()` without a result can retain the previous value.
 Observe the current action and the value read by the consumer separately.
 Where dismissal requires an empty result, verify the workflow's initialization
 or explicit dismissal result in that opening. See `src-whatwg-html-dialog-close-result`.
+
+When an existing native popover relies on outside dismissal, exercise a
+trusted pointer press and release outside and verify the rendered closed
+state. Include a gesture whose press and release land on opposite sides
+of the popover. An application handler can run after a synthetic click
+while the native popover stays open. For a manual popover, verify the
+explicit close control. See `src-whatwg-html-popover-light-dismiss`.
 
 When an existing browser workflow uses `requestIdleCallback()` with a
 timeout, exercise an ordinary idle callback and one invoked after the

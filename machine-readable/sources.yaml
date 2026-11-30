@@ -1298,6 +1298,19 @@ sources:
     volatility: high
     reuse: synthesize-and-link
 
+  - id: src-dotnet-10-json-element-clone
+    title: "Microsoft .NET 10 - JsonElement Clone and JsonDocument lifetime"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/dotnet/api/system.text.json.jsonelement.clone?view=net-10.0
+    canonical_language: en
+    applies_to: [dotnet, json, resource-lifetime, code-quality]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-dotnet-10-lazy-thread-safety-factory-errors
     title: ".NET 10 LazyThreadSafetyMode - valueFactory exception caching"
     tier: A
@@ -2682,6 +2695,19 @@ sources:
     last_verified: 2026-11-22
     review_due: 2027-02-22
     volatility: medium
+    reuse: synthesize-and-link
+
+  - id: src-whatwg-html-popover-light-dismiss
+    title: "WHATWG HTML - Popover pointer light dismiss and close modes"
+    tier: A
+    kind: official-standard
+    url: https://html.spec.whatwg.org/multipage/popover.html#popover-light-dismiss
+    canonical_language: en
+    applies_to: [html, browser-platform, interaction, verification]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: low
     reuse: synthesize-and-link
 
   - id: src-whatwg-html-dialog-close-result
@@ -4135,6 +4161,19 @@ sources:
     status: active
     last_verified: 2026-11-21
     review_due: 2027-05-21
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-sqlite-unique-partial-index
+    title: "SQLite Partial Indexes - Unique partial indexes"
+    tier: A
+    kind: official-documentation
+    url: https://sqlite.org/partialindex.html#unique_partial_indexes
+    canonical_language: en
+    applies_to: [sqlite, partial-indexes, uniqueness, data-integrity]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
     volatility: low
     reuse: synthesize-and-link
 

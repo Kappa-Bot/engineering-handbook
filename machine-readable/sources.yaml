@@ -2960,6 +2960,45 @@ sources:
     license: MIT OR CC0-1.0
     reuse: adapted-structure
 
+  - id: src-dotnet-10-x509-revocation-mode
+    title: ".NET 10 X509RevocationMode - cached evidence for offline revocation"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/dotnet/api/system.security.cryptography.x509certificates.x509revocationmode?view=net-10.0
+    canonical_language: en
+    applies_to: [dotnet, x509, artifact-signing, verification]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-dotnet-10-x509-chain-status
+    title: ".NET 10 X509ChainStatusFlags - unknown revocation status"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/dotnet/api/system.security.cryptography.x509certificates.x509chainstatusflags?view=net-10.0
+    canonical_language: en
+    applies_to: [dotnet, x509, artifact-signing, verification]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-dotnet-10-x509-disable-issuer-downloads
+    title: ".NET 10 X509ChainPolicy - AIA issuer certificate download policy"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/dotnet/api/system.security.cryptography.x509certificates.x509chainpolicy.disablecertificatedownloads?view=net-10.0
+    canonical_language: en
+    applies_to: [dotnet, x509, artifact-signing, verification]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-rfc-5280-x509-path-time
     title: "RFC 5280 - X.509 certificate path verification time"
     tier: A

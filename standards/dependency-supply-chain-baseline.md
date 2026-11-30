@@ -3,7 +3,7 @@ id: std-dependency-supply-chain-baseline
 kind: standard
 status: active
 owner: engineering
-version: "0.16"
+version: "0.17"
 applies_to:
   - repositories-with-third-party-dependencies
   - ci-cd
@@ -11,6 +11,9 @@ applies_to:
 sources:
   - src-nist-ssdf-11
   - src-rfc-5280-x509-path-time
+  - src-dotnet-10-x509-revocation-mode
+  - src-dotnet-10-x509-chain-status
+  - src-dotnet-10-x509-disable-issuer-downloads
   - src-oci-image-spec-v1-1-1
   - src-openssf-scorecard
   - src-pnpm-catalogs
@@ -201,6 +204,17 @@ If the existing policy accepts a trusted historical signing time, verify how
 the consumer establishes and binds that time to the signed artifact. Keep
 the required signer, trust-anchor and revocation checks. See
 `src-rfc-5280-x509-path-time` sections 4.1.2.5 and 6.1.
+
+For an existing .NET artifact verifier that checks X.509 revocation
+offline, record the configured trust anchor, reference time, revocation
+mode, scope and per-certificate chain status. `Offline` uses cached
+revocation data. If the verifier requires that evidence and returns
+`RevocationStatusUnknown`, report revocation as unverified. Keep it
+distinct from a known revocation or an untrusted root. If a synthetic
+path-only control uses `NoCheck`, record its result separately from the
+required revocation verdict. `DisableCertificateDownloads` controls issuer
+discovery via AIA. See `src-dotnet-10-x509-revocation-mode`,
+`src-dotnet-10-x509-chain-status` and `src-dotnet-10-x509-disable-issuer-downloads`.
 
 For a stylesheet or script that already uses Subresource Integrity (SRI),
 compare the integrity metadata in the emitted HTML with the final resource

@@ -1324,6 +1324,58 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-powershell-51-export-csv-use-culture
+    title: "Windows PowerShell 5.1 Export-Csv - current culture separator"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/export-csv?view=powershell-5.1#-useculture
+    canonical_language: en
+    applies_to: [powershell, csv, data-integrity]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-powershell-51-import-csv-use-culture
+    title: "Windows PowerShell 5.1 Import-Csv - current culture separator"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/import-csv?view=powershell-5.1#-useculture
+    canonical_language: en
+    applies_to: [powershell, csv, data-integrity]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-powershell-76-export-csv-use-culture
+    title: "PowerShell 7.6 Export-Csv - current culture separator"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/export-csv?view=powershell-7.6#-useculture
+    canonical_language: en
+    applies_to: [powershell, csv, data-integrity]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-powershell-76-import-csv-use-culture
+    title: "PowerShell 7.6 Import-Csv - current culture separator"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/import-csv?view=powershell-7.6#-useculture
+    canonical_language: en
+    applies_to: [powershell, csv, data-integrity]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-rfc-4180-csv-records
     title: "RFC 4180 - CSV format and media type"
     tier: A

@@ -1567,6 +1567,26 @@ class PipelineContractTests(unittest.TestCase):
                     if issue == "invalid-planning-ir-shape":
                         self.assertIn("operations", receipt["issues"][0]["message"])
 
+    def test_validate_plan_reports_json_decoder_recursion_as_a_shape_issue(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "plan.json"
+            path.write_text("{}", encoding="utf-8")
+            out, error = io.StringIO(), io.StringIO()
+            with mock.patch("automation.engineering_context.cli.load_json_with_unique_members",
+                            side_effect=RecursionError("fixture decoder detail")) as decode:
+                with redirect_stdout(out), redirect_stderr(error):
+                    self.assertEqual(main(["validate-plan", "--input", str(path)]), 1)
+            decode.assert_called_once_with("{}", label="Planning IR")
+            self.assertEqual(error.getvalue(), "")
+            self.assertEqual(json.loads(out.getvalue()), {
+                "valid": False,
+                "issues": [{
+                    "code": "invalid-planning-ir-shape",
+                    "message": "Planning IR input exceeds the JSON decoder's nesting limit.",
+                    "severity": "error",
+                }],
+            })
+
     def test_validate_plan_reports_unreadable_input_as_json(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

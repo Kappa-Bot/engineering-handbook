@@ -301,7 +301,10 @@ def cmd_context(args) -> int:
 
 def cmd_validate(args) -> int:
     try:
-        payload = _read_json_with_unique_members(args.input, label="Planning IR")
+        try:
+            payload = _read_json_with_unique_members(args.input, label="Planning IR")
+        except RecursionError:
+            raise ValueError("Planning IR input exceeds the JSON decoder's nesting limit.") from None
         ir = planning_ir_from_dict(payload)
     except OSError:
         issues = (ValidationIssue("unreadable-planning-ir-input", "Planning IR input must be a readable file."),)

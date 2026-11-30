@@ -3,7 +3,7 @@ id: std-ui-ux-quality-baseline
 kind: standard
 status: active
 owner: engineering
-version: "0.20"
+version: "0.21"
 applies_to:
   - user-facing-web-surfaces
 sources:
@@ -12,6 +12,8 @@ sources:
   - src-w3c-accname-11
   - src-w3c-wcag-accessible-authentication-minimum
   - src-w3c-html-language-declarations
+  - src-ecma402-locale-collation-comparison
+  - src-ecma262-stable-array-order
   - src-whatwg-html-form-submission
   - src-whatwg-html-form-entry-list
   - src-whatwg-html-details-groups
@@ -27,7 +29,7 @@ sources:
   - src-w3c-html-aria-disabled-controls
   - src-unslop
   - src-modern-web-guidance
-last_verified: 2026-11-22
+last_verified: 2026-11-30
 review_due: 2027-02-19
 ---
 
@@ -225,6 +227,15 @@ comparison, and report any unrun assistive-technology checks. See
 ### Language of the page and passages
 
 For a language semantics review, apply WCAG 2.2 3.1.1 to the page default and 3.1.2 to the human language of its passages and phrases. On rendered HTML, compare the language of the actual text with the `lang` on the `html` and the programmatically identified language of affected passages and phrases. Check the root again after an in-page locale switch. Use valid BCP 47 tags on the root and on elements that declare genuine passage-level changes. The 3.1.2 exceptions cover proper names, technical terms, words whose language cannot be determined, and borrowings in ordinary use in the surrounding language. Treat translated copy and `hreflang` as separate checks. Record the markup check separately from any representative browser and assistive-technology behavior required by the acceptance scope. Report unrun checks and observed limitations. Inspect the rendered markup even when speech sounds correct.
+
+When a localized list promises a consistent order across refreshes, test
+labels that compare equal under its configured locale and collation
+options. Run the same records in two different input orders. A stable
+sort retains the input order for comparison ties. Where the application
+promises a tie-breaker, check its stable record key alongside the locale
+order. Verify the rendered sequence, keyboard traversal and selected
+record after the refresh. See `src-ecma402-locale-collation-comparison`
+and `src-ecma262-stable-array-order`.
 
 For a rendered passage, trace `lang` on the element and its ancestors. A
 missing attribute can inherit the parent language. An explicit `lang=""` sets

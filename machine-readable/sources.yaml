@@ -1558,6 +1558,19 @@ sources:
     volatility: medium
     reuse: synthesize-and-link
 
+  - id: src-microsoft-powershell-json-case-sensitive-keys
+    title: "Microsoft PowerShell 7.6 - ConvertFrom-Json AsHashtable and keys that differ in case"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/convertfrom-json?view=powershell-7.6#-ashashtable
+    canonical_language: en
+    applies_to: [powershell, json, member-identity, data-interchange]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: medium
+    reuse: synthesize-and-link
+
   - id: src-microsoft-powershell-convertfrom-json-array-output
     title: "Microsoft PowerShell 7.6 - ConvertFrom-Json single-element array round trip"
     tier: A

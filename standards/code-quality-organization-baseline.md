@@ -3,7 +3,7 @@ id: std-code-quality-organization-baseline
 kind: standard
 status: active
 owner: engineering
-version: "0.41"
+version: "0.42"
 applies_to:
   - application-repositories
   - services
@@ -16,6 +16,8 @@ sources:
   - src-rust-std-read-exact-errors
   - src-rust-std-file-try-clone
   - src-rust-std-iterator-map-while
+  - src-rust-std-oncelock-init-panic
+  - src-rust-std-lazylock-poisoning
   - src-ponytail
   - src-ecma262-promise-race
   - src-python-312-asyncio-wait-for
@@ -241,6 +243,15 @@ Follow [Reuse First § Minimum complete change](../policies/reuse-first.md#minim
   format permits it. Check rejection when the field extends beyond the
   view, even if the backing buffer contains more bytes. Verify decoded
   values at the consumer. See `src-ecma262-dataview-field-bounds` and `src-python-312-struct-field-representation`.
+- When an existing Rust consumer depends on lazily initialized data, use
+  a controlled unwind fixture to observe the first initialization panic
+  and the next access. `OnceLock::get_or_init` leaves the cell uninitialized
+  after a panic. A later initializer can supply the required value. A
+  `LazyLock` initialization panic poisons the lock. Later `force()` calls
+  and dereferences panic. Check whether the initializer ran again and verify
+  the exact value returned in the successful case. Include a successful
+  first-access control. See
+  `src-rust-std-oncelock-init-panic` and `src-rust-std-lazylock-poisoning`.
 - When a Rust consumer must end a batch at the first delimiter, place valid
   records on both sides and poll the iterator again after its first `None`.
   `Iterator::map_while` leaves later results unspecified. With

@@ -3,7 +3,7 @@ id: pat-api-contract-evolution
 kind: pattern
 status: active
 owner: engineering
-version: "0.42"
+version: "0.43"
 applies_to:
   - http-apis
   - external-integrations
@@ -30,6 +30,7 @@ sources:
   - src-microsoft-powershell-convertto-json-depth
   - src-ecma262-json-reviver-property-presence
   - src-ecma262-groupby-key-coercion
+  - src-ecma262-array-fromasync-consumer
   - src-microsoft-windows-powershell-convertto-json-depth
   - src-dotnet-10-dateonly-addmonths
   - src-rfc-4180-csv-records
@@ -375,6 +376,14 @@ results to property keys, so `8`, `8n` and `"8"` share a group.
 reference identity. Use an intentionally shared string as a control. If
 groups cross a wire boundary, verify their keys and rows after decoding
 the existing representation. See `src-ecma262-groupby-key-coercion`.
+
+When an existing JavaScript response collects an async iterable with
+`Array.fromAsync()`, hold one mapper result and verify that the next
+input is pulled after it resolves. Check the final ordered array at the
+consumer. If a mapper rejects and the iterator provides an asynchronous
+`return()`, verify the completion of source cleanup and the caller's
+rejection. Include a successful read to the end. See
+`src-ecma262-array-fromasync-consumer`.
 
 When a PowerShell producer promises nested JSON fields, serialize a record
 that includes the deepest required fields. Parse the delivered text and

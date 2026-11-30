@@ -175,6 +175,19 @@ sources:
     volatility: medium
     reuse: synthesize-and-link
 
+  - id: src-ecma262-array-fromasync-consumer
+    title: "ECMAScript - Array.fromAsync mapping and iterator closure"
+    tier: A
+    kind: official-standard
+    url: https://tc39.es/ecma262/multipage/indexed-collections.html#sec-array.fromasync
+    canonical_language: en
+    applies_to: [javascript, async-iterators, api-contract, verification]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-ecma262-groupby-key-coercion
     title: "ECMAScript - GroupBy property-key conversion and collection keys"
     tier: A
@@ -2970,6 +2983,19 @@ sources:
     volatility: medium
     reuse: synthesize-and-link
 
+  - id: src-whatwg-html-popover-hint
+    title: "WHATWG HTML - Native hint and auto popover modes"
+    tier: A
+    kind: official-standard
+    url: https://html.spec.whatwg.org/multipage/popover.html#attr-popover-hint
+    canonical_language: en
+    applies_to: [html, browser-platform, interaction, verification]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: medium
+    reuse: synthesize-and-link
+
   - id: src-whatwg-html-popover-light-dismiss
     title: "WHATWG HTML - Popover pointer light dismiss and close modes"
     tier: A
@@ -4476,6 +4502,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-sqlite-bare-aggregate-maximum
+    title: "SQLite SELECT - bare columns in an aggregate query"
+    tier: A
+    kind: official-documentation
+    url: https://www.sqlite.org/lang_select.html#bareagg
+    canonical_language: en
+    applies_to: [sqlite, sql-aggregation, data-integrity]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-sqlite-left-join-null-extension
     title: "SQLite SELECT - LEFT JOIN row preservation and filtering"
     tier: A
@@ -5356,6 +5395,32 @@ sources:
     status: active
     last_verified: 2026-11-21
     review_due: 2027-05-21
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-rust-std-oncelock-init-panic
+    title: "Rust standard library - OnceLock initializer panic and empty cell"
+    tier: A
+    kind: official-documentation
+    url: https://doc.rust-lang.org/std/sync/struct.OnceLock.html#method.get_or_init
+    canonical_language: en
+    applies_to: [rust, initialization, verification]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-rust-std-lazylock-poisoning
+    title: "Rust standard library - LazyLock initialization poisoning"
+    tier: A
+    kind: official-documentation
+    url: https://doc.rust-lang.org/std/sync/struct.LazyLock.html#poisoning
+    canonical_language: en
+    applies_to: [rust, initialization, verification]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
     volatility: low
     reuse: synthesize-and-link
 

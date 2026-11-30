@@ -3,7 +3,7 @@ id: pat-api-contract-evolution
 kind: pattern
 status: active
 owner: engineering
-version: "0.36"
+version: "0.37"
 applies_to:
   - http-apis
   - external-integrations
@@ -27,6 +27,7 @@ sources:
   - src-microsoft-powershell-convertfrom-json-array-output
   - src-microsoft-windows-powershell-convertfrom-json-51
   - src-microsoft-powershell-convertto-json-depth
+  - src-ecma262-json-reviver-property-presence
   - src-microsoft-windows-powershell-convertto-json-depth
   - src-rfc-4180-csv-records
   - src-python-312-csv-null-quoting
@@ -324,6 +325,15 @@ If the input must also be an array, check its parsed root before wrapping
 records for output. A lone object can otherwise pass as a one-record array.
 See `src-microsoft-powershell-convertfrom-json-array-output` and
 `src-microsoft-windows-powershell-convertfrom-json-51`.
+
+When a JavaScript receiver uses a `JSON.parse()` reviver and the contract
+distinguishes absent from explicit null, verify both states after parsing.
+Returning `undefined` can remove a property or leave an array index
+unoccupied. A later array serialization can show `null` even when the
+original slot was removed. Check expected keys and index presence at the
+actual consumer. If an optional field is meant to be normalized away,
+include ordinary fields and array slots that must still be present.
+See `src-ecma262-json-reviver-property-presence` §25.5.2.4.
 
 When a PowerShell producer promises nested JSON fields, serialize a record
 that includes the deepest required fields. Parse the delivered text and

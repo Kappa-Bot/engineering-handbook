@@ -3,7 +3,7 @@ id: pb-modern-web-platform-workflow
 kind: playbook
 status: active
 owner: engineering
-version: "1.14"
+version: "1.15"
 applies_to:
   - user-facing-web-surfaces
   - browser-platform-changes
@@ -17,6 +17,8 @@ sources:
   - src-whatwg-html-user-invalid-selector
   - src-whatwg-html-form-user-validity
   - src-whatwg-html-dir-auto-contained-text
+  - src-csswg-content-visibility-auto-state
+  - src-w3c-cssom-view
   - src-csswg-scrollbar-gutter
   - src-w3c-intersection-observer-record-delivery
   - src-whatwg-html-modal-dialog-inert-subtrees
@@ -106,6 +108,16 @@ For each material capability record a compact decision: **need → source/guide 
 | `content-visibility` replaces data/loading work | Use it only for suitable independent below-fold content; check layout, focus, tabbing and find-in-page. It does not reduce SQL/network work or substitute for a truthful skeleton. |
 | Lazy-load everything or wait for all data before showing the view | Expose the usable shell/available sections, reserve real geometry, and use supported framework streaming where appropriate. After identity/tenant/role resolution, overlap only independent reads; bound/deduplicate requests and preserve per-section errors and cache isolation. |
 | Browser sanitization/privacy guide supplies end-to-end safety | Context-sensitive escaping/sanitization and CSP/Trusted Types must fit SSR and real sinks. They do not replace authorization, RLS, tenant-aware cache keys, server validation or the legal/consent owner. Never render untrusted agent output as trusted HTML. |
+
+When a section uses `content-visibility: auto`, record the `skipped` value
+from its `contentvisibilityautostatechange` event as the section is brought
+into view. Query a descendant with
+`checkVisibility({contentVisibilityAuto: true})` before and after the
+change. An ordinary offscreen control can return `true` for the same
+query. Check the control's position in the viewport separately, then
+focus it and complete its intended action after scrolling it into view.
+See `src-csswg-content-visibility-auto-state` and `src-w3c-cssom-view`
+(`checkVisibility()`).
 
 When an existing `<dialog>` is nested inside an inert ancestor, compare
 `show()` and `showModal()` on that subtree. A dialog opened with `showModal()`

@@ -3384,6 +3384,32 @@ sources:
     volatility: medium
     reuse: synthesize-and-link
 
+  - id: src-python-312-sqlite-progress-handler
+    title: "Python 3.12 sqlite3 - connection progress handlers and interrupted queries"
+    tier: A
+    kind: official-documentation
+    url: https://docs.python.org/3.12/library/sqlite3.html#sqlite3.Connection.set_progress_handler
+    canonical_language: en
+    applies_to: [sqlite, query-cancellation, data-integrity]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-sqlite-interrupted-operation
+    title: "SQLite C interface - interrupted operations and explicit transactions"
+    tier: A
+    kind: official-documentation
+    url: https://www.sqlite.org/c3ref/interrupt.html
+    canonical_language: en
+    applies_to: [sqlite, query-cancellation, data-integrity]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-sqlite-cte-materialization-hints
     title: "SQLite WITH Clause - CTE materialization hints"
     tier: A

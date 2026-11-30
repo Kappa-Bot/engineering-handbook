@@ -3,7 +3,7 @@ id: std-architecture-data-integrity-baseline
 kind: standard
 status: active
 owner: engineering
-version: "0.21"
+version: "0.22"
 applies_to:
   - application-repositories
   - services
@@ -25,13 +25,15 @@ sources:
   - src-sqlite-row-values
   - src-sqlite-deferred-result-projection
   - src-sqlite-cte-materialization-hints
+  - src-python-312-sqlite-progress-handler
+  - src-sqlite-interrupted-operation
   - src-ecma262-json-stringify
   - src-sqlite-foreign-keys
   - src-sqlite-savepoints
   - src-sqlite-wal-snapshot-isolation
   - src-rfc-4180-csv-records
   - src-rfc-1952-gzip-members
-last_verified: 2026-11-22
+last_verified: 2026-11-30
 review_due: 2027-02-15
 ---
 
@@ -133,6 +135,16 @@ committed rows from a separate connection after the failed commit and again
 after the application's supported repair and successful commit or rollback.
 Record the statement result and committed result separately. See
 `src-sqlite-foreign-keys` §§2 and 4.2.
+
+When a SQLite reader supports cancellation through a progress handler,
+interrupt an ordered query after the consumer has received a few known
+rows. Compare that prefix and the terminal `SQLITE_INTERRUPT` with a run
+that exhausts the cursor. Check how the consumer reports the partial
+result. Remove the test handler and verify the next query on the same
+connection. If the same mechanism can interrupt a write inside an explicit
+transaction, check whether the transaction is still open and which earlier
+writes remain before retrying. See `src-python-312-sqlite-progress-handler`
+and `src-sqlite-interrupted-operation`.
 
 When an existing SQLite multi-row statement can hit a uniqueness constraint,
 check what remains after an error under the chosen conflict algorithm. `ABORT`

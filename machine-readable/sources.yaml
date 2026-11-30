@@ -1825,6 +1825,32 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-git-sparse-checkout-worktree-selection
+    title: "Git sparse checkout - working directory selection and skip-worktree"
+    tier: A
+    kind: official-documentation
+    url: https://git-scm.com/docs/git-sparse-checkout
+    canonical_language: en
+    applies_to: [git, sparse-checkout, source-provenance]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: medium
+    reuse: synthesize-and-link
+
+  - id: src-git-sparse-index-file-inventory
+    title: "Git ls-files - expanded and sparse index inventory"
+    tier: A
+    kind: official-documentation
+    url: https://git-scm.com/docs/git-ls-files/2.44.0
+    canonical_language: en
+    applies_to: [git, sparse-checkout, source-provenance]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: medium
+    reuse: synthesize-and-link
+
   - id: src-git-244-core-whitespace
     title: "Git v2.44.0 - core.whitespace configuration"
     tier: A

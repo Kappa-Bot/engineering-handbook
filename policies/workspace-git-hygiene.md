@@ -3,7 +3,7 @@ id: pol-workspace-git-hygiene
 kind: policy
 status: active
 owner: engineering
-version: "0.7"
+version: "0.8"
 applies_to:
   - all-repositories
 sources:
@@ -15,7 +15,9 @@ sources:
   - src-git-244-status-untracked-scope
   - src-git-244-diff-check-comparison
   - src-git-244-core-whitespace
-last_verified: 2026-11-21
+  - src-git-sparse-checkout-worktree-selection
+  - src-git-sparse-index-file-inventory
+last_verified: 2026-11-30
 review_due: 2027-03-08
 ---
 
@@ -85,6 +87,15 @@ not certify the staged diff. Ordinary untracked files require a separate
 inventory and relevant checks. Record any effective `core.whitespace` override
 that affects the result. See `src-git-244-diff-check-comparison` and
 `src-git-244-core-whitespace`.
+
+When a handoff depends on a sparse checkout's working files, record the
+sparse selection and check each required path in the working directory.
+Git can report a clean status while skip-worktree paths are absent. Use
+the committed tree for a claim about tracked source at a revision. If
+using the index as a file inventory, request the expanded listing and
+check it against the selected source. The `ls-files --sparse` listing can
+represent omitted files by a sparse directory entry. See
+`src-git-sparse-checkout-worktree-selection` and `src-git-sparse-index-file-inventory`.
 
 ## Repository artifacts
 

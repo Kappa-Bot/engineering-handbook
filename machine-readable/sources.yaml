@@ -700,6 +700,32 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-python-312-mmap-close
+    title: "Python 3.12 mmap - mapping closure and file lifetime"
+    tier: A
+    kind: official-documentation
+    url: https://docs.python.org/3.12/library/mmap.html#mmap.mmap.close
+    canonical_language: en
+    applies_to: [python, io, buffer-lifetime, code-quality]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: medium
+    reuse: synthesize-and-link
+
+  - id: src-python-312-memoryview-release
+    title: "Python 3.12 memoryview - buffer release"
+    tier: A
+    kind: official-documentation
+    url: https://docs.python.org/3.12/library/stdtypes.html#memoryview.release
+    canonical_language: en
+    applies_to: [python, io, buffer-lifetime, code-quality]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: medium
+    reuse: synthesize-and-link
+
   - id: src-python-312-json-parse-float
     title: "Python 3.12 json - decoding fractional numbers with parse_float"
     tier: A
@@ -1825,6 +1851,32 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-git-sparse-checkout-worktree-selection
+    title: "Git sparse checkout - working directory selection and skip-worktree"
+    tier: A
+    kind: official-documentation
+    url: https://git-scm.com/docs/git-sparse-checkout
+    canonical_language: en
+    applies_to: [git, sparse-checkout, source-provenance]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: medium
+    reuse: synthesize-and-link
+
+  - id: src-git-sparse-index-file-inventory
+    title: "Git ls-files - expanded and sparse index inventory"
+    tier: A
+    kind: official-documentation
+    url: https://git-scm.com/docs/git-ls-files/2.44.0
+    canonical_language: en
+    applies_to: [git, sparse-checkout, source-provenance]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: medium
+    reuse: synthesize-and-link
+
   - id: src-git-244-core-whitespace
     title: "Git v2.44.0 - core.whitespace configuration"
     tier: A
@@ -2746,6 +2798,19 @@ sources:
     status: active
     last_verified: 2026-11-21
     review_due: 2027-02-21
+    volatility: medium
+    reuse: synthesize-and-link
+
+  - id: src-w3c-clear-site-data-storage
+    title: "W3C Clear Site Data Working Draft (2017-11-30) - Storage directive and origin scope"
+    tier: A
+    kind: official-working-draft
+    url: https://www.w3.org/TR/2017/WD-clear-site-data-20171130/#clear-dom
+    canonical_language: en
+    applies_to: [browser-storage, privacy, verification]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
     volatility: medium
     reuse: synthesize-and-link
 
@@ -4226,6 +4291,32 @@ sources:
     last_verified: 2026-11-22
     review_due: 2027-05-22
     volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-rust-slice-chunks-exact-remainder
+    title: "Rust slice - exact chunks and explicit remainder"
+    tier: A
+    kind: official-documentation
+    url: https://doc.rust-lang.org/std/primitive.slice.html#method.chunks_exact
+    canonical_language: en
+    applies_to: [rust, simd, array-lanes, correctness]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: medium
+    reuse: synthesize-and-link
+
+  - id: src-rust-sse2-unaligned-load
+    title: "Rust x86_64 - SSE2 unaligned 16-byte load"
+    tier: A
+    kind: official-documentation
+    url: https://doc.rust-lang.org/core/arch/x86_64/fn._mm_loadu_si128.html
+    canonical_language: en
+    applies_to: [rust, simd, array-lanes, correctness]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: medium
     reuse: synthesize-and-link
 
   - id: src-llvm-auto-vectorization

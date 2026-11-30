@@ -458,6 +458,24 @@ class PipelineContractTests(unittest.TestCase):
             self.assertNotIn("runtime", still_unreadable["meta"]["reused_segments"])
             self.assertIn("pyproject.toml", unreadable["detected"]["landmarks"]["dependency-manifest"])
 
+    def test_profile_lists_root_lockfiles_only_for_distinct_package_managers(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            for name in ("package-lock.json", "npm-shrinkwrap.json"):
+                (root / name).touch()
+            previous = profile_repo(root)
+            self.assertNotIn("package_manager_lockfiles", previous["meta"])
+
+            (root / "bun.lock").touch()
+            mixed = profile_repo(root, previous)
+            self.assertEqual(mixed["detected"]["package_manager"], "npm")
+            self.assertEqual(
+                mixed["meta"]["package_manager_lockfiles"],
+                ["npm-shrinkwrap.json", "package-lock.json", "bun.lock"],
+            )
+            (root / "bun.lock").unlink()
+            self.assertNotIn("package_manager_lockfiles", profile_repo(root, mixed)["meta"])
+
     def test_profile_recognizes_root_npm_shrinkwrap_and_hashes_its_bytes(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

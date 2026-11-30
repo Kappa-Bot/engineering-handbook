@@ -371,6 +371,8 @@ def profile_repo(
         },
     }
     profile = {"schema": "repo-profile/v1", "detected": detected, "declared": declared, "meta": {"segment_hashes": hashes, "reused_segments": reused}}
+    if any(LOCKFILES[path.name] != package_manager for path in lockfiles):
+        profile["meta"]["package_manager_lockfiles"] = [path.name for path in lockfiles]
     if package_problem:
         profile["meta"]["input_problems"] = [package_problem]
     profile["profile_hash"] = stable_hash({"detected": detected, "declared": declared, "segment_hashes": hashes})

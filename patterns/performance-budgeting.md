@@ -3,7 +3,7 @@ id: pat-performance-budgeting
 kind: pattern
 status: active
 owner: engineering
-version: "0.20"
+version: "0.21"
 applies_to:
   - performance-sensitive-products
 sources:
@@ -29,6 +29,8 @@ sources:
   - src-whatwg-html-page-transition-events
   - src-modern-web-guidance
   - src-llvm-auto-vectorization
+  - src-rust-slice-chunks-exact-remainder
+  - src-rust-sse2-unaligned-load
   - src-gcc-x86-cpu-dispatch
   - src-intel-sdm-packed-float-minimum
   - src-prometheus-histogram-quantile-aggregation
@@ -159,6 +161,15 @@ outcome at the deadline unverified unless separately observed. See
 `src-nist-engineering-right-censoring` for the observation boundary.
 
 ### SIMD and CPU vectorization reviews
+
+For an existing packed transform that consumes only complete blocks,
+compare the receiver's ordered values and count for empty, short, exact,
+and remainder-bearing inputs. Include an unaligned window when the
+component supports it. In Rust, `chunks_exact(n)` omits the final partial
+slice from iteration. Use its `remainder()` for a scalar tail when the
+contract requires every value. Compare all outputs against the same
+scalar arithmetic contract and record whether the packed path executed.
+See `src-rust-slice-chunks-exact-remainder` and `src-rust-sse2-unaligned-load`.
 
 For a review of an actual SIMD or autovectorized path, record the target CPU/OS, compiler and build flags. If the build dispatches at runtime, verify that each advertised variant is selected only with its required ISA enabled and that supported targets without it can use the baseline fallback. Compare baseline and vector results under the same arithmetic contract, including reordering or floating-point tolerances where relevant. Cover representative sizes, short inputs and tails that do not fill a vector. Measure matched workloads from equivalent inputs to usable outputs, including any packing, layout conversion and dispatch. Compiler remarks or detected ISA support can identify a code path; measure end-to-end performance before claiming gains. Mark unrun target or fallback cases NOT RUN. See `src-llvm-auto-vectorization` for tails, reductions and vectorization remarks and `src-gcc-x86-cpu-dispatch` for x86 build flags and runtime detection.
 

@@ -3,7 +3,7 @@ id: std-production-operability-baseline
 kind: standard
 status: active
 owner: engineering
-version: "0.14"
+version: "0.15"
 applies_to:
   - production-applications
   - production-services
@@ -24,6 +24,8 @@ sources:
   - src-sqlite-wal-persistent-state
   - src-sqlite-wal-checkpoint
   - src-sqlite-online-backup
+  - src-sqlite-online-backup-step-finish
+  - src-python-312-sqlite-backup-progress
   - src-sqlite-pragma-integrity-checks
   - src-sqlite-pragma-table-xinfo
   - src-sqlite-generated-columns
@@ -196,6 +198,15 @@ snapshot. In an already authorized isolated restore, reopen the selected
 backup and compare representative committed records alongside the structural
 integrity result. See `src-sqlite-wal-persistent-state` and
 `src-sqlite-online-backup`.
+
+When an authorized isolated SQLite recovery test copies a database in
+steps, verify the final status and reopen the destination. A source change
+through another connection can restart step progress. Include a committed
+change to related records and check the whole expected state after the
+copy. When CPython's progress callback can fail, test the failure before
+and at `SQLITE_DONE` and read the destination after closing the backup
+handles. A callback failure after the final step can coexist with a
+completed copy. See `src-sqlite-online-backup-step-finish` and `src-python-312-sqlite-backup-progress`.
 
 When a SQLite recovery procedure relies on a `PASSIVE` or `FULL` WAL
 checkpoint copying all frames, record the database, requested mode and the

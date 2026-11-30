@@ -5139,6 +5139,32 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-sqlite-online-backup-step-finish
+    title: "SQLite Online Backup API - incremental step and finish outcomes"
+    tier: A
+    kind: official-documentation
+    url: https://www.sqlite.org/c3ref/backup_finish.html
+    canonical_language: en
+    applies_to: [local-databases, sqlite, backup-recovery, verification]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-python-312-sqlite-backup-progress
+    title: "Python 3.12 sqlite3 - Connection.backup progress callback"
+    tier: A
+    kind: official-documentation
+    url: https://docs.python.org/3.12/library/sqlite3.html#sqlite3.Connection.backup
+    canonical_language: en
+    applies_to: [python, sqlite, backup-recovery, verification]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-sqlite-online-backup
     title: "SQLite - Online Backup API"
     tier: A

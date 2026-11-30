@@ -1792,6 +1792,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-microsoft-powershell-shouldprocess-preview
+    title: "Microsoft PowerShell - ShouldProcess and WhatIf for explicit writes"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/powershell/scripting/learn/deep-dives/everything-about-shouldprocess?view=powershell-7.5#pscmdletshouldprocess
+    canonical_language: en
+    applies_to: [powershell, codex, verification]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: medium
+    reuse: synthesize-and-link
+
   - id: src-microsoft-powershell-process-jobs
     title: "Microsoft PowerShell 7.5 - Local process-backed background jobs"
     tier: A

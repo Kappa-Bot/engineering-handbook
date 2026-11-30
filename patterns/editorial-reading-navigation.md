@@ -3,7 +3,7 @@ id: pat-editorial-reading-navigation
 kind: pattern
 status: active
 owner: engineering
-version: "0.4"
+version: "0.5"
 applies_to:
   - long-form-web-documents
   - editorial-reference-surfaces
@@ -14,6 +14,8 @@ sources:
   - src-whatwg-html-document-base-url
   - src-w3c-css-scroll-snap-1-offsets
   - src-whatwg-html-fragment-scroll-focus
+  - src-w3c-css-overflow-3-print
+  - src-playwright-page-pdf-print-media
 last_verified: 2026-11-30
 review_due: 2027-05-13
 ---
@@ -65,6 +67,16 @@ heading. If the layout uses `scroll-padding` on the scroller or `scroll-margin`
 on the target, check the computed offset there and verify the resulting
 clearance through the actual jump. See `src-w3c-css-scroll-snap-1-offsets`
 §§4.2 and 5.1 and `src-whatwg-html-fragment-scroll-focus`.
+
+When a document offers printing or saving as PDF, test a section taller
+than its scroll panel. Reach the last item on screen, then generate the
+document through the supported print path. A fixed-height panel can leave
+later items out of the PDF. Locate the first, middle and last items on
+the rendered pages. If the complete sequence is promised, compare the
+printed items and their order with the source. Repeat after any change
+to the panel's print-specific height or overflow rules. In Playwright,
+`page.pdf()` uses print media by default. See
+`src-w3c-css-overflow-3-print` §3.1 and `src-playwright-page-pdf-print-media`.
 
 ## Agent context contract
 

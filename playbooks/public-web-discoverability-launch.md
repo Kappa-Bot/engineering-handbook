@@ -3,7 +3,7 @@ id: pb-public-web-discoverability-launch
 kind: playbook
 status: active
 owner: engineering
-version: "0.8"
+version: "0.9"
 applies_to:
   - public-marketing-websites
   - product-vertical-public-pages
@@ -12,6 +12,7 @@ applies_to:
 sources:
   - src-google-seo-starter-guide
   - src-google-block-indexing
+  - src-google-search-robots-response-header
   - src-google-sitemaps
   - src-google-site-names
   - src-google-favicon-search
@@ -38,7 +39,7 @@ sources:
   - src-vercel-github-deployment-events
   - src-marketingskills
   - src-rfc-9110
-last_verified: 2026-11-20
+last_verified: 2026-11-30
 review_due: 2027-02-20
 ---
 
@@ -125,6 +126,16 @@ Before implementation, create focused tests/fixtures for real regressions:
 6. A private route/resource stays protected independently of robots and metadata.
 7. Google sitemap `<changefreq>` and `<priority>` are not presented as ranking/crawl levers; any `<lastmod>` is tied to demonstrable significant content changes, not generated from `new Date()` on every build.
 8. A suspected crawling failure receives a reproducible incident record: affected URL/time, URL Inspection/Crawl Stats (if authorized), bot-verified server/CDN/WAF response, static resources, redirects and exact release. Never whitelist an unverified user-agent or unprotect private routes.
+
+When a downloadable non-HTML document has an approved Google Search rule,
+follow its URL with a GET. Record each redirect's status, location and
+`X-Robots-Tag` fields separately. At the final URL, confirm the status,
+media type and a known detail in the returned document. Compare **all**
+`X-Robots-Tag` values on that response with the approved policy, including
+repeated fields, comma-separated rules and any named crawler. A `noindex`
+on a redirect alone does not establish that the document carries it.
+Record Google's actual indexing status separately if authorized evidence
+is available. See `src-google-search-robots-response-header`.
 
 Follow the consumer repo's real test framework and TDD discipline for code changes. **Do not defeat the test by making a noindex page blocked from crawling** when expecting the engine to observe noindex. Once the owner's release gate is approved, update crawl/index directives together, verify the actual HTTP/HTML, and never guess if publication occurred.
 

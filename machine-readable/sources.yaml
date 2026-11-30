@@ -2983,6 +2983,19 @@ sources:
     volatility: medium
     reuse: synthesize-and-link
 
+  - id: src-whatwg-html-popover-hint
+    title: "WHATWG HTML - Native hint and auto popover modes"
+    tier: A
+    kind: official-standard
+    url: https://html.spec.whatwg.org/multipage/popover.html#attr-popover-hint
+    canonical_language: en
+    applies_to: [html, browser-platform, interaction, verification]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: medium
+    reuse: synthesize-and-link
+
   - id: src-whatwg-html-popover-light-dismiss
     title: "WHATWG HTML - Popover pointer light dismiss and close modes"
     tier: A

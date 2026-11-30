@@ -3,7 +3,7 @@ id: pb-modern-web-platform-workflow
 kind: playbook
 status: active
 owner: engineering
-version: "1.6"
+version: "1.7"
 applies_to:
   - user-facing-web-surfaces
   - browser-platform-changes
@@ -14,6 +14,7 @@ sources:
   - src-w3c-aria-apg
   - src-whatwg-html-dialog-close-result
   - src-whatwg-html-popover-light-dismiss
+  - src-whatwg-html-popover-hint
   - src-w3c-idle-callback-deadline
   - src-whatwg-html-native-image-lazy-loading
 last_verified: 2026-11-21
@@ -130,6 +131,13 @@ state. Include a gesture whose press and release land on opposite sides
 of the popover. An application handler can run after a synthetic click
 while the native popover stays open. For a manual popover, verify the
 explicit close control. See `src-whatwg-html-popover-light-dismiss`.
+
+When an existing workflow uses unrelated same-level `hint` and `auto` native
+popovers, activate their usual invokers in the supported keyboard flow.
+Check which panels remain visible as a `hint` opens beside an `auto`, another
+`hint` replaces the first, and a different same-level `auto` replaces the
+previous `auto` and closes the `hint`. Verify the rendered content and
+exercise the next intended keyboard action. See `src-whatwg-html-popover-hint`.
 
 When an existing browser workflow uses `requestIdleCallback()` with a
 timeout, exercise an ordinary idle callback and one invoked after the

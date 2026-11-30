@@ -3,7 +3,7 @@ id: pat-observability-signals
 kind: pattern
 status: active
 owner: engineering
-version: "0.7"
+version: "0.8"
 applies_to:
   - production-applications
   - services
@@ -12,6 +12,7 @@ sources:
   - src-rfc-5545-calendar-recurrence
   - src-opentelemetry-semantic-conventions
   - src-python-312-queue-logging
+  - src-whatwg-dom-mutation-observer-record-queue
   - src-w3c-user-timing-mark-selection
   - src-node-24-process-memory-and-peak-rss
   - src-node-24-writable-write-backpressure
@@ -59,6 +60,14 @@ queued record. A rendered exception can therefore be visible even when
 the consumer lacks a separate error field. If the consumer relies on a
 permitted error type or code, check its field name, type and value in the
 destination event. See `src-python-312-queue-logging`.
+
+When existing browser diagnostics rely on the last `MutationObserver`
+records during teardown, change a fixture and tear it down in the same task.
+`disconnect()` clears pending records. Where the contract requires those
+records, process `takeRecords()` before disconnecting. Compare the ordered
+records at the diagnostic consumer with normal callback delivery. Check
+that neither path double-counts a record and that the fixture has the same
+final state. See `src-whatwg-dom-mutation-observer-record-queue`.
 
 ### Metrics
 

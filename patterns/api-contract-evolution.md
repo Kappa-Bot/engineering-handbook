@@ -3,7 +3,7 @@ id: pat-api-contract-evolution
 kind: pattern
 status: active
 owner: engineering
-version: "0.35"
+version: "0.36"
 applies_to:
   - http-apis
   - external-integrations
@@ -26,6 +26,8 @@ sources:
   - src-microsoft-powershell-convertfrom-json-datekind
   - src-microsoft-powershell-convertfrom-json-array-output
   - src-microsoft-windows-powershell-convertfrom-json-51
+  - src-microsoft-powershell-convertto-json-depth
+  - src-microsoft-windows-powershell-convertto-json-depth
   - src-rfc-4180-csv-records
   - src-python-312-csv-null-quoting
   - src-python-utf8-signature-codec
@@ -322,6 +324,17 @@ If the input must also be an array, check its parsed root before wrapping
 records for output. A lone object can otherwise pass as a one-record array.
 See `src-microsoft-powershell-convertfrom-json-array-output` and
 `src-microsoft-windows-powershell-convertfrom-json-51`.
+
+When a PowerShell producer promises nested JSON fields, serialize a record
+that includes the deepest required fields. Parse the delivered text and
+check their paths, types and values. `ConvertTo-Json` defaults to a depth
+of 2 and can replace a nested object with a string while producing valid
+JSON. Compare the result with an explicit `-Depth` sufficient for that
+record, and check a shallow control. Capture warnings separately. PowerShell
+7.6.9 warned about truncation in this test. Windows PowerShell 5.1.26100.10068
+returned success without a warning.
+See `src-microsoft-powershell-convertto-json-depth` and
+`src-microsoft-windows-powershell-convertto-json-depth`.
 
 For a successful HTTP response whose contract distinguishes no content from
 JSON content, verify the status and received body before invoking the parser.

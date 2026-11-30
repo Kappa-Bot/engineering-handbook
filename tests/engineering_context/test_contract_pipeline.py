@@ -1199,6 +1199,18 @@ class PipelineContractTests(unittest.TestCase):
                     manifest.write_bytes(data)
                     self.assertEqual(profile_repo(root)["profile_hash"], generic["profile_hash"])
 
+    def test_legacy_web_manifest_requires_standard_json_number_syntax(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            manifest = root / "manifest.json"
+            for token, expected in (("NaN", False), ("Infinity", False), ("-Infinity", False),
+                                    ("1.25e2", True), ('"NaN"', True)):
+                with self.subTest(token=token):
+                    manifest.write_text('{"start_url":"/", "value":' + token + '}', encoding="utf-8")
+                    profile = profile_repo(root)
+                    self.assertEqual(profile["detected"]["capabilities"]["pwa"], expected)
+                    self.assertEqual(profile["detected"]["landmarks"]["pwa"], ["manifest.json"] if expected else [])
+
     def test_pwa_evidence_stays_within_the_selected_repository(self):
         with tempfile.TemporaryDirectory() as td:
             root = Path(td).resolve()

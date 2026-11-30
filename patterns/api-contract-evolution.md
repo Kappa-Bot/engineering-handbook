@@ -3,7 +3,7 @@ id: pat-api-contract-evolution
 kind: pattern
 status: active
 owner: engineering
-version: "0.33"
+version: "0.34"
 applies_to:
   - http-apis
   - external-integrations
@@ -34,6 +34,7 @@ sources:
   - src-whatwg-textdecoderstream
   - src-whatwg-fetch-body-json
   - src-whatwg-fetch-response-abort
+  - src-whatwg-dom-abort-signals
   - src-dotnet-10-httpcompletionoption-timeout
   - src-dotnet-10-httpcontent-body-cancellation
   - src-whatwg-fetch-content-coding
@@ -349,6 +350,16 @@ can reject even though `fetch()` already fulfilled with a successful response.
 Compare cancellation before the headers arrive with an ordinary read through
 the end of the body. Verify any claimed server-side effect separately.
 See `src-whatwg-fetch-response-abort`.
+
+When an existing Fetch consumer combines cancellation sources with
+`AbortSignal.any()`, test two already-aborted inputs with distinct reasons.
+Reverse their list order while keeping their earlier abort sequence fixed.
+The composed signal takes the reason of the first already-aborted entry in
+the list. When composing live inputs, trigger them in both orders and verify
+that the first abort sets the composed reason and the later abort leaves it
+unchanged. Check the effective reason received by the consumer. See
+`src-whatwg-dom-abort-signals`
+([`AbortSignal.any()`](https://dom.spec.whatwg.org/#dom-abortsignal-any)).
 
 For an existing .NET `HttpClient` consumer with a response deadline,
 use a fixture that flushes headers and holds the body. With

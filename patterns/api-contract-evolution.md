@@ -3,7 +3,7 @@ id: pat-api-contract-evolution
 kind: pattern
 status: active
 owner: engineering
-version: "0.40"
+version: "0.41"
 applies_to:
   - http-apis
   - external-integrations
@@ -29,6 +29,7 @@ sources:
   - src-microsoft-windows-powershell-convertfrom-json-51
   - src-microsoft-powershell-convertto-json-depth
   - src-ecma262-json-reviver-property-presence
+  - src-ecma262-groupby-key-coercion
   - src-microsoft-windows-powershell-convertto-json-depth
   - src-rfc-4180-csv-records
   - src-python-312-csv-null-quoting
@@ -364,6 +365,15 @@ original slot was removed. Check expected keys and index presence at the
 actual consumer. If an optional field is meant to be normalized away,
 include ordinary fields and array slots that must still be present.
 See `src-ecma262-json-reviver-property-presence` §25.5.2.4.
+
+When an existing JavaScript response groups rows by a business key,
+exercise the key types the contract distinguishes and verify which rows
+the consumer receives in each group. `Object.groupBy()` converts callback
+results to property keys, so `8`, `8n` and `"8"` share a group.
+`Map.groupBy()` keeps those types distinct and groups object keys by
+reference identity. Use an intentionally shared string as a control. If
+groups cross a wire boundary, verify their keys and rows after decoding
+the existing representation. See `src-ecma262-groupby-key-coercion`.
 
 When a PowerShell producer promises nested JSON fields, serialize a record
 that includes the deepest required fields. Parse the delivered text and

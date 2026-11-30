@@ -175,6 +175,19 @@ sources:
     volatility: medium
     reuse: synthesize-and-link
 
+  - id: src-ecma262-groupby-key-coercion
+    title: "ECMAScript - GroupBy property-key conversion and collection keys"
+    tier: A
+    kind: official-standard
+    url: https://tc39.es/ecma262/multipage/abstract-operations.html#sec-groupby
+    canonical_language: en
+    applies_to: [javascript, grouping, api-contract, verification]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-ecma262-keyed-collection-mutation
     title: "ECMAScript Language Specification - Map and Set entry mutations"
     tier: A
@@ -2514,6 +2527,19 @@ sources:
     volatility: medium
     reuse: synthesize-and-link
 
+  - id: src-git-rev-parse-commit-peeling
+    title: "Git - rev-parse commit verification and tag peeling"
+    tier: A
+    kind: official-documentation
+    url: https://git-scm.com/docs/git-rev-parse
+    canonical_language: en
+    applies_to: [git, release, source-identity, verification]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-git-archive-attributes
     title: "Git archive - attributes for file inclusion and content substitution"
     tier: A
@@ -3137,6 +3163,32 @@ sources:
     last_verified: 2026-11-22
     review_due: 2027-05-22
     volatility: medium
+    reuse: synthesize-and-link
+
+  - id: src-nodejs-24-readable-set-encoding
+    title: "Node.js 24.14.1 - readable encoding across multibyte chunks"
+    tier: A
+    kind: official-documentation
+    url: https://github.com/nodejs/node/blob/v24.14.1/doc/api/stream.md#L1637-L1657
+    canonical_language: en
+    applies_to: [nodejs, streams, text-decoding, verification]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-nodejs-24-string-decoder-finalization
+    title: "Node.js 24.14.1 - StringDecoder trailing character finalization"
+    tier: A
+    kind: official-documentation
+    url: https://github.com/nodejs/node/blob/v24.14.1/doc/api/string_decoder.md#L79-L110
+    canonical_language: en
+    applies_to: [nodejs, streams, text-decoding, verification]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: low
     reuse: synthesize-and-link
 
   - id: src-nodejs-24-buffer-copy-overlap
@@ -5223,6 +5275,19 @@ sources:
     url: https://doc.rust-lang.org/std/sync/struct.Mutex.html#method.clear_poison
     canonical_language: en
     applies_to: [rust, concurrency, error-handling]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-rust-std-file-try-clone
+    title: "Rust standard library - File::try_clone and the shared file position"
+    tier: A
+    kind: official-documentation
+    url: https://doc.rust-lang.org/std/fs/struct.File.html#method.try_clone
+    canonical_language: en
+    applies_to: [rust, io, verification]
     status: active
     last_verified: 2026-11-30
     review_due: 2027-05-30

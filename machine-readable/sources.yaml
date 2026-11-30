@@ -4138,6 +4138,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-sqlite-unique-partial-index
+    title: "SQLite Partial Indexes - Unique partial indexes"
+    tier: A
+    kind: official-documentation
+    url: https://sqlite.org/partialindex.html#unique_partial_indexes
+    canonical_language: en
+    applies_to: [sqlite, partial-indexes, uniqueness, data-integrity]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-sqlite-create-table-constraints
     title: "SQLite CREATE TABLE - Defaults, CHECK and NOT NULL constraints"
     tier: A

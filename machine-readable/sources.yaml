@@ -2801,6 +2801,19 @@ sources:
     volatility: medium
     reuse: synthesize-and-link
 
+  - id: src-whatwg-html-select-option-state
+    title: "WHATWG HTML Living Standard - Select validity and option disabledness"
+    tier: A
+    kind: official-standard
+    url: https://html.spec.whatwg.org/multipage/form-elements.html#the-select-element
+    canonical_language: en
+    applies_to: [web, forms, native-submission, validation]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: medium
+    reuse: synthesize-and-link
+
   - id: src-whatwg-html-details-groups
     title: "WHATWG HTML Living Standard - Native details groups and toggle events"
     tier: A
@@ -3540,6 +3553,19 @@ sources:
     last_verified: 2026-11-21
     review_due: 2027-02-21
     volatility: medium
+    reuse: synthesize-and-link
+
+  - id: src-w3c-indexeddb-2-transaction-lifetime
+    title: "W3C Indexed Database API 2.0 Recommendation - transaction lifetime and request events"
+    tier: A
+    kind: official-standard
+    url: https://www.w3.org/TR/2018/REC-IndexedDB-2-20180130/
+    canonical_language: en
+    applies_to: [indexeddb, transactions, data-integrity, verification]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: low
     reuse: synthesize-and-link
 
   - id: src-w3c-clear-site-data-storage
@@ -5197,6 +5223,19 @@ sources:
     url: https://doc.rust-lang.org/std/sync/struct.Mutex.html#method.clear_poison
     canonical_language: en
     applies_to: [rust, concurrency, error-handling]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-rust-std-read-exact-errors
+    title: "Rust standard library - Read::read_exact and interrupted reads"
+    tier: A
+    kind: official-documentation
+    url: https://doc.rust-lang.org/std/io/trait.Read.html#method.read_exact
+    canonical_language: en
+    applies_to: [rust, io, error-handling, verification]
     status: active
     last_verified: 2026-11-30
     review_due: 2027-05-30

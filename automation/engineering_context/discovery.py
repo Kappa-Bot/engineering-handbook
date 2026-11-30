@@ -625,7 +625,7 @@ def build_discovery(
 
 def search(index: dict, query: str, *, limit: int = 8, historical: bool = False) -> list[dict]:
     exact_id = query.strip().translate(_ASCII_CASE_FOLD)
-    query_terms = set(_terms(query))
+    query_terms = sorted(set(_terms(query)))
     all_documents = index["documents"]
     hidden = set() if historical else {doc["id"] for doc in all_documents if doc["status"] in HISTORICAL}
     documents = [doc for doc in all_documents if doc["id"] not in hidden]
@@ -633,7 +633,8 @@ def search(index: dict, query: str, *, limit: int = 8, historical: bool = False)
     frequencies = dict.fromkeys(query_terms, 0)
     matches = []
     for doc in documents:
-        matched = sorted(query_terms & doc["terms"].keys())
+        terms = doc["terms"].keys()
+        matched = [term for term in query_terms if term in terms]
         if matched or doc["id"] == exact_id:
             matches.append((doc, matched))
             for term in matched:

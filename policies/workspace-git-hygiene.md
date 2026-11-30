@@ -3,12 +3,13 @@ id: pol-workspace-git-hygiene
 kind: policy
 status: active
 owner: engineering
-version: "0.14"
+version: "0.15"
 applies_to:
   - all-repositories
 sources:
   - src-git-worktree
   - src-git-branch
+  - src-git-244-merge-base-is-ancestor
   - src-git-merge-base
   - src-git-diff-path-output
   - src-git-literal-pathspec-selection
@@ -192,6 +193,15 @@ Before an initiative, release train or substantial task is called closed, inspec
 - commits unique to non-persistent branches;
 - local branches/worktrees created for the initiative;
 - relevant stashes or scratch state that could hide unfinished work.
+
+When a Git handoff uses `git merge-base --is-ancestor`, treat exit 0 as
+confirmed ancestry and exit 1 as the negative predicate for the supplied
+commits. A different nonzero exit represents an error. Verify a known
+ancestor, a known non-ancestor and an invalid revision. Preserve the
+command's error. Before using the result to justify branch cleanup,
+resolve both exact inputs and check whether the history is shallow. If a
+shallow boundary could affect the result, follow the history check in
+`pb-quality-release-review` §1. See `src-git-244-merge-base-is-ancestor`.
 
 If a non-persistent branch is clearly merged, superseded with no unique required work, or otherwise proven disposable, delete it locally/remotely when repository permissions/tooling permit it.
 

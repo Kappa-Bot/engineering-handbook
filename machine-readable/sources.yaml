@@ -3164,6 +3164,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-git-244-merge-base-is-ancestor
+    title: "Git 2.44 merge-base --is-ancestor - true, false and error statuses"
+    tier: A
+    kind: official-tool-implementation
+    url: https://github.com/git/git/blob/v2.44.0/Documentation/git-merge-base.txt#L55-L59
+    canonical_language: en
+    applies_to: [git, ancestry, workspace-hygiene]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-git-merge-base
     title: "Git merge-base - Testing commit ancestry and exit status"
     tier: A

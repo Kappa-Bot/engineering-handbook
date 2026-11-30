@@ -3,7 +3,7 @@ id: pol-workspace-git-hygiene
 kind: policy
 status: active
 owner: engineering
-version: "0.10"
+version: "0.11"
 applies_to:
   - all-repositories
 sources:
@@ -149,7 +149,7 @@ GitHub automatic remote-branch deletion may be adopted where it reinforces the d
 
 ## Persistent branch allowlist and initiative closure
 
-For actively managed Kappa-Bot product repositories, the default persistent branch set is **`main` plus optional `qa`** when a real preproduction/integration branch is part of the repository's delivery model.
+For actively managed Kappa-Bot product repositories, `main` is the default persistent product branch. Do not create or preserve a `qa` or `staging` branch as an environment boundary unless the owner explicitly approves that exception.
 
 A different persistent branch set requires explicit, current repo-local authority and a concrete reason. Active legacy repositories using another default branch (for example `master`) SHOULD either migrate deliberately or document why that branch remains a current exception; archived/historical repositories are not required to churn history merely to satisfy naming aesthetics.
 

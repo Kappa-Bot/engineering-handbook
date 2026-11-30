@@ -3,7 +3,7 @@ id: std-testing-release-quality-baseline
 kind: standard
 status: active
 owner: engineering
-version: "0.22"
+version: "0.23"
 applies_to:
   - application-repositories
   - services
@@ -25,6 +25,7 @@ sources:
   - src-node-24-child-process-close
   - src-python-312-subprocess-text-mode
   - src-python-312-popen-communicate-timeout
+  - src-python-312-exitstack-pop-all
   - src-microsoft-powershell-measure-command
   - src-microsoft-powershell-get-filehash-stream
   - src-microsoft-powershell-process-jobs
@@ -247,6 +248,14 @@ explicitly, check the follow-up `communicate()` output on both streams.
 Verify the exact captured content, final exit status and any promised
 completion marker separately. Include a child that finishes without the
 timeout. See `src-python-312-popen-communicate-timeout`.
+
+When a Python verification helper transfers cleanup of acquired files
+with `ExitStack.pop_all()`, keep the returned stack under the receiving
+owner. Read the expected bytes after the original stack exits. Verify
+that closing the returned stack runs the registered cleanup once in
+reverse order, including when its consumer fails. Include a later
+acquisition failure before the transfer and check that the original
+stack closes files it already opened. See `src-python-312-exitstack-pop-all`.
 
 When a Node.js verification helper captures streams from a spawned command,
 record the direct child’s status at `exit`. A descendant can still write

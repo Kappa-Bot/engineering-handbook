@@ -3,7 +3,7 @@ id: std-ui-ux-quality-baseline
 kind: standard
 status: active
 owner: engineering
-version: "0.28"
+version: "0.29"
 applies_to:
   - user-facing-web-surfaces
 sources:
@@ -31,6 +31,7 @@ sources:
   - src-whatwg-html-local-datetime-input
   - src-whatwg-html-language-inheritance
   - src-w3c-css-language-pseudo-class
+  - src-w3c-css-overflow-wrap-intrinsic
   - src-w3c-css-forced-colors
   - src-w3c-aria-apg
   - src-w3c-html-aria-disabled-controls
@@ -315,6 +316,17 @@ User-facing surfaces MUST:
 Do not use global `overflow-x: hidden` or equivalent clipping as a substitute for finding the element that actually breaks layout. Local clipping may be legitimate when it is part of the intended component behavior and does not hide required content/focus.
 
 Transforms can move meaningful UI outside the visual viewport without changing document `scrollWidth`; material responsive QA SHOULD therefore include element-containment/visibility checks in addition to overflow checks.
+
+When a Grid or Flex item contains a long unbroken value, measure its
+width, rendered lines and horizontal overflow at the affected width.
+Breaks from `overflow-wrap: anywhere` contribute to min-content sizing.
+With `overflow-wrap: break-word`, the browser considers the added breaks
+when wrapping lines. Min-content sizing uses the original break opportunities.
+Compare an explicit smaller track or item minimum when appropriate. Include
+a short value as a control. Verify
+that the full value fits, check the position of nearby actions before
+focus moves, and exercise required keyboard controls. See
+`src-w3c-css-overflow-wrap-intrinsic`.
 
 Use `pat-mobile-responsive-interaction` when virtual keyboards, bottom navigation, overlays, gestures, cameras or edge-anchored controls materially affect the mobile experience.
 

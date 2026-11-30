@@ -3,7 +3,7 @@ id: pat-risk-based-verification-matrix
 kind: pattern
 status: active
 owner: engineering
-version: "0.17"
+version: "0.18"
 applies_to:
   - verification-plans
   - test-strategies
@@ -18,6 +18,7 @@ sources:
   - src-python-312-named-tempfile-lifetime
   - src-microsoft-dotnet-task-whenall
   - src-microsoft-dotnet-task-whenany
+  - src-microsoft-csharp-async-stream-enumerator-cancellation
   - src-node-24-events-once-registration
   - src-node-24-queue-microtask-native-errors
   - src-node-24-uncaught-exception-monitor
@@ -143,6 +144,16 @@ complete successfully while the selected task is faulted or canceled. Hold
 another task pending at selection and observe its eventual outcome and any
 promised effects. If the flow claims to cancel or clean up that task, verify
 that separately. See `src-microsoft-dotnet-task-whenany`.
+
+When an existing C# async-stream consumer uses `WithCancellation`, test
+cancellation after a known item. If the producer is a compiler-generated
+async iterator, verify that its body observes the enumeration token through
+its `[EnumeratorCancellation]` parameter. A plain `CancellationToken` method
+parameter can leave the enumeration token unused. Check the next
+`MoveNextAsync()` outcome, whether the next producer step ran, and whether
+the promised cleanup completed by the end of `DisposeAsync()`. Include an
+uncanceled read to the end. See
+`src-microsoft-csharp-async-stream-enumerator-cancellation`.
 
 When a Node.js consumer awaits two named `EventEmitter` events with
 `events.once()`, emit both synchronously in a fixture. A second wait

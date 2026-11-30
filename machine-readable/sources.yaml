@@ -1623,6 +1623,19 @@ sources:
     volatility: medium
     reuse: synthesize-and-link
 
+  - id: src-microsoft-csharp-async-stream-enumerator-cancellation
+    title: "Microsoft C# - Async iterator enumeration cancellation (CS8425)"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/compiler-messages/foreach-diagnostics#enumeratorcancellation-attribute-usage
+    canonical_language: en
+    applies_to: [dotnet, csharp, async-streams, cancellation, verification]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-microsoft-csharp-async-exception-observation
     title: "Microsoft C# - Observing exceptions from asynchronous work"
     tier: A
@@ -3022,6 +3035,19 @@ sources:
     volatility: medium
     reuse: synthesize-and-link
 
+  - id: src-w3c-css-overflow-wrap-intrinsic
+    title: "W3C CSS Text 3 - Overflow wrapping and min-content sizing"
+    tier: A
+    kind: official-standard
+    url: https://www.w3.org/TR/css-text-3/#overflow-wrap-property
+    canonical_language: en
+    applies_to: [web, css, responsive-layout, verification]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: medium
+    reuse: synthesize-and-link
+
   - id: src-w3c-css-language-pseudo-class
     title: "W3C Selectors Level 3 - The language pseudo-class"
     tier: A
@@ -4320,6 +4346,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-sqlite-pragma-data-version
+    title: "SQLite - PRAGMA data_version on the observing connection"
+    tier: A
+    kind: official-documentation
+    url: https://sqlite.org/pragma.html#pragma_data_version
+    canonical_language: en
+    applies_to: [sqlite, data-integrity, caching, verification]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-sqlite-trigger-update-of
     title: "SQLite - CREATE TRIGGER, UPDATE OF column matching and WHEN"
     tier: A
@@ -5255,6 +5294,19 @@ sources:
     volatility: medium
     reuse: synthesize-and-link
 
+  - id: src-python-312-exitstack-pop-all
+    title: "Python 3.12 contextlib - ExitStack cleanup transfer"
+    tier: A
+    kind: official-documentation
+    url: https://docs.python.org/3.12/library/contextlib.html#contextlib.ExitStack.pop_all
+    canonical_language: en
+    applies_to: [python, resource-lifecycle, verification]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-python-312-popen-communicate-timeout
     title: "Python 3.12 - Popen.communicate timeout and subsequent capture"
     tier: A
@@ -5304,6 +5356,19 @@ sources:
     status: active
     last_verified: 2026-11-21
     review_due: 2027-05-21
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-rust-std-iterator-map-while
+    title: "Rust standard library - Iterator::map_while and fused termination"
+    tier: A
+    kind: official-documentation
+    url: https://doc.rust-lang.org/std/iter/trait.Iterator.html#method.map_while
+    canonical_language: en
+    applies_to: [rust, iterators, verification]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
     volatility: low
     reuse: synthesize-and-link
 

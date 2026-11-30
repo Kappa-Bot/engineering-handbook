@@ -4013,6 +4013,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-w3c-webcrypto-aes-gcm-operations
+    title: "W3C Recommendation - Web Cryptography API, AES-GCM operations"
+    tier: A
+    kind: official-standard
+    url: https://www.w3.org/TR/2017/REC-WebCryptoAPI-20170126/#aes-gcm-operations
+    canonical_language: en
+    applies_to: [application-security, authenticated-encryption, verification]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-rfc-5869-hkdf
     title: "RFC 5869 - HMAC-based Extract-and-Expand Key Derivation Function"
     tier: A

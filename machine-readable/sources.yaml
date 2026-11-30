@@ -1064,6 +1064,19 @@ sources:
     volatility: high
     reuse: synthesize-and-link
 
+  - id: src-dotnet-10-lazy-thread-safety-factory-errors
+    title: ".NET 10 LazyThreadSafetyMode - valueFactory exception caching"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/dotnet/api/system.threading.lazythreadsafetymode?view=net-10.0#remarks
+    canonical_language: en
+    applies_to: [dotnet, lazy-initialization, error-handling, verification]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-python-312-lru-cache-concurrent-miss
     title: "Python 3.12 - lru_cache and concurrent calls before a result is stored"
     tier: A

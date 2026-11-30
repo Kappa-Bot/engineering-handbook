@@ -3,7 +3,7 @@ id: std-architecture-data-integrity-baseline
 kind: standard
 status: active
 owner: engineering
-version: "0.34"
+version: "0.35"
 applies_to:
   - application-repositories
   - services
@@ -27,6 +27,7 @@ sources:
   - src-sqlite-upsert
   - src-sqlite-direct-change-count
   - src-sqlite-trigger-update-of
+  - src-sqlite-pragma-data-version
   - src-sqlite-row-values
   - src-sqlite-deferred-result-projection
   - src-sqlite-cte-materialization-hints
@@ -213,6 +214,14 @@ list and ignores them. A valid name in that list matches an assignment in
 change, test the `WHEN` condition with an equal assignment and, for a
 nullable column, transitions to and from `NULL`. The predicate
 `OLD.label IS NOT NEW.label` distinguishes those transitions. See `src-sqlite-trigger-update-of`.
+
+When a SQLite reader uses `PRAGMA data_version` to decide whether to refresh
+its data, compare successive readings on that same connection. Commit a
+change on a second connection and check that the reader sees a different
+version and the expected keys and values. Then commit a change on the
+reader's own connection and verify how its own write reaches the consumer
+while the version stays the same. Roll back a write on the second connection
+and check that the reader's version and rows stay the same. See `src-sqlite-pragma-data-version`.
 
 When a SQLite reader supports cancellation through a progress handler,
 interrupt an ordered query after the consumer has received a few known

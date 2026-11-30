@@ -32,6 +32,19 @@ sources:
     license: Apache-2.0-code-and-CC-BY-4.0-guides-unless-noted
     reuse: inspect-and-link-no-executable-import
 
+  - id: src-ecma262-json-reviver-property-presence
+    title: "ECMAScript Language Specification - JSON revivers and property presence"
+    tier: A
+    kind: official-standard
+    url: https://tc39.es/ecma262/multipage/structured-data.html#sec-internalizejsonproperty
+    canonical_language: en
+    applies_to: [javascript, json, data-interchange]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: medium
+    reuse: synthesize-and-link
+
   - id: src-ecma262-json-stringify
     title: "ECMAScript - JSON.stringify object members and array positions"
     tier: A
@@ -2489,6 +2502,19 @@ sources:
     volatility: medium
     reuse: synthesize-and-link
 
+  - id: src-whatwg-html-checkbox-checkedness
+    title: "WHATWG HTML Living Standard - Checkbox checkedness and indeterminateness"
+    tier: A
+    kind: official-standard
+    url: https://html.spec.whatwg.org/multipage/input.html#checkbox-state-(type=checkbox)
+    canonical_language: en
+    applies_to: [web, forms, accessibility, selection]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: medium
+    reuse: synthesize-and-link
+
   - id: src-whatwg-html-form-entry-list
     title: "WHATWG HTML Living Standard - Form entry list and multipart encoding"
     tier: A
@@ -3251,8 +3277,8 @@ sources:
     canonical_language: en
     applies_to: [web, responsive, visual-viewport, scrolling]
     status: active
-    last_verified: 2026-08-15
-    review_due: 2026-11-15
+    last_verified: 2026-11-30
+    review_due: 2027-02-28
     volatility: high
     reuse: synthesize-and-link
 
@@ -3847,8 +3873,8 @@ sources:
     canonical_language: en
     applies_to: [sqlite, data-integrity, verification]
     status: active
-    last_verified: 2026-11-22
-    review_due: 2027-05-22
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
     volatility: low
     reuse: synthesize-and-link
 

@@ -3,7 +3,7 @@ id: std-ui-ux-quality-baseline
 kind: standard
 status: active
 owner: engineering
-version: "0.22"
+version: "0.23"
 applies_to:
   - user-facing-web-surfaces
 sources:
@@ -16,6 +16,7 @@ sources:
   - src-ecma262-stable-array-order
   - src-whatwg-html-form-submission
   - src-whatwg-html-form-entry-list
+  - src-whatwg-html-checkbox-checkedness
   - src-whatwg-html-details-groups
   - src-whatwg-html-progress-state
   - src-w3c-html-aam-progress-role
@@ -177,6 +178,15 @@ See `src-whatwg-html-progress-state` and `src-w3c-html-aam-progress-role`.
 A visible filter/control MUST correspond to a real predicate over the visible collection. Labels such as state, status, cohort, date range, or initial MUST not merely seek, sort, or cosmetically highlight matching rows while retaining out-of-predicate content.
 
 Pagination, cursors, counts, empty states, and exact-data export for a filtered collection MUST use the same predicate. When a changed predicate excludes a retained selection, the UI MUST clear or explicitly reconcile that selection before presenting the new collection. A user must not appear to be acting on an item that is no longer in scope.
+
+When a form uses an enabled, named native checkbox to summarize selected
+rows, test a partial selection with `indeterminate` set and each underlying
+`checked` value. Both can appear mixed. The checkbox contributes its name and
+value to the form when checked. Compare the checkbox state in the supported
+browser's accessibility tree, the selected row IDs, and the entries received
+on submission. Activate the mixed control with Space and check the selection
+and submitted entries against the group's intended behavior.
+See `src-whatwg-html-checkbox-checkedness` and `src-whatwg-html-form-entry-list`.
 
 Errors MUST be associated with the affected control/content and SHOULD explain a useful recovery action. Important asynchronous feedback SHOULD be exposed accessibly, for example through appropriate live-region behavior when semantic HTML alone is insufficient.
 

@@ -6308,6 +6308,32 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-rust-195-vecdeque-as-slices
+    title: "Rust 1.95 VecDeque.as_slices - logical order across physical slices"
+    tier: A
+    kind: official-documentation
+    url: https://doc.rust-lang.org/1.95.0/std/collections/struct.VecDeque.html#method.as_slices
+    canonical_language: en
+    applies_to: [rust, queues, slice-consumers]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-rust-195-vecdeque-make-contiguous
+    title: "Rust 1.95 VecDeque.make_contiguous - one mutable slice in order"
+    tier: A
+    kind: official-documentation
+    url: https://doc.rust-lang.org/1.95.0/std/collections/struct.VecDeque.html#method.make_contiguous
+    canonical_language: en
+    applies_to: [rust, queues, slice-consumers]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-rust-std-file-try-clone
     title: "Rust standard library - File::try_clone and the shared file position"
     tier: A

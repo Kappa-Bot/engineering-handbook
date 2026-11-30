@@ -3,7 +3,7 @@ id: std-code-quality-organization-baseline
 kind: standard
 status: active
 owner: engineering
-version: "0.55"
+version: "0.56"
 applies_to:
   - application-repositories
   - services
@@ -78,6 +78,7 @@ sources:
   - src-python-312-hashlib-file-digest
   - src-python-312-direntry-stat-cache
   - src-python-312-lru-cache-concurrent-miss
+  - src-dotnet-10-priorityqueue-equal-priorities
   - src-dotnet-10-lazy-thread-safety-factory-errors
   - src-dotnet-10-json-element-clone
   - src-dotnet-10-list-readonly-wrapper
@@ -500,6 +501,14 @@ that edition and check the same contract on each supported edition.
 Include ordinary enumeration as a control.
 See `src-powershell-51-write-output-noenumerate` and
 `src-powershell-76-write-output-noenumerate`.
+
+When a .NET `PriorityQueue<TElement,TPriority>` consumer requires
+first-in-first-out order within a priority, include several equal
+priorities and a distinct priority in the fixture. The queue's default
+contract permits ties in a different order. Use an explicit secondary
+sequence when ordering ties matters. Compare the actual dequeue results
+and verify the empty state after consumption.
+See `src-dotnet-10-priorityqueue-equal-priorities`.
 
 When a refactor reuses a native JavaScript `RegExp` in a predicate for
 independent records, run the same inputs twice and verify which records

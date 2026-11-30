@@ -1857,6 +1857,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-dotnet-10-priorityqueue-equal-priorities
+    title: ".NET 10 PriorityQueue - dequeue and equal-priority ordering"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.priorityqueue-2?view=net-10.0#remarks
+    canonical_language: en
+    applies_to: [dotnet, queues, code-quality]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-dotnet-10-lazy-thread-safety-factory-errors
     title: ".NET 10 LazyThreadSafetyMode - valueFactory exception caching"
     tier: A

@@ -3022,6 +3022,19 @@ sources:
     volatility: medium
     reuse: synthesize-and-link
 
+  - id: src-w3c-css-overflow-wrap-intrinsic
+    title: "W3C CSS Text 3 - Overflow wrapping and min-content sizing"
+    tier: A
+    kind: official-standard
+    url: https://www.w3.org/TR/css-text-3/#overflow-wrap-property
+    canonical_language: en
+    applies_to: [web, css, responsive-layout, verification]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: medium
+    reuse: synthesize-and-link
+
   - id: src-w3c-css-language-pseudo-class
     title: "W3C Selectors Level 3 - The language pseudo-class"
     tier: A

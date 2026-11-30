@@ -3,7 +3,7 @@ id: pb-modern-web-platform-workflow
 kind: playbook
 status: active
 owner: engineering
-version: "1.11"
+version: "1.12"
 applies_to:
   - user-facing-web-surfaces
   - browser-platform-changes
@@ -17,6 +17,7 @@ sources:
   - src-whatwg-html-user-invalid-selector
   - src-whatwg-html-form-user-validity
   - src-whatwg-html-dir-auto-contained-text
+  - src-csswg-scrollbar-gutter
   - src-whatwg-html-dialog-closedby
   - src-whatwg-html-popover-light-dismiss
   - src-whatwg-html-popover-hint
@@ -191,6 +192,15 @@ entry. A timeout can cause the callback to run with no idle time
 remaining. Check which deferred work actually finished and what the user
 can do next, including when the result is still pending. See
 `src-w3c-idle-callback-deadline` sections 4.3 and 5.2–5.3.
+
+When an existing interactive scrollport reserves space with
+`scrollbar-gutter`, measure the content width and position before and after
+content starts overflowing. In a classic-scrollbar environment, `stable`
+keeps the gutter and `stable both-edges` balances the two inline edges.
+Include an `auto` control, record the device's scrollbar behavior and check
+that the intended keyboard scroll still reaches the content. Repeat for
+supported configurations where scrollbar space differs. See
+`src-csswg-scrollbar-gutter` §5.2.
 
 When an existing image uses `loading="lazy"`, verify the viewport journey
 with space reserved for the image. Record whether the request starts while

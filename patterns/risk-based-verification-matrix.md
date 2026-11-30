@@ -3,7 +3,7 @@ id: pat-risk-based-verification-matrix
 kind: pattern
 status: active
 owner: engineering
-version: "0.25"
+version: "0.26"
 applies_to:
   - verification-plans
   - test-strategies
@@ -13,6 +13,7 @@ sources:
   - src-ecma262-string-code-units
   - src-sqlite-last-insert-rowid
   - src-sqlite-window-frame-peers
+  - src-sqlite-update-from-source-cardinality
   - src-sqlite-returning
   - src-sqlite-direct-change-count
   - src-microsoft-replacefilew
@@ -113,6 +114,15 @@ values by row and partition, including the final totals and any promised
 output order. If the query uses `GROUPS` or an `EXCLUDE` clause, include
 that actual frame and the rows it should count. See
 `src-sqlite-window-frame-peers` §2.2.
+
+When a SQLite `UPDATE ... FROM` contract requires a specific source row
+for each updated target, test a join with multiple candidate rows for one
+target. SQLite picks one of those rows arbitrarily. The direct change
+count can agree even when the stored values differ. Verify that the
+intended selection rule leaves at most one matching source row per
+target. If the rule ranks candidates, use a tie-breaker that resolves
+all ties. Compare the candidate rows and committed values, including a
+no-match control. See `src-sqlite-update-from-source-cardinality` §2.2.
 
 When an existing SQLite write reports its `RETURNING` output as the saved
 row, compare the returned columns with a separate read of the same key

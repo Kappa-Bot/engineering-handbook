@@ -5217,6 +5217,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-sqlite-update-from-source-cardinality
+    title: "SQLite UPDATE FROM - multiple matching source rows per target"
+    tier: A
+    kind: official-documentation
+    url: https://www.sqlite.org/lang_update.html#update_from
+    canonical_language: en
+    applies_to: [sqlite, data-integrity, updates, verification]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-sqlite-window-frame-peers
     title: "SQLite Window Functions - frame boundaries and ordered peers"
     tier: A

@@ -1792,6 +1792,19 @@ sources:
     volatility: medium
     reuse: synthesize-and-link
 
+  - id: src-node-24-http-trailers-distinct
+    title: "Node.js 24.14.1 HTTP - trailersDistinct and terminal field values"
+    tier: A
+    kind: official-documentation
+    url: https://nodejs.org/download/release/v24.14.1/docs/api/http.html#messagetrailersdistinct
+    canonical_language: en
+    applies_to: [nodejs, http, trailers, api-contracts]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-node-24-next-tick-module-entry
     title: "Node.js 24.14.1 process - nextTick and module entry"
     tier: A

@@ -1142,6 +1142,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-python-312-asyncio-wait-results
+    title: "Python 3.12 asyncio.wait - FIRST_EXCEPTION and pending tasks after timeout"
+    tier: A
+    kind: official-documentation
+    url: https://docs.python.org/3.12/library/asyncio-task.html#asyncio.wait
+    canonical_language: en
+    applies_to: [python, concurrency, production-operability]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-python-312-asyncio-queue-completion
     title: "Python 3.12 asyncio Queue - join and unfinished task acknowledgement"
     tier: A

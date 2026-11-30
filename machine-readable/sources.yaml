@@ -5567,6 +5567,32 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-rust-195-vec-drain
+    title: "Rust 1.95.0 standard library - Vec drain selected range and normal drop"
+    tier: A
+    kind: official-documentation
+    url: https://github.com/rust-lang/rust/blob/1.95.0/library/alloc/src/vec/mod.rs#L2889-L2893
+    canonical_language: en
+    applies_to: [rust, collection-lifecycle, iterators, verification]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-rust-195-vec-extract-if
+    title: "Rust 1.95.0 standard library - Vec extract_if retained unvisited entries"
+    tier: A
+    kind: official-documentation
+    url: https://github.com/rust-lang/rust/blob/1.95.0/library/alloc/src/vec/mod.rs#L4073-L4083
+    canonical_language: en
+    applies_to: [rust, collection-lifecycle, iterators, verification]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-rust-195-atomic-try-update
     title: "Rust 1.95.0 standard library - integer atomic try_update proposals and retries"
     tier: A

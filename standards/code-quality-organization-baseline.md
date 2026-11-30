@@ -3,7 +3,7 @@ id: std-code-quality-organization-baseline
 kind: standard
 status: active
 owner: engineering
-version: "0.47"
+version: "0.48"
 applies_to:
   - application-repositories
   - services
@@ -70,6 +70,8 @@ sources:
   - src-dotnet-10-lazy-thread-safety-factory-errors
   - src-dotnet-10-json-element-clone
   - src-dotnet-10-list-readonly-wrapper
+  - src-dotnet-10-immutable-array-builder-move
+  - src-dotnet-10-immutable-array-builder-copy
   - src-dotnet-10-list-enumerator-invalidation
   - src-whatwg-html-structured-error-data
   - src-whatwg-html-structured-deserialize
@@ -227,6 +229,16 @@ Follow [Reuse First § Minimum complete change](../policies/reuse-first.md#minim
   scalar values, verify the consumer's values and order against an explicit
   copy made before the owner change. See `src-dotnet-10-list-readonly-wrapper`
   and `src-dotnet-10-list-enumerator-invalidation`.
+- When an existing .NET caller hands off an `ImmutableArray<T>.Builder`,
+  exercise the actual builder capacity and the consumer's ordered values.
+  `MoveToImmutable()` requires `Count` equal to `Capacity` and empties the
+  builder on success. Exercise spare capacity and verify the outcome before
+  relying on the handoff. With `ToImmutable()`, check the returned entries
+  after the caller replaces or adds an entry to the builder. If entries are
+  references and the contract promises a snapshot of their contents, verify
+  those contents after an owned mutation as a separate case. See
+  `src-dotnet-10-immutable-array-builder-move` and
+  `src-dotnet-10-immutable-array-builder-copy`.
 - When an existing .NET method returns JSON data for use after its
   `JsonDocument` is disposed, verify the promised consumer reads after
   disposal. A borrowed `JsonElement` still uses the document.

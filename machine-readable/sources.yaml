@@ -1493,6 +1493,32 @@ sources:
     volatility: high
     reuse: synthesize-and-link
 
+  - id: src-dotnet-10-immutable-array-builder-move
+    title: "Microsoft .NET 10 ImmutableArray Builder MoveToImmutable - capacity and reset"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/dotnet/api/system.collections.immutable.immutablearray-1.builder.movetoimmutable?view=net-10.0
+    canonical_language: en
+    applies_to: [dotnet, immutable-collections, ownership]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-dotnet-10-immutable-array-builder-copy
+    title: "Microsoft .NET 10 ImmutableArray Builder ToImmutable - current contents"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/dotnet/api/system.collections.immutable.immutablearray-1.builder.toimmutable?view=net-10.0
+    canonical_language: en
+    applies_to: [dotnet, immutable-collections, ownership]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-dotnet-10-list-readonly-wrapper
     title: ".NET 10 - List<T>.AsReadOnly and its backing list"
     tier: A

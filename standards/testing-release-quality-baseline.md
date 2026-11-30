@@ -3,7 +3,7 @@ id: std-testing-release-quality-baseline
 kind: standard
 status: active
 owner: engineering
-version: "0.20"
+version: "0.21"
 applies_to:
   - application-repositories
   - services
@@ -23,6 +23,7 @@ sources:
   - src-node-24-execfile-output-limit
   - src-node-24-child-process-close
   - src-python-312-subprocess-text-mode
+  - src-python-312-popen-communicate-timeout
   - src-microsoft-powershell-measure-command
   - src-microsoft-powershell-get-filehash-stream
   - src-microsoft-powershell-process-jobs
@@ -237,6 +238,14 @@ different line endings. Subprocess text mode converts CRLF and CR to LF
 on stdout and stderr. Re-encoding the captured text can therefore change
 the artifact. Use a binary capture for the byte comparison. See
 `src-python-312-subprocess-text-mode`.
+
+When a Python helper uses `Popen.communicate(timeout=...)`, hold a test
+child after it flushes known output and observe both the timeout and the
+child's actual state. If the helper lets the child finish or stops it
+explicitly, check the follow-up `communicate()` output on both streams.
+Verify the exact captured content, final exit status and any promised
+completion marker separately. Include a child that finishes without the
+timeout. See `src-python-312-popen-communicate-timeout`.
 
 When a Node.js verification helper captures streams from a spawned command,
 record the direct child’s status at `exit`. A descendant can still write

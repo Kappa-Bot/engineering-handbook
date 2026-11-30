@@ -3,7 +3,7 @@ id: std-code-quality-organization-baseline
 kind: standard
 status: active
 owner: engineering
-version: "0.37"
+version: "0.38"
 applies_to:
   - application-repositories
   - services
@@ -28,6 +28,8 @@ sources:
   - src-dotnet-10-stream-read-exactly
   - src-dotnet-10-timer-dispose
   - src-dotnet-10-timer-dispose-async
+  - src-dotnet-10-task-creation-continuations
+  - src-dotnet-10-task-continuation-options
   - src-dotnet-10-semaphoreslim-waitasync
   - src-dotnet-10-semaphoreslim-release
   - src-python-312-mmap-close
@@ -173,6 +175,17 @@ Follow [Reuse First § Minimum complete change](../policies/reuse-first.md#minim
   and the component's resource release. Include an already finished
   callback as a control. See `src-dotnet-10-timer-dispose` and
   `src-dotnet-10-timer-dispose-async`.
+- When a .NET producer must complete a `TaskCompletionSource` without
+  running consumer code on its stack, register a continuation while the
+  task is pending. Set a thread-local marker around `SetResult` and read
+  it inside the consumer. Compare an inline-eligible continuation with the
+  same continuation on a source created with `RunContinuationsAsynchronously`.
+  In a separate case, start the consumer after the task has completed.
+  An `await` can then return immediately, and a `ContinueWith` requesting
+  `ExecuteSynchronously` can run inside the registration call. Join the
+  consumer and check its result in each case. See
+  `src-dotnet-10-task-creation-continuations` and
+  `src-dotnet-10-task-continuation-options`.
 - For an existing .NET limiter using a timeout on `SemaphoreSlim.WaitAsync`,
   distinguish a successful wait, a false timeout result and cancellation.
   Pair one `Release` with each successful acquisition. Hold the last permit

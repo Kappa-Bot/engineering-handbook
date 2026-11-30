@@ -1375,6 +1375,24 @@ class PipelineContractTests(unittest.TestCase):
             empty.mkdir()
             self.assertEqual(profile_repo(empty)["schema"], "repo-profile/v1")
 
+    def test_profile_rejects_file_as_output_directory(self):
+        from automation.engineering_context.repo_profile import InvalidRepositoryProfileOutput, write_repo_profile
+
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            occupied = root / "existing report.json"
+            occupied.write_bytes(b"retained profile bytes")
+            original_mtime = occupied.stat().st_mtime_ns
+            with self.assertRaisesRegex(InvalidRepositoryProfileOutput, "output path must be a directory"):
+                write_repo_profile(root, occupied)
+            stdout, stderr = io.StringIO(), io.StringIO()
+            with redirect_stdout(stdout), redirect_stderr(stderr):
+                self.assertEqual(main(["profile-repo", "--repo", str(root), "--output", str(occupied)]), 2)
+            self.assertEqual(stdout.getvalue(), "")
+            self.assertIn("output path must be a directory", stderr.getvalue())
+            self.assertEqual(occupied.read_bytes(), b"retained profile bytes")
+            self.assertEqual(occupied.stat().st_mtime_ns, original_mtime)
+
     def test_profile_rejects_directory_in_output_slot(self):
         from automation.engineering_context.repo_profile import InvalidRepositoryProfileOutput, write_repo_profile
 

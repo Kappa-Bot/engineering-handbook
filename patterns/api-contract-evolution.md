@@ -3,7 +3,7 @@ id: pat-api-contract-evolution
 kind: pattern
 status: active
 owner: engineering
-version: "0.49"
+version: "0.50"
 applies_to:
   - http-apis
   - external-integrations
@@ -17,6 +17,7 @@ sources:
   - src-typescript-narrowing-exhaustive-unions
   - src-rfc-9110
   - src-whatwg-default-stream-writer-release-lock
+  - src-node-2414-filehandle-readv-position
   - src-node-2414-writable-cork
   - src-node-2414-writable-uncork
   - src-node-24-http-trailers-distinct
@@ -184,6 +185,14 @@ new writer and queue another chunk before unblocking the first. Verify both
 write results, the order the sink receives the chunks, and closure through
 the new writer. See `src-whatwg-default-stream-writer-release-lock` and the
 [writer release algorithm](https://streams.spec.whatwg.org/#writable-stream-default-writer-release).
+
+When an existing Node.js consumer uses `FileHandle.readv()`, exercise an
+explicit file position between reads that use the handle's current
+position. An explicit position leaves the current position unchanged.
+Read the exact delivered bytes and check `bytesRead` before consuming the
+buffers. At EOF or on a short read, the buffers can have room beyond the
+bytes just read. Include a short read with recognizable tail values.
+See `src-node-2414-filehandle-readv-position`.
 
 When a Node.js write path nests `cork()`, record which chunks the sink
 actually receives. Check an intermediate `uncork()`, the final matching

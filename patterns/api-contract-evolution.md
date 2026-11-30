@@ -3,7 +3,7 @@ id: pat-api-contract-evolution
 kind: pattern
 status: active
 owner: engineering
-version: "0.44"
+version: "0.45"
 applies_to:
   - http-apis
   - external-integrations
@@ -327,6 +327,15 @@ rounds to `2.67` under the same rule. Compare that path with
 `parse_float=Decimal` and `quantize` on the same input when verifying a
 Python consumer. See `src-python-312-json-parse-float` and
 `src-python-312-decimal-quantize`.
+
+When an existing decimal contract aggregates multiple components, exercise
+the specified rounding stage as well as its scale and mode. Use exact
+inputs at and around a midpoint, including a negative adjustment where
+supported. Compare rounding individual components before summation with
+rounding the exact aggregate. These can produce different totals under the
+same mode. Verify the delivered components and total against the existing
+contract, including any requirement that the total equal the sum of the
+delivered components. See `src-python-312-decimal-quantize`.
 
 When a PowerShell consumer must keep the exact text of a JSON timestamp,
 test two spellings of the same instant, such as `Z` and an equivalent

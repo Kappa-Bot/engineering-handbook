@@ -3,7 +3,7 @@ id: std-code-quality-organization-baseline
 kind: standard
 status: active
 owner: engineering
-version: "0.40"
+version: "0.41"
 applies_to:
   - application-repositories
   - services
@@ -15,6 +15,7 @@ sources:
   - src-rust-std-arc-make-mut
   - src-rust-std-read-exact-errors
   - src-rust-std-file-try-clone
+  - src-rust-std-iterator-map-while
   - src-ponytail
   - src-ecma262-promise-race
   - src-python-312-asyncio-wait-for
@@ -240,6 +241,14 @@ Follow [Reuse First § Minimum complete change](../policies/reuse-first.md#minim
   format permits it. Check rejection when the field extends beyond the
   view, even if the backing buffer contains more bytes. Verify decoded
   values at the consumer. See `src-ecma262-dataview-field-bounds` and `src-python-312-struct-field-representation`.
+- When a Rust consumer must end a batch at the first delimiter, place valid
+  records on both sides and poll the iterator again after its first `None`.
+  `Iterator::map_while` leaves later results unspecified. With
+  [`fuse()`](https://doc.rust-lang.org/std/iter/trait.Iterator.html#method.fuse)
+  applied to that iterator, verify that subsequent polls return `None` and
+  the consumer receives only the records before the delimiter. If the reader
+  instead skips delimiters, check that it delivers the next valid record.
+  See `src-rust-std-iterator-map-while`.
 - When two Rust readers need independent positions in the same regular file,
   check what each reads after the other reads or seeks. `File::try_clone`
   shares the file position. Compare it with a separate `File::open` placed

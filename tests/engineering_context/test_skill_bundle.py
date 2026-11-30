@@ -222,6 +222,146 @@ function Get-Command {
             self.assertIn("Python 3.10 or later is required", run.stdout + run.stderr)
             self.assertFalse((old_home / "engineering-handbook").exists())
 
+    def test_portable_preview_and_missing_receipt_never_write(self) -> None:
+        with tempfile.TemporaryDirectory(prefix="handbook-preview-") as temporary:
+            skills = Path(temporary) / "not-created"
+            result = handbook_update.manual_bundle(ROOT, skills, check=True)
+            self.assertEqual(result["status"], "OUT_OF_SYNC")
+            self.assertIs(result["target_exists"], False)
+            with patch.object(handbook_update, "verify_frozen_bundle", side_effect=AssertionError("preview ran verifier")):
+                result = handbook_update.manual_bundle(ROOT, skills, preview=True)
+            self.assertEqual(result["status"], "PREVIEW")
+            self.assertFalse(skills.exists())
+            target = skills / "engineering-handbook"
+            write_file(target / "SKILL.md", b"existing user skill")
+            before = snapshot_files(target)
+            with self.assertRaisesRegex(handbook_update.UpdateBlocked, "backup-existing"):
+                handbook_update.manual_bundle(ROOT, skills, preview=True)
+            self.assertEqual(handbook_update.manual_bundle(ROOT, skills, preview=True, backup_existing=True)["status"], "PREVIEW")
+            self.assertEqual(snapshot_files(target), before)
+            self.assertFalse((skills.parent / "skill-backups").exists())
+            manifest = target / "install-manifest.json"
+            write_file(manifest, json_bytes({"schema_version": 2}))
+            with self.assertRaisesRegex(handbook_update.UpdateBlocked, "enrolled"):
+                handbook_update.manual_bundle(ROOT, skills, preview=True, backup_existing=True)
+            self.assertEqual(manifest.read_bytes(), json_bytes({"schema_version": 2}))
+
+    def test_manual_bundle_rejects_linked_source_and_skills_home(self) -> None:
+        with tempfile.TemporaryDirectory(prefix="handbook-linked-roots-") as temporary:
+            root = Path(temporary)
+            source_link = root / "source-link"
+            actual = root / "real-skills"
+            actual.mkdir()
+            skills_link = root / "skills-link"
+            try:
+                source_link.symlink_to(ROOT, target_is_directory=True)
+                skills_link.symlink_to(actual, target_is_directory=True)
+            except (NotImplementedError, OSError):
+                self.skipTest("directory symlink creation is unavailable")
+            with self.assertRaisesRegex(handbook_update.UpdateBlocked, "symlink/reparse"):
+                local_bundle(source_link)
+            for options in ({}, {"check": True}, {"preview": True}):
+                with self.subTest(options=options), self.assertRaisesRegex(handbook_update.UpdateBlocked, "symlink/reparse"):
+                    handbook_update.manual_bundle(ROOT, skills_link, **options)
+            self.assertEqual(list(actual.iterdir()), [])
+
+    def test_windows_powershell51_portable_bundle_lifecycle(self) -> None:
+        # Exercise the real legacy shell when available; never substitute pwsh
+        # or mock PowerShell to claim Windows PowerShell 5.1 compatibility.
+        shell = shutil.which("powershell.exe") if sys.platform == "win32" else None
+        if shell is None:
+            self.skipTest("Windows PowerShell is unavailable")
+        version = subprocess.run([shell, "-NoProfile", "-NonInteractive", "-Command",
+                                  "$PSVersionTable.PSVersion.ToString()"], capture_output=True, text=True, check=False, timeout=30)
+        if version.returncode or not version.stdout.strip().startswith("5.1."):
+            self.skipTest("Windows PowerShell 5.1 is unavailable")
+        with tempfile.TemporaryDirectory(prefix="handbook-ps51-") as temporary:
+            skills = Path(temporary) / "skills with spaces"
+            target = skills / "engineering-handbook"
+            script = ROOT / "automation/codex/sync-handbook-skill.ps1"
+            env = {**os.environ, "PATH": str(Path(sys.executable).parent) + os.pathsep + os.environ.get("PATH", "")}
+            def run(mode, *flags):
+                return subprocess.run([shell, "-NoProfile", "-NonInteractive", "-File", str(script),
+                                       "-Mode", mode, "-SkillsHome", str(skills), *flags],
+                                      capture_output=True, text=True, errors="replace", env=env, check=False, timeout=90)
+            for mode, flags, code, marker in (
+                ("Check", (), 1, "MISSING"), ("Install", ("-WhatIf",), 0, "PREVIEW"),
+                ("Install", (), 0, "INSTALLED"), ("Check", (), 0, "IN_SYNC"),
+                ("Install", (), 0, "ALREADY_IN_SYNC"),
+            ):
+                result = run(mode, *flags)
+                self.assertEqual(result.returncode, code, result.stdout + result.stderr)
+                self.assertIn(marker, result.stdout)
+                if marker in {"MISSING", "PREVIEW"}:
+                    self.assertFalse(skills.exists())
+            self.assertEqual(snapshot_files(target), local_bundle(ROOT))
+            installed = (target / "SKILL.md").read_bytes()
+            write_file(target / "SKILL.md", installed + b"\nlocal edit\n")
+            result = run("Check")
+            self.assertEqual(result.returncode, 2, result.stdout + result.stderr)
+            self.assertIn("OUT_OF_SYNC", result.stdout)
+            self.assertNotEqual(run("Install").returncode, 0)
+            result = run("Install", "-BackupExisting")
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            self.assertIn("INSTALLED", result.stdout)
+            backups = list((skills.parent / "skill-backups").glob("engineering-handbook.backup-*"))
+            self.assertEqual(len(backups), 1)
+            self.assertEqual((backups[0] / "SKILL.md").read_bytes(), installed + b"\nlocal edit\n")
+            self.assertEqual(run("Check").returncode, 0)
+
+    def test_windows_powershell51_backup_receipt_preserves_unicode_path(self) -> None:
+        shell = shutil.which("powershell.exe") if sys.platform == "win32" else None
+        if shell is None:
+            self.skipTest("Windows PowerShell 5.1 is unavailable")
+        with tempfile.TemporaryDirectory(prefix="handbook-ps51-backup-") as temporary:
+            root = Path(temporary)
+            skills = root / "Colección Ω 示例" / "skills"
+            original = {"SKILL.md": b"local skill\n", "notes/original.txt": b"local notes\r\n"}
+            for name, content in original.items():
+                write_file(skills / "engineering-handbook" / name, content)
+            wrapper = root / "capture.ps1"
+            wrapper.write_text("""
+param($Installer, $SkillsHome, $Receipt)
+$ErrorActionPreference = 'Stop'
+if ($PSVersionTable.PSVersion.ToString(2) -ne '5.1') { exit 77 }
+[Console]::OutputEncoding = [Text.Encoding]::GetEncoding(437)
+$lines = @(& $Installer -Mode Install -BackupExisting -SkillsHome $SkillsHome)
+$code = $LASTEXITCODE
+[IO.File]::WriteAllLines($Receipt, [string[]]$lines, [Text.Encoding]::UTF8)
+exit $code
+""", encoding="ascii")
+            receipt = root / "receipt.txt"
+            script = ROOT / "automation/codex/sync-handbook-skill.ps1"
+            env = {**os.environ, "PATH": str(Path(sys.executable).parent) + os.pathsep + os.environ.get("PATH", "")}
+            result = subprocess.run([shell, "-NoProfile", "-NonInteractive", "-File", str(wrapper),
+                                     str(script), str(skills), str(receipt)],
+                                    capture_output=True, env=env, timeout=90)
+            if result.returncode == 77:
+                self.skipTest("Windows PowerShell 5.1 is unavailable")
+            self.assertEqual(result.returncode, 0, result.stderr)
+            backup, = (skills.parent / "skill-backups").iterdir()
+            self.assertEqual(snapshot_files(backup), original)
+            self.assertEqual(receipt.read_text(encoding="utf-8-sig").splitlines(), [
+                f"BACKUP path={backup}", f"INSTALLED target={skills / 'engineering-handbook'}",
+            ])
+
+    def test_bundle_blocked_receipt_preserves_unicode_reason_on_ascii_wire(self) -> None:
+        with tempfile.TemporaryDirectory(prefix="handbook-bundle-reason-") as temporary:
+            root = Path(temporary)
+            missing = "guía-Ω-示例.md"
+            write_file(root / SKILL_SOURCE, b"fixture")
+            write_file(root / BUNDLE_SOURCE, json_bytes({
+                "schema_version": 1, "skill_name": "engineering-handbook", "include": [missing],
+            }))
+            result = subprocess.run([sys.executable, "-I", "-B", "-X", "utf8", str(SCRIPT), "bundle",
+                                     "--source", str(root), "--skills-home", str(root / "skills")],
+                                    capture_output=True, timeout=30)
+            self.assertEqual(result.returncode, 2, result.stderr)
+            self.assertEqual(json.loads(result.stdout), {
+                "status": "BLOCKED", "reason": f"Engineering Handbook operation blocked: missing bundle include: {missing}",
+            })
+            self.assertTrue(result.stdout.isascii(), result.stdout)
+
     def test_manual_install_preserves_a_v2_target_created_during_verification(self) -> None:
         with tempfile.TemporaryDirectory(prefix="handbook-skill-") as temporary:
             root = Path(temporary)

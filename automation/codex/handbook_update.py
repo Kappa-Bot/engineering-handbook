@@ -26,7 +26,14 @@ import time
 import unicodedata
 import uuid
 
+# Keep the v1/v2 manifest identity stable across a repository rename.
+# Fetch locators are a separate, explicitly selected transport boundary.
 CANONICAL_REMOTE = "https://github.com/Kappa-Bot/engineering-handbook.git"
+REPOSITORY_LOCATIONS = {
+    "legacy": CANONICAL_REMOTE,
+    "mindset": "https://github.com/Kappa-Bot/melodiq-mindset.git",
+}
+ALLOWED_REMOTES = tuple(REPOSITORY_LOCATIONS.values())
 BOOTSTRAP_API = 2
 SKILL_SOURCE = "agent-config/codex/skills/engineering-handbook/SKILL.md"
 BUNDLE_SOURCE = "agent-config/codex/skills/engineering-handbook/bundle.json"
@@ -414,11 +421,12 @@ def prepare_cache(config: dict) -> Path:
 
 
 def fetch_revision(config: dict) -> tuple[str, Path]:
-    if config.get("remote") != CANONICAL_REMOTE:
-        raise UpdateBlocked("only the canonical HTTPS remote is allowed")
+    remote = config.get("remote")
+    if remote not in ALLOWED_REMOTES:
+        raise UpdateBlocked("only an explicitly allowed canonical HTTPS locator is permitted")
     cache = prepare_cache(config)
     try:
-        result = git_command(config, ["--git-dir=" + str(cache), "fetch", "--no-tags", "--no-recurse-submodules", CANONICAL_REMOTE, "refs/heads/main"], check=False)
+        result = git_command(config, ["--git-dir=" + str(cache), "fetch", "--no-tags", "--no-recurse-submodules", remote, "refs/heads/main"], check=False)
     except subprocess.TimeoutExpired as exc:
         # A whole-process timeout could be local object verification, not just
         # transport. Only explicit transport errors qualify as offline below.
@@ -826,7 +834,11 @@ def doctor(config: dict) -> dict:
 
 def local_bundle(source: Path) -> dict[str, bytes]:
     """Explicit manual distribution only; does not enroll a checkout in auto-update."""
+    # Inspect the supplied path before resolve() can erase a linked ancestor.
+    no_links(source.absolute())
     source = source.resolve()
+    no_links(source / BUNDLE_SOURCE)
+    no_links(source / SKILL_SOURCE)
     bundle = read_json(source / BUNDLE_SOURCE)
     version = bundle.get("schema_version")
     if type(version) is not int or version != 1 or bundle.get("skill_name") != "engineering-handbook":
@@ -949,12 +961,16 @@ def _manual_manifest_members(pairs: list[tuple[str, object]]) -> dict:
     return result
 
 
-def manual_bundle(source: Path, skills_home: Path, *, check: bool = False, backup_existing: bool = False) -> dict:
-    """Portable counterpart of the manual PowerShell bundle installer (v1 manifest)."""
+def manual_bundle(source: Path, skills_home: Path, *, check: bool = False, backup_existing: bool = False, preview: bool = False) -> dict:
+    """Portable manual bundle engine (v1 manifest); preview never mutates the target."""
+    if check and preview:
+        raise UpdateBlocked("check and preview are mutually exclusive")
+    no_links(skills_home.absolute())
+    skills_home = skills_home.resolve()
     files = local_bundle(source)
     full_manifest = make_manifest(files, "0" * 40)
     manifest = {"schema_version": 1, "skill_name": "engineering-handbook", "source_repository": CANONICAL_REMOTE, "files": full_manifest["files"]}
-    target = skills_home.resolve() / "engineering-handbook"
+    target = skills_home / "engineering-handbook"
     original = manual_target_snapshot(target)
     matches = False
     if original is not None and original[1] is not None:
@@ -968,9 +984,11 @@ def manual_bundle(source: Path, skills_home: Path, *, check: bool = False, backu
             raise UpdateBlocked("enrolled target must use preflight; explicit unenrollment is required before manual replacement")
         matches = manual_manifest_matches(current, manifest["files"]) and original[2] == files
     if check and not matches:
-        return {"status": "OUT_OF_SYNC", "target": str(target), "auto_update": False}
+        return {"status": "OUT_OF_SYNC", "target": str(target), "target_exists": original is not None, "auto_update": False}
     if not matches and original is not None and not backup_existing:
         raise UpdateBlocked("existing skill differs; explicit --backup-existing is required for manual replacement")
+    if preview:
+        return {"status": "PREVIEW", "target": str(target), "auto_update": False}
     verify_frozen_bundle(files)
     if matches:
         if manual_target_snapshot(target) != original:
@@ -1010,8 +1028,10 @@ def manual_bundle(source: Path, skills_home: Path, *, check: bool = False, backu
 
 def install(
     codex_home: Path, skills_home: Path, *, backup_existing: bool = False,
-    expected_revision: str | None = None,
+    expected_revision: str | None = None, repository_location: str | None = None,
 ) -> dict:
+    if repository_location is not None and repository_location not in tuple(REPOSITORY_LOCATIONS):
+        raise UpdateBlocked("unsupported repository location")
     if expected_revision is not None:
         expected_revision = expected_revision.lower()
         if not re.fullmatch(r"[0-9a-f]{40}", expected_revision):
@@ -1036,11 +1056,21 @@ def install(
               "git_executable": shutil.which("git")}
     if not config["git_executable"]:
         raise UpdateBlocked("Git is required")
-    if config_path.exists():
-        prior = read_json(config_path)
-        if any(prior.get(key) != config[key] for key in ("schema", "remote", "bootstrap", "target", "codex_home")):
-            raise UpdateBlocked("existing bootstrap configuration differs; no automatic relocation")
     with update_lock(bootstrap):
+        # A locator change is never inferred from redirects, a clone path or
+        # remote output. Preserve the installed choice unless the owner
+        # explicitly selects an allowed locator and pins the published SHA.
+        previous_remote = CANONICAL_REMOTE
+        if config_path.exists():
+            prior = read_json(config_path)
+            if (any(prior.get(key) != config[key] for key in ("schema", "bootstrap", "target", "codex_home"))
+                    or prior.get("remote") not in ALLOWED_REMOTES):
+                raise UpdateBlocked("existing bootstrap configuration differs; no automatic relocation")
+            previous_remote = prior["remote"]
+        remote = previous_remote if repository_location is None else REPOSITORY_LOCATIONS[repository_location]
+        if remote != previous_remote and expected_revision is None:
+            raise UpdateBlocked("repository locator migration requires --expected-revision from the verified publication")
+        config["remote"] = remote
         if expected_revision is None:
             recover_activation(config)
         elif os.path.lexists(bootstrap / "activation.json"):
@@ -1091,7 +1121,7 @@ def install(
 def load_config(path: Path) -> dict:
     no_links(path)
     config = read_json(path)
-    if config.get("schema") != "handbook-install/v2" or config.get("remote") != CANONICAL_REMOTE:
+    if config.get("schema") != "handbook-install/v2" or config.get("remote") not in ALLOWED_REMOTES:
         raise UpdateBlocked("unsupported installed bootstrap configuration")
     bootstrap = Path(config["bootstrap"])
     if path.absolute() != bootstrap / "config.json" or not bootstrap.is_absolute():
@@ -1117,6 +1147,8 @@ def main(argv: list[str] | None = None) -> int:
     install_parser.add_argument("--skills-home", type=Path, default=Path.home() / ".agents/skills")
     install_parser.add_argument("--backup-existing", action="store_true")
     install_parser.add_argument("--expected-revision", help="Require canonical main at this full 40-character Git SHA.")
+    install_parser.add_argument("--repository-location", choices=tuple(REPOSITORY_LOCATIONS),
+                                help="Explicit repository locator migration; requires a verified pin when changing location.")
     for name in ("preflight", "doctor"):
         command = sub.add_parser(name)
         command.add_argument("--config", type=Path, default=Path(__file__).resolve().parent / "config.json")
@@ -1129,7 +1161,9 @@ def main(argv: list[str] | None = None) -> int:
     bundle_parser = sub.add_parser("bundle")
     bundle_parser.add_argument("--source", type=Path, required=True)
     bundle_parser.add_argument("--skills-home", type=Path, required=True)
-    bundle_parser.add_argument("--check", action="store_true")
+    bundle_mode = bundle_parser.add_mutually_exclusive_group()
+    bundle_mode.add_argument("--check", action="store_true")
+    bundle_mode.add_argument("--preview", action="store_true")
     bundle_parser.add_argument("--backup-existing", action="store_true")
     verify_bundle_parser = sub.add_parser("verify-bundle")
     verify_bundle_parser.add_argument("--references", type=Path, required=True)
@@ -1139,14 +1173,16 @@ def main(argv: list[str] | None = None) -> int:
         # snapshot, or remote is consulted.
         print(json.dumps({"continue": True, "suppressOutput": True}))
         return 0
+    # Windows PowerShell 5.1 reads the bundle subprocess using its console code page.
+    ascii_receipt = args.command == "bundle"
     try:
         if args.command == "install":
             result = install(
                 args.codex_home, args.skills_home, backup_existing=args.backup_existing,
-                expected_revision=args.expected_revision,
+                expected_revision=args.expected_revision, repository_location=args.repository_location,
             )
         elif args.command == "bundle":
-            result = manual_bundle(args.source, args.skills_home, check=args.check, backup_existing=args.backup_existing)
+            result = manual_bundle(args.source, args.skills_home, check=args.check, backup_existing=args.backup_existing, preview=args.preview)
         elif args.command == "verify-bundle":
             verify_bundle_references(args.references)
             result = {"status": "VERIFIED", "freshness_verification": "local_recompile"}
@@ -1155,7 +1191,7 @@ def main(argv: list[str] | None = None) -> int:
         else:
             config = load_config(args.config)
             result = refresh(config) if args.command == "preflight" else doctor(config)
-        print(json.dumps(result, sort_keys=True, ensure_ascii=False))
+        print(json.dumps(result, sort_keys=True, ensure_ascii=ascii_receipt))
         incomplete = result.get("status") in {"OUT_OF_SYNC", "NEEDS_RESCUE", "STALE_REJECTED"}
         incomplete = incomplete or bool(result.get("review_required"))
         if args.command == "doctor":
@@ -1164,7 +1200,7 @@ def main(argv: list[str] | None = None) -> int:
         return 2 if incomplete else 0
     except Exception as exc:
         reason = "Engineering Handbook operation blocked: " + str(exc)
-        print(json.dumps({"status": "BLOCKED", "reason": reason}, ensure_ascii=False))
+        print(json.dumps({"status": "BLOCKED", "reason": reason}, ensure_ascii=ascii_receipt))
         return 2
 
 

@@ -1,6 +1,6 @@
 # Kappa-Bot Engineering Global Instructions
 
-Canonical source: `Kappa-Bot/engineering-handbook`.
+Canonical source: `Kappa-Bot/engineering-handbook` (GitHub repository ID `1335167910`). Preserve the managed `engineering-handbook` router and manifest identity when verifying a later locator change. Use the explicitly verified locator for manual updates.
 
 The Engineering Handbook governs all engineering/repository work. Keep this file small: trivial local work may be decided by this baseline plus repo-local authority, while specialized procedures belong in focused handbook artifacts loaded only when relevant.
 

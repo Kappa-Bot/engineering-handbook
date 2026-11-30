@@ -4736,6 +4736,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-sqlite-recursive-union-row-identity
+    title: "SQLite WITH Clause - recursive UNION full-row duplicate elimination"
+    tier: A
+    kind: official-documentation
+    url: https://www.sqlite.org/lang_with.html#recursive_common_table_expressions
+    canonical_language: en
+    applies_to: [sqlite, recursive-queries, data-integrity]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-sqlite-cte-materialization-hints
     title: "SQLite WITH Clause - CTE materialization hints"
     tier: A

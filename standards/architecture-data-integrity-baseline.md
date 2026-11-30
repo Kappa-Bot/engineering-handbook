@@ -3,7 +3,7 @@ id: std-architecture-data-integrity-baseline
 kind: standard
 status: active
 owner: engineering
-version: "0.36"
+version: "0.37"
 applies_to:
   - application-repositories
   - services
@@ -31,6 +31,7 @@ sources:
   - src-sqlite-row-values
   - src-sqlite-deferred-result-projection
   - src-sqlite-cte-materialization-hints
+  - src-sqlite-recursive-union-row-identity
   - src-sqlite-aggregate-order
   - src-sqlite-left-join-null-extension
   - src-sqlite-bare-aggregate-maximum
@@ -338,6 +339,15 @@ a CTE declared `AS NOT MATERIALIZED`. Exercise selective filters and, when
 used, repeated references. Fewer evaluations of one expression can coexist
 with more work elsewhere in the statement. See
 `src-sqlite-cte-materialization-hints` §4.
+
+When an existing SQLite recursive query uses `UNION` to suppress repeats,
+check the identity of the complete recursive row. Adding depth to a node
+ID can keep the same node at several depths because those rows differ.
+Exercise repeated edges and a cycle with an explicit bound in the recursive
+term when using depth. Compare the exact node-only result with the exact
+node and depth pairs. If the consumer promises one row per node, verify
+its final result against that contract. See
+`src-sqlite-recursive-union-row-identity` §3.
 
 When an existing SQLite result promises an order within `group_concat`,
 verify the exact sequence with tied sort keys, a stable tie-breaker and

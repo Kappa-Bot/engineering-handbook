@@ -2840,6 +2840,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-whatwg-html-hidden-until-found
+    title: "WHATWG HTML Living Standard - Hidden content and ancestor revealing"
+    tier: A
+    kind: official-standard
+    url: https://html.spec.whatwg.org/multipage/interaction.html#the-hidden-attribute
+    canonical_language: en
+    applies_to: [web, document-navigation, editorial-links]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-whatwg-html-page-transition-events
     title: "WHATWG HTML Living Standard - PageTransitionEvent and persisted history"
     tier: A

@@ -1415,6 +1415,32 @@ sources:
     volatility: medium
     reuse: synthesize-and-link
 
+  - id: src-microsoft-powershell-convertto-json-depth
+    title: "Microsoft PowerShell 7.6 - ConvertTo-Json serialization depth"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/convertto-json?view=powershell-7.6#-depth
+    canonical_language: en
+    applies_to: [powershell, json, data-interchange]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: medium
+    reuse: synthesize-and-link
+
+  - id: src-microsoft-windows-powershell-convertto-json-depth
+    title: "Microsoft Windows PowerShell 5.1 - ConvertTo-Json serialization depth"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/convertto-json?view=powershell-5.1#-depth
+    canonical_language: en
+    applies_to: [powershell, json, data-interchange]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: medium
+    reuse: synthesize-and-link
+
   - id: src-microsoft-powershell-convertfrom-json-datekind
     title: "Microsoft PowerShell 7.5 - ConvertFrom-Json DateKind parameter"
     tier: A

@@ -425,7 +425,7 @@ def write_repo_profile(root: Path, output_dir: Path) -> dict:
                 label="Previous repository profile",
                 require_finite_numbers=False,
             )
-        except (ValueError, RecursionError):
+        except (FileNotFoundError, ValueError, RecursionError):
             previous = None
     profile = profile_repo(root, previous, excluded_file=target)
     target.write_text(canonical_json(profile), encoding="utf-8")

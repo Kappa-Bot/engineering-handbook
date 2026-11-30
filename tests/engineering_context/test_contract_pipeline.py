@@ -1625,6 +1625,34 @@ class PipelineContractTests(unittest.TestCase):
                     self.assertEqual(write_repo_profile(root, output), cold)
                     self.assertEqual(write_repo_profile(root, output), warm)
 
+    def test_profile_rebuilds_if_previous_file_disappears_before_read(self):
+        from automation.engineering_context.repo_profile import write_repo_profile
+
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory) / "project"
+            root.mkdir()
+            (root / "README.md").write_text("# Project", encoding="utf-8")
+            output = root.parent / "reports"
+            target = output / "repo.json"
+            held = root.parent / "held-profile.json"
+            cold = write_repo_profile(root, output)
+            cold_bytes = target.read_bytes()
+            warm = write_repo_profile(root, output)
+            warm_bytes = target.read_bytes()
+            read_text = Path.read_text
+
+            def move_before_read(path, *args, **kwargs):
+                if path == target:
+                    path.rename(held)
+                return read_text(path, *args, **kwargs)
+
+            with mock.patch.object(Path, "read_text", move_before_read):
+                self.assertEqual(write_repo_profile(root, output), cold)
+            self.assertEqual(held.read_bytes(), warm_bytes)
+            self.assertEqual(target.read_bytes(), cold_bytes)
+            self.assertEqual(write_repo_profile(root, output), warm)
+            self.assertEqual(target.read_bytes(), warm_bytes)
+
     def test_profile_retries_when_previous_profile_decoder_reaches_depth_limit(self):
         from automation.engineering_context.repo_profile import write_repo_profile
 

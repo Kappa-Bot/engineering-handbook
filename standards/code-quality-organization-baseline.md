@@ -3,7 +3,7 @@ id: std-code-quality-organization-baseline
 kind: standard
 status: active
 owner: engineering
-version: "0.38"
+version: "0.39"
 applies_to:
   - application-repositories
   - services
@@ -13,6 +13,7 @@ sources:
   - src-nist-ssdf-11
   - src-rust-std-mutex-poison-recovery
   - src-rust-std-arc-make-mut
+  - src-rust-std-read-exact-errors
   - src-ponytail
   - src-ecma262-promise-race
   - src-python-312-asyncio-wait-for
@@ -238,6 +239,13 @@ Follow [Reuse First § Minimum complete change](../policies/reuse-first.md#minim
   format permits it. Check rejection when the field extends beyond the
   view, even if the backing buffer contains more bytes. Verify decoded
   values at the consumer. See `src-ecma262-dataview-field-bounds` and `src-python-312-struct-field-representation`.
+- When a Rust consumer uses `Read::read_exact` for a fixed-size record,
+  have a test reader return `ErrorKind::Interrupted` between two fragments.
+  The same `read_exact` call retries. Check that the consumer receives the
+  full record exactly once, as it does on an uninterrupted read. For a
+  different read error after the first fragment, or EOF before the record
+  is full, check the returned error and that the consumer delivers no
+  record. Early EOF yields `UnexpectedEof`. See `src-rust-std-read-exact-errors`.
 - When an existing .NET binary reader requires a complete fixed-length
   record, exercise a stream that returns short positive reads before end of
   stream. `Stream.Read` may return fewer bytes than requested. Where the

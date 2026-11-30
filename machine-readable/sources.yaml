@@ -5203,6 +5203,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-rust-std-read-exact-errors
+    title: "Rust standard library - Read::read_exact and interrupted reads"
+    tier: A
+    kind: official-documentation
+    url: https://doc.rust-lang.org/std/io/trait.Read.html#method.read_exact
+    canonical_language: en
+    applies_to: [rust, io, error-handling, verification]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-rust-std-bufwriter-finalization
     title: "Rust standard library - BufWriter flush, error reporting and drop"
     tier: A

@@ -261,7 +261,7 @@ def check_integrity(root: Path) -> list[str]:
             fields = dict(re.findall(r"^    ([a-z_]+):[ \t]*(.+)$", section, re.M))
             missing = required_source_fields - fields.keys()
             url = fields.get("url", "").strip()
-            if not url or re.fullmatch(r"""(["'])\s*\1""", url):
+            if not url or url.startswith("#") or re.fullmatch(r"""(["'])\s*\1(?:[ \t]+#.*)?""", url):
                 missing.add("url")
             if missing:
                 problems.append("source missing fields: " + source_id + ": " + ", ".join(sorted(missing)))

@@ -3,7 +3,7 @@ id: pat-risk-based-verification-matrix
 kind: pattern
 status: active
 owner: engineering
-version: "0.13"
+version: "0.14"
 applies_to:
   - verification-plans
   - test-strategies
@@ -19,6 +19,8 @@ sources:
   - src-microsoft-dotnet-task-whenall
   - src-microsoft-dotnet-task-whenany
   - src-node-24-events-once-registration
+  - src-node-24-queue-microtask-native-errors
+  - src-node-24-uncaught-exception-monitor
   - src-whatwg-streams-tee-cancellation
   - src-microsoft-csharp-async-exception-observation
 last_verified: 2026-09-03
@@ -145,6 +147,16 @@ arguments with what the consumer received. Use the same emissions with
 both waits registered in advance as a control. If a wait is still pending,
 record that state before canceling it to finish the test.
 See `src-node-24-events-once-registration`.
+
+When an existing Node.js refactor replaces a handled Promise reaction
+with `queueMicrotask()`, run a callback that throws and a successful
+control in isolated children. A thrown exception rejects the Promise
+reaction's returned promise. A throw escaping a `queueMicrotask()` callback
+reaches the uncaught exception path. Verify the actual failure receiver
+and child exit as well as the success result. Where the consumer expects
+a rejection or another error result, exercise that promised path in the
+refactor. See `src-node-24-queue-microtask-native-errors` and
+`src-node-24-uncaught-exception-monitor`.
 
 When an existing flow splits a `ReadableStream` with `tee()`, check
 the remaining reader and observe source cancellation separately from

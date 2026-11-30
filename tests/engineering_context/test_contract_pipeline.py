@@ -1325,6 +1325,28 @@ class PipelineContractTests(unittest.TestCase):
             empty.mkdir()
             self.assertEqual(profile_repo(empty)["schema"], "repo-profile/v1")
 
+    def test_profile_rejects_directory_in_output_slot(self):
+        from automation.engineering_context.repo_profile import InvalidRepositoryProfileOutput, write_repo_profile
+
+        with tempfile.TemporaryDirectory() as temp:
+            scratch = Path(temp)
+            root, output = scratch / "repo", scratch / "output"
+            root.mkdir()
+            slot = output / "repo.json"
+            slot.mkdir(parents=True)
+            retained = slot / "keep.txt"
+            retained.write_bytes(b"existing output directory")
+            with self.assertRaisesRegex(InvalidRepositoryProfileOutput, "must be a regular file"):
+                write_repo_profile(root, output)
+            stderr, stdout = io.StringIO(), io.StringIO()
+            with redirect_stderr(stderr), redirect_stdout(stdout):
+                self.assertEqual(main(["profile-repo", "--repo", str(root), "--output", str(output)]), 2)
+            self.assertIn(str(slot.resolve()), stderr.getvalue())
+            self.assertIn("must be a regular file", stderr.getvalue())
+            self.assertEqual(stdout.getvalue(), "")
+            self.assertEqual({entry.name for entry in slot.iterdir()}, {"keep.txt"})
+            self.assertEqual(retained.read_bytes(), b"existing output directory")
+
     def test_profile_excludes_metadata_behind_outside_directory_aliases(self):
         with tempfile.TemporaryDirectory() as td:
             scratch = Path(td).resolve()

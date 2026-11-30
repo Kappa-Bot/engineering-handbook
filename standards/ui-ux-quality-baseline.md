@@ -3,7 +3,7 @@ id: std-ui-ux-quality-baseline
 kind: standard
 status: active
 owner: engineering
-version: "0.23"
+version: "0.24"
 applies_to:
   - user-facing-web-surfaces
 sources:
@@ -15,6 +15,7 @@ sources:
   - src-ecma402-locale-collation-comparison
   - src-ecma262-stable-array-order
   - src-whatwg-html-form-submission
+  - src-whatwg-html-custom-form-validity
   - src-whatwg-html-form-entry-list
   - src-whatwg-html-checkbox-checkedness
   - src-whatwg-html-details-groups
@@ -306,6 +307,14 @@ Forms MUST distinguish required from optional information and SHOULD request onl
 - Optional enhancements such as photos, precise location, secondary metadata or preferred channels MUST NOT become accidental blockers unless the product requirement makes them mandatory.
 - Multi-step flows MUST preserve/communicate progress and SHOULD permit safe correction without unnecessary re-entry.
 - Destructive reset/cancel actions SHOULD be proportionately protected based on consequence.
+
+When a form uses `setCustomValidity()`, enter a value that triggers the
+custom error, correct it, and try the usual submit action again. Check
+`validity.customError`, the feedback shown, and whether the form submits
+the corrected value. A nonempty custom message can still block submission
+after the value meets the rule. Include a value that fails a native
+constraint after the custom message is cleared. See
+`src-whatwg-html-custom-form-validity` §4.10.21.
 
 When an existing HTML form submits from script, compare that path with activating
 the intended submit button. With native validation enabled, try a missing required

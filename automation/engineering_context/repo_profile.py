@@ -33,6 +33,10 @@ class InvalidRepositoryRoot(ValueError):
     """An explicitly selected repository root is missing or is not a directory."""
 
 
+class InvalidRepositoryProfileOutput(ValueError):
+    """A directory occupies the reserved repository profile file path."""
+
+
 def _repository_directory(root: Path) -> Path:
     root = root.resolve()
     if not root.is_dir():
@@ -397,6 +401,8 @@ def write_repo_profile(root: Path, output_dir: Path) -> dict:
     output_dir.mkdir(parents=True, exist_ok=True)
     previous = None
     target = output_dir.resolve() / "repo.json"
+    if target.is_dir():
+        raise InvalidRepositoryProfileOutput(f"Repository profile output must be a regular file ({target}).")
     if target.exists():
         try:
             previous = load_json_with_unique_members(

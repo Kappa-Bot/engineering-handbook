@@ -3,7 +3,7 @@ id: std-architecture-data-integrity-baseline
 kind: standard
 status: active
 owner: engineering
-version: "0.28"
+version: "0.29"
 applies_to:
   - application-repositories
   - services
@@ -28,6 +28,7 @@ sources:
   - src-sqlite-deferred-result-projection
   - src-sqlite-cte-materialization-hints
   - src-sqlite-aggregate-order
+  - src-sqlite-left-join-null-extension
   - src-sqlite-344-aggregate-order-introduction
   - src-sqlite-expression-index-matching
   - src-sqlite-explain-query-plan
@@ -297,6 +298,16 @@ separately when they are part of the contract. `count(*)` includes all
 input rows. `count(label)` and `group_concat(label, ...)` skip null labels.
 See `src-sqlite-aggregate-order` and
 `src-sqlite-344-aggregate-order-introduction`.
+
+When an existing SQLite grouped count must keep parents with no eligible
+children, test a parent with no children, a parent with only filtered-out
+children and a parent with an eligible child whose payload is null. A
+`LEFT JOIN` supplies a row with null child columns for an unmatched parent.
+Make the child count depend on a non-null child key and verify the exact
+reported groups and counts. An eligible-child predicate applied after the
+join can remove a zero-child group. Check its placement against the report
+contract. See `src-sqlite-left-join-null-extension` and
+`src-sqlite-aggregate-order` §3.
 
 When an existing SQLite result requires an exact integer total, verify
 `sum()` at the signed limits and read the result with a consumer that

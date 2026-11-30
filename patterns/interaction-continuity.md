@@ -3,7 +3,7 @@ id: pat-interaction-continuity
 kind: pattern
 status: active
 owner: engineering
-version: "0.12"
+version: "0.13"
 applies_to:
   - user-facing-web-surfaces
   - interactive-web-controls
@@ -21,6 +21,7 @@ sources:
   - src-whatwg-dom-node-move
   - src-whatwg-html-text-control-selection
   - src-whatwg-html-shadow-active-element
+  - src-whatwg-html-focus-prevent-scroll
   - src-whatwg-dom-retargeting
   - src-whatwg-html-web-storage
 last_verified: 2026-11-22
@@ -122,6 +123,14 @@ that applies no scrolling has no scroll completion event of its own.
 Verify the effective destination and the usable state of the control in
 both cases. See `src-w3c-cssom-view`
 [§3.1](https://www.w3.org/TR/cssom-view/#scrolling).
+
+When an interaction moves focus with `focus({preventScroll: true})`, check
+which control received focus and what remains visible in the viewport and
+any scrolling panel. A focused control can still be offscreen. Compare
+ordinary `focus()` from the same starting position. If the handoff promises
+a visible control, exercise the reveal step, confirm the control is visible
+and use the next intended key to verify its action. See
+`src-whatwg-html-focus-prevent-scroll`.
 
 ## Disclosures and search
 

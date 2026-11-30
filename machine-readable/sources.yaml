@@ -5606,6 +5606,19 @@ sources:
     volatility: medium
     reuse: synthesize-and-link
 
+  - id: src-whatwg-html-focus-prevent-scroll
+    title: "WHATWG HTML Standard - FocusOptions preventScroll and focus management"
+    tier: A
+    kind: official-standard
+    url: https://html.spec.whatwg.org/multipage/interaction.html#dom-focusoptions-preventscroll
+    canonical_language: en
+    applies_to: [html, keyboard-focus, scrolling, interaction-continuity]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: medium
+    reuse: synthesize-and-link
+
   - id: src-whatwg-html-shadow-active-element
     title: "WHATWG HTML Standard - Focus management and activeElement across shadow roots"
     tier: A

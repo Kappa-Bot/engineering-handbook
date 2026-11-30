@@ -1467,6 +1467,32 @@ sources:
     volatility: high
     reuse: synthesize-and-link
 
+  - id: src-dotnet-10-list-readonly-wrapper
+    title: ".NET 10 - List<T>.AsReadOnly and its backing list"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1.asreadonly?view=net-10.0
+    canonical_language: en
+    applies_to: [dotnet, collections, verification]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-dotnet-10-list-enumerator-invalidation
+    title: ".NET 10 - List<T>.Enumerator and owner change invalidation"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1.enumerator?view=net-10.0
+    canonical_language: en
+    applies_to: [dotnet, collections, verification]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-dotnet-10-json-element-clone
     title: "Microsoft .NET 10 - JsonElement Clone and JsonDocument lifetime"
     tier: A

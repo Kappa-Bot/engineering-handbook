@@ -313,7 +313,8 @@ class UpdateSafetyTests(unittest.TestCase):
         before = json.dumps(original).encode()
         hooks_path.write_bytes(before)
         output = io.StringIO()
-        with patch.object(self.u, "load_config", return_value=self.config), redirect_stdout(output):
+        config = {**self.config, "bootstrap_sha256": self.u.digest(b"verified test bootstrap")}
+        with patch.object(self.u, "load_config", return_value=config), redirect_stdout(output):
             self.assertEqual(self.u.main(["doctor"]), 2)
         checked = json.loads(output.getvalue())
         self.assertEqual(checked["global_instruction_status"], "HOOKS_INCOMPLETE")
@@ -648,7 +649,8 @@ class UpdateSafetyTests(unittest.TestCase):
         (self.bootstrap / "state.json").write_bytes(state_bytes)
         journal = self.bootstrap / "activation.json"
 
-        with patch.object(self.u, "load_config", return_value=self.config), \
+        config = {**self.config, "bootstrap_sha256": self.u.digest(b"verified test bootstrap")}
+        with patch.object(self.u, "load_config", return_value=config), \
                 patch.object(self.u, "recover_activation") as recover, \
                 patch.object(self.u, "update_lock") as lock, patch.object(self.u, "fetch_revision") as fetch:
             for pending in (False, True):
@@ -874,6 +876,17 @@ class UpdateSafetyTests(unittest.TestCase):
         self.assertEqual(diagnosed["hook_definitions"], {"SessionStart": "REMOVED", "UserPromptSubmit": "REMOVED"})
         self.assertEqual(diagnosed["hook_execution"], "NOT_CONFIGURED")
         self.assertEqual(diagnosed["revision"], advanced)
+        self.assertEqual(diagnosed["bootstrap_sha256"], self.u.digest(script.read_bytes()))
+
+        config_path = self.bootstrap / "config.json"
+        config = json.loads(config_path.read_bytes())
+        config["bootstrap_sha256"] = "0" * 64
+        config_path.write_bytes(self.u.json_bytes(config))
+        rejected = subprocess.run([sys.executable, "-I", str(script), "doctor"], capture_output=True, text=True)
+        self.assertEqual(rejected.returncode, 2, rejected.stdout + rejected.stderr)
+        blocked = json.loads(rejected.stdout)
+        self.assertEqual(blocked["status"], "BLOCKED")
+        self.assertNotIn("bootstrap_sha256", blocked)
         self.assertEqual(script.read_bytes(), Path(self.u.__file__).read_bytes())
         self.assertFalse(result["auto_update"])
 

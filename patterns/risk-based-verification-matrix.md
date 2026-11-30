@@ -3,7 +3,7 @@ id: pat-risk-based-verification-matrix
 kind: pattern
 status: active
 owner: engineering
-version: "0.19"
+version: "0.20"
 applies_to:
   - verification-plans
   - test-strategies
@@ -29,6 +29,7 @@ sources:
   - src-nodejs-24-readable-set-encoding
   - src-nodejs-24-string-decoder-finalization
   - src-whatwg-streams-tee-cancellation
+  - src-whatwg-default-stream-reader-release-lock
   - src-microsoft-csharp-async-exception-observation
 last_verified: 2026-09-03
 review_due: 2027-03-03
@@ -192,6 +193,13 @@ record the reasons received by the source and when the branch promises
 settle relative to its cleanup result. When the remaining branch drains
 to a normal source close, check its data and end-of-stream and whether
 the source's cancel callback ran. See `src-whatwg-streams-tee-cancellation`.
+
+When an existing flow explicitly releases a `ReadableStreamDefaultReader`,
+hold the source while reads are pending. Check that those reads reject with
+`TypeError` and observe the previous reader's `closed` promise. Record source
+cancellation separately. Acquire another reader and verify the next expected
+chunks through end of stream. Include a handoff with unread data already in
+the queue and an explicit cancellation control. See `src-whatwg-default-stream-reader-release-lock` §4.4.3.
 
 When an existing JavaScript consumer waits on a shared value with
 `Atomics.waitAsync()`, exercise the immediate result and the pending

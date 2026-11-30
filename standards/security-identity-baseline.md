@@ -3,7 +3,7 @@ id: std-security-identity-baseline
 kind: standard
 status: active
 owner: engineering
-version: "0.4"
+version: "0.5"
 applies_to:
   - applications
   - services
@@ -15,9 +15,10 @@ sources:
   - src-owasp-authentication-cheat-sheet
   - src-owasp-secrets-management-cheat-sheet
   - src-rfc-5869-hkdf
+  - src-w3c-webcrypto-aes-gcm-operations
   - src-rfc-6265-cookie-scope
   - src-rfc-7519-jwt-time-claims
-last_verified: 2026-11-21
+last_verified: 2026-11-30
 review_due: 2027-02-15
 ---
 
@@ -90,6 +91,15 @@ other inputs fixed, repeat one context and compare the expected results for
 distinct documented purposes or versions. Check the bytes that encode the
 context before comparing the outputs. Record test inputs and result
 fingerprints from the synthetic fixture. See `src-rfc-5869-hkdf` §3.2 and Appendix A.
+
+When a Web Crypto AES-GCM protocol authenticates nonempty metadata with
+`additionalData`, reconstruct the expected metadata bytes and verify that
+the consumer receives the complete plaintext. Decrypt the same ciphertext
+and tag with the same key and IV, changing only the metadata bytes. Also
+try omitting the metadata. Verify that both attempts reject with
+`OperationError` and that the consumer receives no plaintext from either
+attempt. Use a synthetic message for this check. See
+`src-w3c-webcrypto-aes-gcm-operations`.
 
 ## 6. Tokens, access links and one-time credentials
 

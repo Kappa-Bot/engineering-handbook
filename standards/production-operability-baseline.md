@@ -3,7 +3,7 @@ id: std-production-operability-baseline
 kind: standard
 status: active
 owner: engineering
-version: "0.17"
+version: "0.18"
 applies_to:
   - production-applications
   - production-services
@@ -17,6 +17,7 @@ sources:
   - src-nodejs-24-http-close
   - src-rust-195-syncsender-send
   - src-rust-195-syncsender-try-send
+  - src-python-312-asyncio-wait-results
   - src-python-312-asyncio-queue-completion
   - src-dotnet-10-cancellation-source-dispose
   - src-dotnet-10-cancellation-source-tryreset
@@ -129,6 +130,15 @@ as well as the queue drain. The counter covers the queue as a whole.
 Compare it with the outcomes recorded for each item. After all items are
 accounted for, verify the error from one additional acknowledgement. See
 `src-python-312-asyncio-queue-completion`.
+
+When an existing Python worker uses `asyncio.wait()` with
+`FIRST_EXCEPTION`, hold a sibling task while another raises. Read both
+the `done` and `pending` sets and the failed task's exception. Verify the
+eventual result or explicit teardown of each pending task according to
+its owner. On timeout, `wait()` returns the remaining pending tasks for
+their owner to manage. Include a no-exception control, where
+`FIRST_EXCEPTION` waits for all tasks.
+See `src-python-312-asyncio-wait-results`.
 
 When an existing Rust worker uses `sync_channel`, distinguish sender
 admission, receiver delivery and the effect the worker promises. A

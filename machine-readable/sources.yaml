@@ -1038,6 +1038,19 @@ sources:
     volatility: medium
     reuse: synthesize-and-link
 
+  - id: src-node-2414-async-local-enter-with
+    title: "Node.js 24.14.1 AsyncLocalStorage.enterWith - synchronous listener scope"
+    tier: A
+    kind: official-tool-implementation
+    url: https://github.com/nodejs/node/blob/v24.14.1/doc/api/async_context.md#L250-L299
+    canonical_language: en
+    applies_to: [nodejs, observability, concurrency]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-python-312-asyncio-thread-context
     title: "Python 3.12 asyncio - to_thread and context propagation"
     tier: A
@@ -1123,6 +1136,19 @@ sources:
     url: https://doc.rust-lang.org/1.95.0/std/sync/mpsc/struct.SyncSender.html#method.try_send
     canonical_language: en
     applies_to: [rust, concurrency, production-operability]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-python-312-asyncio-wait-results
+    title: "Python 3.12 asyncio.wait - FIRST_EXCEPTION and pending tasks after timeout"
+    tier: A
+    kind: official-documentation
+    url: https://docs.python.org/3.12/library/asyncio-task.html#asyncio.wait
+    canonical_language: en
+    applies_to: [python, concurrency, production-operability]
     status: active
     last_verified: 2026-12-01
     review_due: 2027-06-01
@@ -1828,6 +1854,19 @@ sources:
     status: active
     last_verified: 2026-11-30
     review_due: 2027-05-30
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-dotnet-10-priorityqueue-equal-priorities
+    title: ".NET 10 PriorityQueue - dequeue and equal-priority ordering"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.priorityqueue-2?view=net-10.0#remarks
+    canonical_language: en
+    applies_to: [dotnet, queues, code-quality]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
     volatility: low
     reuse: synthesize-and-link
 
@@ -3047,6 +3086,32 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-git-244-assume-unchanged
+    title: "Git 2.44 update-index - assumed unchanged path state"
+    tier: A
+    kind: official-tool-implementation
+    url: https://github.com/git/git/blob/v2.44.0/Documentation/git-update-index.txt#L88-L105
+    canonical_language: en
+    applies_to: [git, work-preservation, workspace-hygiene]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-git-244-ls-files-lowercase
+    title: "Git 2.44 ls-files - lowercase flags for assumed unchanged paths"
+    tier: A
+    kind: official-tool-implementation
+    url: https://github.com/git/git/blob/v2.44.0/Documentation/git-ls-files.txt#L166-L170
+    canonical_language: en
+    applies_to: [git, work-preservation, workspace-hygiene]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-git-244-status-untracked-scope
     title: "Git v2.44.0 - status untracked modes and porcelain path output"
     tier: A
@@ -3566,6 +3631,32 @@ sources:
     last_verified: 2026-11-30
     review_due: 2027-05-30
     volatility: medium
+    reuse: synthesize-and-link
+
+  - id: src-whatwg-html-popover-show-beforetoggle
+    title: "WHATWG HTML Living Standard - Showing a popover and its toggle events"
+    tier: A
+    kind: official-standard
+    url: https://html.spec.whatwg.org/multipage/popover.html#show-popover
+    canonical_language: en
+    applies_to: [html, browser-platform, interaction, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-whatwg-html-popover-hide-beforetoggle
+    title: "WHATWG HTML Living Standard - Hiding a popover and its toggle events"
+    tier: A
+    kind: official-standard
+    url: https://html.spec.whatwg.org/multipage/popover.html#hide-popover-algorithm
+    canonical_language: en
+    applies_to: [html, browser-platform, interaction, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
     reuse: synthesize-and-link
 
   - id: src-whatwg-html-popover-light-dismiss
@@ -4699,6 +4790,19 @@ sources:
     status: active
     last_verified: 2026-11-21
     review_due: 2027-05-21
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-dotnet-10-fixedtimeequals-width
+    title: ".NET 10 CryptographicOperations.FixedTimeEquals - byte sequences and length"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/dotnet/api/system.security.cryptography.cryptographicoperations.fixedtimeequals?view=net-10.0
+    canonical_language: en
+    applies_to: [dotnet, defensive-validation, authentication]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
     volatility: low
     reuse: synthesize-and-link
 
@@ -6380,6 +6484,32 @@ sources:
     url: https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/write-output?view=powershell-5.1#-noenumerate
     canonical_language: en
     applies_to: [powershell, pipelines, code-quality]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-powershell-51-split-maximum
+    title: "Windows PowerShell 5.1 Split operator - maximum substrings"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_split?view=powershell-5.1#parameters
+    canonical_language: en
+    applies_to: [powershell, parsing, api-contracts]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-powershell-76-split-maximum
+    title: "PowerShell 7.6 Split operator - negative maximum from the right"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_split?view=powershell-7.6#parameters
+    canonical_language: en
+    applies_to: [powershell, parsing, api-contracts]
     status: active
     last_verified: 2026-12-01
     review_due: 2027-06-01

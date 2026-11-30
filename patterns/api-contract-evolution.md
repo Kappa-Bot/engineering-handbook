@@ -3,7 +3,7 @@ id: pat-api-contract-evolution
 kind: pattern
 status: active
 owner: engineering
-version: "0.50"
+version: "0.51"
 applies_to:
   - http-apis
   - external-integrations
@@ -43,6 +43,8 @@ sources:
   - src-ecma262-array-fromasync-consumer
   - src-microsoft-windows-powershell-convertto-json-depth
   - src-dotnet-10-dateonly-addmonths
+  - src-powershell-51-split-maximum
+  - src-powershell-76-split-maximum
   - src-rfc-4180-csv-records
   - src-python-312-csv-null-quoting
   - src-python-312-text-io-resume-position
@@ -388,6 +390,15 @@ sibling. Compare overlapping tasks with independent `localcontext()` blocks.
 Read the delivered value and flags, and verify restoration at block exit.
 See `src-python-312-decimal-localcontext`, `src-python-312-decimal-contextvar`
 and `src-python-312-contextvars-copy`.
+
+When a PowerShell consumer uses a negative maximum with `-split`, verify
+the actual fields on each supported edition. PowerShell 7 supports
+counting the available substrings from the right with a negative limit.
+Check the legacy host separately if it is supported. Exercise a positive
+limit and unlimited split with the same input. Include repeated or
+trailing delimiters where the resulting empty strings matter.
+See `src-powershell-51-split-maximum` and
+`src-powershell-76-split-maximum`.
 
 When a PowerShell consumer must keep the exact text of a JSON timestamp,
 test two spellings of the same instant, such as `Z` and an equivalent

@@ -3,7 +3,7 @@ id: std-security-identity-baseline
 kind: standard
 status: active
 owner: engineering
-version: "0.5"
+version: "0.6"
 applies_to:
   - applications
   - services
@@ -15,6 +15,7 @@ sources:
   - src-owasp-authentication-cheat-sheet
   - src-owasp-secrets-management-cheat-sheet
   - src-rfc-5869-hkdf
+  - src-dotnet-10-fixedtimeequals-width
   - src-w3c-webcrypto-aes-gcm-operations
   - src-rfc-6265-cookie-scope
   - src-rfc-7519-jwt-time-claims
@@ -100,6 +101,15 @@ try omitting the metadata. Verify that both attempts reject with
 `OperationError` and that the consumer receives no plaintext from either
 attempt. Use a synthetic message for this check. See
 `src-w3c-webcrypto-aes-gcm-operations`.
+
+When an existing .NET verifier uses
+`CryptographicOperations.FixedTimeEquals()` for a fixed-width field,
+exercise the protocol's required width and the exact span passed to the
+primitive. The primitive compares byte sequences. Equal empty spans
+compare equal, so a contract requiring a nonempty field needs its own
+size check. Use synthetic equal, different, empty and wrong-sized
+inputs, and verify the caller's acceptance result.
+See `src-dotnet-10-fixedtimeequals-width`.
 
 ## 6. Tokens, access links and one-time credentials
 

@@ -4021,6 +4021,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-sqlite-left-join-null-extension
+    title: "SQLite SELECT - LEFT JOIN row preservation and filtering"
+    tier: A
+    kind: official-documentation
+    url: https://www.sqlite.org/lang_select.html#fromclause
+    canonical_language: en
+    applies_to: [sqlite, sql-joins, data-integrity]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-sqlite-aggregate-order
     title: "SQLite aggregate functions - input order and null values"
     tier: A

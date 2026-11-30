@@ -4767,6 +4767,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-dotnet-10-fixedtimeequals-width
+    title: ".NET 10 CryptographicOperations.FixedTimeEquals - byte sequences and length"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/dotnet/api/system.security.cryptography.cryptographicoperations.fixedtimeequals?view=net-10.0
+    canonical_language: en
+    applies_to: [dotnet, defensive-validation, authentication]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-w3c-webcrypto-aes-gcm-operations
     title: "W3C Recommendation - Web Cryptography API, AES-GCM operations"
     tier: A

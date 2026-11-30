@@ -1,4 +1,4 @@
-# MelodIQ Mindset — engineering repository instructions
+# Engineering Handbook Repository Instructions
 
 These instructions govern edits to this repository only. They are intentionally small.
 

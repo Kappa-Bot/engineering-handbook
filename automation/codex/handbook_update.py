@@ -1173,6 +1173,8 @@ def main(argv: list[str] | None = None) -> int:
         # snapshot, or remote is consulted.
         print(json.dumps({"continue": True, "suppressOutput": True}))
         return 0
+    # Windows PowerShell 5.1 reads the bundle subprocess using its console code page.
+    ascii_receipt = args.command == "bundle"
     try:
         if args.command == "install":
             result = install(
@@ -1189,7 +1191,7 @@ def main(argv: list[str] | None = None) -> int:
         else:
             config = load_config(args.config)
             result = refresh(config) if args.command == "preflight" else doctor(config)
-        print(json.dumps(result, sort_keys=True, ensure_ascii=False))
+        print(json.dumps(result, sort_keys=True, ensure_ascii=ascii_receipt))
         incomplete = result.get("status") in {"OUT_OF_SYNC", "NEEDS_RESCUE", "STALE_REJECTED"}
         incomplete = incomplete or bool(result.get("review_required"))
         if args.command == "doctor":
@@ -1198,7 +1200,7 @@ def main(argv: list[str] | None = None) -> int:
         return 2 if incomplete else 0
     except Exception as exc:
         reason = "Engineering Handbook operation blocked: " + str(exc)
-        print(json.dumps({"status": "BLOCKED", "reason": reason}, ensure_ascii=False))
+        print(json.dumps({"status": "BLOCKED", "reason": reason}, ensure_ascii=ascii_receipt))
         return 2
 
 

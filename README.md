@@ -1,13 +1,13 @@
-# MelodIQ Mindset
+# Engineering Handbook
 
-**MelodIQ Mindset** is the shared knowledge and operating model of MelodIQ Systems. This repository contains its canonical, cross-repository engineering layer, historically named the Engineering Handbook. Business decisions and private live records remain with their authorized owners; the public engineering repository does not contain private client, CRM, contract, financial or employee records.
+The Engineering Handbook is the canonical cross-repository engineering layer of MelodIQ Mindset for Kappa-Bot products. Business decisions and private records stay with their authorized owners.
 
 ## Identity and compatibility
 
-- The visible name is MelodIQ Mindset. The stable managed skill name `engineering-handbook`, artifact IDs, bootstrap paths, Python module, schemas and historical ADRs remain compatibility identifiers, not a second source of policy. The `source_repository` field of existing v1/v2 install manifests retains the historical repository identifier; it is not a network locator.
-- ChatGPT consumes canonical engineering sources through its private knowledge-routing plugin; Codex uses the managed local router and verified snapshot. Business routing is a complement, not an alternative engineering authority. Do not load every domain or maintain separate copies of engineering policies.
-- The repository-slug transition to `Kappa-Bot/melodiq-mindset` must preserve the same repository identity (GitHub repository ID `1335167910`) and Git history. Do not claim the new locator is live until administrative readback verifies that identity and the expected `main` SHA. See [the explicit locator migration procedure](playbooks/handbook-discovery-and-update.md#explicit-repository-locator-migration). No automatic redirect trust, remote fallback, history rewrite, or consumer deployment.
-- All installs, migrations and refreshes remain explicitly manual and reversible. No startup hooks, polling, automatic update gate, new paid service or consumer deployment follows from this naming change.
+- The active repository during Genesis is `Kappa-Bot/engineering-handbook` (GitHub repository ID `1335167910`). Keep the managed skill name `engineering-handbook`, artifact IDs, bootstrap paths, Python module, schemas and historical ADRs compatible. The `source_repository` field of existing v1/v2 install manifests records the historical repository identity. Installers use a separately verified locator.
+- ChatGPT retrieves canonical engineering sources through its private knowledge router. Codex uses the managed local router and its verified snapshot. Open only the business modules and engineering sources relevant to the task, and link to the canonical policy when extending distribution.
+- The planned transition to `Kappa-Bot/melodiq-mindset` follows the completion of Genesis and its independent final audit. Preserve the repository ID and Git history. Verify the new direct locator, repository ID and expected `main` SHA after the administrative rename. [Explicit locator migration procedure](playbooks/handbook-discovery-and-update.md#explicit-repository-locator-migration)
+- Run installs, migrations and refreshes explicitly using the manual, reversible procedure.
 - Regenerate and verify the canonical catalog projections and compiled discovery together before merging source changes. A name or branch change is not evidence of completed installation, migration or audit.
 
 Its purpose is to turn engineering learning into a governed system that can be discovered, challenged, promoted, applied, verified, versioned and retired without repeatedly reinventing the same decisions.

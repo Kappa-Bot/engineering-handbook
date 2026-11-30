@@ -3,7 +3,7 @@ id: std-production-operability-baseline
 kind: standard
 status: active
 owner: engineering
-version: "0.11"
+version: "0.12"
 applies_to:
   - production-applications
   - production-services
@@ -120,6 +120,16 @@ active requests can finish. Observe the close callback and any promised
 process exit separately. Check the configured shutdown deadline and recovery
 outcome when those are in scope. Verify any promised durable work at its
 own boundary. See `src-nodejs-24-http-close`.
+
+When a .NET shutdown path relies on synchronous cancellation callbacks,
+register callbacks with distinct observable effects and make one throw in a
+fixture. Record the order, the effects that completed and the exception the
+caller received. `Cancel(false)` runs the registered callbacks in reverse
+registration order and collects their failures in an `AggregateException`.
+`Cancel(true)` propagates the first callback exception and skips the remaining
+callbacks. `IsCancellationRequested` can be true in both cases. Check the
+expected effects again with all callbacks succeeding. See
+`src-dotnet-10-cancellation-source-cancel`, `Cancel(Boolean)` remarks.
 
 When an existing .NET shutdown path uses a `CancellationTokenSource` to
 stop work, hold a consumer that observes the token and exercise the

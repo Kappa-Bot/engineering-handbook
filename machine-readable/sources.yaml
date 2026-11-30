@@ -3035,6 +3035,19 @@ sources:
     volatility: medium
     reuse: synthesize-and-link
 
+  - id: src-whatwg-html-structured-deserialize
+    title: "WHATWG HTML Living Standard - StructuredDeserialize and own data properties"
+    tier: A
+    kind: official-standard
+    url: https://html.spec.whatwg.org/multipage/structured-data.html#structureddeserialize
+    canonical_language: en
+    applies_to: [javascript, structured-data, process-handoff, verification]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: medium
+    reuse: synthesize-and-link
+
   - id: src-nodejs-24-fs-positional-write
     title: "Node.js v24 - FileHandle writes, numeric position and append behavior"
     tier: A
@@ -3263,6 +3276,19 @@ sources:
     url: https://www.w3.org/TR/2025/WD-css-overflow-3-20251007/#overflow-properties
     canonical_language: en
     applies_to: [web, editorial-documents, print, verification]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: medium
+    reuse: synthesize-and-link
+
+  - id: src-w3c-css-position-3-sticky-scrollport
+    title: "W3C CSS Positioned Layout Level 3 - Sticky positioning (7 October 2025 Working Draft)"
+    tier: A
+    kind: official-working-draft
+    url: https://www.w3.org/TR/2025/WD-css-position-3-20251007/#sticky-pos
+    canonical_language: en
+    applies_to: [web, css, sticky-positioning, verification]
     status: active
     last_verified: 2026-11-30
     review_due: 2027-05-30

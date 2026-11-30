@@ -3,7 +3,7 @@ id: std-code-quality-organization-baseline
 kind: standard
 status: active
 owner: engineering
-version: "0.36"
+version: "0.37"
 applies_to:
   - application-repositories
   - services
@@ -59,6 +59,7 @@ sources:
   - src-dotnet-10-lazy-thread-safety-factory-errors
   - src-dotnet-10-json-element-clone
   - src-whatwg-html-structured-error-data
+  - src-whatwg-html-structured-deserialize
   - src-whatwg-html-text-field-length
   - src-unicode-uax29-text-segmentation
 last_verified: 2026-11-30
@@ -244,6 +245,16 @@ Follow [Reuse First § Minimum complete change](../policies/reuse-first.md#minim
   such as `code` are absent. Test the real handoff and the recipient's decision.
   If the contract sends an explicit record, check each required field on that
   path as well. See `src-whatwg-html-structured-error-data`.
+
+- When an existing structured-clone handoff depends on the own properties
+  of an ordinary object, count reads of an enumerable getter during the
+  actual handoff. Serialization can invoke the getter and the receiver can
+  get its result as an own data property. Include a non-enumerable control
+  and check which keys and descriptors the consumer receives. If the
+  contract promises a snapshot, read the required nested values after
+  changing the source. See HTML serialization in
+  `src-whatwg-html-structured-error-data` and deserialization in
+  `src-whatwg-html-structured-deserialize`.
 
 - When an existing pipeline uses `ReadableStream.pipeTo()`, test a failed
   destination write with the configured options. Observe the pipe promise,

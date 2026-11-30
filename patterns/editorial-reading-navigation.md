@@ -3,7 +3,7 @@ id: pat-editorial-reading-navigation
 kind: pattern
 status: active
 owner: engineering
-version: "0.6"
+version: "0.7"
 applies_to:
   - long-form-web-documents
   - editorial-reference-surfaces
@@ -16,6 +16,7 @@ sources:
   - src-whatwg-html-fragment-scroll-focus
   - src-whatwg-html-hidden-until-found
   - src-w3c-css-overflow-3-print
+  - src-w3c-css-position-3-sticky-scrollport
   - src-playwright-page-pdf-print-media
 last_verified: 2026-11-30
 review_due: 2027-05-13
@@ -78,6 +79,17 @@ heading. If the layout uses `scroll-padding` on the scroller or `scroll-margin`
 on the target, check the computed offset there and verify the resulting
 clearance through the actual jump. See `src-w3c-css-scroll-snap-1-offsets`
 §§4.2 and 5.1 and `src-whatwg-html-fragment-scroll-focus`.
+
+When an editorial heading or control is meant to stick during scrolling,
+measure the intended scroller's offset and the element's rendered position
+before and after it reaches the sticky inset. An ancestor with
+`overflow: hidden` can provide the nearest scrollport even when its own
+scroll range is zero. `overflow: clip` clips without creating a scroll
+container. Verify the element's position through the end of its containing
+block. If the overflow style changes, check the intended clipping and
+layout in the supported view. See the CSS Overflow and CSS Positioned
+Layout Working Drafts, `src-w3c-css-overflow-3-print` §3.1 and
+`src-w3c-css-position-3-sticky-scrollport` §3.4.
 
 When a document offers printing or saving as PDF, test a section taller
 than its scroll panel. Reach the last item on screen, then generate the

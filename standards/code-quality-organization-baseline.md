@@ -3,7 +3,7 @@ id: std-code-quality-organization-baseline
 kind: standard
 status: active
 owner: engineering
-version: "0.29"
+version: "0.30"
 applies_to:
   - application-repositories
   - services
@@ -336,6 +336,15 @@ property descriptors. A nested object can remain shared, and a frozen
 `Map` or `Set` can still change its entries. Verify the promised values and
 available operations at the consumer. See `src-ecma262-object-freeze`
 and `src-ecma262-keyed-collection-mutation`.
+
+When a JavaScript consumer promises a fixed batch from a mutable `Map`,
+verify the delivered keys, values and order across one callback that
+changes the map. A live iterator can see updates to an unvisited entry,
+skip a removed entry or visit a new entry, including a reinserted key.
+Compare with a no-mutation control. For a fixed batch of primitive pairs,
+materialize the entries before the first mutating callback and verify that
+the consumer receives the original values once in order. See
+`src-ecma262-keyed-collection-mutation`.
 
 ## Applicability, exceptions and adoption
 

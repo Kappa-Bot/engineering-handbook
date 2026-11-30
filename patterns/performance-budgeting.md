@@ -3,7 +3,7 @@ id: pat-performance-budgeting
 kind: pattern
 status: active
 owner: engineering
-version: "0.21"
+version: "0.22"
 applies_to:
   - performance-sensitive-products
 sources:
@@ -214,6 +214,18 @@ area. Compare the actual rectangle and ratio with the trigger's required
 threshold. Verify what the consumer records when that condition changes.
 Use separate rendered evidence if the contract concerns what a user sees.
 See `src-w3c-intersection-observer-geometry` §3.2.8.
+
+When an existing `IntersectionObserver` trigger uses a percentage
+`rootMargin` with an explicit same-document root, vary its width and height
+independently while keeping the target's gap from the tested edge fixed.
+Record `rootBounds`, the intersection ratio and the consumer's resulting
+state. Compare a fixed-pixel control. The Intersection Observer Working
+Draft resolves percentages against the undilated root's width. In the
+Chrome and Edge 158 builds tested with a rectangular root, the bottom
+offset followed height and the right offset followed width. Check the
+effective edge in the supported browser versions. See
+`src-w3c-intersection-observer-geometry`
+[§2.2](https://www.w3.org/TR/2023/WD-intersection-observer-20231018/#intersectionobserver-root-intersection-rectangle).
 
 When an existing `ResizeObserver` consumer uses dimensions for transformed
 content, record the observed box and the geometry the consumer needs. Compare

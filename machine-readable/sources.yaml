@@ -4140,6 +4140,19 @@ sources:
     volatility: medium
     reuse: synthesize-and-link
 
+  - id: src-whatwg-html-image-decode
+    title: "WHATWG HTML Living Standard - HTMLImageElement.decode() and the current request"
+    tier: A
+    kind: official-standard
+    url: https://html.spec.whatwg.org/multipage/embedded-content.html#dom-img-decode
+    canonical_language: en
+    applies_to: [html, native-images, decoding, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-whatwg-html-native-image-lazy-loading
     title: "WHATWG HTML Living Standard - Native lazy image loading and resumption"
     tier: A

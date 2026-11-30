@@ -414,6 +414,32 @@ sources:
     volatility: medium
     reuse: synthesize-and-link
 
+  - id: src-dotnet-10-timer-dispose
+    title: ".NET 10 - Timer.Dispose overloads and callback completion notification"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/dotnet/api/system.threading.timer.dispose?view=net-10.0
+    canonical_language: en
+    applies_to: [dotnet, timers, lifecycle, verification]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-dotnet-10-timer-dispose-async
+    title: ".NET 10 - Timer.DisposeAsync completion"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/dotnet/api/system.threading.timer.disposeasync?view=net-10.0
+    canonical_language: en
+    applies_to: [dotnet, timers, lifecycle, verification]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-dotnet-10-stream-read
     title: ".NET 10 - Stream.Read returned byte counts"
     tier: A

@@ -3,7 +3,7 @@ id: std-code-quality-organization-baseline
 kind: standard
 status: active
 owner: engineering
-version: "0.20"
+version: "0.21"
 applies_to:
   - application-repositories
   - services
@@ -22,6 +22,8 @@ sources:
   - src-dotnet-10-linq-count
   - src-dotnet-10-stream-read
   - src-dotnet-10-stream-read-exactly
+  - src-dotnet-10-timer-dispose
+  - src-dotnet-10-timer-dispose-async
   - src-ecma262-promise-aggregation
   - src-ecma262-async-from-sync-iterator
   - src-whatwg-dom-abort-signals
@@ -37,7 +39,7 @@ sources:
   - src-whatwg-html-structured-error-data
   - src-whatwg-html-text-field-length
   - src-unicode-uax29-text-segmentation
-last_verified: 2026-11-21
+last_verified: 2026-11-30
 review_due: 2027-02-19
 ---
 
@@ -112,6 +114,17 @@ Follow [Reuse First § Minimum complete change](../policies/reuse-first.md#minim
   to verify whether the operation skipped admission. Use ordinary success and
   cancellation after work starts as controls. See `src-whatwg-dom-abort-signals`
   §3.3.
+- When a .NET component promises its `System.Threading.Timer` callbacks
+  have finished before it releases a resource, hold a running callback
+  just before its last use of that resource and start disposal.
+  Parameterless `Dispose()` can return while the callback is still running.
+  If the component uses `DisposeAsync()`, check when its returned task
+  completes. For `Dispose(WaitHandle)`, check when the supplied handle is
+  signaled after a successful call. Release the callback and verify the
+  order of its final use, the completion notification where applicable,
+  and the component's resource release. Include an already finished
+  callback as a control. See `src-dotnet-10-timer-dispose` and
+  `src-dotnet-10-timer-dispose-async`.
 - When concurrent tasks share a resource that must remain available through their last use, hold one task just before a resource access in a controlled test and let a sibling fail. Record when the caller observes failure and when cleanup releases the resource. For example, `Promise.all()` can reject while a sibling is still running. Resume the held task and verify that its last use precedes release, or observe that cancellation ended its use. Include child work that still uses the resource after its parent's promise settles. Check the failure reported to the caller against the existing contract. See `src-ecma262-promise-aggregation`.
 - When an existing Node.js binary handoff sends an owned `ArrayBuffer`
   through a `MessagePort`, verify the receiver's promised bytes and view

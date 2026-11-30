@@ -3,7 +3,7 @@ id: pat-api-contract-evolution
 kind: pattern
 status: active
 owner: engineering
-version: "0.47"
+version: "0.48"
 applies_to:
   - http-apis
   - external-integrations
@@ -25,6 +25,9 @@ sources:
   - src-rfc-8187-extended-field-parameters
   - src-rfc-8259-networked-json
   - src-python-312-json-parse-float
+  - src-python-312-decimal-localcontext
+  - src-python-312-decimal-contextvar
+  - src-python-312-contextvars-copy
   - src-python-312-decimal-quantize
   - src-microsoft-powershell-convertfrom-json-datekind
   - src-microsoft-powershell-json-case-sensitive-keys
@@ -357,6 +360,15 @@ rounding the exact aggregate. These can produce different totals under the
 same mode. Verify the delivered components and total against the existing
 contract, including any requirement that the total equal the sum of the
 delivered components. See `src-python-312-decimal-quantize`.
+
+When an existing Python async calculation changes decimal settings, verify
+ownership of the `decimal.Context` and the value each caller receives. On a
+contextvars-enabled build, a task can inherit a reference to an already
+bound mutable context. Changing its precision or flags can then affect a
+sibling. Compare overlapping tasks with independent `localcontext()` blocks.
+Read the delivered value and flags, and verify restoration at block exit.
+See `src-python-312-decimal-localcontext`, `src-python-312-decimal-contextvar`
+and `src-python-312-contextvars-copy`.
 
 When a PowerShell consumer must keep the exact text of a JSON timestamp,
 test two spellings of the same instant, such as `Z` and an equivalent

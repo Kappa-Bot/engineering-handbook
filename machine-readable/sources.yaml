@@ -5658,6 +5658,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-rust-195-read-to-end-partial-buffer
+    title: "Rust 1.95.0 Read::read_to_end - appended bytes and error outcome"
+    tier: A
+    kind: official-documentation
+    url: https://github.com/rust-lang/rust/blob/1.95.0/library/std/src/io/mod.rs#L842-L859
+    canonical_language: en
+    applies_to: [rust, io, verification]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-rust-195-vec-drain
     title: "Rust 1.95.0 standard library - Vec drain selected range and normal drop"
     tier: A

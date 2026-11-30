@@ -3,7 +3,7 @@ id: std-architecture-data-integrity-baseline
 kind: standard
 status: active
 owner: engineering
-version: "0.33"
+version: "0.34"
 applies_to:
   - application-repositories
   - services
@@ -26,6 +26,7 @@ sources:
   - src-sqlite-conflict-algorithms
   - src-sqlite-upsert
   - src-sqlite-direct-change-count
+  - src-sqlite-trigger-update-of
   - src-sqlite-row-values
   - src-sqlite-deferred-result-projection
   - src-sqlite-cte-materialization-hints
@@ -203,6 +204,15 @@ and values before and after successful commit. The statement count can
 include the row whose value stayed the same. Read any promised trigger
 effects separately. See `src-sqlite-direct-change-count` and the
 [limits of `RETURNING`](https://www.sqlite.org/lang_returning.html#limitations_and_caveats).
+
+When a SQLite `UPDATE OF` trigger must record an update, verify the recorded
+key and the old and new values after assigning the watched column and after
+an unrelated update. SQLite accepts unknown names in the trigger's column
+list and ignores them. A valid name in that list matches an assignment in
+`SET` even when the value stays the same. If the contract requires a value
+change, test the `WHEN` condition with an equal assignment and, for a
+nullable column, transitions to and from `NULL`. The predicate
+`OLD.label IS NOT NEW.label` distinguishes those transitions. See `src-sqlite-trigger-update-of`.
 
 When a SQLite reader supports cancellation through a progress handler,
 interrupt an ordered query after the consumer has received a few known

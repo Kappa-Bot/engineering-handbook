@@ -4307,6 +4307,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-sqlite-trigger-update-of
+    title: "SQLite - CREATE TRIGGER, UPDATE OF column matching and WHEN"
+    tier: A
+    kind: official-documentation
+    url: https://www.sqlite.org/lang_createtrigger.html
+    canonical_language: en
+    applies_to: [sqlite, data-integrity, triggers, verification]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-sqlite-direct-change-count
     title: "SQLite - Direct change count and writes through views"
     tier: A

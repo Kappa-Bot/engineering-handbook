@@ -1577,6 +1577,28 @@ class PipelineContractTests(unittest.TestCase):
                     self.assertEqual(write_repo_profile(root, output), cold)
                     self.assertEqual(write_repo_profile(root, output), warm)
 
+    def test_profile_retries_when_previous_profile_decoder_reaches_depth_limit(self):
+        from automation.engineering_context.repo_profile import write_repo_profile
+
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "README.md").write_text("# Existing repository", encoding="utf-8")
+            output = root / ".profile"
+            initial = write_repo_profile(root, output)
+            output_file = output / "repo.json"
+            initial_bytes = output_file.read_bytes()
+
+            with mock.patch(
+                "automation.engineering_context.repo_profile.load_json_with_unique_members",
+                side_effect=RecursionError("previous profile decoder depth"),
+            ) as decode:
+                rebuilt = write_repo_profile(root, output)
+
+            decode.assert_called_once()
+            self.assertEqual(decode.call_args.kwargs["label"], "Previous repository profile")
+            self.assertEqual(rebuilt, initial)
+            self.assertEqual(output_file.read_bytes(), initial_bytes)
+
     def test_profile_does_not_compare_hashes_from_ambiguous_prior_json(self):
         from automation.engineering_context.repo_profile import write_repo_profile
 

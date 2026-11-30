@@ -5294,6 +5294,19 @@ sources:
     volatility: medium
     reuse: synthesize-and-link
 
+  - id: src-python-312-exitstack-pop-all
+    title: "Python 3.12 contextlib - ExitStack cleanup transfer"
+    tier: A
+    kind: official-documentation
+    url: https://docs.python.org/3.12/library/contextlib.html#contextlib.ExitStack.pop_all
+    canonical_language: en
+    applies_to: [python, resource-lifecycle, verification]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-python-312-popen-communicate-timeout
     title: "Python 3.12 - Popen.communicate timeout and subsequent capture"
     tier: A

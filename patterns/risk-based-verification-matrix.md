@@ -3,7 +3,7 @@ id: pat-risk-based-verification-matrix
 kind: pattern
 status: active
 owner: engineering
-version: "0.18"
+version: "0.19"
 applies_to:
   - verification-plans
   - test-strategies
@@ -16,6 +16,7 @@ sources:
   - src-sqlite-direct-change-count
   - src-microsoft-replacefilew
   - src-python-312-named-tempfile-lifetime
+  - src-python-312-itertools-tee
   - src-microsoft-dotnet-task-whenall
   - src-microsoft-dotnet-task-whenany
   - src-microsoft-csharp-async-stream-enumerator-cancellation
@@ -173,6 +174,15 @@ and child exit as well as the success result. Where the consumer expects
 a rejection or another error result, exercise that promised path in the
 refactor. See `src-node-24-queue-microtask-native-errors` and
 `src-node-24-uncaught-exception-monitor`.
+
+When an existing Python flow uses `itertools.tee()` to let consumers read
+one iterator at different paces, advance one consumer before the other.
+Verify the records delivered to each and count the underlying source
+reads separately. The lagging branch can receive a previously produced
+record without causing a new source read. If records are mutable, verify
+identity and the exact values a later consumer observes after an owned
+change. Include a separately opened source when the contract requires
+independent records. See `src-python-312-itertools-tee`.
 
 When an existing flow splits a `ReadableStream` with `tee()`, check
 the remaining reader and observe source cancellation separately from

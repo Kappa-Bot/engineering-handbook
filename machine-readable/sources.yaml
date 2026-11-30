@@ -5372,6 +5372,19 @@ sources:
     volatility: medium
     reuse: synthesize-and-link
 
+  - id: src-python-312-itertools-tee
+    title: "Python 3.12 itertools - tee and shared iterator values"
+    tier: A
+    kind: official-documentation
+    url: https://docs.python.org/3.12/library/itertools.html#itertools.tee
+    canonical_language: en
+    applies_to: [python, iterators, verification]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-python-312-exitstack-pop-all
     title: "Python 3.12 contextlib - ExitStack cleanup transfer"
     tier: A

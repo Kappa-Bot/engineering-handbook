@@ -3516,6 +3516,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-rust-195-slice-sort-cached-key
+    title: "Rust 1.95.0 slice - stable sorting with cached keys"
+    tier: A
+    kind: official-documentation
+    url: https://doc.rust-lang.org/1.95.0/std/primitive.slice.html#method.sort_by_cached_key
+    canonical_language: en
+    applies_to: [rust, sorting, algorithms, performance]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-rust-instant-checked-duration
     title: "Rust standard library - Instant duration and endpoint order"
     tier: A

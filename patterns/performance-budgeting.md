@@ -3,7 +3,7 @@ id: pat-performance-budgeting
 kind: pattern
 status: active
 owner: engineering
-version: "0.24"
+version: "0.25"
 applies_to:
   - performance-sensitive-products
 sources:
@@ -11,6 +11,7 @@ sources:
   - src-chrome-devtools-rendering-performance
   - src-w3c-high-resolution-time
   - src-node-perf-hooks-time-origin
+  - src-rust-195-slice-sort-cached-key
   - src-rust-instant-checked-duration
   - src-node-24-event-loop-utilization
   - src-python-312-cached-property
@@ -93,6 +94,15 @@ raw `performance.now()` readings from separate Node.js processes use their own
 time origins. If only separate stages are measurable, report those durations
 and keep the end-to-end duration unverified. See
 `src-w3c-high-resolution-time` and `src-node-perf-hooks-time-origin`.
+
+When a Rust sort spends work extracting comparable keys, count key
+calls and verify the actual delivered order. Compare `sort_by_key()` and
+`sort_by_cached_key()` using repeated keys and stable record identifiers.
+Check the relative order within each tie. The cached variant keeps key
+results in temporary storage and calls the extractor at most once per
+element. Check its time and memory on the real workload when either drives
+the decision. Keep callers independent of the order of key calls. See
+`src-rust-195-slice-sort-cached-key`.
 
 When a Rust duration report accepts zero-length spans, test equal
 `Instant` endpoints, a known positive interval and the same endpoints in

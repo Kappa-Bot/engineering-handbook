@@ -1233,6 +1233,19 @@ sources:
     volatility: medium
     reuse: synthesize-and-link
 
+  - id: src-whatwg-default-stream-reader-release-lock
+    title: "WHATWG Streams Standard - default reader release lock and pending reads"
+    tier: A
+    kind: official-standard
+    url: https://streams.spec.whatwg.org/#default-reader-release-lock
+    canonical_language: en
+    applies_to: [web-streams, ownership, verification]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: medium
+    reuse: synthesize-and-link
+
   - id: src-whatwg-fetch-response-clone
     title: "WHATWG Fetch Standard - Response cloning and Body usability"
     tier: A

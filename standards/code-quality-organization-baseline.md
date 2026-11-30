@@ -3,7 +3,7 @@ id: std-code-quality-organization-baseline
 kind: standard
 status: active
 owner: engineering
-version: "0.23"
+version: "0.24"
 applies_to:
   - application-repositories
   - services
@@ -24,6 +24,8 @@ sources:
   - src-dotnet-10-stream-read-exactly
   - src-dotnet-10-timer-dispose
   - src-dotnet-10-timer-dispose-async
+  - src-dotnet-10-semaphoreslim-waitasync
+  - src-dotnet-10-semaphoreslim-release
   - src-python-312-mmap-close
   - src-python-312-memoryview-release
   - src-ecma262-promise-aggregation
@@ -128,6 +130,13 @@ Follow [Reuse First § Minimum complete change](../policies/reuse-first.md#minim
   and the component's resource release. Include an already finished
   callback as a control. See `src-dotnet-10-timer-dispose` and
   `src-dotnet-10-timer-dispose-async`.
+- For an existing .NET limiter using a timeout on `SemaphoreSlim.WaitAsync`,
+  distinguish a successful wait, a false timeout result and cancellation.
+  Pair one `Release` with each successful acquisition. Hold the last permit
+  while exercising timeout and cancellation. In the success control, verify
+  that a queued wait acquires a released permit and check capacity after its
+  own release. If the semaphore has a fixed maximum, test excess release
+  as a separate failure. See `src-dotnet-10-semaphoreslim-waitasync` and `src-dotnet-10-semaphoreslim-release`.
 - For a CPython component handing out a `memoryview` of an `mmap`, test
   the last live export before closing the map. Keep a derived view after
   releasing its parent and verify the bytes it still receives. Record

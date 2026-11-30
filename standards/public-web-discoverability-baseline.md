@@ -3,7 +3,7 @@ id: std-public-web-discoverability-baseline
 kind: standard
 status: active
 owner: engineering
-version: "0.13"
+version: "0.14"
 applies_to:
   - public-marketing-websites
   - indexable-product-vertical-pages
@@ -100,6 +100,15 @@ For a site deliberately opened to search:
 - Missing, retired or nonexistent routes MUST return honest 404/410 or appropriate redirects, not generic 200 landing pages that imply content exists.
 
 When a public page with an HTML canonical uses hydration or client-side routing, compare the intended canonical for that route with every `rel="canonical"` link in the original response’s `head` and in the rendered `head` after hydration. Record the count and resolved URLs at each stage, including repeated targets. Google recommends keeping an original declaration consistent on the same page. If JavaScript alone supplies the canonical, check that rendering produces one intended declaration. For a client-side transition under review, compare the resulting head with a direct load of the destination and its intended canonical. These observations establish what the site declares. Google’s choice of canonical and indexing require separate evidence. See `src-google-js-seo-canonicals` and `src-google-canonical-url-guidance`.
+
+When a route is meant to send a canonical URL in an HTTP `Link` header,
+inspect its final `GET` response. Record the response URL, media type and
+each `rel="canonical"` target. Compare the targets with the intended
+canonical and record any missing declaration. If the page also declares a
+canonical in its HTML `head`, compare its resolved URL with the header
+target even when the HTML is unchanged. For a PDF, inspect the header on
+the file's own response. See `src-google-canonical-url-guidance` (the
+canonical HTTP header method) and `src-rfc-8288` §3.
 
 Scope matters: a one-page brochure may not need an elaborate sitemap generator, but it still requires explicit indexability/canonical behavior. Never force PWA/offline, CMS, SEO SDKs, cookies, analytics or automated page factories for the sake of a checklist.
 

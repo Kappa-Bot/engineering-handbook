@@ -1276,6 +1276,38 @@ class KnowledgeDiscoveryTests(unittest.TestCase):
                 self.assertEqual(run.returncode, 1, run.stdout + run.stderr)
                 self.assertCountEqual([line[6:] for line in run.stdout.splitlines() if line.startswith("ERROR ")], expected)
 
+    def test_source_registry_requires_nonblank_url(self):
+        from automation.engineering_context.discovery import check_integrity
+
+        values = {
+            "spaces": " \t ", "empty-quotes": '""', "quoted-spaces": "' \t '",
+            "quoted-url": "'https://example.invalid/#section'", "nonblank": "local-reference",
+        }
+        record = (
+            "  - id: {}\n    title: Reference\n    tier: A\n    kind: reference\n"
+            "    url: {}\n    canonical_language: en\n    applies_to: [all]\n"
+            "    status: active\n    last_verified: 2026-03-15\n    review_due: 2027-03-15\n"
+            "    volatility: low\n    reuse: link\n"
+        )
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            registry = root / "machine-readable"
+            registry.mkdir()
+            (registry / "catalog.yaml").write_text("documents:\n", encoding="utf-8")
+            (registry / "sources.yaml").write_text(
+                "sources:\n" + "".join(record.format(key, value) for key, value in values.items()), encoding="utf-8"
+            )
+            visual = "machine-readable/visual-directions.v1.json"
+            (root / visual).write_text("{}", encoding="utf-8")
+            bundle = root / "agent-config/codex/skills/engineering-handbook/bundle.json"
+            bundle.parent.mkdir(parents=True)
+            bundle.write_text(json.dumps({"schema_version": 1, "skill_name": "engineering-handbook", "include": [visual]}), encoding="utf-8")
+            with patch("automation.engineering_context.discovery.load_visual_catalog"):
+                self.assertEqual(check_integrity(root), [
+                    "source missing fields: spaces: url", "source missing fields: empty-quotes: url",
+                    "source missing fields: quoted-spaces: url",
+                ])
+
     def test_source_registry_rejects_repeated_known_fields_in_each_entry(self):
         import shutil
         import subprocess

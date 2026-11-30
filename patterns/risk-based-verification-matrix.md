@@ -3,7 +3,7 @@ id: pat-risk-based-verification-matrix
 kind: pattern
 status: active
 owner: engineering
-version: "0.22"
+version: "0.23"
 applies_to:
   - verification-plans
   - test-strategies
@@ -31,6 +31,7 @@ sources:
   - src-nodejs-24-string-decoder-finalization
   - src-whatwg-streams-tee-cancellation
   - src-whatwg-default-stream-reader-release-lock
+  - src-rust-195-read-to-end-partial-buffer
   - src-rust-195-vec-drain
   - src-rust-195-vec-extract-if
   - src-microsoft-csharp-async-exception-observation
@@ -159,6 +160,15 @@ parameter can leave the enumeration token unused. Check the next
 the promised cleanup completed by the end of `DisposeAsync()`. Include an
 uncanceled read to the end. See
 `src-microsoft-csharp-async-stream-enumerator-cancellation`.
+
+When an existing Rust reader uses `Read::read_to_end`, start with known
+bytes already in the destination buffer. Inject `ErrorKind::Interrupted`
+before more data arrives, then a different read error after some data is
+appended. `read_to_end` continues after `Interrupted`. A different read
+error returns with the bytes already appended still in the buffer. Compare
+the exact destination bytes with what the consumer accepts as complete.
+In a successful control, verify the count of newly read bytes and the
+completed consumer result. See `src-rust-195-read-to-end-partial-buffer`.
 
 When a Node.js consumer awaits two named `EventEmitter` events with
 `events.once()`, emit both synchronously in a fixture. A second wait

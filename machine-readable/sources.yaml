@@ -999,6 +999,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-python-312-asyncio-queue-completion
+    title: "Python 3.12 asyncio Queue - join and unfinished task acknowledgement"
+    tier: A
+    kind: official-documentation
+    url: https://docs.python.org/3.12/library/asyncio-queue.html#asyncio.Queue.join
+    canonical_language: en
+    applies_to: [python, workers, queue-completion, operability]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-python-312-asyncio-task-group
     title: "Python 3.12 - Task groups, cancellation and grouped failures"
     tier: A
@@ -1491,6 +1504,32 @@ sources:
     last_verified: 2026-11-10
     review_due: 2027-02-10
     volatility: high
+    reuse: synthesize-and-link
+
+  - id: src-dotnet-10-immutable-array-builder-move
+    title: "Microsoft .NET 10 ImmutableArray Builder MoveToImmutable - capacity and reset"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/dotnet/api/system.collections.immutable.immutablearray-1.builder.movetoimmutable?view=net-10.0
+    canonical_language: en
+    applies_to: [dotnet, immutable-collections, ownership]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-dotnet-10-immutable-array-builder-copy
+    title: "Microsoft .NET 10 ImmutableArray Builder ToImmutable - current contents"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/dotnet/api/system.collections.immutable.immutablearray-1.builder.toimmutable?view=net-10.0
+    canonical_language: en
+    applies_to: [dotnet, immutable-collections, ownership]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: low
     reuse: synthesize-and-link
 
   - id: src-dotnet-10-list-readonly-wrapper
@@ -3133,6 +3172,19 @@ sources:
     url: https://html.spec.whatwg.org/multipage/semantics-other.html#selector-user-invalid
     canonical_language: en
     applies_to: [html, native-forms, user-feedback]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: medium
+    reuse: synthesize-and-link
+
+  - id: src-whatwg-html-dir-auto-contained-text
+    title: "WHATWG HTML - dir auto and eligible container text"
+    tier: A
+    kind: official-documentation
+    url: https://html.spec.whatwg.org/multipage/dom.html#the-dir-attribute
+    canonical_language: en
+    applies_to: [html, bidirectional-text, localization, user-interface]
     status: active
     last_verified: 2026-11-30
     review_due: 2027-05-30
@@ -5652,6 +5704,19 @@ sources:
     url: https://doc.rust-lang.org/std/sync/struct.OnceLock.html#method.get_or_init
     canonical_language: en
     applies_to: [rust, initialization, verification]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-rust-195-read-to-end-partial-buffer
+    title: "Rust 1.95.0 Read::read_to_end - appended bytes and error outcome"
+    tier: A
+    kind: official-documentation
+    url: https://github.com/rust-lang/rust/blob/1.95.0/library/std/src/io/mod.rs#L842-L859
+    canonical_language: en
+    applies_to: [rust, io, verification]
     status: active
     last_verified: 2026-11-30
     review_due: 2027-05-30

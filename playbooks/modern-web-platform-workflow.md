@@ -3,7 +3,7 @@ id: pb-modern-web-platform-workflow
 kind: playbook
 status: active
 owner: engineering
-version: "1.10"
+version: "1.11"
 applies_to:
   - user-facing-web-surfaces
   - browser-platform-changes
@@ -16,6 +16,7 @@ sources:
   - src-whatwg-html-custom-element-form-entries
   - src-whatwg-html-user-invalid-selector
   - src-whatwg-html-form-user-validity
+  - src-whatwg-html-dir-auto-contained-text
   - src-whatwg-html-dialog-closedby
   - src-whatwg-html-popover-light-dismiss
   - src-whatwg-html-popover-hint
@@ -140,6 +141,16 @@ that the feedback returns to its untouched state. Keep the label and
 instructions needed to use the control visible throughout. See
 `src-whatwg-html-user-invalid-selector` and
 `src-whatwg-html-form-user-validity`.
+
+When an existing interface uses `dir="auto"` for text whose direction is
+unknown, verify the rendered layout with opposite-direction text and a
+neutral value. For an ordinary text container, the first eligible strong
+character can set the direction. Text inside a descendant `bdi` or a
+descendant with its own valid HTML `dir` attribute is skipped. A CSS-only
+direction setting can still leave the text eligible. Change the actual
+content through the existing interaction and check where any logical
+inline controls appear. Include a fixed-direction control. See
+`src-whatwg-html-dir-auto-contained-text`.
 
 When an existing workflow reads the `returnValue` of a reused native
 `dialog`, confirm once, reopen the same element and use each applicable

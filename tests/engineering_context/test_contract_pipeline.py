@@ -1743,6 +1743,25 @@ class PipelineContractTests(unittest.TestCase):
         sparse = planning_ir_from_dict({"invariants": (text, legacy, {"id": "id-only"})})
         self.assertEqual(sparse.to_dict()["invariants"], [text, {"id": "legacy"}, {"id": "id-only"}])
 
+    def test_validate_plan_affected_accepts_only_an_explicit_object(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "plan.json"
+            for value in (None, [], "labels", False, 1):
+                with self.subTest(value=value):
+                    path.write_text(json.dumps({"affected": value}), encoding="utf-8")
+                    output = io.StringIO()
+                    with redirect_stdout(output):
+                        self.assertEqual(main(["validate-plan", "--input", str(path)]), 1)
+                    self.assertEqual(json.loads(output.getvalue())["issues"], [{
+                        "code": "invalid-planning-ir-shape",
+                        "message": "Planning IR field 'affected' must be a JSON object.",
+                        "severity": "error",
+                    }])
+
+        self.assertEqual(planning_ir_from_dict({}).to_dict()["affected"], {})
+        affected = {"boundaries": [], "extra": {"future": None}}
+        self.assertEqual(planning_ir_from_dict({"affected": affected}).to_dict()["affected"], affected)
+
     def test_validate_plan_task_shape_matches_existing_views(self):
         from automation.engineering_context.planning_ir import render_plan_view, render_spec_view
 

@@ -3,7 +3,7 @@ id: pat-observability-signals
 kind: pattern
 status: active
 owner: engineering
-version: "0.8"
+version: "0.9"
 applies_to:
   - production-applications
   - services
@@ -12,6 +12,7 @@ sources:
   - src-rfc-5545-calendar-recurrence
   - src-opentelemetry-semantic-conventions
   - src-python-312-queue-logging
+  - src-python-312-logrecord-filter-replacement
   - src-whatwg-dom-mutation-observer-record-queue
   - src-w3c-user-timing-mark-selection
   - src-node-24-process-memory-and-peak-rss
@@ -60,6 +61,14 @@ queued record. A rendered exception can therefore be visible even when
 the consumer lacks a separate error field. If the consumer relies on a
 permitted error type or code, check its field name, type and value in the
 destination event. See `src-python-312-queue-logging`.
+
+When an existing Python 3.12 logger uses a handler filter to select or
+change fields for one destination, read the emitted events from sibling
+handlers as well. A filter that returns a replacement `LogRecord` can
+change one handler's output. Mutating the original record can change what
+a later handler emits. Compare handler order, a replacement at the logger
+boundary and the allowed fields at each destination. Use synthetic values
+for this check. See `src-python-312-logrecord-filter-replacement`.
 
 When existing browser diagnostics rely on the last `MutationObserver`
 records during teardown, change a fixture and tear it down in the same task.

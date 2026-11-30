@@ -3,7 +3,7 @@ id: std-architecture-data-integrity-baseline
 kind: standard
 status: active
 owner: engineering
-version: "0.37"
+version: "0.38"
 applies_to:
   - application-repositories
   - services
@@ -151,6 +151,14 @@ transaction during setup, compare that order with setup before the
 transaction. In an isolated fixture with an immediate foreign key, check
 whether a missing-parent insert is rejected and which rows a separate
 connection sees after rollback. See `src-sqlite-foreign-keys` §2.
+
+When related SQLite keys use different collations or affinities, exercise
+the actual foreign-key constraint and the query that reads the relationship.
+SQLite uses the parent key's collation for text and applies the parent key's
+affinity to the child value for the constraint comparison. Check the exact
+child value stored after acceptance and the values delivered to the consumer.
+Include a known match and a value that the configured parent rejects. See
+`src-sqlite-foreign-keys` §1.
 
 When an existing SQLite transaction uses deferred foreign keys, verify
 enforcement on the tested connection before starting the transaction.

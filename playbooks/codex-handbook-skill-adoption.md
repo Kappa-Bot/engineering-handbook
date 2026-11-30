@@ -3,12 +3,13 @@ id: pb-codex-handbook-skill-adoption
 kind: playbook
 status: active
 owner: engineering
-version: "0.3"
+version: "0.4"
 applies_to:
   - codex
   - developer-workstations
 sources:
   - src-openai-codex-skills
+  - src-microsoft-powershell-shouldprocess-preview
 last_verified: 2026-11-21
 review_due: 2027-02-19
 ---
@@ -86,6 +87,14 @@ pwsh -File .\automation\codex\sync-handbook-skill.ps1 -Mode Install -BackupExist
 ```
 
 The script never replaces an existing skill directory silently.
+
+When changing this preview path, exercise `-WhatIf` on an isolated copy with a
+differing target. Check the planned target in the preview output, then inspect
+the source and target bytes and check whether a backup was created. On the
+same fixtures, verify the normal backed-up run and recover the original target
+from that backup. Keep writes through APIs without their own `ShouldProcess`
+support inside an explicit `$PSCmdlet.ShouldProcess(...)` guard. See
+`src-microsoft-powershell-shouldprocess-preview`.
 
 ## 3. Install
 

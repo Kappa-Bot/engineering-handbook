@@ -58,6 +58,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-ecma402-numeric-range-partition
+    title: "ECMA-402 - numeric range partition and approximate presentation"
+    tier: A
+    kind: official-documentation
+    url: https://tc39.es/ecma402/#sec-partitionnumberrangepattern
+    canonical_language: en
+    applies_to: [intl, numerical-ranges, localization, user-interface]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: medium
+    reuse: synthesize-and-link
+
   - id: src-ecma402-date-time-range-partition
     title: "ECMA-402 PartitionDateTimeRangePattern - localized range and shared date-time fields"
     tier: A
@@ -960,6 +973,19 @@ sources:
     volatility: medium
     reuse: synthesize-and-link
 
+  - id: src-python-312-logrecord-filter-replacement
+    title: "Python 3.12 logging - replacement LogRecord from handler filters"
+    tier: A
+    kind: official-documentation
+    url: https://docs.python.org/3.12/library/logging.html#filter-objects
+    canonical_language: en
+    applies_to: [python, logging, observability]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-python-312-queue-logging
     title: "Python 3.12 logging handlers - QueueHandler preparation and QueueListener"
     tier: A
@@ -1777,6 +1803,19 @@ sources:
     last_verified: 2026-11-22
     review_due: 2027-05-22
     volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-microsoft-powershell-shouldprocess-preview
+    title: "Microsoft PowerShell - ShouldProcess and WhatIf for explicit writes"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/powershell/scripting/learn/deep-dives/everything-about-shouldprocess?view=powershell-7.5#pscmdletshouldprocess
+    canonical_language: en
+    applies_to: [powershell, codex, verification]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: medium
     reuse: synthesize-and-link
 
   - id: src-microsoft-powershell-process-jobs
@@ -3172,6 +3211,19 @@ sources:
     url: https://html.spec.whatwg.org/multipage/semantics-other.html#selector-user-invalid
     canonical_language: en
     applies_to: [html, native-forms, user-feedback]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: medium
+    reuse: synthesize-and-link
+
+  - id: src-csswg-scrollbar-gutter
+    title: "CSS Overflow Level 3 - scrollbar gutter reservation and geometry"
+    tier: A
+    kind: official-documentation
+    url: https://drafts.csswg.org/css-overflow/#scrollbar-gutter-property
+    canonical_language: en
+    applies_to: [css, scrollports, responsive-layout]
     status: active
     last_verified: 2026-11-30
     review_due: 2027-05-30
@@ -5694,6 +5746,19 @@ sources:
     status: active
     last_verified: 2026-11-21
     review_due: 2027-05-21
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-rust-std-hashmap-entry-default
+    title: "Rust standard library HashMap Entry - eager and factory defaults"
+    tier: A
+    kind: official-documentation
+    url: https://doc.rust-lang.org/std/collections/hash_map/enum.Entry.html#method.or_insert_with
+    canonical_language: en
+    applies_to: [rust, hash-map, initialization, verification]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
     volatility: low
     reuse: synthesize-and-link
 

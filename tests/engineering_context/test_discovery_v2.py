@@ -1276,6 +1276,29 @@ class KnowledgeDiscoveryTests(unittest.TestCase):
                 self.assertEqual(run.returncode, 1, run.stdout + run.stderr)
                 self.assertCountEqual([line[6:] for line in run.stdout.splitlines() if line.startswith("ERROR ")], expected)
 
+    def test_source_registry_requires_top_level_header(self):
+        from automation.engineering_context.discovery import check_integrity
+
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            registry = root / "machine-readable"
+            registry.mkdir()
+            (registry / "catalog.yaml").write_text("documents:\n", encoding="utf-8")
+            visual = "machine-readable/visual-directions.v1.json"
+            (root / visual).write_text("{}", encoding="utf-8")
+            bundle = root / "agent-config/codex/skills/engineering-handbook/bundle.json"
+            bundle.parent.mkdir(parents=True)
+            bundle.write_text(json.dumps({"schema_version": 1, "skill_name": "engineering-handbook", "include": [visual]}), encoding="utf-8")
+            cases = (
+                ("", False), ("other:\n", False), ("  sources:\n", False), ("sources: []\n", False),
+                ("# a comment\nSoUrCeS: \t\n", True), ("\ufeffSOURCES:\n", True),
+            )
+            for header, accepted in cases:
+                with self.subTest(header=header), patch("automation.engineering_context.discovery.load_visual_catalog"):
+                    (registry / "sources.yaml").write_text(header, encoding="utf-8")
+                    expected = [] if accepted else ["source registry root not found: sources"]
+                    self.assertEqual(check_integrity(root), expected)
+
     def test_source_registry_requires_nonblank_url(self):
         from automation.engineering_context.discovery import check_integrity
 

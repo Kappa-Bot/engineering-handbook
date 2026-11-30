@@ -1298,6 +1298,32 @@ sources:
     volatility: medium
     reuse: synthesize-and-link
 
+  - id: src-microsoft-powershell-convertfrom-json-array-output
+    title: "Microsoft PowerShell 7.6 - ConvertFrom-Json single-element array round trip"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/convertfrom-json?view=powershell-7.6#example-5-round-trip-a-single-element-array
+    canonical_language: en
+    applies_to: [powershell, json, data-interchange]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: medium
+    reuse: synthesize-and-link
+
+  - id: src-microsoft-windows-powershell-convertfrom-json-51
+    title: "Microsoft Windows PowerShell 5.1 - ConvertFrom-Json syntax"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/convertfrom-json?view=powershell-5.1#syntax
+    canonical_language: en
+    applies_to: [powershell, json, data-interchange]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: medium
+    reuse: synthesize-and-link
+
   - id: src-microsoft-powershell-convertfrom-json-datekind
     title: "Microsoft PowerShell 7.5 - ConvertFrom-Json DateKind parameter"
     tier: A

@@ -1740,6 +1740,32 @@ sources:
     volatility: medium
     reuse: synthesize-and-link
 
+  - id: src-microsoft-powershell-string-comparison-operators
+    title: "Microsoft PowerShell - string comparison operators"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_comparison_operators?view=powershell-7.5
+    canonical_language: en
+    applies_to: [powershell, string-comparison, api-contract]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-dotnet-stringcomparer-ordinal
+    title: ".NET StringComparer.Ordinal property"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/dotnet/api/system.stringcomparer.ordinal?view=net-10.0
+    canonical_language: en
+    applies_to: [dotnet, string-comparison, api-contract]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-microsoft-powershell-json-case-sensitive-keys
     title: "Microsoft PowerShell 7.6 - ConvertFrom-Json AsHashtable and keys that differ in case"
     tier: A

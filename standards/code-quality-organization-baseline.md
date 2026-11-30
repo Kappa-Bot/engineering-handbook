@@ -3,7 +3,7 @@ id: std-code-quality-organization-baseline
 kind: standard
 status: active
 owner: engineering
-version: "0.42"
+version: "0.43"
 applies_to:
   - application-repositories
   - services
@@ -65,6 +65,8 @@ sources:
   - src-python-312-lru-cache-concurrent-miss
   - src-dotnet-10-lazy-thread-safety-factory-errors
   - src-dotnet-10-json-element-clone
+  - src-dotnet-10-list-readonly-wrapper
+  - src-dotnet-10-list-enumerator-invalidation
   - src-whatwg-html-structured-error-data
   - src-whatwg-html-structured-deserialize
   - src-whatwg-html-text-field-length
@@ -198,6 +200,14 @@ Follow [Reuse First § Minimum complete change](../policies/reuse-first.md#minim
   that a queued wait acquires a released permit and check capacity after its
   own release. If the semaphore has a fixed maximum, test excess release
   as a separate failure. See `src-dotnet-10-semaphoreslim-waitasync` and `src-dotnet-10-semaphoreslim-release`.
+- When an existing .NET consumer reads through a `List<T>.AsReadOnly()`
+  wrapper, start an enumeration in an owned test and change the backing
+  list through its owner. A fresh read reflects the owner's changes. Check
+  whether the started enumerator's next `MoveNext()` throws
+  `InvalidOperationException`. If the contract promises a fixed list of
+  scalar values, verify the consumer's values and order against an explicit
+  copy made before the owner change. See `src-dotnet-10-list-readonly-wrapper`
+  and `src-dotnet-10-list-enumerator-invalidation`.
 - When an existing .NET method returns JSON data for use after its
   `JsonDocument` is disposed, verify the promised consumer reads after
   disposal. A borrowed `JsonElement` still uses the document.

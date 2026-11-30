@@ -3,7 +3,7 @@ id: pb-modern-web-platform-workflow
 kind: playbook
 status: active
 owner: engineering
-version: "1.7"
+version: "1.8"
 applies_to:
   - user-facing-web-surfaces
   - browser-platform-changes
@@ -13,6 +13,7 @@ sources:
   - src-ponytail
   - src-w3c-aria-apg
   - src-whatwg-html-dialog-close-result
+  - src-whatwg-html-dialog-closedby
   - src-whatwg-html-popover-light-dismiss
   - src-whatwg-html-popover-hint
   - src-w3c-idle-callback-deadline
@@ -124,6 +125,17 @@ dismissal path. `close()` without a result can retain the previous value.
 Observe the current action and the value read by the consumer separately.
 Where dismissal requires an empty result, verify the workflow's initialization
 or explicit dismissal result in that opening. See `src-whatwg-html-dialog-close-result`.
+
+When an existing modal `dialog` declares `closedby`, exercise a trusted
+outside press and release, Escape and its explicit close control. For
+`any`, check outside dismissal and close requests. For `closerequest`,
+check the close request and verify that the outside action leaves the
+dialog open. For `none`, check that neither gesture triggers automatic
+closure. If a control calls `requestClose()`, test it separately. It
+ignores `closedby`, and calling `preventDefault()` on its `cancel` event
+can keep the dialog open. Observe `cancel` and `close`, the rendered
+state and the next intended keyboard action. See
+`src-whatwg-html-dialog-closedby` §§4.11.4–4.11.5.
 
 When an existing native popover relies on outside dismissal, exercise a
 trusted pointer press and release outside and verify the rendered closed

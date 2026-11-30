@@ -3,7 +3,7 @@ id: pat-api-contract-evolution
 kind: pattern
 status: active
 owner: engineering
-version: "0.43"
+version: "0.44"
 applies_to:
   - http-apis
   - external-integrations
@@ -25,6 +25,8 @@ sources:
   - src-python-312-decimal-quantize
   - src-microsoft-powershell-convertfrom-json-datekind
   - src-microsoft-powershell-json-case-sensitive-keys
+  - src-microsoft-powershell-string-comparison-operators
+  - src-dotnet-stringcomparer-ordinal
   - src-microsoft-powershell-convertfrom-json-array-output
   - src-microsoft-windows-powershell-convertfrom-json-51
   - src-microsoft-powershell-convertto-json-depth
@@ -346,6 +348,16 @@ rejected that pair on Windows PowerShell 5.1.26100.10068 and PowerShell
 switch. If the workflow uses a different decoder there, verify both
 values through that path. See `src-microsoft-powershell-json-case-sensitive-keys`
 and `src-microsoft-windows-powershell-convertfrom-json-51`.
+
+When a PowerShell lookup must match identifiers by their exact UTF-16 code
+units, assign distinct record values to precomposed and decomposed spellings
+of the same character. Record the code units and the values each lookup
+returns. In the tested Windows PowerShell 5.1 and PowerShell 7.6 hosts,
+`-ceq` and `-ccontains` matched the two spellings. Compare the same inputs
+with `[StringComparer]::Ordinal` and verify that each spelling selects its
+own record. Include an identical key and an absent key as controls. See
+`src-microsoft-powershell-string-comparison-operators` and
+`src-dotnet-stringcomparer-ordinal`.
 
 When a PowerShell consumer must return a JSON array, send arrays of zero,
 one and several distinct records through its actual pipeline. Parse the

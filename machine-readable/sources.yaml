@@ -3165,6 +3165,32 @@ sources:
     volatility: medium
     reuse: synthesize-and-link
 
+  - id: src-nodejs-24-readable-set-encoding
+    title: "Node.js 24.14.1 - readable encoding across multibyte chunks"
+    tier: A
+    kind: official-documentation
+    url: https://github.com/nodejs/node/blob/v24.14.1/doc/api/stream.md#L1637-L1657
+    canonical_language: en
+    applies_to: [nodejs, streams, text-decoding, verification]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-nodejs-24-string-decoder-finalization
+    title: "Node.js 24.14.1 - StringDecoder trailing character finalization"
+    tier: A
+    kind: official-documentation
+    url: https://github.com/nodejs/node/blob/v24.14.1/doc/api/string_decoder.md#L79-L110
+    canonical_language: en
+    applies_to: [nodejs, streams, text-decoding, verification]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-nodejs-24-buffer-copy-overlap
     title: "Node.js 24.14.1 - Buffer.copy byte counts and overlapping ranges"
     tier: A

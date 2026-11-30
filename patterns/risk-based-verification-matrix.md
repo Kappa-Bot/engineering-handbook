@@ -3,7 +3,7 @@ id: pat-risk-based-verification-matrix
 kind: pattern
 status: active
 owner: engineering
-version: "0.16"
+version: "0.17"
 applies_to:
   - verification-plans
   - test-strategies
@@ -24,6 +24,8 @@ sources:
   - src-ecma262-atomics-waitasync
   - src-ecma262-atomics-notify
   - src-nodejs-24-buffer-copy-overlap
+  - src-nodejs-24-readable-set-encoding
+  - src-nodejs-24-string-decoder-finalization
   - src-whatwg-streams-tee-cancellation
   - src-microsoft-csharp-async-exception-observation
 last_verified: 2026-09-03
@@ -185,6 +187,15 @@ copy. Check the returned byte count, the exact bytes delivered to the
 destination and the unchanged bytes outside that range. A replacement
 loop can make the same number of writes while reading bytes it has already
 overwritten. See `src-nodejs-24-buffer-copy-overlap`.
+
+When an existing Node.js text consumer decodes UTF-8 from a readable stream,
+split one known multibyte character across writes and compare the final text
+with the original bytes. `readable.setEncoding('utf8')` tracks incomplete
+characters across chunks. Include a complete character at the final write,
+a genuinely truncated ending and an ordinary unsplit control. Verify the
+actual consumer text after finalization and its expected handling of missing
+bytes. See `src-nodejs-24-readable-set-encoding` and
+`src-nodejs-24-string-decoder-finalization`.
 
 ## Status vocabulary
 

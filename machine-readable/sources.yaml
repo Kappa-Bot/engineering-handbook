@@ -6451,6 +6451,32 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-powershell-51-split-maximum
+    title: "Windows PowerShell 5.1 Split operator - maximum substrings"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_split?view=powershell-5.1#parameters
+    canonical_language: en
+    applies_to: [powershell, parsing, api-contracts]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-powershell-76-split-maximum
+    title: "PowerShell 7.6 Split operator - negative maximum from the right"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_split?view=powershell-7.6#parameters
+    canonical_language: en
+    applies_to: [powershell, parsing, api-contracts]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-powershell-76-write-output-noenumerate
     title: "PowerShell 7.6 Write-Output -NoEnumerate - native pipeline input shape"
     tier: A

@@ -3,7 +3,7 @@ id: pat-risk-based-verification-matrix
 kind: pattern
 status: active
 owner: engineering
-version: "0.26"
+version: "0.27"
 applies_to:
   - verification-plans
   - test-strategies
@@ -16,6 +16,8 @@ sources:
   - src-sqlite-update-from-source-cardinality
   - src-sqlite-returning
   - src-sqlite-direct-change-count
+  - src-dotnet-10-fileshare-delete
+  - src-win32-deletefilew-held-handles
   - src-microsoft-replacefilew
   - src-python-312-named-tempfile-lifetime
   - src-python-312-itertools-tee
@@ -148,6 +150,14 @@ the file, inspect the retained destination and staged bytes. Exercise the
 approved recovery after the handle closes. Use separate evidence for
 access-control attributes and crash recovery when those are claimed. See
 `src-microsoft-replacefilew`.
+
+When an existing .NET flow deletes a Windows file while a reader may
+remain open, exercise the supported sharing flags on the actual
+filesystem. Compare a reader that omits `FileShare.Delete` with one that
+allows it. Verify the deletion outcome, a read through the held handle
+and a fresh open by name. After the last handle closes, check the path
+and any expected same-name reuse. Use owned fixture files.
+See `src-dotnet-10-fileshare-delete` and `src-win32-deletefilew-held-handles`.
 
 When an existing Windows Python flow hands off a path from
 `NamedTemporaryFile`, verify the reader can open it and read the expected

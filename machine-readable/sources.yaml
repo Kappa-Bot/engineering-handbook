@@ -2312,6 +2312,32 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-dotnet-10-fileshare-delete
+    title: ".NET 10 FileShare.Delete - permission for subsequent deletion"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/dotnet/api/system.io.fileshare?view=net-10.0
+    canonical_language: en
+    applies_to: [dotnet, windows, file-io]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-win32-deletefilew-held-handles
+    title: "Win32 DeleteFileW - open handles and delete sharing"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-deletefilew#remarks
+    canonical_language: en
+    applies_to: [windows, file-io, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-microsoft-replacefilew
     title: "Microsoft Win32 - ReplaceFileW file replacement and sharing"
     tier: A

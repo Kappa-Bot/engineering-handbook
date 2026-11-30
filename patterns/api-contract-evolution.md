@@ -3,7 +3,7 @@ id: pat-api-contract-evolution
 kind: pattern
 status: active
 owner: engineering
-version: "0.37"
+version: "0.38"
 applies_to:
   - http-apis
   - external-integrations
@@ -24,6 +24,7 @@ sources:
   - src-python-312-json-parse-float
   - src-python-312-decimal-quantize
   - src-microsoft-powershell-convertfrom-json-datekind
+  - src-microsoft-powershell-json-case-sensitive-keys
   - src-microsoft-powershell-convertfrom-json-array-output
   - src-microsoft-windows-powershell-convertfrom-json-51
   - src-microsoft-powershell-convertto-json-depth
@@ -313,6 +314,16 @@ same input. If the contract also covers the spelling of JSON escapes,
 check the original bytes separately. See
 `src-microsoft-powershell-convertfrom-json-datekind` and
 `src-rfc-8259-networked-json` §7.
+
+When a PowerShell consumer must preserve distinct JSON member names such
+as `Label` and `label`, give each a different value and check which value
+the consumer delivers for each exact name. Default `ConvertFrom-Json`
+rejected that pair on Windows PowerShell 5.1.26100.10068 and PowerShell
+7.6.9. On a host with `-AsHashtable`, compare `$map['Label']` and
+`$map['label']` after conversion. Windows PowerShell 5.1 lacks this
+switch. If the workflow uses a different decoder there, verify both
+values through that path. See `src-microsoft-powershell-json-case-sensitive-keys`
+and `src-microsoft-windows-powershell-convertfrom-json-51`.
 
 When a PowerShell consumer must return a JSON array, send arrays of zero,
 one and several distinct records through its actual pipeline. Parse the

@@ -3,7 +3,7 @@ id: pat-interaction-continuity
 kind: pattern
 status: active
 owner: engineering
-version: "0.9"
+version: "0.10"
 applies_to:
   - user-facing-web-surfaces
   - interactive-web-controls
@@ -12,6 +12,7 @@ sources:
   - src-w3c-aria-apg
   - src-w3c-css-view-transitions-1
   - src-w3c-css-animations-event-boundaries
+  - src-w3c-css-transitions-event-boundaries
   - src-w3c-web-animations-finished-promise
   - src-w3c-cssom-view
   - src-w3c-css-ui-pointer-events
@@ -45,11 +46,16 @@ Define the trigger, visible and accessible state, input owner, focus destination
 Repeated input should reach the intended final state even if a previous animation is pending, completing or cancelling. Use the transition API's cancellation mechanism where available. Prevent old callbacks from overwriting newer intent or removing the current transition's state. Test both reduced motion at startup and a preference change during motion when that path can be active. Where a control depends on scripts for persistence or meaningful feedback, preserve the readable content and expose the control only when it can work.
 
 When an existing interaction links state or cleanup to a CSS animation
-event, observe the event and the usable control state separately. Compare
-an ordinary finish, a reduced-motion start that omits the animation, and
-an interruption during motion where supported. An animation can stop
-without firing `animationend`. Verify the next intended keyboard or
-pointer action reaches its target after each relevant path. See `src-w3c-css-animations-event-boundaries`.
+or transition event, observe the event and the usable control state
+separately. Compare ordinary completion, a reduced-motion start that
+omits motion, and an interruption where supported. An animation can stop
+without firing `animationend`. Removing an active transition property can emit
+`transitioncancel`. `transitionend` belongs to completion. When the
+transition duration and delay are both zero, verify the final state
+directly. Verify that the next intended keyboard or pointer action
+reaches its target after each relevant path. See
+`src-w3c-css-animations-event-boundaries` and
+`src-w3c-css-transitions-event-boundaries`.
 
 When an existing interaction replays a finished Web Animations `Animation`,
 capture its `finished` promise before the first playback finishes and again

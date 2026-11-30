@@ -3,7 +3,7 @@ id: std-code-quality-organization-baseline
 kind: standard
 status: active
 owner: engineering
-version: "0.31"
+version: "0.32"
 applies_to:
   - application-repositories
   - services
@@ -35,6 +35,8 @@ sources:
   - src-whatwg-streams-async-iterator
   - src-nodejs-24-arraybuffer-messageport
   - src-nodejs-24-buffer-range-views
+  - src-ecma262-arraybuffer-resize
+  - src-ecma262-typedarray-view-bounds
   - src-ecma262-dataview-field-bounds
   - src-ecma262-object-freeze
   - src-ecma262-keyed-collection-mutation
@@ -175,6 +177,15 @@ Follow [Reuse First § Minimum complete change](../policies/reuse-first.md#minim
   `Buffer.from(bufferView)` copies the supplied `Buffer` range. An ordinary
   `Uint8Array` also copies its range with `slice()`. Compare shared and copied
   ranges using the same bounds. See `src-nodejs-24-buffer-range-views`.
+- When an existing JavaScript consumer needs retained bytes across
+  resizes of an `ArrayBuffer`, read the actual bytes before shrink, after
+  shrink and after regrowth. Compare a fixed-length view with a view that
+  tracks the buffer length from the same offset. Shrinking can put the
+  fixed range out of bounds while the tracking view still reads a shorter
+  range. Regrowth can make the fixed view usable again with zero-filled
+  bytes where the previous content was discarded. If the contract preserves
+  the original bytes, verify a separate copy at the consumer.
+  See `src-ecma262-arraybuffer-resize` and `src-ecma262-typedarray-view-bounds`.
 - When an existing binary consumer reads a fixed-width field, verify its
   offset, width, signedness and byte order with asymmetric bytes. In
   JavaScript `DataView`, omitting the byte-order flag reads multibyte

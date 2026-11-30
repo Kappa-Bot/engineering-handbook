@@ -97,6 +97,32 @@ sources:
     volatility: medium
     reuse: synthesize-and-link
 
+  - id: src-ecma262-arraybuffer-resize
+    title: "ECMAScript - Resizing an ArrayBuffer and retaining the surviving prefix"
+    tier: A
+    kind: official-standard
+    url: https://tc39.es/ecma262/multipage/structured-data.html#sec-arraybuffer.prototype.resize
+    canonical_language: en
+    applies_to: [javascript, binary-data, resource-lifetime]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: medium
+    reuse: synthesize-and-link
+
+  - id: src-ecma262-typedarray-view-bounds
+    title: "ECMAScript - Typed array view bounds on a resizable buffer"
+    tier: A
+    kind: official-standard
+    url: https://tc39.es/ecma262/multipage/ordinary-and-exotic-objects-behaviours.html#sec-istypedarrayoutofbounds
+    canonical_language: en
+    applies_to: [javascript, binary-data, resource-lifetime]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: medium
+    reuse: synthesize-and-link
+
   - id: src-ecma262-dataview-field-bounds
     title: "ECMA-262 DataView - field width, byte order and view bounds"
     tier: A
@@ -1532,6 +1558,19 @@ sources:
     volatility: medium
     reuse: synthesize-and-link
 
+  - id: src-microsoft-powershell-json-case-sensitive-keys
+    title: "Microsoft PowerShell 7.6 - ConvertFrom-Json AsHashtable and keys that differ in case"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/convertfrom-json?view=powershell-7.6#-ashashtable
+    canonical_language: en
+    applies_to: [powershell, json, member-identity, data-interchange]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: medium
+    reuse: synthesize-and-link
+
   - id: src-microsoft-powershell-convertfrom-json-array-output
     title: "Microsoft PowerShell 7.6 - ConvertFrom-Json single-element array round trip"
     tier: A
@@ -2786,6 +2825,19 @@ sources:
     last_verified: 2026-11-21
     review_due: 2027-05-21
     volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-rust-instant-checked-duration
+    title: "Rust standard library - Instant duration and endpoint order"
+    tier: A
+    kind: official-documentation
+    url: https://doc.rust-lang.org/std/time/struct.Instant.html#method.checked_duration_since
+    canonical_language: en
+    applies_to: [rust, timing, duration, measurement]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: medium
     reuse: synthesize-and-link
 
   - id: src-node-perf-hooks-time-origin
@@ -4837,6 +4889,19 @@ sources:
     last_verified: 2026-11-22
     review_due: 2027-02-22
     volatility: medium
+    reuse: synthesize-and-link
+
+  - id: src-w3c-css-transitions-event-boundaries
+    title: "CSS Transitions Level 1 - Completion and cancellation events"
+    tier: A
+    kind: official-standard
+    url: https://drafts.csswg.org/css-transitions-1/#transition-events
+    canonical_language: en
+    applies_to: [css, transitions, motion, verification]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: low
     reuse: synthesize-and-link
 
   - id: src-w3c-css-animations-event-boundaries

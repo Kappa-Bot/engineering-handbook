@@ -3,7 +3,7 @@ id: std-code-quality-organization-baseline
 kind: standard
 status: active
 owner: engineering
-version: "0.24"
+version: "0.25"
 applies_to:
   - application-repositories
   - services
@@ -35,6 +35,8 @@ sources:
   - src-whatwg-streams-async-iterator
   - src-nodejs-24-arraybuffer-messageport
   - src-nodejs-24-buffer-range-views
+  - src-ecma262-dataview-field-bounds
+  - src-python-312-struct-field-representation
   - src-nodejs-24-fs-positional-write
   - src-python-312-open-modes
   - src-python-312-pathlib-file-identity
@@ -159,6 +161,13 @@ Follow [Reuse First § Minimum complete change](../policies/reuse-first.md#minim
   `Buffer.from(bufferView)` copies the supplied `Buffer` range. An ordinary
   `Uint8Array` also copies its range with `slice()`. Compare shared and copied
   ranges using the same bounds. See `src-nodejs-24-buffer-range-views`.
+- When an existing binary consumer reads a fixed-width field, verify its
+  offset, width, signedness and byte order with asymmetric bytes. In
+  JavaScript `DataView`, omitting the byte-order flag reads multibyte
+  values in big-endian order. Exercise an unaligned field when the wire
+  format permits it. Check rejection when the field extends beyond the
+  view, even if the backing buffer contains more bytes. Verify decoded
+  values at the consumer. See `src-ecma262-dataview-field-bounds` and `src-python-312-struct-field-representation`.
 - When an existing .NET binary reader requires a complete fixed-length
   record, exercise a stream that returns short positive reads before end of
   stream. `Stream.Read` may return fewer bytes than requested. Where the

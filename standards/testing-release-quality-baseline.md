@@ -3,7 +3,7 @@ id: std-testing-release-quality-baseline
 kind: standard
 status: active
 owner: engineering
-version: "0.18"
+version: "0.19"
 applies_to:
   - application-repositories
   - services
@@ -22,6 +22,7 @@ sources:
   - src-rust-std-bufwriter-finalization
   - src-node-24-execfile-output-limit
   - src-node-24-child-process-close
+  - src-python-312-subprocess-text-mode
   - src-microsoft-powershell-measure-command
   - src-microsoft-powershell-get-filehash-stream
   - src-microsoft-powershell-process-jobs
@@ -219,6 +220,14 @@ bytes. Verify how the helper reports the affected stream and handles
 any partial data, including a prefix that still parses. Check successful
 output against the complete data the consumer expects. See
 `src-node-24-execfile-output-limit`.
+
+When a Python verification helper captures command output for a byte-exact
+artifact, compare the bytes delivered to the consumer with a fixture that
+uses the required line endings. Include a control with the same text and
+different line endings. Subprocess text mode converts CRLF and CR to LF
+on stdout and stderr. Re-encoding the captured text can therefore change
+the artifact. Use a binary capture for the byte comparison. See
+`src-python-312-subprocess-text-mode`.
 
 When a Node.js verification helper captures streams from a spawned command,
 record the direct child’s status at `exit`. A descendant can still write

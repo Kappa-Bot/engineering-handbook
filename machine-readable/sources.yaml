@@ -1675,6 +1675,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-python-312-cached-property
+    title: "Python 3.12 functools.cached_property - concurrent access and attribute ownership"
+    tier: A
+    kind: official-documentation
+    url: https://docs.python.org/3.12/library/functools.html#functools.cached_property
+    canonical_language: en
+    applies_to: [python, cache, concurrency, performance]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-python-312-lru-cache-concurrent-miss
     title: "Python 3.12 - lru_cache and concurrent calls before a result is stored"
     tier: A

@@ -726,6 +726,19 @@ sources:
     volatility: medium
     reuse: synthesize-and-link
 
+  - id: src-dotnet-10-cancellation-source-tryreset
+    title: ".NET 10 CancellationTokenSource.TryReset - prior registration and token scope"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtokensource.tryreset?view=net-10.0
+    canonical_language: en
+    applies_to: [dotnet, cancellation, production-operability]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-dotnet-10-cancellation-source-cancel
     title: "Microsoft .NET 10 - CancellationTokenSource.Cancel request and errors"
     tier: A

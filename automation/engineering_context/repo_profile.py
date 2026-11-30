@@ -227,6 +227,12 @@ def _package_info(root: Path) -> tuple[dict[str, str], dict[str, Any], str | Non
                 raise ValueError(f"package.json {field} must be a JSON object")
         declared_scripts = payload.get("scripts", {})
         scripts = {str(k): str(v) for k, v in declared_scripts.items() if isinstance(k, str) and isinstance(v, str)}
+        # A syntactically valid escape may decode to an unpaired surrogate.
+        if b"\\u" in data:
+            try:
+                canonical_json(scripts).encode("utf-8")
+            except UnicodeEncodeError:
+                raise ValueError("package.json scripts contain an unpaired Unicode surrogate.") from None
         dependencies = {**payload.get("dependencies", {}), **payload.get("devDependencies", {})}
 
         for field in ("dependencies", "devDependencies"):

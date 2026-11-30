@@ -603,6 +603,27 @@ class PipelineContractTests(unittest.TestCase):
             self.assertEqual(corrected["detected"], mixed["detected"])
             self.assertNotEqual(corrected["profile_hash"], mixed["profile_hash"])
 
+    def test_profile_rejects_unpaired_unicode_in_package_script_names_and_values(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            metadata = root / "package.json"
+            valid = br'{"scripts":{"test":"static \ud83d\udcda"},"unused":"\ud800"}'
+            metadata.write_bytes(valid)
+            profile = profile_repo(root)
+            self.assertEqual(profile["detected"]["commands"], {"test": "static " + chr(0x1f4da)})
+            expected = stable_hash([("package.json", hashlib.sha256(valid).hexdigest())])
+            for segment in ("runtime", "verification"):
+                self.assertEqual(profile["meta"]["segment_hashes"][segment], expected)
+
+            for invalid in (
+                br'{"scripts":{"test":"static \udfff"}}',
+                br'{"scripts":{"test\ud800":"static"}}',
+            ):
+                with self.subTest(invalid=invalid):
+                    metadata.write_bytes(invalid)
+                    with self.assertRaisesRegex(ValueError, "package.json scripts contain an unpaired Unicode surrogate"):
+                        profile_repo(root)
+
     def test_package_metadata_read_error_reports_advisory_problem(self):
         with tempfile.TemporaryDirectory() as directory:
             repo = Path(directory).resolve()
@@ -1545,6 +1566,26 @@ class PipelineContractTests(unittest.TestCase):
                     self.assertEqual([entry["code"] for entry in receipt["issues"]], [issue])
                     if issue == "invalid-planning-ir-shape":
                         self.assertIn("operations", receipt["issues"][0]["message"])
+
+    def test_validate_plan_reports_json_decoder_recursion_as_a_shape_issue(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "plan.json"
+            path.write_text("{}", encoding="utf-8")
+            out, error = io.StringIO(), io.StringIO()
+            with mock.patch("automation.engineering_context.cli.load_json_with_unique_members",
+                            side_effect=RecursionError("fixture decoder detail")) as decode:
+                with redirect_stdout(out), redirect_stderr(error):
+                    self.assertEqual(main(["validate-plan", "--input", str(path)]), 1)
+            decode.assert_called_once_with("{}", label="Planning IR")
+            self.assertEqual(error.getvalue(), "")
+            self.assertEqual(json.loads(out.getvalue()), {
+                "valid": False,
+                "issues": [{
+                    "code": "invalid-planning-ir-shape",
+                    "message": "Planning IR input exceeds the JSON decoder's nesting limit.",
+                    "severity": "error",
+                }],
+            })
 
     def test_validate_plan_reports_unreadable_input_as_json(self):
         with tempfile.TemporaryDirectory() as directory:

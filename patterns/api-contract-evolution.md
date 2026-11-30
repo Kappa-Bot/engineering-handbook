@@ -3,7 +3,7 @@ id: pat-api-contract-evolution
 kind: pattern
 status: active
 owner: engineering
-version: "0.32"
+version: "0.33"
 applies_to:
   - http-apis
   - external-integrations
@@ -24,6 +24,8 @@ sources:
   - src-python-312-json-parse-float
   - src-python-312-decimal-quantize
   - src-microsoft-powershell-convertfrom-json-datekind
+  - src-microsoft-powershell-convertfrom-json-array-output
+  - src-microsoft-windows-powershell-convertfrom-json-51
   - src-rfc-4180-csv-records
   - src-python-312-csv-null-quoting
   - src-python-utf8-signature-codec
@@ -298,6 +300,18 @@ same input. If the contract also covers the spelling of JSON escapes,
 check the original bytes separately. See
 `src-microsoft-powershell-convertfrom-json-datekind` and
 `src-rfc-8259-networked-json` §7.
+
+When a PowerShell consumer must return a JSON array, send arrays of zero,
+one and several distinct records through its actual pipeline. Parse the
+emitted text and verify the root type, record count and order. Record when
+the pipeline emits no text. Where available, compare the same input using
+`ConvertFrom-Json -NoEnumerate`. Windows PowerShell 5.1 lacks this switch.
+On the tested 5.1.26100.10068 build, piping the decoded arrays directly
+to `ConvertTo-Json` produced objects with `value` and `Count` properties.
+If the input must also be an array, check its parsed root before wrapping
+records for output. A lone object can otherwise pass as a one-record array.
+See `src-microsoft-powershell-convertfrom-json-array-output` and
+`src-microsoft-windows-powershell-convertfrom-json-51`.
 
 For a successful HTTP response whose contract distinguishes no content from
 JSON content, verify the status and received body before invoking the parser.

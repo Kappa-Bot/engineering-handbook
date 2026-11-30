@@ -681,6 +681,36 @@ class PipelineContractTests(unittest.TestCase):
             self.assertEqual(corrected["detected"], mixed["detected"])
             self.assertNotEqual(corrected["profile_hash"], mixed["profile_hash"])
 
+    def test_package_duplicate_script_members_report_ambiguous_hints(self):
+        warning = "package.json repeats script declarations. Command hints may be ambiguous."
+        cases = (
+            (br'{"scripts":{"check":"first","ch\u0065ck":"second","build":"kept"}}',
+             {"check": "second", "build": "kept"}, [warning]),
+            (br'{"scripts":{"check":"first"},"scr\u0069pts":{"build":"second"}}',
+             {"build": "second"}, [warning]),
+            (b'{"scripts":{"check":"same","check":"same"}}',
+             {"check": "same"}, [warning]),
+            (b'{"scripts":{"check":"first","check":[]},"dependencies":{"fixture":null}}',
+             {}, ["package.json dependencies values must be strings"]),
+            (b'{"scripts":{"check":"first","check":[]}}',
+             {}, ["package.json scripts values must be strings"]),
+            (b'{"label":"a","label":"b","tool":{"scripts":1,"scripts":2},"scripts":{"check":"kept"}}',
+             {"check": "kept"}, []),
+        )
+        with tempfile.TemporaryDirectory() as directory:
+            repo = Path(directory)
+            package = repo / "package.json"
+            for raw, commands, problems in cases:
+                with self.subTest(raw=raw):
+                    package.write_bytes(raw)
+                    profile = profile_repo(repo)
+                    self.assertEqual(profile["detected"]["commands"], commands)
+                    self.assertEqual(profile["meta"].get("input_problems", []), problems)
+                    observed = stable_hash([("package.json", hashlib.sha256(raw).hexdigest())])
+                    for segment in ("runtime", "verification"):
+                        self.assertEqual(profile["meta"]["segment_hashes"][segment], observed)
+                    self.assertEqual(package.read_bytes(), raw)
+
     def test_profile_rejects_unpaired_unicode_in_package_script_names_and_values(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

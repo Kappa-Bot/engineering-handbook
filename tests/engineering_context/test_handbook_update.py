@@ -455,6 +455,43 @@ class UpdateSafetyTests(unittest.TestCase):
         self.assertEqual((Path(old["snapshot"]) / "SKILL.md").read_text(), "old")
         self.assertTrue(list(self.target.parent.glob(".handbook-stage-*/SKILL.md")))
 
+    def test_rollback_retains_journal_while_previous_immutable_snapshot_is_missing(self):
+        self.snapshot()
+        old = self.u.verify_installed(self.config)
+        snapshot = Path(old["snapshot"])
+        held = self.root / "retained-snapshot"
+        state = self.bootstrap / "state.json"
+        write = self.u.atomic_write
+
+        def interrupt_state_write(path, data):
+            if path == state:
+                raise SystemExit("interrupted before publishing state")
+            write(path, data)
+
+        files = {"SKILL.md": b"candidate"}
+        with patch.object(self.u, "atomic_write", side_effect=interrupt_state_write), self.assertRaises(SystemExit):
+            self.u.activate(self.config, files, self.u.make_manifest(files, "b" * 40))
+        journal = self.bootstrap / "activation.json"
+        original_journal = journal.read_bytes()
+        backup = Path(json.loads(original_journal)["backup"])
+
+        for backup_restored in (False, True):
+            if backup_restored:
+                with patch.object(self.u, "atomic_write", side_effect=interrupt_state_write), self.assertRaises(SystemExit):
+                    self.u.recover_activation(self.config)
+            snapshot.rename(held)
+            with self.assertRaises(self.u.UpdateBlocked):
+                self.u.recover_activation(self.config)
+            self.assertEqual(journal.read_bytes(), original_journal)
+            self.assertEqual(json.loads(state.read_bytes()), old)
+            self.assertEqual(backup.exists(), not backup_restored)
+            self.assertEqual((self.target / "SKILL.md").read_bytes(), b"old" if backup_restored else b"candidate")
+            held.rename(snapshot)
+
+        self.u.recover_activation(self.config)
+        self.assertEqual(self.u.verify_installed(self.config), old)
+        self.assertFalse(journal.exists())
+
     def test_windows_paths_do_not_create_any_automatic_hook(self):
         script = Path("C:/Users/O'Brien & Co/handbook_update.py")
         hooks = self.u.merge_hooks({}, script)

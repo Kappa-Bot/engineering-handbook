@@ -45,6 +45,32 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-ecma402-locale-collation-comparison
+    title: "ECMA-402 CompareStrings - locale collation and equivalence"
+    tier: A
+    kind: official-standard
+    url: https://tc39.es/ecma402/#sec-comparestrings
+    canonical_language: en
+    applies_to: [internationalization, locale-collation, ui-order]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: medium
+    reuse: synthesize-and-link
+
+  - id: src-ecma262-stable-array-order
+    title: "ECMA-262 Array sort - stable ordering for ties"
+    tier: A
+    kind: official-standard
+    url: https://tc39.es/ecma262/multipage/indexed-collections.html#sec-array.prototype.sort
+    canonical_language: en
+    applies_to: [internationalization, locale-collation, ui-order]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: medium
+    reuse: synthesize-and-link
+
   - id: src-ecma262-string-code-units
     title: "ECMAScript Language Specification - String type and code unit indexing"
     tier: A
@@ -882,6 +908,32 @@ sources:
     volatility: medium
     reuse: synthesize-and-link
 
+  - id: src-dotnet-10-httpcompletionoption-timeout
+    title: ".NET 10 HttpCompletionOption - response acquisition and timeout"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/dotnet/api/system.net.http.httpcompletionoption?view=net-10.0#remarks
+    canonical_language: en
+    applies_to: [dotnet, http-apis, response-body, verification]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-dotnet-10-httpcontent-body-cancellation
+    title: ".NET 10 HttpContent.ReadAsByteArrayAsync - body cancellation"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/dotnet/api/system.net.http.httpcontent.readasbytearrayasync?view=net-10.0
+    canonical_language: en
+    applies_to: [dotnet, http-apis, response-body, verification]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-whatwg-fetch-response-abort
     title: "WHATWG Fetch Standard - Fetch method and aborting a fetch call"
     tier: A
@@ -1217,6 +1269,19 @@ sources:
     status: active
     last_verified: 2026-11-22
     review_due: 2027-05-22
+    volatility: medium
+    reuse: synthesize-and-link
+
+  - id: src-microsoft-powershell-get-filehash-stream
+    title: "Microsoft PowerShell 7.6 - Get-FileHash input streams and literal paths"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/get-filehash?view=powershell-7.6
+    canonical_language: en
+    applies_to: [powershell, release-verification, checksums]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
     volatility: medium
     reuse: synthesize-and-link
 
@@ -2879,6 +2944,19 @@ sources:
     volatility: medium
     reuse: synthesize-and-link
 
+  - id: src-chrome-cache-api-and-http-cache
+    title: "Chrome Developers - Cache API and HTTP cache boundaries"
+    tier: A
+    kind: official-documentation
+    url: https://developer.chrome.com/docs/workbox/caching-strategies-overview
+    canonical_language: en
+    applies_to: [cache-storage, http-cache, pwa, privacy]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: medium
+    reuse: synthesize-and-link
+
   - id: src-w3c-service-workers
     title: "W3C - Service Workers"
     tier: A
@@ -2959,6 +3037,45 @@ sources:
     volatility: low
     license: MIT OR CC0-1.0
     reuse: adapted-structure
+
+  - id: src-dotnet-10-x509-revocation-mode
+    title: ".NET 10 X509RevocationMode - cached evidence for offline revocation"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/dotnet/api/system.security.cryptography.x509certificates.x509revocationmode?view=net-10.0
+    canonical_language: en
+    applies_to: [dotnet, x509, artifact-signing, verification]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-dotnet-10-x509-chain-status
+    title: ".NET 10 X509ChainStatusFlags - unknown revocation status"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/dotnet/api/system.security.cryptography.x509certificates.x509chainstatusflags?view=net-10.0
+    canonical_language: en
+    applies_to: [dotnet, x509, artifact-signing, verification]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-dotnet-10-x509-disable-issuer-downloads
+    title: ".NET 10 X509ChainPolicy - AIA issuer certificate download policy"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/dotnet/api/system.security.cryptography.x509certificates.x509chainpolicy.disablecertificatedownloads?view=net-10.0
+    canonical_language: en
+    applies_to: [dotnet, x509, artifact-signing, verification]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: low
+    reuse: synthesize-and-link
 
   - id: src-rfc-5280-x509-path-time
     title: "RFC 5280 - X.509 certificate path verification time"

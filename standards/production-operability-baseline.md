@@ -3,7 +3,7 @@ id: std-production-operability-baseline
 kind: standard
 status: active
 owner: engineering
-version: "0.16"
+version: "0.17"
 applies_to:
   - production-applications
   - production-services
@@ -15,6 +15,8 @@ sources:
   - src-rfc-6585
   - src-w3c-high-resolution-time
   - src-nodejs-24-http-close
+  - src-rust-195-syncsender-send
+  - src-rust-195-syncsender-try-send
   - src-python-312-asyncio-queue-completion
   - src-dotnet-10-cancellation-source-dispose
   - src-dotnet-10-cancellation-source-tryreset
@@ -127,6 +129,14 @@ as well as the queue drain. The counter covers the queue as a whole.
 Compare it with the outcomes recorded for each item. After all items are
 accounted for, verify the error from one additional acknowledgement. See
 `src-python-312-asyncio-queue-completion`.
+
+When an existing Rust worker uses `sync_channel`, distinguish sender
+admission, receiver delivery and the effect the worker promises. A
+successful blocking `send()` on a zero-capacity channel pairs with a
+receive, while a buffered channel can accept the value before it is read.
+Exercise `try_send()` with a full channel and a disconnected receiver.
+Check the returned value and verify actual worker completion separately.
+See `src-rust-195-syncsender-send` and `src-rust-195-syncsender-try-send`.
 
 For an existing HTTP service with a graceful shutdown contract, hold one
 accepted request in an isolated fixture and start the supported stop path.

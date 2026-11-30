@@ -3,7 +3,7 @@ id: pb-modern-web-platform-workflow
 kind: playbook
 status: active
 owner: engineering
-version: "1.15"
+version: "1.16"
 applies_to:
   - user-facing-web-surfaces
   - browser-platform-changes
@@ -27,6 +27,7 @@ sources:
   - src-whatwg-html-popover-hint
   - src-w3c-idle-callback-deadline
   - src-whatwg-html-native-image-lazy-loading
+  - src-whatwg-html-image-decode
 last_verified: 2026-11-30
 review_due: 2027-02-17
 ---
@@ -241,6 +242,15 @@ surrounding content.
 An eager control can show a request before usable image data arrives.
 Record the browser and viewport because the loading distance can vary.
 See `src-whatwg-html-native-image-lazy-loading`.
+
+When a page changes an image source while awaiting `img.decode()`, hold
+the first image response and confirm that its decode promise is still
+pending in a later task. Then switch to a different valid image on the
+same element. A change to the current image request can reject the
+earlier promise with `EncodingError`. Check the replacement's own decode
+result, `currentSrc`, intrinsic dimensions and the image the consumer
+actually uses. Keep a stable-source control using the original bytes.
+See `src-whatwg-html-image-decode`.
 
 Follow `pat-performance-budgeting` for field versus lab metrics. Record first useful content, interaction-to-content and server/query workload when they matter; a skeleton screenshot or passing LCP does not prove task responsiveness. Retain security, data, legal and product gates. Missing required support/runtime evidence leaves acceptance incomplete, even if unit tests and the upstream scan pass.
 

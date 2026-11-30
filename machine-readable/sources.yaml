@@ -1103,6 +1103,32 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-rust-195-syncsender-send
+    title: "Rust 1.95 SyncSender.send - buffered admission and rendezvous receipt"
+    tier: A
+    kind: official-documentation
+    url: https://doc.rust-lang.org/1.95.0/std/sync/mpsc/struct.SyncSender.html#method.send
+    canonical_language: en
+    applies_to: [rust, concurrency, production-operability]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-rust-195-syncsender-try-send
+    title: "Rust 1.95 SyncSender.try_send - full and disconnected ownership"
+    tier: A
+    kind: official-documentation
+    url: https://doc.rust-lang.org/1.95.0/std/sync/mpsc/struct.SyncSender.html#method.try_send
+    canonical_language: en
+    applies_to: [rust, concurrency, production-operability]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-python-312-asyncio-queue-completion
     title: "Python 3.12 asyncio Queue - join and unfinished task acknowledgement"
     tier: A
@@ -2286,6 +2312,32 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-dotnet-10-fileshare-delete
+    title: ".NET 10 FileShare.Delete - permission for subsequent deletion"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/dotnet/api/system.io.fileshare?view=net-10.0
+    canonical_language: en
+    applies_to: [dotnet, windows, file-io]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-win32-deletefilew-held-handles
+    title: "Win32 DeleteFileW - open handles and delete sharing"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-deletefilew#remarks
+    canonical_language: en
+    applies_to: [windows, file-io, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-microsoft-replacefilew
     title: "Microsoft Win32 - ReplaceFileW file replacement and sharing"
     tier: A
@@ -3138,6 +3190,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-git-244-merge-base-is-ancestor
+    title: "Git 2.44 merge-base --is-ancestor - true, false and error statuses"
+    tier: A
+    kind: official-tool-implementation
+    url: https://github.com/git/git/blob/v2.44.0/Documentation/git-merge-base.txt#L55-L59
+    canonical_language: en
+    applies_to: [git, ancestry, workspace-hygiene]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-git-merge-base
     title: "Git merge-base - Testing commit ancestry and exit status"
     tier: A
@@ -3750,6 +3815,19 @@ sources:
     volatility: medium
     reuse: synthesize-and-link
 
+  - id: src-node-2414-filehandle-readv-position
+    title: "Node.js 24.14.1 FileHandle.readv - position and bytesRead"
+    tier: A
+    kind: official-tool-implementation
+    url: https://github.com/nodejs/node/blob/v24.14.1/doc/api/fs.md#L609-L627
+    canonical_language: en
+    applies_to: [nodejs, file-io, api-contracts]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-node-2414-writable-cork
     title: "Node.js 24.14.1 streams - Writable cork and sink batching"
     tier: A
@@ -4099,6 +4177,19 @@ sources:
     last_verified: 2026-11-21
     review_due: 2027-02-21
     volatility: medium
+    reuse: synthesize-and-link
+
+  - id: src-whatwg-html-image-decode
+    title: "WHATWG HTML Living Standard - HTMLImageElement.decode() and the current request"
+    tier: A
+    kind: official-standard
+    url: https://html.spec.whatwg.org/multipage/embedded-content.html#dom-img-decode
+    canonical_language: en
+    applies_to: [html, native-images, decoding, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
     reuse: synthesize-and-link
 
   - id: src-whatwg-html-native-image-lazy-loading
@@ -5071,6 +5162,19 @@ sources:
     status: active
     last_verified: 2026-11-22
     review_due: 2027-05-22
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-sqlite-compound-select-except
+    title: "SQLite SELECT - EXCEPT duplicate handling and null comparison in compound results"
+    tier: A
+    kind: official-documentation
+    url: https://www.sqlite.org/lang_select.html#compound_select_statements
+    canonical_language: en
+    applies_to: [sqlite, reconciliation, data-integrity]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
     volatility: low
     reuse: synthesize-and-link
 
@@ -6266,6 +6370,32 @@ sources:
     status: active
     last_verified: 2026-11-30
     review_due: 2027-05-30
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-powershell-51-write-output-noenumerate
+    title: "Windows PowerShell 5.1 Write-Output -NoEnumerate - positional and parenthesized behavior"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/write-output?view=powershell-5.1#-noenumerate
+    canonical_language: en
+    applies_to: [powershell, pipelines, code-quality]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-powershell-76-write-output-noenumerate
+    title: "PowerShell 7.6 Write-Output -NoEnumerate - native pipeline input shape"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/write-output?view=powershell-7.6#-noenumerate
+    canonical_language: en
+    applies_to: [powershell, pipelines, code-quality]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
     volatility: low
     reuse: synthesize-and-link
 

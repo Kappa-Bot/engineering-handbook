@@ -3,7 +3,7 @@ id: std-architecture-data-integrity-baseline
 kind: standard
 status: active
 owner: engineering
-version: "0.41"
+version: "0.42"
 applies_to:
   - application-repositories
   - services
@@ -29,6 +29,7 @@ sources:
   - src-sqlite-upsert
   - src-sqlite-direct-change-count
   - src-sqlite-trigger-update-of
+  - src-sqlite-compound-select-except
   - src-sqlite-pragma-data-version
   - src-sqlite-row-values
   - src-sqlite-deferred-result-projection
@@ -420,6 +421,15 @@ reported groups and counts. An eligible-child predicate applied after the
 join can remove a zero-child group. Check its placement against the report
 contract. See `src-sqlite-left-join-null-extension` and
 `src-sqlite-aggregate-order` §3.
+
+When SQLite reconciliation must preserve duplicate occurrences, include
+two relations with identical distinct rows and total counts but different
+counts for individual keys. `EXCEPT` removes duplicates from its result,
+so differences can still be empty in both directions. Compare grouped
+counts or signed occurrence deltas using the contract's key and null
+semantics. Include a balanced reorder and a changed-key control, then
+read the exact discrepant keys and counts.
+See `src-sqlite-compound-select-except` §3.
 
 When an existing SQLite result requires an exact integer total, verify
 `sum()` at the signed limits and read the result with a consumer that

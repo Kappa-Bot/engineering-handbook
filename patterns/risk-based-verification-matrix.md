@@ -3,7 +3,7 @@ id: pat-risk-based-verification-matrix
 kind: pattern
 status: active
 owner: engineering
-version: "0.23"
+version: "0.24"
 applies_to:
   - verification-plans
   - test-strategies
@@ -12,6 +12,7 @@ sources:
   - src-owasp-asvs-500
   - src-ecma262-string-code-units
   - src-sqlite-last-insert-rowid
+  - src-sqlite-window-frame-peers
   - src-sqlite-returning
   - src-sqlite-direct-change-count
   - src-microsoft-replacefilew
@@ -102,6 +103,15 @@ skipped insert can leave the earlier rowid in the connection. A successful
 insert can leave its rowid there even if it is rolled back. Exercise these
 outcomes when the operation permits them. Read from a separate connection
 to confirm the intended committed row. See `src-sqlite-last-insert-rowid`.
+
+When an existing SQLite aggregate window reports a running total, test
+repeated window order keys and more than one partition. The default
+`RANGE` frame includes the current row's peers. A `ROWS` frame with a
+stable tie-breaker can produce a separate total for each row. Check the
+values by row and partition, including the final totals and any promised
+output order. If the query uses `GROUPS` or an `EXCLUDE` clause, include
+that actual frame and the rows it should count. See
+`src-sqlite-window-frame-peers` §2.2.
 
 When an existing SQLite write reports its `RETURNING` output as the saved
 row, compare the returned columns with a separate read of the same key

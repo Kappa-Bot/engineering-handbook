@@ -2437,6 +2437,32 @@ sources:
     volatility: medium
     reuse: synthesize-and-link
 
+  - id: src-whatwg-html-progress-state
+    title: "WHATWG HTML Living Standard - Progress states and position"
+    tier: A
+    kind: official-standard
+    url: https://html.spec.whatwg.org/multipage/form-elements.html#the-progress-element
+    canonical_language: en
+    applies_to: [web, accessibility, interaction-states]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: medium
+    reuse: synthesize-and-link
+
+  - id: src-w3c-html-aam-progress-role
+    title: "W3C HTML Accessibility API Mappings - Native progress element role"
+    tier: A
+    kind: official-draft-specification
+    url: https://www.w3.org/TR/2026/WD-html-aam-1.0-20261026/#el-progress
+    canonical_language: en
+    applies_to: [web, accessibility, progress]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-02-28
+    volatility: medium
+    reuse: synthesize-and-link
+
   - id: src-w3c-pointer-events-capture
     title: "W3C Pointer Events Level 3 - Capture and release"
     tier: A

@@ -162,6 +162,19 @@ sources:
     volatility: medium
     reuse: synthesize-and-link
 
+  - id: src-ecma262-array-copy-sort-holes
+    title: "ECMAScript - Array.prototype.toSorted and sparse indexed slots"
+    tier: A
+    kind: official-standard
+    url: https://tc39.es/ecma262/multipage/indexed-collections.html#sec-array.prototype.tosorted
+    canonical_language: en
+    applies_to: [javascript, arrays, refactoring, verification]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: medium
+    reuse: synthesize-and-link
+
   - id: src-ecma262-regexp-cursor-state
     title: "ECMAScript Language Specification - RegExp execution and lastIndex state"
     tier: A

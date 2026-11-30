@@ -3,7 +3,7 @@ id: pat-observability-signals
 kind: pattern
 status: active
 owner: engineering
-version: "0.5"
+version: "0.6"
 applies_to:
   - production-applications
   - services
@@ -14,6 +14,8 @@ sources:
   - src-python-312-queue-logging
   - src-w3c-user-timing-mark-selection
   - src-node-24-process-memory-and-peak-rss
+  - src-dotnet-bounded-channel-full-modes
+  - src-dotnet-10-bounded-channel-trywrite
 last_verified: 2026-11-22
 review_due: 2027-02-15
 ---
@@ -62,6 +64,17 @@ destination event. See `src-python-312-queue-logging`.
 Best for aggregate rates, counts, latency distributions, saturation/capacity and business-operational indicators.
 
 Use bounded dimensions. Avoid unbounded high-cardinality labels merely because they are available.
+
+When a .NET service reports how many items a bounded channel delivered,
+test its configured full mode with distinct items. Fill the channel before
+letting the reader drain it. Compare each `TryWrite` result with the item
+reported by the `itemDropped` callback, when configured, and the sequence
+the consumer actually reads. On a full channel, `DropWrite` can return
+`true` while dropping the incoming item. `DropOldest` can return `true`
+while evicting an earlier item. With `Wait`, `TryWrite` returns `false`
+while the channel is full. Repeat with room available and check the
+delivery metric against the consumer's count. See
+`src-dotnet-bounded-channel-full-modes` and `src-dotnet-10-bounded-channel-trywrite`.
 
 When a Node.js memory report covers `Buffer` payloads, sample the same
 process and thread before allocation, after writing and reading a buffer of

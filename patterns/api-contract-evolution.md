@@ -3,7 +3,7 @@ id: pat-api-contract-evolution
 kind: pattern
 status: active
 owner: engineering
-version: "0.30"
+version: "0.31"
 applies_to:
   - http-apis
   - external-integrations
@@ -21,6 +21,8 @@ sources:
   - src-rfc-6266-content-disposition
   - src-rfc-8187-extended-field-parameters
   - src-rfc-8259-networked-json
+  - src-python-312-json-parse-float
+  - src-python-312-decimal-quantize
   - src-microsoft-powershell-convertfrom-json-datekind
   - src-rfc-4180-csv-records
   - src-python-312-csv-null-quoting
@@ -37,7 +39,7 @@ sources:
   - src-whatwg-html-server-sent-events
   - src-aws-ecs-idempotency
   - src-whatwg-url-search-params
-last_verified: 2026-11-22
+last_verified: 2026-11-30
 review_due: 2027-02-15
 ---
 
@@ -272,6 +274,17 @@ numbers can decode distinct large integers to the same value. Keep the
 verified numeric range with the consumer evidence. If the contract already
 allows a separate exact representation, exercise that path too. See
 `src-rfc-8259-networked-json` section 6.
+
+When a JSON field promises a decimal result at a fixed scale, test values
+at a rounding boundary and just to either side. Record the numeric token,
+the type and value the consumer decodes, and the result it delivers at the
+agreed precision, scale and rounding mode. For example, at two decimal
+places with ties to even, the decimal token `2.675` rounds to `2.68`.
+Python's default JSON decoder produces a binary float whose exact value
+rounds to `2.67` under the same rule. Compare that path with
+`parse_float=Decimal` and `quantize` on the same input when verifying a
+Python consumer. See `src-python-312-json-parse-float` and
+`src-python-312-decimal-quantize`.
 
 When a PowerShell consumer must keep the exact text of a JSON timestamp,
 test two spellings of the same instant, such as `Z` and an equivalent

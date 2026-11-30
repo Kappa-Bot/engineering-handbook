@@ -3,7 +3,7 @@ id: pat-performance-budgeting
 kind: pattern
 status: active
 owner: engineering
-version: "0.19"
+version: "0.20"
 applies_to:
   - performance-sensitive-products
 sources:
@@ -16,6 +16,7 @@ sources:
   - src-dotnet-10-gc-total-allocated-bytes
   - src-microsoft-dotnet-regex-compilation-reuse
   - src-python-312-elementtree-iterparse-retention
+  - src-python-312-spooled-tempfile-rollover
   - src-w3c-resource-timing
   - src-w3c-performance-timeline-observer
   - src-w3c-timing-entry-names-registry
@@ -32,7 +33,7 @@ sources:
   - src-intel-sdm-packed-float-minimum
   - src-prometheus-histogram-quantile-aggregation
   - src-nist-engineering-right-censoring
-last_verified: 2026-11-22
+last_verified: 2026-11-30
 review_due: 2027-02-19
 ---
 
@@ -125,6 +126,17 @@ completed children after consumption when the contract has no further need
 for those elements or their following text. Allow for parser read-ahead and
 identify the scope of any separate allocation measurement. See
 `src-python-312-elementtree-iterparse-retention`.
+
+When an existing Python path relies on `SpooledTemporaryFile` to defer
+creating a backing file, exercise the actual consumer with a payload
+below the configured positive `max_size`. A `fileno()` call can create
+the backing file while the spool is still below that limit. Compare
+ordinary I/O with descriptor access
+and with a write that exceeds the limit. Observe when the backing file
+is created, verify the consumer's byte and position readback, and check
+the promised cleanup after closing the spool. Measure process memory or
+latency separately when either is a claimed outcome. See
+`src-python-312-spooled-tempfile-rollover`.
 
 When a performance budget uses a pooled latency percentile, record the
 measured event, cohort selection, time window, sample count and estimation

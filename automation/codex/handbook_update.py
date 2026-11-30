@@ -1190,7 +1190,10 @@ def main(argv: list[str] | None = None) -> int:
             result = rescue_hooks(args.codex_home, check=args.check)
         else:
             config = load_config(args.config)
-            result = refresh(config) if args.command == "preflight" else doctor(config)
+            if args.command == "preflight":
+                result = refresh(config)
+            else:
+                result = {**doctor(config), "bootstrap_sha256": config["bootstrap_sha256"]}
         print(json.dumps(result, sort_keys=True, ensure_ascii=ascii_receipt))
         incomplete = result.get("status") in {"OUT_OF_SYNC", "NEEDS_RESCUE", "STALE_REJECTED"}
         incomplete = incomplete or bool(result.get("review_required"))

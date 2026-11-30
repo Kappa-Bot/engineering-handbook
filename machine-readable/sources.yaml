@@ -453,6 +453,32 @@ sources:
     volatility: medium
     reuse: synthesize-and-link
 
+  - id: src-dotnet-bounded-channel-full-modes
+    title: ".NET channels - bounded full modes and dropped-item observation"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/dotnet/core/extensions/channels#full-mode-behavior
+    canonical_language: en
+    applies_to: [dotnet, observability, channels]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: medium
+    reuse: synthesize-and-link
+
+  - id: src-dotnet-10-bounded-channel-trywrite
+    title: ".NET runtime 10.0.7 - bounded channel TryWrite outcomes"
+    tier: B
+    kind: official-tool-implementation
+    url: https://github.com/dotnet/runtime/blob/v10.0.7/src/libraries/System.Threading.Channels/src/System/Threading/Channels/BoundedChannel.cs#L371-L400
+    canonical_language: en
+    applies_to: [dotnet, observability, channels]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-11-30
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-dotnet-10-enum-tryparse
     title: ".NET 10 - Enum.TryParse and numeric values"
     tier: A
@@ -646,6 +672,32 @@ sources:
     last_verified: 2026-11-22
     review_due: 2027-05-22
     volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-python-312-json-parse-float
+    title: "Python 3.12 json - decoding fractional numbers with parse_float"
+    tier: A
+    kind: official-documentation
+    url: https://docs.python.org/3.12/library/json.html#json.load
+    canonical_language: en
+    applies_to: [python, json, decimal-arithmetic, contract-verification]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: medium
+    reuse: synthesize-and-link
+
+  - id: src-python-312-decimal-quantize
+    title: "Python 3.12 decimal - exact float conversion and fixed-exponent rounding"
+    tier: A
+    kind: official-documentation
+    url: https://docs.python.org/3.12/library/decimal.html#decimal.Decimal.quantize
+    canonical_language: en
+    applies_to: [python, json, decimal-arithmetic, contract-verification]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: medium
     reuse: synthesize-and-link
 
   - id: src-python-312-csv-null-quoting
@@ -971,6 +1023,19 @@ sources:
     last_verified: 2026-11-22
     review_due: 2027-05-22
     volatility: medium
+    reuse: synthesize-and-link
+
+  - id: src-python-312-spooled-tempfile-rollover
+    title: "Python 3.12 - SpooledTemporaryFile size and descriptor rollover"
+    tier: A
+    kind: official-documentation
+    url: https://docs.python.org/3.12/library/tempfile.html#tempfile.SpooledTemporaryFile
+    canonical_language: en
+    applies_to: [python, temporary-files, file-descriptors, performance, verification]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: low
     reuse: synthesize-and-link
 
   - id: src-python-312-direntry-stat-cache
@@ -2448,6 +2513,32 @@ sources:
     last_verified: 2026-11-22
     review_due: 2027-02-22
     volatility: medium
+    reuse: synthesize-and-link
+
+  - id: src-w3c-css-scroll-snap-1-offsets
+    title: "W3C CSS Scroll Snap Level 1 Candidate Recommendation Snapshot (2021-03-11) - Scroll padding and margin"
+    tier: A
+    kind: official-candidate-recommendation
+    url: https://www.w3.org/TR/2021/CR-css-scroll-snap-1-20210311/
+    canonical_language: en
+    applies_to: [web, document-navigation, editorial-links]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-whatwg-html-fragment-scroll-focus
+    title: "WHATWG HTML Living Standard - Scrolling to a fragment and focus"
+    tier: A
+    kind: official-standard
+    url: https://html.spec.whatwg.org/multipage/browsing-the-web.html#scroll-to-the-fragment
+    canonical_language: en
+    applies_to: [web, document-navigation, editorial-links]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: low
     reuse: synthesize-and-link
 
   - id: src-whatwg-html-page-transition-events

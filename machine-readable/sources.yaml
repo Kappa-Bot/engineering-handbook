@@ -6022,6 +6022,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-rust-195-scoped-thread-panic
+    title: "Rust 1.95.0 std::thread::scope - worker panics and explicit join"
+    tier: A
+    kind: official-documentation
+    url: https://doc.rust-lang.org/1.95.0/std/thread/fn.scope.html#panics
+    canonical_language: en
+    applies_to: [rust, concurrency, worker-errors, observability]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-rust-std-mutex-poison-recovery
     title: "Rust standard library - Mutex poisoning and clear_poison"
     tier: A

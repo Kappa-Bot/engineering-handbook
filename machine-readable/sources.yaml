@@ -479,6 +479,32 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-dotnet-10-semaphoreslim-waitasync
+    title: ".NET 10 SemaphoreSlim.WaitAsync - acquisition, timeout and cancellation"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/dotnet/api/system.threading.semaphoreslim.waitasync?view=net-10.0
+    canonical_language: en
+    applies_to: [dotnet, concurrency, resource-ownership, verification]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-dotnet-10-semaphoreslim-release
+    title: ".NET 10 SemaphoreSlim.Release - previous count and maximum"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/dotnet/api/system.threading.semaphoreslim.release?view=net-10.0
+    canonical_language: en
+    applies_to: [dotnet, concurrency, resource-ownership, verification]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-dotnet-10-stream-read
     title: ".NET 10 - Stream.Read returned byte counts"
     tier: A

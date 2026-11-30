@@ -3,7 +3,7 @@ id: pb-modern-web-platform-workflow
 kind: playbook
 status: active
 owner: engineering
-version: "1.9"
+version: "1.10"
 applies_to:
   - user-facing-web-surfaces
   - browser-platform-changes
@@ -14,6 +14,8 @@ sources:
   - src-w3c-aria-apg
   - src-whatwg-html-dialog-close-result
   - src-whatwg-html-custom-element-form-entries
+  - src-whatwg-html-user-invalid-selector
+  - src-whatwg-html-form-user-validity
   - src-whatwg-html-dialog-closedby
   - src-whatwg-html-popover-light-dismiss
   - src-whatwg-html-popover-hint
@@ -128,6 +130,16 @@ if the host has no name. A string uses the host's nonempty name. Check that
 a null submission value omits the entry and that an empty string on a named
 host arrives as an empty value when those states are supported. See
 `src-whatwg-html-custom-element-form-entries`.
+
+When an existing form uses `:user-invalid` to reveal feedback, check an
+untouched required control, a native submit blocked by validation, a valid
+correction and a native reset. Check what is visible and whether the
+submit reaches the receiver. An untouched control can match `:invalid`
+while the feedback stays hidden. After reset, verify default values and
+that the feedback returns to its untouched state. Keep the label and
+instructions needed to use the control visible throughout. See
+`src-whatwg-html-user-invalid-selector` and
+`src-whatwg-html-form-user-validity`.
 
 When an existing workflow reads the `returnValue` of a reused native
 `dialog`, confirm once, reopen the same element and use each applicable

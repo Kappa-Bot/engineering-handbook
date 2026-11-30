@@ -3,7 +3,7 @@ id: pat-risk-based-verification-matrix
 kind: pattern
 status: active
 owner: engineering
-version: "0.21"
+version: "0.22"
 applies_to:
   - verification-plans
   - test-strategies
@@ -23,6 +23,7 @@ sources:
   - src-node-24-events-once-registration
   - src-node-24-queue-microtask-native-errors
   - src-node-24-uncaught-exception-monitor
+  - src-node-24-next-tick-module-entry
   - src-ecma262-atomics-waitasync
   - src-ecma262-atomics-notify
   - src-nodejs-24-buffer-copy-overlap
@@ -177,6 +178,15 @@ and child exit as well as the success result. Where the consumer expects
 a rejection or another error result, exercise that promised path in the
 refactor. See `src-node-24-queue-microtask-native-errors` and
 `src-node-24-uncaught-exception-monitor`.
+
+When an existing Node.js entry point moves between CommonJS and ES modules,
+exercise the actual module entry if a deferred consumer depends on data
+published by a Promise reaction. At top level, `process.nextTick()` can run
+before that reaction in CommonJS. ES module evaluation already runs in
+the microtask queue, where the reaction can run first. Check the value
+the callback receives and the final delivered result. Include the same
+scheduling inside an already-running microtask as a separate case. See
+`src-node-24-next-tick-module-entry`.
 
 When an existing Python flow uses `itertools.tee()` to let consumers read
 one iterator at different paces, advance one consumer before the other.

@@ -251,6 +251,10 @@ class DiscoveryRoutingTests(unittest.TestCase):
                 ({"gate": {"inspect_first": "first"}}, "routes['gate'].inspect_first must be an array of strings"),
                 ({"gate": {"inspect_first": [None]}}, "routes['gate'].inspect_first must be an array of strings"),
                 ({"gate": {"avoid": {"path": True}}}, "routes['gate'].avoid must be an array of strings"),
+                ({"gate": {"inspect_first": [""]}}, "routes['gate'].inspect_first must not contain blank labels"),
+                ({"gate": {"avoid": [" \u2003\t"]}}, "routes['gate'].avoid must not contain blank labels"),
+                ({"gate": {"inspect_first": ["", None]}}, "routes['gate'].inspect_first must be an array of strings"),
+                ({"gate": {"inspect_first": [""]}, "later": None}, "routes['later'] must be an object"),
             )
             with patch("automation.engineering_context.discovery_rules.REGISTRY_DIR", registry):
                 for routes, diagnostic in cases:
@@ -260,7 +264,7 @@ class DiscoveryRoutingTests(unittest.TestCase):
                             with self.assertRaises(ValueError) as error:
                                 read()
                             self.assertIn(diagnostic, str(error.exception))
-                routes = {"empty": {}, "later": {"inspect_first": ["first", "second"], "extra": {"keep": True}}}
+                routes = {"empty": {}, "later": {"inspect_first": ["first", " second "], "avoid": [], "extra": {"keep": True}}}
                 original = {"routes": routes}
                 path.write_text(json.dumps(original), encoding="utf-8")
                 self.assertEqual(load_registry(path.name), original)

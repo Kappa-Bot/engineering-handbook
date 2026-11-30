@@ -3,7 +3,7 @@ id: std-code-quality-organization-baseline
 kind: standard
 status: active
 owner: engineering
-version: "0.46"
+version: "0.47"
 applies_to:
   - application-repositories
   - services
@@ -64,6 +64,7 @@ sources:
   - src-nodejs-24-fs-positional-write
   - src-python-312-open-modes
   - src-python-312-pathlib-file-identity
+  - src-python-312-hashlib-file-digest
   - src-python-312-direntry-stat-cache
   - src-python-312-lru-cache-concurrent-miss
   - src-dotnet-10-lazy-thread-safety-factory-errors
@@ -391,6 +392,15 @@ Follow [Reuse First § Minimum complete change](../policies/reuse-first.md#minim
   intended offset and the suffix, with an ordinary positional write as a
   control. Verify any promised crash durability separately. See
   `src-nodejs-24-fs-positional-write` and `src-python-312-open-modes`.
+
+- When a Python helper uses `hashlib.file_digest()` to verify binary input,
+  compare the resulting digest with one calculated over the exact bytes
+  promised to the consumer. Include a fresh binary reader and, if the
+  flow can receive a partially consumed reader, test that path with the
+  supported reader types. In the tested CPython implementation, readers
+  at the same offset can hash different byte ranges. Treat the reader's
+  state after the call as unknown. Use a separate reader for later
+  consumption when the flow needs one. See `src-python-312-hashlib-file-digest`.
 
 - When a Python consumer promises to process each underlying file once,
   test two names for one regular file using a hard link, and a separate

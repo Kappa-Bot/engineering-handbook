@@ -5490,6 +5490,32 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-dotnet-10-stringbuilder-getchunks
+    title: ".NET 10 StringBuilder.GetChunks - ordered character memory chunks"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/dotnet/api/system.text.stringbuilder.getchunks?view=net-10.0
+    canonical_language: en
+    applies_to: [dotnet, observability, unicode]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-dotnet-10-text-encoder
+    title: ".NET 10 Encoder - state across blocks and terminal flush"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/dotnet/api/system.text.encoder?view=net-10.0
+    canonical_language: en
+    applies_to: [dotnet, observability, unicode]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-opentelemetry-signals
     title: "OpenTelemetry - Signals"
     tier: A

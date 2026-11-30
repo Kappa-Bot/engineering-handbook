@@ -3,7 +3,7 @@ id: std-ui-ux-quality-baseline
 kind: standard
 status: active
 owner: engineering
-version: "0.26"
+version: "0.27"
 applies_to:
   - user-facing-web-surfaces
 sources:
@@ -19,6 +19,7 @@ sources:
   - src-whatwg-html-form-submission
   - src-whatwg-html-custom-form-validity
   - src-whatwg-html-form-entry-list
+  - src-whatwg-html-select-option-state
   - src-whatwg-html-checkbox-checkedness
   - src-whatwg-html-details-groups
   - src-whatwg-html-progress-state
@@ -383,6 +384,16 @@ fieldset, also check eligible named controls within its first legend, where
 fieldset disabling does not apply. An enabled read-only text input can still
 supply its value. Verify how the receiving application handles an omitted
 entry. See `src-whatwg-html-form-submission` §§4.10.19.5 and 4.10.22.4.
+
+When an enabled native `select` can retain a disabled selection, check
+the displayed selection, effective option disabledness and native
+validity separately. An option can be disabled by its own attribute
+or by a disabled `optgroup`. A selected disabled option other than the
+placeholder can leave a required select valid while the submitted
+entries omit that option's value. Inspect the exact request entries.
+Include an enabled choice and, for a required single-select, its empty
+placeholder as controls. See `src-whatwg-html-select-option-state`
+§§4.10.7 and 4.10.10 and `src-whatwg-html-form-entry-list` §4.10.22.4.
 
 When an existing native form reset can discard unsaved input, edit the
 affected controls through the UI. If the flow cancels `reset` to keep

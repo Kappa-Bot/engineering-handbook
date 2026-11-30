@@ -856,6 +856,19 @@ sources:
     volatility: medium
     reuse: synthesize-and-link
 
+  - id: src-dotnet-10-dateonly-addmonths
+    title: ".NET 10 - DateOnly.AddMonths"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/dotnet/api/system.dateonly.addmonths?view=net-10.0
+    canonical_language: en
+    applies_to: [dotnet, date-only, api-contract, verification]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: medium
+    reuse: synthesize-and-link
+
   - id: src-dotnet-ziparchive-getentry
     title: "Microsoft .NET - ZipArchive.GetEntry and multiple matching member names"
     tier: A
@@ -2456,6 +2469,32 @@ sources:
     url: https://git-scm.com/docs/git-stash
     canonical_language: en
     applies_to: [git, workspace-hygiene, verification]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-git-check-ignore-records
+    title: "Git - Check-ignore verbose and NUL-delimited path records"
+    tier: A
+    kind: official-documentation
+    url: https://git-scm.com/docs/git-check-ignore
+    canonical_language: en
+    applies_to: [git, workspace-hygiene, path-inventory, verification]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-git-ignore-negated-patterns
+    title: "Git - Ignore pattern negation and parent-directory traversal"
+    tier: A
+    kind: official-documentation
+    url: https://git-scm.com/docs/gitignore
+    canonical_language: en
+    applies_to: [git, workspace-hygiene, path-inventory, verification]
     status: active
     last_verified: 2026-11-30
     review_due: 2027-05-30
@@ -4278,6 +4317,19 @@ sources:
     status: active
     last_verified: 2026-11-22
     review_due: 2027-05-22
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-sqlite-trigger-update-of
+    title: "SQLite - CREATE TRIGGER, UPDATE OF column matching and WHEN"
+    tier: A
+    kind: official-documentation
+    url: https://www.sqlite.org/lang_createtrigger.html
+    canonical_language: en
+    applies_to: [sqlite, data-integrity, triggers, verification]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
     volatility: low
     reuse: synthesize-and-link
 

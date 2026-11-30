@@ -3,7 +3,7 @@ id: std-ui-ux-quality-baseline
 kind: standard
 status: active
 owner: engineering
-version: "0.27"
+version: "0.28"
 applies_to:
   - user-facing-web-surfaces
 sources:
@@ -384,6 +384,15 @@ fieldset, also check eligible named controls within its first legend, where
 fieldset disabling does not apply. An enabled read-only text input can still
 supply its value. Verify how the receiving application handles an omitted
 entry. See `src-whatwg-html-form-submission` §§4.10.19.5 and 4.10.22.4.
+
+When an existing form enables and disables a group with `fieldset`,
+try the normal submission with the same empty required field while
+the group is disabled and after it is re-enabled. Check `willValidate`
+and the browser's `invalid` events. A required control in the first
+`legend` can still block submission while the group is disabled. Verify
+zero requests when validation blocks submission and the exact request
+when the form is complete. See `src-whatwg-html-form-submission`
+§§4.10.19.5, 4.10.21 and 4.10.22.3.
 
 When an enabled native `select` can retain a disabled selection, check
 the displayed selection, effective option disabledness and native

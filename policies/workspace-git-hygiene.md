@@ -3,7 +3,7 @@ id: pol-workspace-git-hygiene
 kind: policy
 status: active
 owner: engineering
-version: "0.9"
+version: "0.10"
 applies_to:
   - all-repositories
 sources:
@@ -14,6 +14,8 @@ sources:
   - src-git-apply-targets
   - src-git-244-status-untracked-scope
   - src-git-stash-apply-index
+  - src-git-check-ignore-records
+  - src-git-ignore-negated-patterns
   - src-git-244-diff-check-comparison
   - src-git-244-core-whitespace
   - src-git-sparse-checkout-worktree-selection
@@ -103,6 +105,17 @@ represent omitted files by a sparse directory entry. See
 - Scratch, temporary, review, generated inspection, and disposable files SHOULD live in OS temp or another non-repo location when practical.
 - Any file intentionally left in the repository MUST be a real product, source, configuration, test, documentation, or other deliberate artifact.
 - Do not commit logs, ad-hoc dumps, temporary patches, screenshots, or analysis files unless the repository explicitly treats them as durable evidence.
+
+When a Git ignore change affects a working-file inventory, test an
+excluded untracked path, a re-included untracked path and a tracked
+control. In `git check-ignore -v`, a matching pattern beginning with
+`!` explains why the path is included. Git skips the descendants of
+an excluded directory before it can consider a child exception. For
+batch diagnostics, use `--stdin -z -v -n` to preserve path boundaries
+and observe records without matching patterns. Use `--no-index` only
+when inspecting the rule separately from the index. Check the final
+classification against the tracked and untracked inventories. See
+`src-git-check-ignore-records` and `src-git-ignore-negated-patterns`.
 
 ## Cleanup safety
 

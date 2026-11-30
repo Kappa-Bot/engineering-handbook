@@ -3,7 +3,7 @@ id: std-code-quality-organization-baseline
 kind: standard
 status: active
 owner: engineering
-version: "0.52"
+version: "0.53"
 applies_to:
   - application-repositories
   - services
@@ -14,6 +14,8 @@ sources:
   - src-rust-std-mutex-poison-recovery
   - src-rust-std-arc-make-mut
   - src-rust-std-read-exact-errors
+  - src-rust-195-vecdeque-as-slices
+  - src-rust-195-vecdeque-make-contiguous
   - src-rust-std-file-try-clone
   - src-rust-std-iterator-map-while
   - src-rust-std-oncelock-init-panic
@@ -502,6 +504,15 @@ length, ordered values and own indexed slots. For ordinary sparse arrays,
 verify the copied sort leaves its input intact. Include a dense array with
 explicit `undefined` as a control. See `src-ecma262-stable-array-order` and
 `src-ecma262-array-copy-sort-holes`.
+
+When Rust code hands an existing `VecDeque` to a slice-based consumer,
+force a wrapped buffer in verification. `as_slices()` can expose the logical
+sequence across two slices in order. Pass both to a consumer that accepts
+separate pieces, or use `make_contiguous()` when the caller can reorganize
+the buffer and requires one slice. Compare the receiver's full order and
+length. If the returned mutable slice is used, read back its effect on the
+deque. See `src-rust-195-vecdeque-as-slices` and
+`src-rust-195-vecdeque-make-contiguous`.
 
 ## 5. Libraries and toolchain are not style accessories
 

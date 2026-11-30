@@ -3,7 +3,7 @@ id: pat-observability-signals
 kind: pattern
 status: active
 owner: engineering
-version: "0.11"
+version: "0.12"
 applies_to:
   - production-applications
   - services
@@ -14,6 +14,8 @@ sources:
   - src-python-312-queue-logging
   - src-python-312-logrecord-filter-replacement
   - src-python-312-asyncio-thread-context
+  - src-dotnet-10-stringbuilder-getchunks
+  - src-dotnet-10-text-encoder
   - src-rust-195-scoped-thread-panic
   - src-whatwg-dom-mutation-observer-record-queue
   - src-w3c-user-timing-mark-selection
@@ -96,6 +98,14 @@ Sibling work can already have completed at that boundary. Exercise an
 explicit `join()` where the workflow handles the worker's panic payload,
 and verify the intended error reporting and completed outcomes together.
 See `src-rust-195-scoped-thread-panic`, “Panics”.
+
+When an existing .NET diagnostic sink encodes `StringBuilder.GetChunks()`
+to UTF-8, include a valid surrogate pair split across chunk boundaries.
+Encoding each chunk independently can replace the unmatched halves or fail
+according to the configured fallback. Retain one `Encoder` for the
+logical value and flush it at completion. Compare the receiver's exact
+bytes with a whole-value encoding and include a simple ASCII control.
+See `src-dotnet-10-stringbuilder-getchunks` and `src-dotnet-10-text-encoder`.
 
 ### Metrics
 

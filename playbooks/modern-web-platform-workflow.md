@@ -3,7 +3,7 @@ id: pb-modern-web-platform-workflow
 kind: playbook
 status: active
 owner: engineering
-version: "1.13"
+version: "1.14"
 applies_to:
   - user-facing-web-surfaces
   - browser-platform-changes
@@ -19,6 +19,7 @@ sources:
   - src-whatwg-html-dir-auto-contained-text
   - src-csswg-scrollbar-gutter
   - src-w3c-intersection-observer-record-delivery
+  - src-whatwg-html-modal-dialog-inert-subtrees
   - src-whatwg-html-dialog-closedby
   - src-whatwg-html-popover-light-dismiss
   - src-whatwg-html-popover-hint
@@ -105,6 +106,13 @@ For each material capability record a compact decision: **need → source/guide 
 | `content-visibility` replaces data/loading work | Use it only for suitable independent below-fold content; check layout, focus, tabbing and find-in-page. It does not reduce SQL/network work or substitute for a truthful skeleton. |
 | Lazy-load everything or wait for all data before showing the view | Expose the usable shell/available sections, reserve real geometry, and use supported framework streaming where appropriate. After identity/tenant/role resolution, overlap only independent reads; bound/deduplicate requests and preserve per-section errors and cache isolation. |
 | Browser sanitization/privacy guide supplies end-to-end safety | Context-sensitive escaping/sanitization and CSP/Trusted Types must fit SSR and real sinks. They do not replace authorization, RLS, tenant-aware cache keys, server validation or the legal/consent owner. Never render untrusted agent output as trusted HTML. |
+
+When an existing `<dialog>` is nested inside an inert ancestor, compare
+`show()` and `showModal()` on that subtree. A dialog opened with `showModal()`
+escapes inherited inertness. Inert on the dialog itself can still block its
+controls while it remains modal. Read the actual focus and trusted action
+receipts, including recovery after clearing the dialog's own `inert`.
+See `src-whatwg-html-modal-dialog-inert-subtrees`.
 
 Do not import unpinned CDN polyfills or copy node_modules files. Use a reviewed pinned dependency only if it is the best compatible solution; no automatic polyfill for an optional enhancement. Browser built-in AI, WebMCP and experimental features require their own authority/support/data review; custom product agents do not make them necessary.
 

@@ -3,7 +3,7 @@ id: std-architecture-data-integrity-baseline
 kind: standard
 status: active
 owner: engineering
-version: "0.40"
+version: "0.41"
 applies_to:
   - application-repositories
   - services
@@ -50,6 +50,10 @@ sources:
   - src-sqlite-wal-snapshot-isolation
   - src-python-312-csv-dictreader-fields
   - src-cpython-3122-csv-dictreader-zip
+  - src-powershell-51-export-csv-use-culture
+  - src-powershell-51-import-csv-use-culture
+  - src-powershell-76-export-csv-use-culture
+  - src-powershell-76-import-csv-use-culture
   - src-rfc-4180-csv-records
   - src-rfc-1952-gzip-members
 last_verified: 2026-11-30
@@ -336,6 +340,17 @@ names can cause a later column to replace an earlier value. A short row
 can also apply `restval` to a repeated name. Exercise distinct values, a
 short row and a valid unique-column control, and verify which rows reach
 the consumer. See `src-python-312-csv-dictreader-fields` and `src-cpython-3122-csv-dictreader-zip`.
+
+When a PowerShell CSV handoff uses `Export-Csv -UseCulture`, check the
+producer culture and the actual separator at the receiver. Both commands'
+`-UseCulture` reads the current culture. If the file crosses locale
+boundaries, verify the agreed `-Delimiter` explicitly. Include quoted values
+containing separators and read the named properties and field values after
+import. A completed default import can still return a different shape.
+See `src-powershell-51-export-csv-use-culture` and
+`src-powershell-51-import-csv-use-culture` for 5.1, and
+`src-powershell-76-export-csv-use-culture` and
+`src-powershell-76-import-csv-use-culture` for 7.6.
 
 When an existing `.gz` import or export permits concatenated gzip members,
 verify the promised output with the intended consumer. Use two members with

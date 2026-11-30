@@ -3,7 +3,7 @@ id: pat-performance-budgeting
 kind: pattern
 status: active
 owner: engineering
-version: "0.23"
+version: "0.24"
 applies_to:
   - performance-sensitive-products
 sources:
@@ -13,6 +13,7 @@ sources:
   - src-node-perf-hooks-time-origin
   - src-rust-instant-checked-duration
   - src-node-24-event-loop-utilization
+  - src-python-312-cached-property
   - src-dotnet-10-gc-thread-allocated-bytes
   - src-dotnet-10-gc-total-allocated-bytes
   - src-microsoft-dotnet-regex-compilation-reuse
@@ -109,6 +110,15 @@ uses little CPU. Before attributing a delay to computation, compare those
 measurements with process CPU time over the same interval. If the claim
 concerns responsiveness, also record when a due callback ran and when
 the consumer received usable output. See `src-node-24-event-loop-utilization`.
+
+When a Python 3.12 service uses `cached_property` on a shared instance,
+exercise overlapping first reads while the getter is still working. Count
+the actual getter calls and record the value each caller receives. Compare
+the later ordinary attribute read after both calls finish. A later getter
+completion can replace the cached value. If the owner sets or deletes the
+attribute, verify the next read and when the getter runs again. Where one
+computation is required, test the caller's synchronization through actual
+results. See `src-python-312-cached-property`.
 
 When a .NET allocation budget uses `GC.GetAllocatedBytesForCurrentThread()`,
 take both readings on the same identified thread. If the operation can

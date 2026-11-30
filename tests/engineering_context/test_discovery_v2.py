@@ -1305,6 +1305,10 @@ class KnowledgeDiscoveryTests(unittest.TestCase):
         values = {
             "spaces": " \t ", "empty-quotes": '""', "quoted-spaces": "' \t '",
             "quoted-url": "'https://example.invalid/#section'", "nonblank": "local-reference",
+            "comment-only": "# omitted URL", "empty-comment": '\"\" # omitted URL',
+            "blank-with-comment": "' \t ' # omitted URL",
+            "fragment-comment": "https://example.invalid/#section # citation",
+            "quoted-fragment-comment": "'https://example.invalid/#section' # citation",
         }
         record = (
             "  - id: {}\n    title: Reference\n    tier: A\n    kind: reference\n"
@@ -1329,6 +1333,8 @@ class KnowledgeDiscoveryTests(unittest.TestCase):
                 self.assertEqual(check_integrity(root), [
                     "source missing fields: spaces: url", "source missing fields: empty-quotes: url",
                     "source missing fields: quoted-spaces: url",
+                    "source missing fields: comment-only: url", "source missing fields: empty-comment: url",
+                    "source missing fields: blank-with-comment: url",
                 ])
 
     def test_source_registry_rejects_repeated_known_fields_in_each_entry(self):

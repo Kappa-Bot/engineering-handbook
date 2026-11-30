@@ -344,6 +344,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-dotnet-10-periodic-timer-delivery
+    title: ".NET 10 PeriodicTimer - tick coalescing, waiting and disposal"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/dotnet/api/system.threading.periodictimer.waitfornexttickasync?view=net-10.0
+    canonical_language: en
+    applies_to: [dotnet, periodic-work, verification, concurrency]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-dotnet-10-task-waitasync
     title: "Microsoft .NET 10 Task<TResult>.WaitAsync - wait and operation outcomes"
     tier: A
@@ -1656,6 +1669,19 @@ sources:
     url: https://learn.microsoft.com/en-us/dotnet/api/system.threading.lazythreadsafetymode?view=net-10.0#remarks
     canonical_language: en
     applies_to: [dotnet, lazy-initialization, error-handling, verification]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-python-312-cached-property
+    title: "Python 3.12 functools.cached_property - concurrent access and attribute ownership"
+    tier: A
+    kind: official-documentation
+    url: https://docs.python.org/3.12/library/functools.html#functools.cached_property
+    canonical_language: en
+    applies_to: [python, cache, concurrency, performance]
     status: active
     last_verified: 2026-11-30
     review_due: 2027-05-30
@@ -3659,6 +3685,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-nodejs-2414-mark-untransferable
+    title: "Node.js 24.14.1 worker threads - mark an object as untransferable"
+    tier: A
+    kind: official-documentation
+    url: https://nodejs.org/download/release/v24.14.1/docs/api/worker_threads.html#worker_threadsmarkasuntransferableobject
+    canonical_language: en
+    applies_to: [nodejs, worker-messages, binary-data, ownership]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-nodejs-24-arraybuffer-messageport
     title: "Node.js 24.14.1 - MessagePort ArrayBuffer clone and transfer"
     tier: A
@@ -3734,6 +3773,19 @@ sources:
     status: active
     last_verified: 2026-11-21
     review_due: 2027-02-21
+    volatility: medium
+    reuse: synthesize-and-link
+
+  - id: src-w3c-intersection-observer-record-delivery
+    title: "W3C Intersection Observer - takeRecords and callback delivery (Working Draft)"
+    tier: A
+    kind: official-working-draft
+    url: https://www.w3.org/TR/2023/WD-intersection-observer-20231018/#dom-intersectionobserver-takerecords
+    canonical_language: en
+    applies_to: [web, intersection-observer, browser-events]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
     volatility: medium
     reuse: synthesize-and-link
 
@@ -5113,6 +5165,32 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-sqlite-online-backup-step-finish
+    title: "SQLite Online Backup API - incremental step and finish outcomes"
+    tier: A
+    kind: official-documentation
+    url: https://www.sqlite.org/c3ref/backup_finish.html
+    canonical_language: en
+    applies_to: [local-databases, sqlite, backup-recovery, verification]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-python-312-sqlite-backup-progress
+    title: "Python 3.12 sqlite3 - Connection.backup progress callback"
+    tier: A
+    kind: official-documentation
+    url: https://docs.python.org/3.12/library/sqlite3.html#sqlite3.Connection.backup
+    canonical_language: en
+    applies_to: [python, sqlite, backup-recovery, verification]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-sqlite-online-backup
     title: "SQLite - Online Backup API"
     tier: A
@@ -5951,6 +6029,19 @@ sources:
     url: https://doc.rust-lang.org/std/sync/struct.Arc.html#method.make_mut
     canonical_language: en
     applies_to: [rust, ownership, state-observation]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-rust-195-scoped-thread-panic
+    title: "Rust 1.95.0 std::thread::scope - worker panics and explicit join"
+    tier: A
+    kind: official-documentation
+    url: https://doc.rust-lang.org/1.95.0/std/thread/fn.scope.html#panics
+    canonical_language: en
+    applies_to: [rust, concurrency, worker-errors, observability]
     status: active
     last_verified: 2026-11-30
     review_due: 2027-05-30

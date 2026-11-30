@@ -3,7 +3,7 @@ id: pat-observability-signals
 kind: pattern
 status: active
 owner: engineering
-version: "0.10"
+version: "0.11"
 applies_to:
   - production-applications
   - services
@@ -14,6 +14,7 @@ sources:
   - src-python-312-queue-logging
   - src-python-312-logrecord-filter-replacement
   - src-python-312-asyncio-thread-context
+  - src-rust-195-scoped-thread-panic
   - src-whatwg-dom-mutation-observer-record-queue
   - src-w3c-user-timing-mark-selection
   - src-node-24-process-memory-and-peak-rss
@@ -87,6 +88,14 @@ records, process `takeRecords()` before disconnecting. Compare the ordered
 records at the diagnostic consumer with normal callback delivery. Check
 that neither path double-counts a record and that the fixture has the same
 final state. See `src-whatwg-dom-mutation-observer-record-queue`.
+
+When an existing Rust `thread::scope` groups workers that can unwind,
+record the scope outcome and what each worker actually delivered. An
+unhandled panic from an automatically joined worker makes the scope panic.
+Sibling work can already have completed at that boundary. Exercise an
+explicit `join()` where the workflow handles the worker's panic payload,
+and verify the intended error reporting and completed outcomes together.
+See `src-rust-195-scoped-thread-panic`, “Panics”.
 
 ### Metrics
 

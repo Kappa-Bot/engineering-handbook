@@ -118,6 +118,9 @@ function Read-SimpleRegistryItems {
                     # A comment after a plain or quoted category is outside the scalar.
                     $value = $value -creplace '^((["'']?)[a-z]+\2)[ \t]+#.*$', '$1'
                 }
+                if ($knownKey -ceq 'url') {
+                    $value = $value -creplace '^(#.*|(["''])\s*\2[ \t]+#.*)$', ''
+                }
                 if ($knownSourceFields -ccontains $knownKey -and $current.ContainsKey($key)) {
                     if ($duplicateSourceFields.Add($knownKey)) {
                         Add-IntegrityError ("duplicate-source-field:{0}:{1}" -f $current['id'], $knownKey)

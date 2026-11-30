@@ -642,12 +642,15 @@ def search(index: dict, query: str, *, limit: int = 8, historical: bool = False)
         for term, frequency in frequencies.items() if frequency
     }
     results = []
+    average_length = max(1, avg)
     for doc, matched in matches:
         score = 0.0
-        for term in matched:
-            frequency = doc["terms"][term]
-            idf = inverse_frequencies[term]
-            score += idf * frequency * 2.2 / (frequency + 1.2 * (0.25 + 0.75 * doc["length"] / max(1, avg)))
+        if matched:
+            document_norm = 1.2 * (0.25 + 0.75 * doc["length"] / average_length)
+            for term in matched:
+                frequency = doc["terms"][term]
+                idf = inverse_frequencies[term]
+                score += idf * frequency * 2.2 / (frequency + document_norm)
         # Prefer satisfying a multi-word query over one ubiquitous term.
         score *= len(matched) / max(1, len(query_terms))
         hit = {key: doc[key] for key in ("id", "title", "path", "kind", "status", "excerpt")}

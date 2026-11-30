@@ -3,7 +3,7 @@ id: std-code-quality-organization-baseline
 kind: standard
 status: active
 owner: engineering
-version: "0.27"
+version: "0.28"
 applies_to:
   - application-repositories
   - services
@@ -38,6 +38,7 @@ sources:
   - src-ecma262-dataview-field-bounds
   - src-ecma262-object-freeze
   - src-ecma262-keyed-collection-mutation
+  - src-ecma262-regexp-cursor-state
   - src-python-312-struct-field-representation
   - src-whatwg-url-search-params
   - src-nodejs-24-fs-positional-write
@@ -281,6 +282,14 @@ Follow [Reuse First § Minimum complete change](../policies/reuse-first.md#minim
   a later read can evaluate the factory again. Include an initially
   successful factory as a control. See
   `src-dotnet-10-lazy-thread-safety-factory-errors`.
+
+When a refactor reuses a native JavaScript `RegExp` in a predicate for
+independent records, run the same inputs twice and verify which records
+each call returns. Built-in `test()` with `g` or `y` uses the expression's
+`lastIndex`. Success can advance the cursor and failure can reset it.
+Include repeated matches, a nonmatch and the next input. If the caller
+intentionally retains a cursor for scanning, verify the reported positions
+and the reset behavior for that contract. See `src-ecma262-regexp-cursor-state` §22.2.7.2.
 
 ## 5. Libraries and toolchain are not style accessories
 

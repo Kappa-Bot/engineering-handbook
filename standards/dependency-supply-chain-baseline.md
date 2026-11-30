@@ -3,7 +3,7 @@ id: std-dependency-supply-chain-baseline
 kind: standard
 status: active
 owner: engineering
-version: "0.17"
+version: "0.18"
 applies_to:
   - repositories-with-third-party-dependencies
   - ci-cd
@@ -21,6 +21,7 @@ sources:
   - src-nodejs-conditional-exports
   - src-git-submodule
   - src-git-archive-attributes
+  - src-microsoft-compress-archive-hidden-members
   - src-openssf-secure-software-guiding-principles
   - src-slsa-build-artifact-verification-v1-2
   - src-in-toto-statement-v1
@@ -147,6 +148,15 @@ absence. If an `export-subst` file embeds a commit ID, read the expanded
 value from the archive and compare it with the intended revision. Compare
 an unaffected member with its committed bytes as a control. See
 `src-git-archive-attributes`.
+
+When a Windows release uses `Compress-Archive` to create a fresh ZIP
+from a directory, compare the delivered member names and bytes with the
+release inventory. The cmdlet can succeed while omitting a file with the
+Windows Hidden attribute or files beneath a hidden directory. If the
+inventory requires those paths, package a fixture with the same file bytes
+before and after setting the attribute. Open both ZIPs with the supported
+reader and check the required paths and an unaffected member.
+See `src-microsoft-compress-archive-hidden-members`.
 
 For an existing ZIP artifact that promises exact lookup of non-ASCII member
 names, check the requested name and returned contents in each supported

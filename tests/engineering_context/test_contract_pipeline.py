@@ -317,6 +317,34 @@ class PipelineContractTests(unittest.TestCase):
                     self.assertEqual(check_compiled_fresh(root, output), [])
             self.assertEqual(compile_handbook(root, output).skipped_sources, ("std-test",))
 
+    def test_compiler_rebuilds_advisory_cache_after_decoder_value_error(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            source = root / "standards" / "cache.md"
+            source.parent.mkdir()
+            source.write_text(source_doc("std-test", [unit("cache-unit")]), encoding="utf-8")
+            output = root / "machine-readable" / "compiled"
+            compile_handbook(root, output)
+            expected = {path.name: path.read_bytes() for path in output.iterdir()}
+
+            def decode(text):
+                if '"synthetic_decoder_failure"' in text:
+                    raise ValueError("synthetic cached value rejection")
+                return json.loads(text)
+
+            decoder = SimpleNamespace(loads=decode, JSONDecodeError=json.JSONDecodeError)
+            for filename in ("manifest.json", "planning.json"):
+                with self.subTest(filename=filename):
+                    target = output / filename
+                    cache = json.loads(target.read_bytes())
+                    cache["synthetic_decoder_failure"] = True
+                    target.write_text(json.dumps(cache), encoding="utf-8")
+                    with mock.patch("automation.engineering_context.handbook_compile.json", decoder):
+                        repaired = compile_handbook(root, output)
+                    self.assertEqual(repaired.changed_files, (filename,))
+                    self.assertEqual({path.name: path.read_bytes() for path in output.iterdir()}, expected)
+                    self.assertEqual(check_compiled_fresh(root, output), [])
+
     def test_compiler_checks_phase_prerequisites_before_replacing_outputs(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
@@ -1551,6 +1579,24 @@ class PipelineContractTests(unittest.TestCase):
         ir=planning_ir_from_dict({"schema":"planning-ir/v999","context_id":"x","task":{},"affected":{}})
         self.assertEqual(ir.schema, "planning-ir/v999")
         self.assertIn("unsupported-planning-ir-schema", {i.code for i in validate_planning_ir(ir)})
+
+    def test_planning_ir_v1_context_id_is_text(self):
+        for value in (None, [], {}, False, 24, 0.5):
+            with self.subTest(value=value):
+                with self.assertRaisesRegex(ValueError, "field 'context_id' must be a string"):
+                    planning_ir_from_dict({"context_id": value})
+
+        self.assertEqual(planning_ir_from_dict({}).context_id, "")
+        for value in ("", "  contexto-árbol-🌱  "):
+            with self.subTest(text=value):
+                ir = planning_ir_from_dict({"context_id": value})
+                self.assertEqual(ir.to_dict()["context_id"], value)
+
+        future = planning_ir_from_dict({"schema": "planning-ir/v999", "context_id": {"name": "draft"}})
+        self.assertEqual(
+            [issue.code for issue in validate_planning_ir(future)],
+            ["unsupported-planning-ir-schema"],
+        )
 
     def test_planning_ir_checks_only_the_consumed_state_and_delivery_flags(self):
         for field, flag in (("state", "migration"), ("delivery", "production_effect")):

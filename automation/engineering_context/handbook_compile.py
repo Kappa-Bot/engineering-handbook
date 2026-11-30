@@ -35,8 +35,12 @@ def _discover_markdown(root: Path) -> list[Path]:
 
 def _load_json(path: Path, default: Any) -> Any:
     try:
-        return json.loads(path.read_text(encoding="utf-8"))
-    except (FileNotFoundError, UnicodeDecodeError, json.JSONDecodeError):
+        text = path.read_text(encoding="utf-8")
+    except (FileNotFoundError, UnicodeDecodeError):
+        return default
+    try:
+        return json.loads(text)
+    except ValueError:
         return default
 
 

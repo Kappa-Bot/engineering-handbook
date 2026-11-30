@@ -3,7 +3,7 @@ id: pat-risk-based-verification-matrix
 kind: pattern
 status: active
 owner: engineering
-version: "0.12"
+version: "0.13"
 applies_to:
   - verification-plans
   - test-strategies
@@ -18,6 +18,7 @@ sources:
   - src-python-312-named-tempfile-lifetime
   - src-microsoft-dotnet-task-whenall
   - src-microsoft-dotnet-task-whenany
+  - src-node-24-events-once-registration
   - src-whatwg-streams-tee-cancellation
   - src-microsoft-csharp-async-exception-observation
 last_verified: 2026-09-03
@@ -135,6 +136,15 @@ complete successfully while the selected task is faulted or canceled. Hold
 another task pending at selection and observe its eventual outcome and any
 promised effects. If the flow claims to cancel or clean up that task, verify
 that separately. See `src-microsoft-dotnet-task-whenany`.
+
+When a Node.js consumer awaits two named `EventEmitter` events with
+`events.once()`, emit both synchronously in a fixture. A second wait
+registered after awaiting the first can miss an event that already fired.
+Record when each wait was registered, then compare the producer's event
+arguments with what the consumer received. Use the same emissions with
+both waits registered in advance as a control. If a wait is still pending,
+record that state before canceling it to finish the test.
+See `src-node-24-events-once-registration`.
 
 When an existing flow splits a `ReadableStream` with `tee()`, check
 the remaining reader and observe source cancellation separately from

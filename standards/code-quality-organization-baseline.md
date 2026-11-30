@@ -3,7 +3,7 @@ id: std-code-quality-organization-baseline
 kind: standard
 status: active
 owner: engineering
-version: "0.26"
+version: "0.27"
 applies_to:
   - application-repositories
   - services
@@ -36,6 +36,8 @@ sources:
   - src-nodejs-24-arraybuffer-messageport
   - src-nodejs-24-buffer-range-views
   - src-ecma262-dataview-field-bounds
+  - src-ecma262-object-freeze
+  - src-ecma262-keyed-collection-mutation
   - src-python-312-struct-field-representation
   - src-whatwg-url-search-params
   - src-nodejs-24-fs-positional-write
@@ -301,6 +303,15 @@ query even when the decoded values and their order stay equal. Include a
 space and a literal plus in the fixture. Check the bytes at the receiver
 for any promised pass-through behavior. See `src-whatwg-url-search-params`
 §§5 and 6.2.
+
+When refactoring a JavaScript interface that promises a stable read-only
+snapshot, read representative nested values at its consumer before and
+after the producer changes its original data. Try the consumer mutations
+that matter to the contract. `Object.freeze()` fixes the object's own
+property descriptors. A nested object can remain shared, and a frozen
+`Map` or `Set` can still change its entries. Verify the promised values and
+available operations at the consumer. See `src-ecma262-object-freeze`
+and `src-ecma262-keyed-collection-mutation`.
 
 ## Applicability, exceptions and adoption
 

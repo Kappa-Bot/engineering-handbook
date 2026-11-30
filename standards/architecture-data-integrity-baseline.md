@@ -3,7 +3,7 @@ id: std-architecture-data-integrity-baseline
 kind: standard
 status: active
 owner: engineering
-version: "0.26"
+version: "0.27"
 applies_to:
   - application-repositories
   - services
@@ -35,6 +35,7 @@ sources:
   - src-sqlite-interrupted-operation
   - src-ecma262-json-stringify
   - src-sqlite-foreign-keys
+  - src-sqlite-null-membership
   - src-sqlite-savepoints
   - src-sqlite-wal-snapshot-isolation
   - src-rfc-4180-csv-records
@@ -151,6 +152,17 @@ committed rows from a separate connection after the failed commit and again
 after the application's supported repair and successful commit or rollback.
 Record the statement result and committed result separately. See
 `src-sqlite-foreign-keys` §§2 and 4.2.
+
+When an existing SQLite reconciliation tests whether known keys are
+absent from an exclusion list, include a matching key, a nonmatch, an
+empty list and a list with `NULL`. A `NULL` on the right of `NOT IN` can
+make a nonmatch evaluate to `NULL`, which `WHERE` drops. Compare
+the exact reported keys with the known fixtures. If a `NULL` exclusion
+means no key, verify a correlated `NOT EXISTS` or an explicit non-null
+filter on the exclusion set against that contract. If candidate keys can
+be `NULL`, verify their agreed handling separately. See
+`src-sqlite-null-membership` §§8 and 10 and
+[SQLite's `WHERE` filtering](https://www.sqlite.org/lang_select.html#whereclause).
 
 When a SQLite reader supports cancellation through a progress handler,
 interrupt an ordered query after the consumer has received a few known

@@ -3,7 +3,7 @@ id: std-ui-ux-quality-baseline
 kind: standard
 status: active
 owner: engineering
-version: "0.21"
+version: "0.22"
 applies_to:
   - user-facing-web-surfaces
 sources:
@@ -17,6 +17,8 @@ sources:
   - src-whatwg-html-form-submission
   - src-whatwg-html-form-entry-list
   - src-whatwg-html-details-groups
+  - src-whatwg-html-progress-state
+  - src-w3c-html-aam-progress-role
   - src-w3c-pointer-events-capture
   - src-whatwg-html-form-reset
   - src-whatwg-html-input-reset
@@ -159,6 +161,16 @@ are mutually exclusive. If the flow listens to `toggle`, exercise rapid
 changes and read the final `open` state. Several changes can produce one
 notification, including a return to the initial state. See
 `src-whatwg-html-details-groups` §4.11.1.
+
+When an existing native `progress` indicator can switch between unknown
+work and measured progress, check both states and a return to unknown.
+A missing `value` attribute and an explicit zero can both give
+`element.value === 0`. Read `position` and verify the named progress bar's
+value in the supported browser accessibility tree. Writing the getter's
+zero back to the element makes the state determinate. Exercise a real
+partial value and confirm the visible status reflects the operation.
+Verify actual completion at the boundary that supplies the result.
+See `src-whatwg-html-progress-state` and `src-w3c-html-aam-progress-role`.
 
 ### Filters, collections and retained selection
 

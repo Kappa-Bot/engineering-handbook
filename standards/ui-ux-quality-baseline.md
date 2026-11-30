@@ -3,13 +3,14 @@ id: std-ui-ux-quality-baseline
 kind: standard
 status: active
 owner: engineering
-version: "0.25"
+version: "0.26"
 applies_to:
   - user-facing-web-surfaces
 sources:
   - src-w3c-wcag-22
   - src-w3c-wcag-label-in-name
   - src-w3c-accname-11
+  - src-w3c-accname-12-hidden-references
   - src-w3c-wcag-accessible-authentication-minimum
   - src-w3c-html-language-declarations
   - src-ecma402-locale-collation-comparison
@@ -256,6 +257,14 @@ Check the computed name when `aria-label`, `aria-labelledby` or visually hidden
 text can change it. Record role and activation separately from the name
 comparison, and report any unrun assistive-technology checks. See
 `src-w3c-accname-11` §4.3 for name computation.
+
+When an existing `aria-labelledby` path relies on hidden text, check the
+rendered state of the referenced node and its descendants. A directly
+referenced `display:none` label can contribute text from its hidden subtree.
+A `display:none` descendant of a visible referenced label is skipped in that
+traversal. Compare the exact browser-exposed name in each supported case,
+with a visible label as a control. See the AccName 1.2 Working Draft
+`src-w3c-accname-12-hidden-references` §4.3.2.
 
 ### Language of the page and passages
 

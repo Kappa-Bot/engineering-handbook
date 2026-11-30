@@ -2645,6 +2645,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-w3c-accname-12-hidden-references
+    title: "W3C AccName 1.2 - Hidden reference traversal (4 November 2026 Working Draft)"
+    tier: A
+    kind: official-working-draft
+    url: https://www.w3.org/TR/2026/WD-accname-1.2-20261104/#computation-steps
+    canonical_language: en
+    applies_to: [web, accessibility, control-naming, verification]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: medium
+    reuse: synthesize-and-link
+
   - id: src-w3c-wcag-accessible-authentication-minimum
     title: "W3C WAI - Understanding SC 3.3.8 Accessible Authentication (Minimum)"
     tier: A
@@ -4190,6 +4203,19 @@ sources:
     volatility: medium
     reuse: synthesize-and-link
 
+  - id: src-python-312-sqlite-executescript
+    title: "Python 3.12 - sqlite3 executescript and legacy transaction control"
+    tier: A
+    kind: official-documentation
+    url: https://docs.python.org/3.12/library/sqlite3.html#sqlite3.Cursor.executescript
+    canonical_language: en
+    applies_to: [sqlite, python, data-integrity, verification]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-python-312-sqlite-progress-handler
     title: "Python 3.12 sqlite3 - connection progress handlers and interrupted queries"
     tier: A
@@ -5070,6 +5096,19 @@ sources:
     status: active
     last_verified: 2026-11-21
     review_due: 2027-05-21
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-rust-std-arc-make-mut
+    title: "Rust standard library - Arc::make_mut and existing weak pointers"
+    tier: A
+    kind: official-documentation
+    url: https://doc.rust-lang.org/std/sync/struct.Arc.html#method.make_mut
+    canonical_language: en
+    applies_to: [rust, ownership, state-observation]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
     volatility: low
     reuse: synthesize-and-link
 

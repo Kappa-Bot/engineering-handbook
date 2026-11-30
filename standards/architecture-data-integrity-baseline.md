@@ -3,7 +3,7 @@ id: std-architecture-data-integrity-baseline
 kind: standard
 status: active
 owner: engineering
-version: "0.31"
+version: "0.32"
 applies_to:
   - application-repositories
   - services
@@ -33,6 +33,7 @@ sources:
   - src-sqlite-344-aggregate-order-introduction
   - src-sqlite-expression-index-matching
   - src-sqlite-explain-query-plan
+  - src-python-312-sqlite-executescript
   - src-python-312-sqlite-progress-handler
   - src-sqlite-interrupted-operation
   - src-ecma262-json-stringify
@@ -154,6 +155,17 @@ committed rows from a separate connection after the failed commit and again
 after the application's supported repair and successful commit or rollback.
 Record the statement result and committed result separately. See
 `src-sqlite-foreign-keys` §§2 and 4.2.
+
+When a Python 3.12 SQLite write uses `executescript()` with earlier work
+still pending, verify the configured `autocommit` mode. Under
+`LEGACY_TRANSACTION_CONTROL`, the call commits the pending transaction
+before the script starts. Use an earlier pending write, a script that fails
+after a successful statement, and a successful script followed by commit.
+Read the exact rows from a separate connection before the script, after
+the error and after the caller's rollback. Include a script-local `BEGIN`
+where used to check which earlier work was already committed. With an
+existing transaction under `autocommit=False`, a script without transaction
+statements does not implicitly commit it. See `src-python-312-sqlite-executescript`.
 
 When a SQLite workflow deletes a parent and its children in one deferred
 foreign-key transaction, test the declared `ON DELETE` action with an

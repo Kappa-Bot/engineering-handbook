@@ -3,7 +3,7 @@ id: std-code-quality-organization-baseline
 kind: standard
 status: active
 owner: engineering
-version: "0.35"
+version: "0.36"
 applies_to:
   - application-repositories
   - services
@@ -12,6 +12,7 @@ applies_to:
 sources:
   - src-nist-ssdf-11
   - src-rust-std-mutex-poison-recovery
+  - src-rust-std-arc-make-mut
   - src-ponytail
   - src-ecma262-promise-race
   - src-python-312-asyncio-wait-for
@@ -110,6 +111,14 @@ Follow [Reuse First § Minimum complete change](../policies/reuse-first.md#minim
   calling `clear_poison()`. Have the next caller acquire the lock and verify
   the values it uses. A successful lock can expose partially updated data
   after the flag is cleared. See `src-rust-std-mutex-poison-recovery`.
+- When Rust code updates a value with `Arc::make_mut` and a consumer uses an
+  existing `Weak` pointer, check what `upgrade()` returns after the update.
+  With one strong owner and a weak observer, the old weak pointer can no
+  longer upgrade, even though the writer holds the updated value. Keep a
+  second strong owner alive in another case and check that the old observer
+  still reads the original while the writer updates a clone. Compare with a
+  sole owner and no weak pointers. If clone behavior matters, count calls
+  to the inner value's `Clone` implementation. See `src-rust-std-arc-make-mut`.
 - When an existing text field has a length contract, identify the unit at
   each boundary that enforces it. A limit in UTF-8 bytes, Unicode code points,
   UTF-16 code units or extended grapheme clusters can produce different

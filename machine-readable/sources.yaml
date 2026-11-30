@@ -5099,6 +5099,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-rust-std-arc-make-mut
+    title: "Rust standard library - Arc::make_mut and existing weak pointers"
+    tier: A
+    kind: official-documentation
+    url: https://doc.rust-lang.org/std/sync/struct.Arc.html#method.make_mut
+    canonical_language: en
+    applies_to: [rust, ownership, state-observation]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-rust-std-mutex-poison-recovery
     title: "Rust standard library - Mutex poisoning and clear_poison"
     tier: A

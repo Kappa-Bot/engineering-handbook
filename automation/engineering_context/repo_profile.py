@@ -150,10 +150,14 @@ def _segment_hash(
     return stable_hash(sorted(entries.items()))
 
 
+def _reject_json_number_constant(value: str) -> None:
+    raise json.JSONDecodeError("Unexpected JSON numeric constant", value, 0)
+
+
 def _legacy_web_manifest_hash(path: Path) -> str | None:
     try:
         data = path.read_bytes()
-        payload = json.loads(data.decode("utf-8-sig"))
+        payload = json.loads(data.decode("utf-8-sig"), parse_constant=_reject_json_number_constant)
     except (OSError, ValueError, RecursionError):
         return None
     if not isinstance(payload, dict):
@@ -200,10 +204,6 @@ def _pwa_evidence(root: Path, markers: list[str]) -> tuple[list[str], dict[str, 
     return paths, manifest_hashes
 
 
-def _reject_package_number_constant(value: str) -> None:
-    raise json.JSONDecodeError("Unexpected JSON numeric constant", value, 0)
-
-
 def _package_info(root: Path) -> tuple[dict[str, str], dict[str, Any], str | None, str | None]:
     package = _contained_path(root, root / "package.json")
     scripts: dict[str, str] = {}
@@ -219,7 +219,7 @@ def _package_info(root: Path) -> tuple[dict[str, str], dict[str, Any], str | Non
         digest = hashlib.sha256(data).hexdigest()
         try:
             payload = json.loads(data.decode("utf-8").removeprefix("\ufeff"),
-                                 parse_constant=_reject_package_number_constant)
+                                 parse_constant=_reject_json_number_constant)
         except json.JSONDecodeError:
             return scripts, dependencies, "invalid JSON in package.json", digest
         if not isinstance(payload, dict):

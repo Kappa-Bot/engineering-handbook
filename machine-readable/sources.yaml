@@ -973,6 +973,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-python-312-text-io-resume-position
+    title: "Python 3.12 io - Opaque text stream position and resume"
+    tier: A
+    kind: official-documentation
+    url: https://docs.python.org/3.12/library/io.html#io.TextIOBase.tell
+    canonical_language: en
+    applies_to: [python, text-io, consumer-data, verification]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-python-312-open-modes
     title: "Python 3.12 - Built-in open, binary and append modes"
     tier: A

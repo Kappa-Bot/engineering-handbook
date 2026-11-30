@@ -3,13 +3,14 @@ id: std-web-pwa-baseline
 kind: standard
 status: active
 owner: engineering
-version: "0.5"
+version: "0.6"
 applies_to:
   - installable-web-surfaces
   - pwa-capable-web-apps
 sources:
   - src-w3c-appmanifest
   - src-w3c-service-workers
+  - src-whatwg-fetch-response-clone
   - src-chrome-cache-api-and-http-cache
   - src-w3c-wcag-22
   - src-w3c-cssom-view
@@ -201,6 +202,16 @@ the caller's variant headers. If the flow depends on retaining variants
 of the same URL, read them back after each `Cache.put()`. If responses may
 carry `Vary: *`, verify the rejection and previous entries. See
 `src-w3c-service-workers` §§5.4.1 and 5.4.5 and the Query Cache algorithm.
+
+When an existing Cache API flow must deliver and store the same public
+response, test both consumers with known bytes. Acquire a reader without
+reading. While it holds the lock, `bodyUsed` is false, but `Response.clone()`
+throws and `Cache.put()` rejects. Verify that the attempted key stays absent.
+Release the reader without reading, clone the response, then consume the
+original and store the copy. Compare the delivered bytes with a fresh
+`Cache.match()` readback. Repeat the rejection check after consuming the
+body. See `src-whatwg-fetch-response-clone` and `src-w3c-service-workers`
+§5.4.5.
 
 For material visual PWA acceptance, apply `pat-visual-evidence-integrity`.
 

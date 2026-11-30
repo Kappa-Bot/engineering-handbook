@@ -895,6 +895,19 @@ sources:
     volatility: medium
     reuse: synthesize-and-link
 
+  - id: src-whatwg-fetch-response-clone
+    title: "WHATWG Fetch Standard - Response cloning and Body usability"
+    tier: A
+    kind: official-standard
+    url: https://fetch.spec.whatwg.org/#dom-response-clone
+    canonical_language: en
+    applies_to: [web, fetch, response-body, caching]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: medium
+    reuse: synthesize-and-link
+
   - id: src-whatwg-fetch-body-json
     title: "WHATWG Fetch Standard - Body mixin json() method"
     tier: A
@@ -2991,8 +3004,8 @@ sources:
     canonical_language: en
     applies_to: [web, pwa, service-workers, offline, caching]
     status: active
-    last_verified: 2026-11-22
-    review_due: 2027-02-22
+    last_verified: 2026-11-30
+    review_due: 2027-02-28
     volatility: high
     reuse: synthesize-and-link
 

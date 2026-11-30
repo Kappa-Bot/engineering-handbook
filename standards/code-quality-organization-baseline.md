@@ -3,7 +3,7 @@ id: std-code-quality-organization-baseline
 kind: standard
 status: active
 owner: engineering
-version: "0.45"
+version: "0.46"
 applies_to:
   - application-repositories
   - services
@@ -44,6 +44,7 @@ sources:
   - src-ecma262-promise-aggregation
   - src-ecma262-async-from-sync-iterator
   - src-whatwg-dom-abort-signals
+  - src-dotnet-10-cancellation-token-register
   - src-whatwg-streams-pipe-to
   - src-whatwg-streams-async-iterator
   - src-nodejs-24-arraybuffer-messageport
@@ -181,6 +182,13 @@ Follow [Reuse First § Minimum complete change](../policies/reuse-first.md#minim
   to verify whether the operation skipped admission. Use ordinary success and
   cancellation after work starts as controls. See `src-whatwg-dom-abort-signals`
   §3.3.
+- When existing .NET work calls `CancellationToken.Register(Action)`, test
+  registration before and after cancellation. On an already canceled token,
+  the callback can run synchronously on the registering thread before the
+  call returns. If that callback throws, verify the exception at the call
+  to `Register`. Observe where the callback runs and whether the next
+  step after registration is reached. Include a noncancellable token as a
+  control. See `src-dotnet-10-cancellation-token-register`.
 - When a .NET component promises its `System.Threading.Timer` callbacks
   have finished before it releases a resource, hold a running callback
   just before its last use of that resource and start disposal.

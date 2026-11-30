@@ -3763,6 +3763,19 @@ sources:
     volatility: medium
     reuse: synthesize-and-link
 
+  - id: src-w3c-intersection-observer-record-delivery
+    title: "W3C Intersection Observer - takeRecords and callback delivery (Working Draft)"
+    tier: A
+    kind: official-working-draft
+    url: https://www.w3.org/TR/2023/WD-intersection-observer-20231018/#dom-intersectionobserver-takerecords
+    canonical_language: en
+    applies_to: [web, intersection-observer, browser-events]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: medium
+    reuse: synthesize-and-link
+
   - id: src-w3c-intersection-observer-geometry
     title: "W3C Intersection Observer - Update observations and geometric intersection (Working Draft)"
     tier: A

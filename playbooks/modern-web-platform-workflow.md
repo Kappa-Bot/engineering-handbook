@@ -3,7 +3,7 @@ id: pb-modern-web-platform-workflow
 kind: playbook
 status: active
 owner: engineering
-version: "1.12"
+version: "1.13"
 applies_to:
   - user-facing-web-surfaces
   - browser-platform-changes
@@ -18,6 +18,7 @@ sources:
   - src-whatwg-html-form-user-validity
   - src-whatwg-html-dir-auto-contained-text
   - src-csswg-scrollbar-gutter
+  - src-w3c-intersection-observer-record-delivery
   - src-whatwg-html-dialog-closedby
   - src-whatwg-html-popover-light-dismiss
   - src-whatwg-html-popover-hint
@@ -201,6 +202,15 @@ Include an `auto` control, record the device's scrollbar behavior and check
 that the intended keyboard scroll still reaches the content. Repeat for
 supported configurations where scrollbar space differs. See
 `src-csswg-scrollbar-gutter` §5.2.
+
+When an existing interaction reads `IntersectionObserver.takeRecords()`,
+verify which target and transition reach the manual reader and which reach
+the callback. Read a known queued entry and check its effect once at the
+intended consumer. The read removes that entry from later callback delivery.
+An empty read immediately after a layout change can precede the next
+intersection update. Trigger another threshold crossing and verify the
+callback and resulting state. Compare with ordinary callback-only delivery.
+See `src-w3c-intersection-observer-record-delivery` §§2.2 and 3.2.5.
 
 When an existing image uses `loading="lazy"`, verify the viewport journey
 with space reserved for the image. Record whether the request starts while

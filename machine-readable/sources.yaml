@@ -5398,6 +5398,32 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-rust-std-oncelock-init-panic
+    title: "Rust standard library - OnceLock initializer panic and empty cell"
+    tier: A
+    kind: official-documentation
+    url: https://doc.rust-lang.org/std/sync/struct.OnceLock.html#method.get_or_init
+    canonical_language: en
+    applies_to: [rust, initialization, verification]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-rust-std-lazylock-poisoning
+    title: "Rust standard library - LazyLock initialization poisoning"
+    tier: A
+    kind: official-documentation
+    url: https://doc.rust-lang.org/std/sync/struct.LazyLock.html#poisoning
+    canonical_language: en
+    applies_to: [rust, initialization, verification]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-rust-std-iterator-map-while
     title: "Rust standard library - Iterator::map_while and fused termination"
     tier: A

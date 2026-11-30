@@ -6191,6 +6191,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-rust-195-option-take-if
+    title: "Rust 1.95 Option.take_if - mutable predicate and conditional extraction"
+    tier: A
+    kind: official-documentation
+    url: https://doc.rust-lang.org/1.95.0/std/option/enum.Option.html#method.take_if
+    canonical_language: en
+    applies_to: [rust, state-ownership, code-quality]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-rust-std-hashmap-entry-default
     title: "Rust standard library HashMap Entry - eager and factory defaults"
     tier: A

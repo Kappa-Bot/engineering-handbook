@@ -3,7 +3,7 @@ id: std-testing-release-quality-baseline
 kind: standard
 status: active
 owner: engineering
-version: "0.17"
+version: "0.18"
 applies_to:
   - application-repositories
   - services
@@ -23,6 +23,7 @@ sources:
   - src-node-24-execfile-output-limit
   - src-node-24-child-process-close
   - src-microsoft-powershell-measure-command
+  - src-microsoft-powershell-get-filehash-stream
   - src-microsoft-powershell-process-jobs
   - src-microsoft-powershell-deserialized-output
   - src-typescript-tsconfig-emission
@@ -199,6 +200,16 @@ to a variable inside the measured block, then pass them to the consumer
 and check their types and values. If the timing claim includes the
 consumer’s work, run it inside the measured block and verify its outcome.
 See `src-microsoft-powershell-measure-command`.
+
+When a PowerShell release helper uses `Get-FileHash -InputStream` on a
+seekable file stream, verify which bytes its checksum covers. In a fixture
+with a known prefix and suffix, read the prefix, record the position, and
+compare the resulting digest with the expected suffix digest. Check the
+ending position. Hashing again at EOF yields the digest of empty input.
+For a whole-file claim, compare the helper's digest with the expected
+whole-file digest and a fresh read from byte zero, such as
+`Get-FileHash -LiteralPath` on the unchanged fixture with the same algorithm.
+See `src-microsoft-powershell-get-filehash-stream`.
 
 When a Node.js verification helper uses `execFile()` to capture output,
 check the callback error and the captured data before accepting a

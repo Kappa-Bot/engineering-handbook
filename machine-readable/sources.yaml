@@ -1220,6 +1220,19 @@ sources:
     volatility: medium
     reuse: synthesize-and-link
 
+  - id: src-microsoft-powershell-get-filehash-stream
+    title: "Microsoft PowerShell 7.6 - Get-FileHash input streams and literal paths"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/get-filehash?view=powershell-7.6
+    canonical_language: en
+    applies_to: [powershell, release-verification, checksums]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: medium
+    reuse: synthesize-and-link
+
   - id: src-microsoft-powershell-measure-command
     title: "Microsoft PowerShell 7.5 - Measure-Command output and scope"
     tier: A

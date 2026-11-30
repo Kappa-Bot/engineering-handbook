@@ -3555,6 +3555,19 @@ sources:
     volatility: medium
     reuse: synthesize-and-link
 
+  - id: src-w3c-indexeddb-2-transaction-lifetime
+    title: "W3C Indexed Database API 2.0 Recommendation - transaction lifetime and request events"
+    tier: A
+    kind: official-standard
+    url: https://www.w3.org/TR/2018/REC-IndexedDB-2-20180130/
+    canonical_language: en
+    applies_to: [indexeddb, transactions, data-integrity, verification]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-w3c-clear-site-data-storage
     title: "W3C Clear Site Data Working Draft (2017-11-30) - Storage directive and origin scope"
     tier: A

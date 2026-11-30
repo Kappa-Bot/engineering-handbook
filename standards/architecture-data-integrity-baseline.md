@@ -3,7 +3,7 @@ id: std-architecture-data-integrity-baseline
 kind: standard
 status: active
 owner: engineering
-version: "0.32"
+version: "0.33"
 applies_to:
   - application-repositories
   - services
@@ -12,6 +12,7 @@ sources:
   - src-nist-ssdf-11
   - src-madr
   - src-rfc-9110
+  - src-w3c-indexeddb-2-transaction-lifetime
   - src-dotnet-10-enum-tryparse
   - src-dotnet-10-enum-isdefined
   - src-dotnet-10-datetimeoffset-equality
@@ -155,6 +156,15 @@ committed rows from a separate connection after the failed commit and again
 after the application's supported repair and successful commit or rollback.
 Record the statement result and committed result separately. See
 `src-sqlite-foreign-keys` §§2 and 4.2.
+
+When an IndexedDB workflow reports an `add()` or `put()` as saved, read
+the key from `request.result` in its `success` handler. Record the
+transaction's terminal `complete` or `abort` event. A successful request
+can belong to a transaction that later aborts and rolls back its writes.
+In a fixture, abort after a request succeeds and let a matching transaction
+complete in a separate run. After each terminal event, read the affected
+keys and values in a fresh transaction and check what the consumer sees.
+See `src-w3c-indexeddb-2-transaction-lifetime`, sections 2.7.1 and 5.4–5.5.
 
 When a Python 3.12 SQLite write uses `executescript()` with earlier work
 still pending, verify the configured `autocommit` mode. Under

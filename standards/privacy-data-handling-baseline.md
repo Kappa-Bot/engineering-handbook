@@ -3,7 +3,7 @@ id: std-privacy-data-handling-baseline
 kind: standard
 status: active
 owner: engineering
-version: "0.4"
+version: "0.5"
 applies_to:
   - applications
   - services
@@ -17,6 +17,7 @@ sources:
   - src-owasp-asvs-500
   - src-w3c-referrer-policy
   - src-w3c-png-exif
+  - src-w3c-clear-site-data-storage
 last_verified: 2026-11-19
 review_due: 2027-02-19
 ---
@@ -81,6 +82,16 @@ If the procedure supports retries, repeat the reconciliation and check the
 same results. Record the privacy outcomes alongside the
 [restore checks](production-operability-baseline.md) and follow the
 [durable-data guidance](architecture-data-integrity-baseline.md).
+
+When an approved cleanup uses `Clear-Site-Data: "storage"`, seed synthetic
+values in the promised stores, such as `localStorage` and IndexedDB, in
+a disposable browser profile. Confirm the values are readable before the
+cleanup. Capture the response origin and delivered header, then read the
+stores again from a second same-origin tab. Verify the targeted values are
+absent and that a control value on a different origin remains readable.
+Repeat without the header as a control for the header’s effect. Verify
+cookie removal and server-side session revocation separately when claimed.
+See `src-w3c-clear-site-data-storage` §§3.1 and 4.2.5.
 
 ## 5. Review and verification
 

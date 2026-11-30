@@ -2801,6 +2801,19 @@ sources:
     volatility: medium
     reuse: synthesize-and-link
 
+  - id: src-w3c-clear-site-data-storage
+    title: "W3C Clear Site Data Working Draft (2017-11-30) - Storage directive and origin scope"
+    tier: A
+    kind: official-working-draft
+    url: https://www.w3.org/TR/2017/WD-clear-site-data-20171130/#clear-dom
+    canonical_language: en
+    applies_to: [browser-storage, privacy, verification]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: medium
+    reuse: synthesize-and-link
+
   - id: src-w3c-png-exif
     title: "W3C PNG Third Edition - Exif profile in eXIf"
     tier: A

@@ -3,7 +3,7 @@ id: std-testing-release-quality-baseline
 kind: standard
 status: active
 owner: engineering
-version: "0.16"
+version: "0.17"
 applies_to:
   - application-repositories
   - services
@@ -21,6 +21,7 @@ sources:
   - src-gnu-bash-pipeline-status
   - src-rust-std-bufwriter-finalization
   - src-node-24-execfile-output-limit
+  - src-node-24-child-process-close
   - src-microsoft-powershell-measure-command
   - src-microsoft-powershell-process-jobs
   - src-microsoft-powershell-deserialized-output
@@ -207,6 +208,15 @@ bytes. Verify how the helper reports the affected stream and handles
 any partial data, including a prefix that still parses. Check successful
 output against the complete data the consumer expects. See
 `src-node-24-execfile-output-limit`.
+
+When a Node.js verification helper captures streams from a spawned command,
+record the direct child’s status at `exit`. A descendant can still write
+to inherited stdout or stderr after that event. In a bounded fixture,
+hold its final marker until the direct child exits, then let it write and
+finish. At `close`, check the ordered bytes the consumer received on each
+required stream against its expected output. If the consumer forwards
+those bytes asynchronously, verify that delivery separately.
+See `src-node-24-child-process-close`.
 
 When a .NET verification helper collects child process output through
 asynchronous handlers, record the exit code and completion of each required

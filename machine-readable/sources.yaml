@@ -349,6 +349,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-python-312-zipfile-full-crc-readback
+    title: "Python 3.12 zipfile - full member CRC and header check"
+    tier: A
+    kind: official-documentation
+    url: https://docs.python.org/3.12/library/zipfile.html#zipfile.ZipFile.testzip
+    canonical_language: en
+    applies_to: [python, zip, artifact-integrity, verification]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: medium
+    reuse: synthesize-and-link
+
   - id: src-python-312-zipfile-entries
     title: "Python 3.12 - Reading individual ZIP members with ZipInfo"
     tier: A
@@ -1049,6 +1062,19 @@ sources:
     last_verified: 2026-11-10
     review_due: 2027-02-10
     volatility: high
+    reuse: synthesize-and-link
+
+  - id: src-dotnet-10-lazy-thread-safety-factory-errors
+    title: ".NET 10 LazyThreadSafetyMode - valueFactory exception caching"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/dotnet/api/system.threading.lazythreadsafetymode?view=net-10.0#remarks
+    canonical_language: en
+    applies_to: [dotnet, lazy-initialization, error-handling, verification]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: low
     reuse: synthesize-and-link
 
   - id: src-python-312-lru-cache-concurrent-miss
@@ -2320,6 +2346,19 @@ sources:
     volatility: medium
     reuse: synthesize-and-link
 
+  - id: src-node-24-writable-write-backpressure
+    title: "Node.js 24.14.1 writable stream - write return and drain"
+    tier: A
+    kind: official-documentation
+    url: https://github.com/nodejs/node/blob/v24.14.1/doc/api/stream.md#streamwritablewritechunk-encoding-callback
+    canonical_language: en
+    applies_to: [nodejs, streams, backpressure, observability]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: medium
+    reuse: synthesize-and-link
+
   - id: src-node-24-process-memory-and-peak-rss
     title: "Node.js 24.14.1 - Process memoryUsage and resourceUsage maximum resident set size"
     tier: A
@@ -3501,6 +3540,32 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-sqlite-aggregate-order
+    title: "SQLite aggregate functions - input order and null values"
+    tier: A
+    kind: official-documentation
+    url: https://www.sqlite.org/lang_aggfunc.html
+    canonical_language: en
+    applies_to: [sqlite, data-integrity, aggregate-ordering, verification]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-sqlite-344-aggregate-order-introduction
+    title: "SQLite 3.44.0 release - ORDER BY in aggregate functions"
+    tier: A
+    kind: official-documentation
+    url: https://sqlite.org/releaselog/3_44_0.html
+    canonical_language: en
+    applies_to: [sqlite, data-integrity, aggregate-ordering, verification]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-sqlite-cte-materialization-hints
     title: "SQLite WITH Clause - CTE materialization hints"
     tier: A
@@ -4186,6 +4251,19 @@ sources:
     status: active
     last_verified: 2026-11-21
     review_due: 2027-02-21
+    volatility: medium
+    reuse: synthesize-and-link
+
+  - id: src-node-24-child-process-close
+    title: "Node.js v24.14.1 - ChildProcess exit, close and shared output streams"
+    tier: A
+    kind: official-documentation
+    url: https://github.com/nodejs/node/blob/v24.14.1/doc/api/child_process.md#event-close
+    canonical_language: en
+    applies_to: [nodejs, subprocesses, verification]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
     volatility: medium
     reuse: synthesize-and-link
 

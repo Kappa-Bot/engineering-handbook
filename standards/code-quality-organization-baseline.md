@@ -3,7 +3,7 @@ id: std-code-quality-organization-baseline
 kind: standard
 status: active
 owner: engineering
-version: "0.22"
+version: "0.23"
 applies_to:
   - application-repositories
   - services
@@ -38,6 +38,7 @@ sources:
   - src-python-312-pathlib-file-identity
   - src-python-312-direntry-stat-cache
   - src-python-312-lru-cache-concurrent-miss
+  - src-dotnet-10-lazy-thread-safety-factory-errors
   - src-whatwg-html-structured-error-data
   - src-whatwg-html-text-field-length
   - src-unicode-uax29-text-segmentation
@@ -249,6 +250,16 @@ Follow [Reuse First § Minimum complete change](../policies/reuse-first.md#minim
   each caller's result, count the work that actually ran, and check a
   later warm lookup as a control. Observe any promised effects separately.
   See `src-python-312-lru-cache-concurrent-miss`.
+- When an existing .NET component uses `Lazy<T>` with a supplied
+  `valueFactory` and promises recovery from an initialization error, make
+  the factory fail once under the configured thread-safety mode. Correct
+  the condition and read `Value` again on the same instance. Count actual
+  factory calls and verify the value or error the caller receives.
+  `ExecutionAndPublication` caches a factory exception and rethrows it
+  on later reads. `PublicationOnly` does not cache the exception, so
+  a later read can evaluate the factory again. Include an initially
+  successful factory as a control. See
+  `src-dotnet-10-lazy-thread-safety-factory-errors`.
 
 ## 5. Libraries and toolchain are not style accessories
 

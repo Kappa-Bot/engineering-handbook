@@ -3,7 +3,7 @@ id: pat-observability-signals
 kind: pattern
 status: active
 owner: engineering
-version: "0.6"
+version: "0.7"
 applies_to:
   - production-applications
   - services
@@ -14,9 +14,10 @@ sources:
   - src-python-312-queue-logging
   - src-w3c-user-timing-mark-selection
   - src-node-24-process-memory-and-peak-rss
+  - src-node-24-writable-write-backpressure
   - src-dotnet-bounded-channel-full-modes
   - src-dotnet-10-bounded-channel-trywrite
-last_verified: 2026-11-22
+last_verified: 2026-11-30
 review_due: 2027-02-15
 ---
 
@@ -75,6 +76,15 @@ while evicting an earlier item. With `Wait`, `TryWrite` returns `false`
 while the channel is full. Repeat with room available and check the
 delivery metric against the consumer's count. See
 `src-dotnet-bounded-channel-full-modes` and `src-dotnet-10-bounded-channel-trywrite`.
+
+For an open Node.js `Writable` under backpressure, hold destination
+completion and compare each `write()` return with the actual admitted
+chunk, `drain`, and the downstream receipt. A `false` return asks the
+producer to wait before sending more data. The accepted chunk can still
+reach the destination. Verify its single occurrence in the received
+order after the producer resumes, including a control with available
+capacity. Measure durable output at its own boundary when claimed.
+See `src-node-24-writable-write-backpressure`.
 
 When a Node.js memory report covers `Buffer` payloads, sample the same
 process and thread before allocation, after writing and reading a buffer of

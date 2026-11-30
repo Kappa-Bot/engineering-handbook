@@ -3,7 +3,7 @@ id: std-architecture-data-integrity-baseline
 kind: standard
 status: active
 owner: engineering
-version: "0.22"
+version: "0.23"
 applies_to:
   - application-repositories
   - services
@@ -25,6 +25,8 @@ sources:
   - src-sqlite-row-values
   - src-sqlite-deferred-result-projection
   - src-sqlite-cte-materialization-hints
+  - src-sqlite-aggregate-order
+  - src-sqlite-344-aggregate-order-introduction
   - src-python-312-sqlite-progress-handler
   - src-sqlite-interrupted-operation
   - src-ecma262-json-stringify
@@ -250,6 +252,17 @@ a CTE declared `AS NOT MATERIALIZED`. Exercise selective filters and, when
 used, repeated references. Fewer evaluations of one expression can coexist
 with more work elsewhere in the statement. See
 `src-sqlite-cte-materialization-hints` §4.
+
+When an existing SQLite result promises an order within `group_concat`,
+verify the exact sequence with tied sort keys, a stable tie-breaker and
+relevant null cases. An outer `ORDER BY` orders the result rows. SQLite
+3.44.0 added `ORDER BY` after the last aggregate argument to order its
+inputs. If a consumer builds the sequence from explicitly sorted rows,
+test its final output on the supported SQLite version. Check counts
+separately when they are part of the contract. `count(*)` includes all
+input rows. `count(label)` and `group_concat(label, ...)` skip null labels.
+See `src-sqlite-aggregate-order` and
+`src-sqlite-344-aggregate-order-introduction`.
 
 When a SQLite keyset query promises `NULLS LAST` on a nullable leading sort
 key, test a page ending just before the first `NULL` and another ending

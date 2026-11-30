@@ -1103,6 +1103,32 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-rust-195-syncsender-send
+    title: "Rust 1.95 SyncSender.send - buffered admission and rendezvous receipt"
+    tier: A
+    kind: official-documentation
+    url: https://doc.rust-lang.org/1.95.0/std/sync/mpsc/struct.SyncSender.html#method.send
+    canonical_language: en
+    applies_to: [rust, concurrency, production-operability]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-rust-195-syncsender-try-send
+    title: "Rust 1.95 SyncSender.try_send - full and disconnected ownership"
+    tier: A
+    kind: official-documentation
+    url: https://doc.rust-lang.org/1.95.0/std/sync/mpsc/struct.SyncSender.html#method.try_send
+    canonical_language: en
+    applies_to: [rust, concurrency, production-operability]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-python-312-asyncio-queue-completion
     title: "Python 3.12 asyncio Queue - join and unfinished task acknowledgement"
     tier: A

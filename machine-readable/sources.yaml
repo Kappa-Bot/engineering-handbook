@@ -1311,6 +1311,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-node-24-events-once-registration
+    title: "Node.js 24.14.1 - Awaiting multiple EventEmitter events with events.once"
+    tier: A
+    kind: official-documentation
+    url: https://github.com/nodejs/node/blob/v24.14.1/doc/api/events.md#awaiting-multiple-events-emitted-on-processnexttick
+    canonical_language: en
+    applies_to: [nodejs, asynchronous-execution, verification]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: medium
+    reuse: synthesize-and-link
+
   - id: src-microsoft-dotnet-task-whenany
     title: "Microsoft .NET - Task.WhenAny completion and member outcomes"
     tier: A

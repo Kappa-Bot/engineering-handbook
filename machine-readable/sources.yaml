@@ -1038,6 +1038,19 @@ sources:
     volatility: medium
     reuse: synthesize-and-link
 
+  - id: src-node-2414-async-local-enter-with
+    title: "Node.js 24.14.1 AsyncLocalStorage.enterWith - synchronous listener scope"
+    tier: A
+    kind: official-tool-implementation
+    url: https://github.com/nodejs/node/blob/v24.14.1/doc/api/async_context.md#L250-L299
+    canonical_language: en
+    applies_to: [nodejs, observability, concurrency]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-python-312-asyncio-thread-context
     title: "Python 3.12 asyncio - to_thread and context propagation"
     tier: A

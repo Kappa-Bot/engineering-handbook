@@ -3,7 +3,7 @@ id: pat-observability-signals
 kind: pattern
 status: active
 owner: engineering
-version: "0.12"
+version: "0.13"
 applies_to:
   - production-applications
   - services
@@ -13,6 +13,7 @@ sources:
   - src-opentelemetry-semantic-conventions
   - src-python-312-queue-logging
   - src-python-312-logrecord-filter-replacement
+  - src-node-2414-async-local-enter-with
   - src-python-312-asyncio-thread-context
   - src-dotnet-10-stringbuilder-getchunks
   - src-dotnet-10-text-encoder
@@ -82,6 +83,14 @@ context, and an awaited coroutine can start after its caller changed a
 value. If the service uses an executor directly, exercise any explicit
 context copy and the same worker's next job. Use fixture labels to check
 isolation. See `src-python-312-asyncio-thread-context`.
+
+When an existing Node.js listener sets diagnostic context with
+`AsyncLocalStorage.enterWith()`, observe the later listeners of the same
+event. The store can persist for the rest of the synchronous dispatch.
+Compare a scoped `run()` when only the listener should change the store.
+Read the context in work scheduled within that listener, in the next
+listener and after dispatch. Use synthetic values for these checks.
+See `src-node-2414-async-local-enter-with`.
 
 When existing browser diagnostics rely on the last `MutationObserver`
 records during teardown, change a fixture and tear it down in the same task.

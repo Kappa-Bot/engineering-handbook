@@ -3,7 +3,7 @@ id: pat-api-contract-evolution
 kind: pattern
 status: active
 owner: engineering
-version: "0.45"
+version: "0.46"
 applies_to:
   - http-apis
   - external-integrations
@@ -16,6 +16,7 @@ sources:
   - src-ajv-v6-default-assignment
   - src-typescript-narrowing-exhaustive-unions
   - src-rfc-9110
+  - src-node-24-http-trailers-distinct
   - src-rfc-9457
   - src-rfc-9530
   - src-rfc-6266-content-disposition
@@ -168,6 +169,15 @@ If the contract distinguishes a blank value from an absent parameter, check
 both. A scalar lookup exposes only one occurrence in `URLSearchParams`.
 Verify the full list when a client or receiver projects tuples into an
 object with one property per name. See `src-whatwg-url-search-params`.
+
+When an existing Node.js HTTP contract preserves separate trailer field
+values, check the receiver after the message ends. A single value with a
+comma and multiple field lines can have the same joined value in
+`IncomingMessage.trailers`. Compare the arrays from `trailersDistinct`
+with the intended fields and include a singleton control. First read
+`trailersDistinct` at `end`. An early read in the tested Node release can
+leave the later distinct result empty even when the raw trailers arrive.
+See `src-node-24-http-trailers-distinct`.
 
 For an existing server-side HTTP response reader that handles multiple
 `Set-Cookie` field lines, compare the separate response lines with the

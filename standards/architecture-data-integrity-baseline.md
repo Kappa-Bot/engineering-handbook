@@ -3,7 +3,7 @@ id: std-architecture-data-integrity-baseline
 kind: standard
 status: active
 owner: engineering
-version: "0.38"
+version: "0.39"
 applies_to:
   - application-repositories
   - services
@@ -16,6 +16,8 @@ sources:
   - src-dotnet-10-enum-tryparse
   - src-dotnet-10-enum-isdefined
   - src-dotnet-10-datetimeoffset-equality
+  - src-python-312-date-isocalendar
+  - src-dotnet-10-isoweek
   - src-python-312-datetime-fold-comparison
   - src-python-312-zoneinfo-fold
   - src-postgresql-19-serialization-failures
@@ -140,6 +142,15 @@ for example by converting both values to UTC before comparison. Include
 an unambiguous control. If the contract preserves the local occurrence,
 verify that separately after conversion back to the intended zone. See
 `src-python-312-datetime-fold-comparison` and `src-python-312-zoneinfo-fold`.
+
+When an existing calendar groups records by ISO week, verify the ISO
+week-numbering year and week together at the consumer. Dates in late
+December can belong to the next ISO year, and early January dates can
+belong to the previous one. Include both boundaries and a midyear
+control, then compare the exact week labels and record membership.
+If the consumer reconstructs dates, verify the round trip from ISO year,
+week and weekday to the original date. See `src-python-312-date-isocalendar`
+and `src-dotnet-10-isoweek`.
 
 When a PostgreSQL Serializable operation already retries SQLSTATE `40001` (`serialization_failure`), start a fresh transaction and rerun the reads and application logic that choose statements and values. Use a controlled conflict that changes a read-dependent decision. Check the committed outcome and the failure reported when the caller reaches its attempt limit. If the operation triggers an external effect, verify that retrying an aborted attempt cannot duplicate it. Record delivery separately from the database commit. [PostgreSQL §13.5](https://www.postgresql.org/docs/19/mvcc-serialization-failure-handling.html).
 

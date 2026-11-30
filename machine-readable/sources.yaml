@@ -344,6 +344,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-dotnet-10-task-waitasync
+    title: "Microsoft .NET 10 Task<TResult>.WaitAsync - wait and operation outcomes"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1.waitasync?view=net-10.0
+    canonical_language: en
+    applies_to: [dotnet, task-completion, cancellation, verification]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-dotnet-10-cancellation-token-register
     title: "Microsoft .NET 10 CancellationToken Register - late synchronous callback"
     tier: A
@@ -856,6 +869,32 @@ sources:
     volatility: medium
     reuse: synthesize-and-link
 
+  - id: src-python-312-date-isocalendar
+    title: "Python 3.12 date.isocalendar - ISO week-date components"
+    tier: A
+    kind: official-documentation
+    url: https://docs.python.org/3.12/library/datetime.html#datetime.date.isocalendar
+    canonical_language: en
+    applies_to: [calendars, data-integrity, verification]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-dotnet-10-isoweek
+    title: ".NET 10 ISOWeek - ISO week-numbering year and Gregorian conversion"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/dotnet/api/system.globalization.isoweek?view=net-10.0
+    canonical_language: en
+    applies_to: [calendars, data-integrity, verification]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-python-312-datetime-fold-comparison
     title: "Python 3.12 datetime - aware comparison and fold"
     tier: A
@@ -971,6 +1010,19 @@ sources:
     last_verified: 2026-11-22
     review_due: 2027-05-22
     volatility: medium
+    reuse: synthesize-and-link
+
+  - id: src-python-312-asyncio-thread-context
+    title: "Python 3.12 asyncio - to_thread and context propagation"
+    tier: A
+    kind: official-documentation
+    url: https://docs.python.org/3.12/library/asyncio-task.html#asyncio.to_thread
+    canonical_language: en
+    applies_to: [python, observability, context-propagation, thread-pools]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: low
     reuse: synthesize-and-link
 
   - id: src-python-312-logrecord-filter-replacement
@@ -1738,6 +1790,19 @@ sources:
     last_verified: 2026-11-30
     review_due: 2027-05-30
     volatility: medium
+    reuse: synthesize-and-link
+
+  - id: src-node-24-http-trailers-distinct
+    title: "Node.js 24.14.1 HTTP - trailersDistinct and terminal field values"
+    tier: A
+    kind: official-documentation
+    url: https://nodejs.org/download/release/v24.14.1/docs/api/http.html#messagetrailersdistinct
+    canonical_language: en
+    applies_to: [nodejs, http, trailers, api-contracts]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: low
     reuse: synthesize-and-link
 
   - id: src-node-24-next-tick-module-entry
@@ -4892,6 +4957,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-sqlite-window-frame-peers
+    title: "SQLite Window Functions - frame boundaries and ordered peers"
+    tier: A
+    kind: official-documentation
+    url: https://www.sqlite.org/windowfunctions.html#frame_specifications
+    canonical_language: en
+    applies_to: [sqlite, window-functions, aggregates, verification]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-sqlite-cte-materialization-hints
     title: "SQLite WITH Clause - CTE materialization hints"
     tier: A
@@ -5538,6 +5616,19 @@ sources:
     status: active
     last_verified: 2026-11-22
     review_due: 2027-05-22
+    volatility: medium
+    reuse: synthesize-and-link
+
+  - id: src-whatwg-html-focus-prevent-scroll
+    title: "WHATWG HTML Standard - FocusOptions preventScroll and focus management"
+    tier: A
+    kind: official-standard
+    url: https://html.spec.whatwg.org/multipage/interaction.html#dom-focusoptions-preventscroll
+    canonical_language: en
+    applies_to: [html, keyboard-focus, scrolling, interaction-continuity]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
     volatility: medium
     reuse: synthesize-and-link
 

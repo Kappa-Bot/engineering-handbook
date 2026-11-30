@@ -3,12 +3,13 @@ id: pol-workspace-git-hygiene
 kind: policy
 status: active
 owner: engineering
-version: "0.11"
+version: "0.12"
 applies_to:
   - all-repositories
 sources:
   - src-git-worktree
   - src-git-branch
+  - src-git-merge-base
   - src-git-diff-path-output
   - src-git-literal-pathspec-selection
   - src-git-apply-targets
@@ -146,6 +147,15 @@ Cleanup automation, when introduced, MUST delete only state proven safe by deter
 - Persistent branches are repository-specific and MUST NOT be invented casually.
 
 GitHub automatic remote-branch deletion may be adopted where it reinforces the declared topology. Failure to delete automatically is not permission to force-move or destroy a ref.
+
+When a Git handoff identifies changes after a branch was built from an
+older upstream tip, check which base defines the intended commit range.
+An ordinary merge base follows current history. `merge-base --fork-point`
+also uses earlier tips from the selected reference's reflog. Compare the
+actual commit lists after each base. If the needed tip is absent from the
+reflog, a fork-point lookup can fail even with a valid ordinary merge base.
+Verify which commits belong to the handoff before replaying or retiring
+work. See `src-git-merge-base`, “Discussion on fork-point mode”.
 
 ## Persistent branch allowlist and initiative closure
 

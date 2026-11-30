@@ -3,17 +3,18 @@ id: std-web-pwa-baseline
 kind: standard
 status: active
 owner: engineering
-version: "0.4"
+version: "0.5"
 applies_to:
   - installable-web-surfaces
   - pwa-capable-web-apps
 sources:
   - src-w3c-appmanifest
   - src-w3c-service-workers
+  - src-chrome-cache-api-and-http-cache
   - src-w3c-wcag-22
   - src-w3c-cssom-view
   - src-w3c-css-env
-last_verified: 2026-10-10
+last_verified: 2026-11-30
 review_due: 2027-01-10
 ---
 
@@ -247,6 +248,14 @@ For an authenticated or multi-tenant product, the service worker is a **privileg
 | Authenticated app HTML, server components, Jobs, customer documents, reports, session/auth APIs | **Network-only** | Never infer safe caching because the request is GET; don't put private payloads or access links into CacheStorage |
 | Write actions, uploads, payments, commands, approvals | **Network-only** | No fake queued success or implicit background replay |
 | Published member/customer content explicitly designed for offline reads | Only under a separate validated contract | Require server trust marker, tenant/user partition, no-store/privacy review, logout/revocation purge and a repeatable negative test |
+
+When an existing worker or application writes to CacheStorage, verify the
+actual cache entries for representative allowed and restricted responses.
+Record the delivered `Cache-Control` field and read the stored response
+from a separate consumer. Explicit `Cache.put()` can store a response
+with `no-store`. Exercise the application's admission check and verify
+the restricted fixture is absent while the allowed fixture is readable.
+See `src-chrome-cache-api-and-http-cache` and `src-w3c-service-workers`.
 
 A safe shell-only worker SHOULD:
 - constrain control scope (e.g. private `/app/` instead of an entire marketing domain);

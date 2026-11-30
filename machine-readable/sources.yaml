@@ -2943,6 +2943,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-git-244-check-attr-source
+    title: "Git 2.44 - check-attr working tree, index and pinned tree queries"
+    tier: A
+    kind: official-documentation
+    url: https://github.com/git/git/blob/v2.44.0/Documentation/git-check-attr.txt#L27-L61
+    canonical_language: en
+    applies_to: [git, workspace, source-provenance, verification]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-git-hash-object-filters
     title: "Git hash-object - Path-aware and unfiltered object identity"
     tier: A

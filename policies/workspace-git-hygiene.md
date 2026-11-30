@@ -3,7 +3,7 @@ id: pol-workspace-git-hygiene
 kind: policy
 status: active
 owner: engineering
-version: "0.12"
+version: "0.13"
 applies_to:
   - all-repositories
 sources:
@@ -12,6 +12,8 @@ sources:
   - src-git-merge-base
   - src-git-diff-path-output
   - src-git-literal-pathspec-selection
+  - src-git-244-check-attr-source
+  - src-git-checkout-line-endings
   - src-git-apply-targets
   - src-git-244-status-untracked-scope
   - src-git-stash-apply-index
@@ -91,6 +93,15 @@ not certify the staged diff. Ordinary untracked files require a separate
 inventory and relevant checks. Record any effective `core.whitespace` override
 that affects the result. See `src-git-244-diff-check-comparison` and
 `src-git-244-core-whitespace`.
+
+When a Git handoff depends on a tracked path's attribute value, record the
+path, attribute and comparison scope. Use `git check-attr --cached` for
+the index or `--source=<commit>` for a pinned tree. Check the default
+result separately where the working tree matters. If `.gitattributes`
+is missing from the working tree, that default can read its indexed
+copy. A matching repository-local `info/attributes` rule can also
+affect a tree query. For scripted checks, compare the NUL-delimited path,
+attribute and value. See `src-git-244-check-attr-source` and `src-git-checkout-line-endings`.
 
 When a handoff depends on a sparse checkout's working files, record the
 sparse selection and check each required path in the working directory.

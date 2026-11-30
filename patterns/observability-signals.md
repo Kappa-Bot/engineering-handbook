@@ -3,7 +3,7 @@ id: pat-observability-signals
 kind: pattern
 status: active
 owner: engineering
-version: "0.9"
+version: "0.10"
 applies_to:
   - production-applications
   - services
@@ -13,6 +13,7 @@ sources:
   - src-opentelemetry-semantic-conventions
   - src-python-312-queue-logging
   - src-python-312-logrecord-filter-replacement
+  - src-python-312-asyncio-thread-context
   - src-whatwg-dom-mutation-observer-record-queue
   - src-w3c-user-timing-mark-selection
   - src-node-24-process-memory-and-peak-rss
@@ -69,6 +70,15 @@ change one handler's output. Mutating the original record can change what
 a later handler emits. Compare handler order, a replacement at the logger
 boundary and the allowed fields at each destination. Use synthetic values
 for this check. See `src-python-312-logrecord-filter-replacement`.
+
+When an existing Python service dispatches work that carries an ambient
+`ContextVar` for telemetry, compare the context at task creation, at the
+`asyncio.to_thread()` call and when its coroutine runs. Read the value at the
+actual worker and at the diagnostic receiver. `to_thread()` propagates a
+context, and an awaited coroutine can start after its caller changed a
+value. If the service uses an executor directly, exercise any explicit
+context copy and the same worker's next job. Use fixture labels to check
+isolation. See `src-python-312-asyncio-thread-context`.
 
 When existing browser diagnostics rely on the last `MutationObserver`
 records during teardown, change a fixture and tear it down in the same task.

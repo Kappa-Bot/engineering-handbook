@@ -3,7 +3,7 @@ id: std-ui-ux-quality-baseline
 kind: standard
 status: active
 owner: engineering
-version: "0.24"
+version: "0.25"
 applies_to:
   - user-facing-web-surfaces
 sources:
@@ -13,6 +13,7 @@ sources:
   - src-w3c-wcag-accessible-authentication-minimum
   - src-w3c-html-language-declarations
   - src-ecma402-locale-collation-comparison
+  - src-ecma402-date-time-range-partition
   - src-ecma262-stable-array-order
   - src-whatwg-html-form-submission
   - src-whatwg-html-custom-form-validity
@@ -127,6 +128,15 @@ Choose the representation from the user question, not from a component catalog.
 - a decorative chart, a duplicate default table, or a generic KPI-card wall is not evidence of decision support.
 
 This rule is semantic rather than stylistic: it does not prescribe a chart library, visual language, or product art direction.
+
+When a localized time range must identify both instants, include a
+clock-change fixture whose endpoints share the same wall time and a control
+with different visible times. In the tested minute-only formatter,
+`Intl.DateTimeFormat.formatRange()` collapsed the repeated wall time into
+one label. Check the rendered start and end separately, including their
+original machine-readable instants and visible offsets when needed to
+distinguish them. Verify the displayed pair even if the formatter accepts a
+time-zone name option. See `src-ecma402-date-time-range-partition`.
 
 ## 3. Interaction states
 

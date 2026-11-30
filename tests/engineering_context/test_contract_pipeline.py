@@ -242,6 +242,23 @@ class PipelineContractTests(unittest.TestCase):
             self.assertEqual(before, after)
             self.assertEqual(check_compiled_fresh(root,out), [])
 
+    def test_compiler_reads_markdown_inside_markdown_suffixed_directory(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            source = root / "patterns/chapters.md/Source.MD"
+            source.parent.mkdir(parents=True)
+            source.write_text(source_doc("std-test", [unit("from-child")]), encoding="utf-8")
+            (root / "patterns/empty.MD").mkdir()
+            output = root / "machine-readable/compiled"
+
+            compile_handbook(root, output)
+
+            self.assertEqual(check_compiled_fresh(root, output), [])
+            manifest = json.loads((output / "manifest.json").read_bytes())
+            self.assertEqual(manifest["sources"]["std-test"]["path"], "patterns/chapters.md/Source.MD")
+            view = json.loads((output / "planning.json").read_bytes())
+            self.assertEqual([record["id"] for record in view["units"]], ["from-child"])
+
     def test_compiler_repairs_an_older_planning_phase_without_reusing_it(self):
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)

@@ -4280,6 +4280,32 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-rust-slice-chunks-exact-remainder
+    title: "Rust slice - exact chunks and explicit remainder"
+    tier: A
+    kind: official-documentation
+    url: https://doc.rust-lang.org/std/primitive.slice.html#method.chunks_exact
+    canonical_language: en
+    applies_to: [rust, simd, array-lanes, correctness]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: medium
+    reuse: synthesize-and-link
+
+  - id: src-rust-sse2-unaligned-load
+    title: "Rust x86_64 - SSE2 unaligned 16-byte load"
+    tier: A
+    kind: official-documentation
+    url: https://doc.rust-lang.org/core/arch/x86_64/fn._mm_loadu_si128.html
+    canonical_language: en
+    applies_to: [rust, simd, array-lanes, correctness]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: medium
+    reuse: synthesize-and-link
+
   - id: src-llvm-auto-vectorization
     title: "LLVM - Auto-Vectorization in LLVM"
     tier: A

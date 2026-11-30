@@ -184,9 +184,13 @@ def verify_installed(config: dict) -> dict:
     bootstrap = Path(config["bootstrap"])
     no_links(bootstrap)
     state = read_json(bootstrap / "state.json")
+    return _verify_installed_state(bootstrap, Path(config["target"]), state)
+
+
+def _verify_installed_state(bootstrap: Path, target: Path, state: dict) -> dict:
     if state.get("schema") != "handbook-state/v2":
         raise UpdateBlocked("unsupported installed state")
-    manifest = verify_snapshot(Path(config["target"]), state.get("manifest_sha256", ""))
+    manifest = verify_snapshot(target, state.get("manifest_sha256", ""))
     if state.get("revision") != manifest["revision"]:
         raise UpdateBlocked("revision drift in installed state")
     snapshot = Path(state.get("snapshot", ""))
@@ -305,14 +309,14 @@ def recover_activation(config: dict) -> None:
         journal_path.unlink(); return
     old = journal.get("old_state")
     if backup and backup.exists():
-        verify_snapshot(backup, old["manifest_sha256"])
+        _verify_installed_state(bootstrap, backup, old)
         if target.exists():
             verify_snapshot(target, journal["new_state"]["manifest_sha256"])
             quarantined = bootstrap / "backups" / ("interrupted-" + uuid.uuid4().hex)
             os.replace(target, quarantined)
         os.replace(backup, target)
     elif old:
-        verify_snapshot(target, old["manifest_sha256"])
+        _verify_installed_state(bootstrap, target, old)
     elif target.exists():
         verify_snapshot(target, journal["new_state"]["manifest_sha256"])
         quarantined = bootstrap / "backups" / ("interrupted-" + uuid.uuid4().hex)

@@ -3698,6 +3698,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-sqlite-explain-query-plan-sort
+    title: "SQLite EXPLAIN QUERY PLAN - temporary sorting B-trees"
+    tier: A
+    kind: official-documentation
+    url: https://www.sqlite.org/eqp.html#temporary_sorting_b_trees
+    canonical_language: en
+    applies_to: [sqlite, query-plans, performance-budgeting]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-rust-195-slice-sort-cached-key
     title: "Rust 1.95.0 slice - stable sorting with cached keys"
     tier: A

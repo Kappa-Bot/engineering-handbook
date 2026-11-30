@@ -109,6 +109,19 @@ class SkillBundleTests(unittest.TestCase):
             write_file(installed / "SKILL.md", b"Different local bytes.")
             self.assertEqual(search(refs, identity)[0]["local_availability"], {"status": "unavailable"})
 
+    def test_source_bundle_integrity_rejects_non_object_roots(self) -> None:
+        from automation.engineering_context.discovery import check_integrity
+
+        with tempfile.TemporaryDirectory(prefix="source-bundle-root-") as temporary:
+            root = Path(temporary)
+            write_file(root / "machine-readable/catalog.yaml", b"documents:\n")
+            write_file(root / "machine-readable/sources.yaml", b"sources:\n")
+            original = json.loads((ROOT / BUNDLE_SOURCE).read_bytes())
+            for value in ([original], [], None, "draft"):
+                with self.subTest(value=type(value).__name__):
+                    write_file(root / BUNDLE_SOURCE, json_bytes(value))
+                    self.assertEqual(check_integrity(root), ["skill bundle root must be a JSON object"])
+
     def test_source_bundle_requires_integer_version_one(self) -> None:
         from automation.engineering_context.discovery import check_integrity
 

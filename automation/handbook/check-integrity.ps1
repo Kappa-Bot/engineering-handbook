@@ -451,24 +451,34 @@ if (-not (Test-Path -LiteralPath $skillBundlePath -PathType Leaf)) {
 }
 else {
     try {
-        $bundle = Get-Content -LiteralPath $skillBundlePath -Raw | ConvertFrom-Json
-        $version = $bundle.schema_version
-        if (($version -isnot [int] -and $version -isnot [long]) -or $version -ne 1 -or
-            $bundle.skill_name -isnot [string] -or
-            -not [string]::Equals($bundle.skill_name, 'engineering-handbook', [StringComparison]::Ordinal)) {
-            Add-IntegrityError "invalid-skill-bundle-header"
+        $jsonParameters = @{ InputObject = (Get-Content -LiteralPath $skillBundlePath -Raw) }
+        # Keep a one-element array distinguishable from the object it contains.
+        if ((Get-Command ConvertFrom-Json).Parameters.ContainsKey('NoEnumerate')) {
+            $jsonParameters.NoEnumerate = $true
         }
-
-        foreach ($entry in @($bundle.include)) {
-            $entryPath = [string]$entry
-            if ($entryPath -eq '' -or $entryPath.Contains('\') -or
-                ($entryPath -ne '.' -and $entryPath -match '(?:^|/)\.(?:/|$)|//|/$')) {
-                Add-IntegrityError ("noncanonical-skill-bundle-include:{0}" -f $entryPath)
-                continue
+        $bundle = ConvertFrom-Json @jsonParameters
+        if ($null -eq $bundle -or $bundle.GetType() -ne [System.Management.Automation.PSCustomObject]) {
+            Add-IntegrityError "invalid-skill-bundle-root:expected-object"
+        }
+        else {
+            $version = $bundle.schema_version
+            if (($version -isnot [int] -and $version -isnot [long]) -or $version -ne 1 -or
+                $bundle.skill_name -isnot [string] -or
+                -not [string]::Equals($bundle.skill_name, 'engineering-handbook', [StringComparison]::Ordinal)) {
+                Add-IntegrityError "invalid-skill-bundle-header"
             }
-            $candidate = Join-Path $repoRoot ($entryPath.Replace('/', [System.IO.Path]::DirectorySeparatorChar))
-            if (-not (Test-Path -LiteralPath $candidate)) {
-                Add-IntegrityError ("missing-skill-bundle-include:{0}" -f $entryPath)
+
+            foreach ($entry in @($bundle.include)) {
+                $entryPath = [string]$entry
+                if ($entryPath -eq '' -or $entryPath.Contains('\') -or
+                    ($entryPath -ne '.' -and $entryPath -match '(?:^|/)\.(?:/|$)|//|/$')) {
+                    Add-IntegrityError ("noncanonical-skill-bundle-include:{0}" -f $entryPath)
+                    continue
+                }
+                $candidate = Join-Path $repoRoot ($entryPath.Replace('/', [System.IO.Path]::DirectorySeparatorChar))
+                if (-not (Test-Path -LiteralPath $candidate)) {
+                    Add-IntegrityError ("missing-skill-bundle-include:{0}" -f $entryPath)
+                }
             }
         }
     }

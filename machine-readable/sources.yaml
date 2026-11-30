@@ -908,6 +908,32 @@ sources:
     volatility: medium
     reuse: synthesize-and-link
 
+  - id: src-dotnet-10-httpcompletionoption-timeout
+    title: ".NET 10 HttpCompletionOption - response acquisition and timeout"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/dotnet/api/system.net.http.httpcompletionoption?view=net-10.0#remarks
+    canonical_language: en
+    applies_to: [dotnet, http-apis, response-body, verification]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-dotnet-10-httpcontent-body-cancellation
+    title: ".NET 10 HttpContent.ReadAsByteArrayAsync - body cancellation"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/dotnet/api/system.net.http.httpcontent.readasbytearrayasync?view=net-10.0
+    canonical_language: en
+    applies_to: [dotnet, http-apis, response-body, verification]
+    status: active
+    last_verified: 2026-11-30
+    review_due: 2027-05-30
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-whatwg-fetch-response-abort
     title: "WHATWG Fetch Standard - Fetch method and aborting a fetch call"
     tier: A

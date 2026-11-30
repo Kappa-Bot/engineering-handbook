@@ -3,7 +3,7 @@ id: pat-api-contract-evolution
 kind: pattern
 status: active
 owner: engineering
-version: "0.31"
+version: "0.32"
 applies_to:
   - http-apis
   - external-integrations
@@ -32,6 +32,8 @@ sources:
   - src-whatwg-textdecoderstream
   - src-whatwg-fetch-body-json
   - src-whatwg-fetch-response-abort
+  - src-dotnet-10-httpcompletionoption-timeout
+  - src-dotnet-10-httpcontent-body-cancellation
   - src-whatwg-fetch-content-coding
   - src-whatwg-html-form-submission
   - src-whatwg-html-form-entry-list
@@ -333,6 +335,17 @@ can reject even though `fetch()` already fulfilled with a successful response.
 Compare cancellation before the headers arrive with an ordinary read through
 the end of the body. Verify any claimed server-side effect separately.
 See `src-whatwg-fetch-response-abort`.
+
+For an existing .NET `HttpClient` consumer with a response deadline,
+use a fixture that flushes headers and holds the body. With
+`ResponseHeadersRead`, `HttpClient.Timeout` covers response acquisition
+through the headers. With `ResponseContentRead`, the request also covers
+reading the body before returning. Record the status separately from
+completion of the consumer's body read. Verify any separate body timeout
+or cancellation while the read is pending and check the exact bytes in a
+complete control. Verify any promised server-side outcome separately.
+See `src-dotnet-10-httpcompletionoption-timeout` and
+`src-dotnet-10-httpcontent-body-cancellation`.
 
 When an existing Fetch consumer verifies the bytes of a coded response,
 read the body to completion in that client. Record `Content-Encoding`,

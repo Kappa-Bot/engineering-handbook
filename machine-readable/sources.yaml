@@ -3040,6 +3040,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-python-312-packagepath-recorded-hash
+    title: "Python 3.12 importlib.metadata distribution file records"
+    tier: A
+    kind: official-documentation
+    url: https://docs.python.org/3.12/library/importlib.metadata.html#distribution-files
+    canonical_language: en
+    applies_to: [python, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-python-312-hashlib-file-digest
     title: "Python 3.12 hashlib - binary file digest and resulting stream state"
     tier: A

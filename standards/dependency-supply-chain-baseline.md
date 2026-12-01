@@ -3,12 +3,13 @@ id: std-dependency-supply-chain-baseline
 kind: standard
 status: active
 owner: engineering
-version: "0.26"
+version: "0.27"
 applies_to:
   - repositories-with-third-party-dependencies
   - ci-cd
   - agent-tooling
 sources:
+  - src-python-312-packagepath-recorded-hash
   - src-python-312-blake2b-digest-size
   - src-git-244-describe-exact-tag-policy
   - src-git-244-notes-separate-provenance-ref
@@ -135,6 +136,13 @@ A Scorecard result MUST NOT be treated as proof that a dependency is safe or uns
 Combine automated signals with applicability, maintenance, provenance and the security sensitivity of the dependency.
 
 ## 6. Artifact provenance, SBOMs and signing
+
+When verifying an installed artifact through Python distribution metadata,
+compare the PackagePath hash and size with bytes opened from the corresponding
+path. A record can still describe earlier bytes after a same-size replacement.
+If the inventory is retained across changes, check whether a recorded item can
+still be read.
+See `src-python-312-packagepath-recorded-hash`.
 
 When a supplied artifact receipt specifies a BLAKE2b digest length, set that
 length before hashing the received bytes. BLAKE2b takes the output size as a

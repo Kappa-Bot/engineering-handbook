@@ -6932,6 +6932,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-rust-195-btreemap-split-off
+    title: "Rust 1.95 BTreeMap::split_off - inclusive boundary"
+    tier: A
+    kind: official-tool-implementation
+    url: https://github.com/rust-lang/rust/blob/1.95.0/library/alloc/src/collections/btree/map.rs#L1530-L1623
+    canonical_language: en
+    applies_to: [rust, code-quality, collection-ownership]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-rust-std-iterator-map-while
     title: "Rust standard library - Iterator::map_while and fused termination"
     tier: A

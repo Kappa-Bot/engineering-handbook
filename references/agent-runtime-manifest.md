@@ -3,12 +3,13 @@ id: ref-agent-runtime-manifest
 kind: reference
 status: active
 owner: engineering
-version: "1.6"
+version: "1.7"
 applies_to:
   - agentic-workflows
   - multi-agent-execution
   - codex
 sources:
+  - src-microsoft-powershell-76-group-object-case-receipt
   - src-microsoft-powershell-76-foreach-object-four-blocks
   - src-powershell-76-get-command-list-imported
   - src-windows-powershell-51-get-command-list-imported
@@ -123,6 +124,8 @@ Scope any isolation claim to the values observed. See
 `src-python-312-contextvars-copy-and-run`.
 
 ## Dispatch template
+
+When a PowerShell 7 worker returns groups in a hashtable and case is meaningful, verify the consumer's actual lookup for two keys that differ only by case. Include the ordinary grouped behavior and a separate unchanged key. See `src-microsoft-powershell-76-group-object-case-receipt`.
 
 When a worker receipt uses multiple positional PowerShell `ForEach-Object` script blocks, verify the actual begin, per-item, and end output. Compare the receiver with explicit named blocks if the first or last script block could otherwise be mistaken for per-item work. See `src-microsoft-powershell-76-foreach-object-four-blocks`.
 

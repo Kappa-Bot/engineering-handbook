@@ -3,10 +3,11 @@ id: pol-workspace-git-hygiene
 kind: policy
 status: active
 owner: engineering
-version: "0.17"
+version: "0.18"
 applies_to:
   - all-repositories
 sources:
+  - src-git-244-log-single-path-follow
   - src-git-244-clean-preview-scope
   - src-git-worktree
   - src-git-branch
@@ -132,6 +133,13 @@ using the index as a file inventory, request the expanded listing and
 check it against the selected source. The `ls-files --sparse` listing can
 represent omitted files by a sparse directory entry. See
 `src-git-sparse-checkout-worktree-selection` and `src-git-sparse-index-file-inventory`.
+
+When a review needs the history of one current file across detected renames,
+compare the ordinary path-limited history with `git log --follow -- <path>`.
+Verify the expected commits and path transitions and inspect the relevant
+tree objects. Use one literal file selection and an unrelated-path control.
+Treat rename detection as an observed result for the chosen history and diff
+settings. See `src-git-244-log-single-path-follow`.
 
 ## Repository artifacts
 

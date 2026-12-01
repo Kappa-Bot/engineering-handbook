@@ -3255,6 +3255,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-git-244-log-single-path-follow
+    title: "Git 2.44 log --follow - single-path history beyond renames"
+    tier: A
+    kind: official-tool-implementation
+    url: https://github.com/git/git/blob/v2.44.0/Documentation/git-log.txt#L30-L32
+    canonical_language: en
+    applies_to: [git, review, path-history]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-git-244-clean-preview-scope
     title: "Git 2.44 git clean - dry run, directories, ignore rules and pathspec"
     tier: A

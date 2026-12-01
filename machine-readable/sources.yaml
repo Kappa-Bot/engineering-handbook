@@ -9857,6 +9857,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-whatwg-html-translate-effective-mode
+    title: "WHATWG translate attribute and inherited translation mode"
+    tier: A
+    kind: official-standard
+    url: https://html.spec.whatwg.org/multipage/dom.html#the-translate-attribute
+    canonical_language: en
+    applies_to: [frontend-quality, localization]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-whatwg-html-shadow-active-element
     title: "WHATWG HTML Standard - Focus management and activeElement across shadow roots"
     tier: A

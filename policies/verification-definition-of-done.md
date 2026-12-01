@@ -3,10 +3,11 @@ id: pol-verification-definition-of-done
 kind: policy
 status: active
 owner: engineering
-version: "0.6"
+version: "0.7"
 applies_to:
   - all-repositories
 sources:
+  - src-python-312-glob-hidden-inventory
   - src-rust-195-str-char-indices-byte-boundaries
   - src-python-312-textiowrapper-detach-receiver
   - src-python-312-filecmp-shallow-signature
@@ -93,6 +94,13 @@ Bad:
 when only one check was run.
 
 ## Scope-sensitive verification
+
+When verification relies on a recursive Python glob inventory, exercise
+ordinary paths, dot-prefixed files and a dot-prefixed directory. Compare
+default matching with the intended hidden-entry policy and read the files
+actually selected. Keep shell expansion and platform-specific hidden
+attributes as separate concerns.
+See `src-python-312-glob-hidden-inventory`.
 
 When a Rust consumer uses offsets from str::char_indices to slice source text, verify the exact bytes for a multibyte string. The offsets are UTF-8 byte positions. Include an ordinary ASCII control and a range that the checked slice operation rejects at an interior byte. See `src-rust-195-str-char-indices-byte-boundaries`.
 

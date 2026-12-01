@@ -6194,6 +6194,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-python-312-glob-hidden-inventory
+    title: "Python 3.12 glob hidden entry matching"
+    tier: A
+    kind: official-documentation
+    url: https://docs.python.org/3.12/library/glob.html#glob.glob
+    canonical_language: en
+    applies_to: [python, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-w3c-css-cascade5-layer-priority
     title: "W3C CSS Cascade 5 layer priority for normal and important declarations"
     tier: A

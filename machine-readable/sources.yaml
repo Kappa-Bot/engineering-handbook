@@ -8170,6 +8170,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-cssom-view-offsetparent-fixed-geometry
+    title: "CSSOM View offsetParent and actual fixed geometry"
+    tier: A
+    kind: official-standard
+    url: https://drafts.csswg.org/cssom-view/#dom-htmlelement-offsetparent
+    canonical_language: en
+    applies_to: [web-platform, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-css-scroll-anchoring-overflow-anchor
     title: "CSS Scroll Anchoring overflow-anchor"
     tier: A

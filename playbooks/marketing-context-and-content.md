@@ -3,12 +3,13 @@ id: pb-marketing-context-and-content
 kind: playbook
 status: active
 owner: engineering
-version: "0.3"
+version: "0.4"
 applies_to:
   - marketing-workflows
   - public-marketing-websites
   - client-business-websites
 sources:
+  - src-ecma402-plural-rules-select-category
   - src-ecma402-relative-time-format-parts
   - src-python-312-template-missing-placeholders
   - src-marketingskills
@@ -65,6 +66,13 @@ the actual artifact before certifying readiness. See
 `src-python-312-template-missing-placeholders`.
 
 ## 4. Verify and maintain
+
+For localized copy that uses both counts and positions, verify the category
+selected for each use and read the complete visible label. `Intl.PluralRules`
+can choose different categories for the same number in cardinal and ordinal
+mode. Keep the requested locale, mode and example values with the copy
+evidence.
+See `src-ecma402-plural-rules-select-category`.
 
 When localized content builds a relative date label from
 `Intl.RelativeTimeFormat` parts, check the rendered result for the chosen

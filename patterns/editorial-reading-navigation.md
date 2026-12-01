@@ -3,11 +3,12 @@ id: pat-editorial-reading-navigation
 kind: pattern
 status: active
 owner: engineering
-version: "0.9"
+version: "0.10"
 applies_to:
   - long-form-web-documents
   - editorial-reference-surfaces
 sources:
+  - src-css-scroll-anchoring-overflow-anchor
   - src-whatwg-html-anchor-href
   - src-whatwg-url-relative-state
   - src-w3c-wcag-22
@@ -44,6 +45,8 @@ Use for regulations, manuals, technical references, procedures, and learning seq
 For in-product discovery, test natural queries, exact titles or numbered targets, and near-misses where the same number occurs in body text. Prefer an exact intent match over incidental terms when the product recognizes that intent. Return the corresponding real destination and offer an actionable empty state. Use [Interaction Continuity](interaction-continuity.md) for the search input and results.
 
 ## Acceptance
+
+For an editorial reading surface that inserts content above the current reader position, check the visible content marker and scroll offset before and after the insertion with the shipped `overflow-anchor` policy. Exercise an explicit opt-out control when isolating the browser's scroll adjustment. Keep the verdict scoped to the supported layouts and browser evidence exercised. See `src-css-scroll-anchoring-overflow-anchor`.
 
 Inspect actual first useful content, sticky-header clearance and focus at the destination. Use a narrow viewport, browser zoom where relevant, a representative long table and direct or restored deep links. Check readable no-script content, text selection and a real print artifact when those uses apply. Record which surfaces, engines and native modes were exercised. [Visual Evidence Integrity](visual-evidence-integrity.md) defines the evidence boundary.
 

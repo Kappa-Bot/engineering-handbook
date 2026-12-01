@@ -5192,6 +5192,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-git-get-tar-commit-id-receipt
+    title: "Git get-tar-commit-id header receipt"
+    tier: A
+    kind: official-documentation
+    url: https://git-scm.com/docs/git-get-tar-commit-id
+    canonical_language: en
+    applies_to: [git, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-git-archive-attributes
     title: "Git archive - attributes for file inclusion and content substitution"
     tier: A

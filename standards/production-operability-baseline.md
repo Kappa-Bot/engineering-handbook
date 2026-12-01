@@ -3,11 +3,12 @@ id: std-production-operability-baseline
 kind: standard
 status: active
 owner: engineering
-version: "0.22"
+version: "0.23"
 applies_to:
   - production-applications
   - production-services
 sources:
+  - src-python-312-bounded-semaphore-release
   - src-ecma262-promise-allsettled-receipts
   - src-node-2414-fs-dir-iterator-close
   - src-nist-ssdf-11
@@ -323,6 +324,12 @@ Promise.allSettled, read the per-input outcomes after settlement and verify
 the actual consumer result. Preserve the existing disposition for partial
 effects, retries and compensation. See
 `src-ecma262-promise-allsettled-receipts`.
+
+When an existing Python worker uses a BoundedSemaphore to protect capacity,
+exercise full occupancy, successful release and an excess release. Read the
+actual remaining admission after the exception. Report permit accounting
+separately from completed work. See
+`src-python-312-bounded-semaphore-release`.
 
 ## Agent context contract
 

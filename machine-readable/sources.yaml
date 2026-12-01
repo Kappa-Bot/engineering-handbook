@@ -2169,6 +2169,32 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-python-312-inspect-signature-wrapped
+    title: "Python 3.12 inspect.signature - wrapped callables"
+    tier: A
+    kind: official-documentation
+    url: https://docs.python.org/3.12/library/inspect.html#inspect.signature
+    canonical_language: en
+    applies_to: [python, api-contract, reflection]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-python-312-functools-wraps
+    title: "Python 3.12 functools.wraps - wrapper metadata"
+    tier: A
+    kind: official-documentation
+    url: https://docs.python.org/3.12/library/functools.html#functools.wraps
+    canonical_language: en
+    applies_to: [python, api-contract, reflection]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-python-312-lru-cache-concurrent-miss
     title: "Python 3.12 - lru_cache and concurrent calls before a result is stored"
     tier: A

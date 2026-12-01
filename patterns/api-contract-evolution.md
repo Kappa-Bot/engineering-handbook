@@ -3,12 +3,14 @@ id: pat-api-contract-evolution
 kind: pattern
 status: active
 owner: engineering
-version: "0.56"
+version: "0.57"
 applies_to:
   - http-apis
   - external-integrations
   - multi-consumer-interfaces
 sources:
+  - src-python-312-inspect-signature-wrapped
+  - src-python-312-functools-wraps
   - src-whatwg-url-search-params-delete-value
   - src-cpython-3122-static-handler-ims
   - src-python-312-memoryview-cast
@@ -622,6 +624,15 @@ Exercise repeated matching values, a distinct value and an empty value.
 Compare the ordered pairs that remain and the actual receiver query under
 the supported runtime. Use deletion by name only for a contract that removes
 every value of that name. See `src-whatwg-url-search-params-delete-value`.
+
+When an existing Python tool uses `inspect.signature()` to decide
+what it can pass to a decorated callable, compare the reported signature
+with the interface the tool actually invokes. A wrapper using
+`functools.wraps` normally exposes the wrapped function to signature
+inspection. Compare `follow_wrapped=False` when the wrapper itself
+adapts the arguments, then bind and invoke the intended interface with
+a controlled input. See `src-python-312-inspect-signature-wrapped` and
+`src-python-312-functools-wraps`.
 
 ## Agent context contract
 

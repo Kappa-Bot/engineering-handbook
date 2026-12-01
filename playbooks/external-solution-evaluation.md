@@ -3,10 +3,11 @@ id: pb-external-solution-evaluation
 kind: playbook
 status: active
 owner: engineering
-version: "0.3"
+version: "0.4"
 applies_to:
   - all-repositories
 sources:
+  - src-python-312-functools-singledispatch
   - src-node-24-create-require-owner
   - src-ecc
 last_verified: 2026-11-05
@@ -164,6 +165,8 @@ Compare the smallest set that can realistically change the decision:
 Do not use weighted numeric scoring by default. Scores often hide subjective assumptions behind false precision. Use explicit tradeoffs unless repeatable procurement at scale later justifies a scoring model.
 
 ## 6. Resolve uncertainty proportionally
+
+When evaluating a Python adapter that uses `singledispatch` with abstract base classes, invoke a representative input through the actual generic function. Multiple matching virtual base classes can leave dispatch ambiguous. Check the intended implementation is selected for each supported input, including a concrete registration where the adapter provides one. See `src-python-312-functools-singledispatch`.
 
 If uncertainty is material and cannot be resolved from evidence, run the smallest useful validation:
 

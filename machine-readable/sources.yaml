@@ -8271,6 +8271,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-python-312-functools-singledispatch
+    title: "Python functools.singledispatch abstract base class dispatch"
+    tier: A
+    kind: official-documentation
+    url: https://docs.python.org/3.12/library/functools.html#functools.singledispatch
+    canonical_language: en
+    applies_to: [python, dependencies, adapter]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-python-312-unittest-filter
     title: "Python 3.12 unittest - filter tests by name"
     tier: A

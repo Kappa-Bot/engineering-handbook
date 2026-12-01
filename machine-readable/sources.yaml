@@ -4022,6 +4022,19 @@ sources:
     volatility: high
     reuse: synthesize-and-link
 
+  - id: src-python-312-configparser-read-files
+    title: "Python 3.12 ConfigParser.read and successfully parsed files"
+    tier: A
+    kind: official-documentation
+    url: https://docs.python.org/3.12/library/configparser.html#configparser.ConfigParser.read
+    canonical_language: en
+    applies_to: [python, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-python-312-configparser-literal-values
     title: "Python 3.12 ConfigParser interpolation and raw retrieval"
     tier: A

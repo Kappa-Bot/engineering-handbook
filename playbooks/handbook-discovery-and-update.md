@@ -3,9 +3,9 @@ id: pb-handbook-discovery-and-update
 kind: playbook
 status: active
 owner: engineering
-version: "1.14"
+version: "1.15"
 applies_to: [engineering-handbook, codex, developer-workstations, all-repositories]
-sources: [src-openai-codex-hooks, src-openai-codex-skills, src-openai-codex-agents, src-python-312-tokenize-source-encoding, src-python-312-bisect-insertion-membership, src-rust-195-iterator-try-fold-continuation]
+sources: [src-openai-codex-hooks, src-openai-codex-skills, src-openai-codex-agents, src-python-312-tokenize-source-encoding, src-python-312-bisect-insertion-membership, src-rust-195-iterator-try-fold-continuation, src-rust-195-iterator-by-ref-prefix-remainder]
 last_verified: 2026-11-30
 review_due: 2027-02-19
 ---
@@ -188,6 +188,8 @@ This command is entirely offline. It checks the existing `hooks.json`, backs up 
 - Manual distribution remains available through `sync-handbook-skill.ps1` and the portable `handbook_update.py bundle --source <checkout> --skills-home <skills-home>` (`--check`, `--backup-existing`). Manual bundles are not enrolled and must not be reported as automatic. Do not use the manual installer on an enrolled target; reconcile enrollment first.
 
 ## Maintaining and verifying the source
+
+When an existing Rust scanner borrows an iterator with by_ref for a bounded prefix read, check which items the prefix consumer receives and read the actual remaining suffix from that iterator. Include a zero-length prefix when the caller admits it. See `src-rust-195-iterator-by-ref-prefix-remainder`.
 
 For an existing Rust source scanner that short-circuits with `try_fold()`, verify the visited prefix, the returned error and the next item received if the same iterator is reused. Include a successful full traversal. If the caller needs to retry the failing item itself, verify the explicit retained input used for that retry. See `src-rust-195-iterator-try-fold-continuation`.
 

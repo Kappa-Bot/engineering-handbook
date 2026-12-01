@@ -5128,6 +5128,19 @@ sources:
     volatility: medium
     reuse: synthesize-and-link
 
+  - id: src-whatwg-html-meter-actual-value
+    title: "WHATWG HTML meter range and actual value"
+    tier: A
+    kind: official-specification
+    url: https://html.spec.whatwg.org/multipage/form-elements.html#the-meter-element
+    canonical_language: en
+    applies_to: [web-platform, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-whatwg-html-progress-state
     title: "WHATWG HTML Living Standard - Progress states and position"
     tier: A

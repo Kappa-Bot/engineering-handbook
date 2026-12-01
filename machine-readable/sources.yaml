@@ -2806,6 +2806,32 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-powershell-51-common-error-action
+    title: "Windows PowerShell 5.1 common parameters and ErrorAction"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_commonparameters?view=powershell-5.1#-erroraction
+    canonical_language: en
+    applies_to: [powershell, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-powershell-76-common-error-action
+    title: "PowerShell 7.6 common parameters and ErrorAction"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_commonparameters?view=powershell-7.6#-erroraction
+    canonical_language: en
+    applies_to: [powershell, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-microsoft-powershell-native-exit-preference
     title: "Microsoft PowerShell 7.6 - Native command error preference"
     tier: A

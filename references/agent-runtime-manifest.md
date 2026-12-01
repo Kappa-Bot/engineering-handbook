@@ -3,12 +3,14 @@ id: ref-agent-runtime-manifest
 kind: reference
 status: active
 owner: engineering
-version: "1.1"
+version: "1.2"
 applies_to:
   - agentic-workflows
   - multi-agent-execution
   - codex
 sources:
+  - src-powershell-51-common-error-action
+  - src-powershell-76-common-error-action
   - src-openai-codex-agents
   - src-openai-codex-subagents
   - src-openai-codex-config-reference
@@ -98,6 +100,14 @@ findings:
 blockers: []
 next_action: <exact action>
 ```
+
+When a PowerShell worker reports a non-terminating error, distinguish the
+error stream its caller received from the history in that host.
+`SilentlyContinue` can retain the record in `$Error` while suppressing its
+delivery. `Ignore` can suppress both. Compare the two with `Continue` using
+an owned error and a following action. Record the edition and the result of
+that action in the worker handoff.
+See `src-powershell-51-common-error-action` and `src-powershell-76-common-error-action`.
 
 ## Dispatch template
 

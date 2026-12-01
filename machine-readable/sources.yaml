@@ -1389,6 +1389,32 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-python-312-argparse-partial-options
+    title: "Python 3.12 argparse - partial parsing"
+    tier: A
+    kind: official-documentation
+    url: https://docs.python.org/3.12/library/argparse.html#partial-parsing
+    canonical_language: en
+    applies_to: [python, cli, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-python-312-argparse-allow-abbrev
+    title: "Python 3.12 argparse - allow_abbrev"
+    tier: A
+    kind: official-documentation
+    url: https://docs.python.org/3.12/library/argparse.html#allow-abbrev
+    canonical_language: en
+    applies_to: [python, cli, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-python-312-text-io-resume-position
     title: "Python 3.12 io - Opaque text stream position and resume"
     tier: A

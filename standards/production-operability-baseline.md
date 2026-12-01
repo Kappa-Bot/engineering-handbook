@@ -3,11 +3,12 @@ id: std-production-operability-baseline
 kind: standard
 status: active
 owner: engineering
-version: "0.23"
+version: "0.24"
 applies_to:
   - production-applications
   - production-services
 sources:
+  - src-sqlite-quote-text-with-nul
   - src-python-312-bounded-semaphore-release
   - src-ecma262-promise-allsettled-receipts
   - src-node-2414-fs-dir-iterator-close
@@ -110,6 +111,8 @@ Examples include signed/authenticated smoke, synthetic checkout/check-in, succes
 Do not create synthetic actions that mutate real production business state unless the workflow safely isolates/reverses them.
 
 ## 5. Reporting semantics remain truthful
+
+When stored SQLite text may contain U+0000 and exact content matters, verify the bytes or typed value received. SQLite quote() can render the prefix before that character. Compare the quoted representation with the exact stored bytes and an ordinary text control. See `src-sqlite-quote-text-with-nul`.
 
 Operational/product reports MUST distinguish unknown, unavailable, excluded or partial data from a meaningful zero when that distinction changes interpretation.
 

@@ -7336,6 +7336,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-sqlite-quote-text-with-nul
+    title: "SQLite quote and embedded NUL representation"
+    tier: A
+    kind: official-documentation
+    url: https://www.sqlite.org/lang_corefunc.html#quote
+    canonical_language: en
+    applies_to: [sqlite, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-sqlite-expression-index-matching
     title: "SQLite indexes on expressions - query expression matching"
     tier: A

@@ -3,12 +3,13 @@ id: pat-api-contract-evolution
 kind: pattern
 status: active
 owner: engineering
-version: "0.57"
+version: "0.58"
 applies_to:
   - http-apis
   - external-integrations
   - multi-consumer-interfaces
 sources:
+  - src-dotnet-10-base64-try-decode-destination
   - src-python-312-inspect-signature-wrapped
   - src-python-312-functools-wraps
   - src-whatwg-url-search-params-delete-value
@@ -137,6 +138,8 @@ Choose whether the contract is:
 Whichever model is selected, avoid two independently maintained “canonical” contracts that can drift.
 
 ## Verification
+
+When a .NET conversion writes into a buffer owned by the caller, check what the consumer can use after failure. `Convert.TryFromBase64String()` can leave an incomplete conversion in the destination when it returns false. If the receiver requires valid decoded bytes, verify that it accepts bytes only after a successful conversion and uses the reported written length. See `src-dotnet-10-base64-try-decode-destination`.
 
 Where breakage would be harmful, use schema/contract tests, generated-client checks or consumer integration tests to detect drift.
 

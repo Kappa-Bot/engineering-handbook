@@ -5885,6 +5885,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-dotnet-10-base64-try-decode-destination
+    title: ".NET Convert.TryFromBase64String failure destination"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/dotnet/api/system.convert.tryfrombase64string?view=net-10.0#system-convert-tryfrombase64string(system-string-system-span((system-byte))-system-int32@)
+    canonical_language: en
+    applies_to: [dotnet, api-contract, buffers]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-dotnet-10-fixedtimeequals-width
     title: ".NET 10 CryptographicOperations.FixedTimeEquals - byte sequences and length"
     tier: A

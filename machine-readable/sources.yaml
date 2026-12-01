@@ -5492,6 +5492,19 @@ sources:
     volatility: medium
     reuse: synthesize-and-link
 
+  - id: src-whatwg-html-output-form-control
+    title: "WHATWG HTML \u2014 output element"
+    tier: A
+    kind: official-specification
+    url: https://html.spec.whatwg.org/multipage/form-elements.html#the-output-element
+    canonical_language: en
+    applies_to: [web-platform, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-whatwg-html-form-reset
     title: "WHATWG HTML Living Standard - Resetting a form"
     tier: A

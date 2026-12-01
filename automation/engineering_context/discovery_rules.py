@@ -24,6 +24,10 @@ QUALITY_DOMAIN_HEAD = r"(?:security|seguridad|privacy|privacidad|performance|ren
 QUALITY_ACTION = r"(?:review|revis\w*|audit\w*|inspeccion\w*|inspect|check|comprueba|verific\w*|verify|evalu\w*|assess|diagnos\w*|diagnost\w*|analy[sz]\w*|analiz\w*|measure|mide|medir|benchmark|profil\w*|test|prueba\w*|scan|escane\w*|fix|correct|corrig\w*|repair|repara\w*|mejora\w*|improve|optimiza\w*|optimize|mitiga\w*|reduce|harden|refuerza\w*|implement\w*)"
 QUALITY_MUTATING_ACTION = r"(?:fix|correct|corrig\w*|repair|repara\w*|mejora\w*|improve|optimiza\w*|optimize|mitiga\w*|reduce|harden|refuerza\w*|implement\w*)"
 QUALITY_WRAPPER = r"(?:realiza\w*|haz|hacer|efectua\w*|lleva a cabo|carry out|conduct|perform|complete|completa\w*|termina\w*|finish|do|run)"
+POLITE_QUALITY_REVIEW = re.compile(
+    r"^(?:¿?(?:puedes|podrias)\s+(?:por favor\s+)?(?=(?:revisar|auditar|verificar|inspeccionar)\b)"
+    r"|(?:can|could|would)\s+you\s+(?:please\s+)?(?=(?:review|audit|verify|inspect|check)\b))"
+)
 QUALITY_HEADER = re.compile(
     rf"^(?:(?:please|por favor|necesito que|quiero que)\s+)?"
     rf"(?:{QUALITY_ACTION}\b|"
@@ -312,7 +316,12 @@ def evaluate_rules(task: str, changed_paths: tuple[str, ...] = (), registry: dic
     validate_registry(registry)
     text = normalize(positive_text(task))
     raw = normalize(task)
-    quality = quality_action_clauses(text)
+    # Only a request at the original start qualifies. A raw quote or a
+    # later clause must not become a request after scope filtering.
+    quality_text = text
+    if POLITE_QUALITY_REVIEW.match(raw.lstrip()):
+        quality_text = POLITE_QUALITY_REVIEW.sub("", text, count=1)
+    quality = quality_action_clauses(quality_text)
     paths = tuple(normalize(path.replace("\\", "/").removeprefix("./")) for path in changed_paths)
     tags: set[str] = set()
     evidence = []

@@ -3,12 +3,13 @@ id: pb-agent-runtime-routing
 kind: playbook
 status: active
 owner: engineering
-version: "2.7"
+version: "2.8"
 applies_to:
   - all-repositories
   - codex
   - multi-agent-execution
 sources:
+  - src-python-312-functools-partial-override-receiver
   - src-dotnet-10-taskcompletionsource-trysetresult
   - src-dotnet-10-taskcompletionsource-setresult
   - src-python-312-argparse-boolean-optional-action
@@ -160,6 +161,8 @@ Return: diff/commits, real command results, findings/blockers, next action.
 Use the Standard's enlarged advisory dispatch/handoff budgets, citing source paths and evidence rather than pasting them. Include any material fact needed for correctness even when it exceeds the budget; record the reason. No hidden reasoning, secrets, full transcripts or unbounded logs in handoffs.
 
 ## 6. Execute with sufficient depth and diagnose by cause
+
+When an existing Python tool adapter uses functools.partial, check the actual value reaching the bound function when a caller supplies a keyword override. Verify how remaining positional arguments are bound, the duplicate-name failure, and a later default call. See `src-python-312-functools-partial-override-receiver`.
 
 When a .NET worker adapter admits completion through `TaskCompletionSource<T>`, verify that the caller receives the first accepted result. Exercise a second attempt on that source and check the `TrySetResult` Boolean or the `SetResult` exception at the reporting boundary. See `src-dotnet-10-taskcompletionsource-trysetresult` and `src-dotnet-10-taskcompletionsource-setresult`.
 

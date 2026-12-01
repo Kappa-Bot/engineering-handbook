@@ -2052,6 +2052,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-python-312-functools-partial-override-receiver
+    title: "Python 3.12 functools.partial actual argument binding"
+    tier: A
+    kind: official-documentation
+    url: https://docs.python.org/3.12/library/functools.html#functools.partial
+    canonical_language: en
+    applies_to: [agent-runtime, python]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-python-312-argparse-partial-options
     title: "Python 3.12 argparse - partial parsing"
     tier: A

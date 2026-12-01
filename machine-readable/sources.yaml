@@ -8142,6 +8142,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-sqlite-pragma-application-id-file-header
+    title: "SQLite - application_id file header"
+    tier: A
+    kind: official-documentation
+    url: https://www.sqlite.org/pragma.html#pragma_application_id
+    canonical_language: en
+    applies_to: [architecture-data, sqlite]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-sqlite-pragma-data-version
     title: "SQLite - PRAGMA data_version on the observing connection"
     tier: A

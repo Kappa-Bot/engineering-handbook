@@ -5323,6 +5323,19 @@ sources:
     volatility: medium
     reuse: synthesize-and-link
 
+  - id: src-whatwg-html-textarea-default-live-value
+    title: "WHATWG HTML \u2014 textarea defaultValue and the dirty value flag"
+    tier: A
+    kind: official-specification
+    url: https://html.spec.whatwg.org/multipage/form-elements.html#dom-textarea-defaultvalue
+    canonical_language: en
+    applies_to: [web-platform, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-whatwg-html-select-option-state
     title: "WHATWG HTML Living Standard - Select validity and option disabledness"
     tier: A

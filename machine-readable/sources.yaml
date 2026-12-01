@@ -8505,6 +8505,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-python-312-unittest-setup-cleanups
+    title: "Python unittest registered cleanups after setup failure"
+    tier: A
+    kind: official-documentation
+    url: https://docs.python.org/3.12/library/unittest.html#unittest.TestCase.addCleanup
+    canonical_language: en
+    applies_to: [python, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-python-312-unittest-named-loader-errors
     title: "Python 3.12 unittest named loading errors"
     tier: A

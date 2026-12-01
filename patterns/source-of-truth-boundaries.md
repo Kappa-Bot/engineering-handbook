@@ -3,11 +3,12 @@ id: pat-source-of-truth-boundaries
 kind: pattern
 status: active
 owner: engineering
-version: "0.5"
+version: "0.6"
 applies_to:
   - data-backed-products
   - integrated-systems
 sources:
+  - src-microsoft-powershell-76-convertfrom-stringdata-escapes
   - src-python-312-csv-dialect-strict
   - src-ecma262-set-intersection-order
   - src-dotnet-10-datatable-getchanges-copy
@@ -50,6 +51,8 @@ replacement rendering. Verify the strict decode and the actual display value
 under the intended policy. See `src-rust-195-from-utf8-lossy-replacement`.
 
 ## Rules of thumb
+
+When PowerShell settings read through `ConvertFrom-StringData` include backslashes, verify both the declared source spelling and the decoded value the consumer receives. Use an ordinary unchanged value and an escaped literal backslash as controls. See `src-microsoft-powershell-76-convertfrom-stringdata-escapes`.
 
 When a Python CSV import requires the parser to reject malformed quoted input, verify the chosen dialect and the receiver's actual result. Exercise a known bad record under the supported strict setting and an ordinary valid quoted record. Preserve the observed parser error or accepted rows as the actual admission receipt. See `src-python-312-csv-dialect-strict`.
 

@@ -1376,6 +1376,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-dotnet-10-unix-seconds-negative-fraction
+    title: "Microsoft .NET - ToUnixTimeSeconds wire values"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/dotnet/api/system.datetimeoffset.tounixtimeseconds?view=net-10.0
+    canonical_language: en
+    applies_to: [api-contracts, timestamps]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-dotnet-10-datetimeoffset-equality
     title: ".NET 10 - DateTimeOffset instant equality and exact offset comparison"
     tier: A

@@ -3,12 +3,13 @@ id: pat-api-contract-evolution
 kind: pattern
 status: active
 owner: engineering
-version: "0.62"
+version: "0.63"
 applies_to:
   - http-apis
   - external-integrations
   - multi-consumer-interfaces
 sources:
+  - src-dotnet-10-unix-seconds-negative-fraction
   - src-ecma262-splice-delete-count-presence
   - src-python-312-zip-longest-padding-identity
   - src-dotnet-10-binarywriter-string-length-prefix
@@ -142,6 +143,8 @@ Choose whether the contract is:
 Whichever model is selected, avoid two independently maintained “canonical” contracts that can drift.
 
 ## Verification
+
+When a managed contract serializes Unix seconds, exercise the actual DateTimeOffset.ToUnixTimeSeconds receiver on both sides of the epoch. A fractional value before the epoch can produce an earlier second than truncating the signed elapsed duration. Compare the signed wire integers and one equivalent instant with a different offset. See `src-dotnet-10-unix-seconds-negative-fraction`.
 
 When an existing splice wrapper forwards an optional delete count, verify how the argument is supplied. Omitting deleteCount after a start can remove the suffix. An explicitly supplied undefined produces a zero delete count. Read the removed values and the actual resulting array under both supported calls. See `src-ecma262-splice-delete-count-presence`.
 

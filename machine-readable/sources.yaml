@@ -7910,6 +7910,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-whatwg-dom-treewalker-filter-receipt
+    title: "DOM TreeWalker skip versus reject traversal"
+    tier: A
+    kind: official-standard
+    url: https://dom.spec.whatwg.org/#dom-treewalker-nextnode
+    canonical_language: en
+    applies_to: [web-platform, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-w3c-css-fonts-4-font-fetching-20261112
     title: "W3C CSS Fonts Module Level 4 Working Draft - Font fetching requirements"
     tier: A

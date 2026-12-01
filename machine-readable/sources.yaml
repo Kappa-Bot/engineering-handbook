@@ -4556,6 +4556,32 @@ sources:
     volatility: medium
     reuse: synthesize-and-link
 
+  - id: src-w3c-wd-server-timing-exposure
+    title: "W3C Server Timing WD - cross-origin exposure"
+    tier: A
+    kind: official-working-draft
+    url: https://www.w3.org/TR/2026/WD-server-timing-20261102/#privacy-and-security
+    canonical_language: en
+    applies_to: [web, performance, privacy]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-w3c-wd-server-timing-metric-list
+    title: "W3C Server Timing WD - browser metric entries"
+    tier: A
+    kind: official-working-draft
+    url: https://www.w3.org/TR/2026/WD-server-timing-20261102/#dom-performanceresourcetiming-servertiming
+    canonical_language: en
+    applies_to: [web, performance, observability]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-w3c-performanceobserver-buffered-type
     title: "W3C Performance Timeline - observer mode and buffered registration"
     tier: A

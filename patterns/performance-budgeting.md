@@ -3,10 +3,12 @@ id: pat-performance-budgeting
 kind: pattern
 status: active
 owner: engineering
-version: "0.28"
+version: "0.29"
 applies_to:
   - performance-sensitive-products
 sources:
+  - src-w3c-wd-server-timing-exposure
+  - src-w3c-wd-server-timing-metric-list
   - src-w3c-performanceobserver-buffered-type
   - src-w3c-resource-timing-opaque-status
   - src-webdev-core-web-vitals-thresholds
@@ -316,6 +318,15 @@ Compare `observe({type: "measure", buffered: true})` with registration by
 delivered identity. A recorded historical entry and a live callback measure
 different aspects of collection. See
 `src-w3c-performanceobserver-buffered-type`.
+
+When browser measurement consumes `Server-Timing`, compare the response
+field with the entries exposed by the intended navigation or resource. Keep
+repeated metrics as separate observations and check their names,
+descriptions and values. For an authorized cross-origin scope, compare body
+access and timing exposure with separate controls for CORS and
+`Timing-Allow-Origin`. Keep the existing approved metric exposure boundary.
+See `src-w3c-wd-server-timing-exposure`,
+`src-w3c-wd-server-timing-metric-list`.
 
 ## Budgets
 

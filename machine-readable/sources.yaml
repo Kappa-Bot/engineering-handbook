@@ -7296,6 +7296,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-dotnet-10-concurrentdictionary-getoradd-factory
+    title: ".NET 10 ConcurrentDictionary.GetOrAdd - value factory and returned value"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/dotnet/api/system.collections.concurrent.concurrentdictionary-2.getoradd?view=net-10.0#system-collections-concurrent-concurrentdictionary-2-getoradd(-0-system-func((-0-1)))
+    canonical_language: en
+    applies_to: [dotnet, code-quality, concurrency]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-rust-std-hashmap-entry-default
     title: "Rust standard library HashMap Entry - eager and factory defaults"
     tier: A

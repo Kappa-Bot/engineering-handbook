@@ -5581,6 +5581,32 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-python-312-sqlite-executemany-returning
+    title: "Python 3.12 sqlite3.Cursor.executemany - result rows and batch execution"
+    tier: A
+    kind: official-documentation
+    url: https://docs.python.org/3.12/library/sqlite3.html#sqlite3.Cursor.executemany
+    canonical_language: en
+    applies_to: [python, sqlite, architecture]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-cpython-3122-sqlite-executemany-loop
+    title: "CPython 3.12.2 SQLite cursor - batch binding and result handling"
+    tier: A
+    kind: official-tool-implementation
+    url: https://github.com/python/cpython/blob/v3.12.2/Modules/_sqlite/cursor.c#L879-L947
+    canonical_language: en
+    applies_to: [python, sqlite, data-integrity]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-sqlite-select-limit-finite-scope
     title: "SQLite SELECT LIMIT - negative bound, zero and offset"
     tier: A

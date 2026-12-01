@@ -3,12 +3,14 @@ id: std-architecture-data-integrity-baseline
 kind: standard
 status: active
 owner: engineering
-version: "0.44"
+version: "0.45"
 applies_to:
   - application-repositories
   - services
   - data-backed-products
 sources:
+  - src-python-312-sqlite-executemany-returning
+  - src-cpython-3122-sqlite-executemany-loop
   - src-ecma402-intl-mathematical-value
   - src-ecma402-format-to-parts-decimal
   - src-sqlite-select-limit-finite-scope
@@ -377,6 +379,17 @@ explicit tie-breaker. Record the indexes and query plans. An ordering index
 can already limit calls in the original query, and the outer query may still
 sort. Measure latency separately if the claim concerns elapsed time.
 See `src-sqlite-deferred-result-projection` section 12.1.
+
+When a Python SQLite caller requires rows from a DML statement, exercise its
+actual driver and transaction. The Python 3.12 documentation describes
+discarded results for executemany(). On the tested CPython 3.12.2 with
+SQLite 3.43.1, a single returning input delivered a row and a later batch
+binding raised InterfaceError after the first write was visible inside the
+transaction. Record the driver's terminal outcome and the committed state
+from a separate connection. Include an explicit rollback control and compare
+fully consumed per-input execute() where the contract requires returned
+rows. See `src-python-312-sqlite-executemany-returning`,
+`src-cpython-3122-sqlite-executemany-loop`.
 
 When a SQLite reader promises finite pages, validate the requested
 length under its page contract before binding it to `LIMIT`. SQLite

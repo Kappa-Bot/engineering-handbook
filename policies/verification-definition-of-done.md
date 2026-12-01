@@ -3,10 +3,11 @@ id: pol-verification-definition-of-done
 kind: policy
 status: active
 owner: engineering
-version: "0.1"
+version: "0.2"
 applies_to:
   - all-repositories
-sources: []
+sources:
+  - src-python-312-unittest-named-loader-errors
 last_verified: 2026-08-15
 review_due: 2027-02-15
 ---
@@ -51,6 +52,13 @@ release/deployment/browser/device/production evidence as applicable
 ```
 
 Not every repository has every gate. Do not invent a gate that the project does not actually need.
+
+When a gate selects a Python `unittest` by name, verify that the intended
+test ran. A name-resolution error can produce a synthetic failing test, so a
+suite count of one can describe either the real test or the loader failure.
+Preserve the loader diagnostics and the executed result, and compare them
+with a known named test whose body produces an observable result.
+See `src-python-312-unittest-named-loader-errors`.
 
 ## Definition of Done
 

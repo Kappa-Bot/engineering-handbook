@@ -3,10 +3,11 @@ id: pb-frontend-quality-review
 kind: playbook
 status: active
 owner: engineering
-version: "0.19"
+version: "0.20"
 applies_to:
   - user-facing-web-surfaces
 sources:
+  - src-w3c-file-api-blob-url-revocation-receipt
   - src-whatwg-html-fieldset-form-attribute-ownership
   - src-whatwg-html-form-entry-list
   - src-whatwg-html-get-form-action-query
@@ -339,6 +340,8 @@ Additionally:
 Use APG patterns only when the interaction semantics actually match the pattern; prefer native semantic elements where they already solve the problem.
 
 ## 8. Render and inspect
+
+When a rendered preview uses a Blob URL with an explicit teardown point, check the completed image and a fresh URL consumer separately. After revocation, verify the expected fresh-request failure and any already decoded content the interface intends to retain. Exercise another independently owned preview as a positive control. See `src-w3c-file-api-blob-url-revocation-receipt`.
 
 For materially visual work, run the product and inspect the actual result. Under the UI Standard, missing required rendering capability leaves visual acceptance incomplete, not assumed. There is no three-render limit or substitute iteration quota; close the observed failure classes and required states.
 

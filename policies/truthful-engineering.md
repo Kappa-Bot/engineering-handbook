@@ -3,10 +3,11 @@ id: pol-truthful-engineering
 kind: policy
 status: active
 owner: engineering
-version: "0.4"
+version: "0.5"
 applies_to:
   - all-repositories
 sources:
+  - src-rust-195-option-transpose-result
   - src-python-312-timedelta-total-signed-seconds
   - src-powershell-select-object-expandproperty-source-object
   - src-python-312-json-raw-decode-end-index
@@ -55,6 +56,8 @@ The names do not need to be exposed literally to end users, but the behavior and
 - A green CI result MUST be described only as evidence for the gates actually executed.
 
 ## Failure behavior
+
+When an optional supplied value must still be valid, preserve the difference between absence and rejected supplied input. For a Rust `Option<Result<T, E>>` converted with `transpose`, verify the receiving branch for `Ok(None)`, `Ok(Some(value))`, and the original `Err`. See `src-rust-195-option-transpose-result`.
 
 When a required capability is unavailable, prefer an explicit unavailable/error/degraded state over silently fabricating a successful outcome.
 

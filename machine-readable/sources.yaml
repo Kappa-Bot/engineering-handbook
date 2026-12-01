@@ -9883,6 +9883,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-rust-195-option-transpose-result
+    title: "Rust 1.95 Option transpose for Result"
+    tier: A
+    kind: official-documentation
+    url: https://doc.rust-lang.org/1.95.0/std/option/enum.Option.html#method.transpose
+    canonical_language: en
+    applies_to: [rust, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-rust-195-option-take-if
     title: "Rust 1.95 Option.take_if - mutable predicate and conditional extraction"
     tier: A

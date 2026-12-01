@@ -3,10 +3,11 @@ id: pol-workspace-git-hygiene
 kind: policy
 status: active
 owner: engineering
-version: "0.19"
+version: "0.20"
 applies_to:
   - all-repositories
 sources:
+  - src-git-244-bundle-recipient-prerequisites
   - src-git-244-cat-file-batch-missing
   - src-git-244-log-single-path-follow
   - src-git-244-clean-preview-scope
@@ -148,6 +149,14 @@ exit successfully and emit `<object> missing` for an absent object. Check
 the reported type when the handoff requires a blob, tree or commit. Exercise
 a mixed batch containing a present and an absent ID, and an all-present
 control. See `src-git-244-cat-file-batch-missing`.
+
+When an incremental Git bundle is used for a release handoff, check it from
+the intended receiving repository. `git bundle list-heads` can list the
+expected commit and ref even when the recipient lacks a prerequisite commit.
+Run `git bundle verify` in that repository. In a disposable receiver, test
+the missing-prerequisite case, supply the required history, then verify and
+fetch the same bundle. Read the resulting ref, commit and promised file
+bytes. See `src-git-244-bundle-recipient-prerequisites`.
 
 ## Repository artifacts
 

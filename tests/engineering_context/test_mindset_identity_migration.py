@@ -101,6 +101,50 @@ class MindsetIdentityMigrationTests(unittest.TestCase):
         self.assertEqual(json.loads((self.target / "install-manifest.json").read_bytes())["source_repository"], OLD)
         self.assertEqual(self.u.verify_snapshot(Path(self.state["snapshot"]), self.state["manifest_sha256"])["revision"], "a" * 40)
 
+    def test_interrupted_locator_config_write_recovers_with_the_pinned_install(self):
+        previous_config = self.config_path.read_bytes()
+        new_files = {
+            "SKILL.md": b"new verified router",
+            "references/agent-config/codex/AGENTS.global.md": b"shared instructions",
+        }
+        hooks = self.home / "hooks.json"
+        hooks.write_bytes(self.u.json_bytes({
+            "hooks": {"Stop": [{"hooks": [{"type": "command", "command": "echo user hook"}]}]}
+        }))
+        hook_bytes = hooks.read_bytes()
+        update = dict(repository_location="mindset", expected_revision=PIN)
+        write_file = self.u.atomic_write
+
+        def interrupt_config(path, content):
+            if path == self.config_path:
+                raise OSError("interrupted configuration write")
+            write_file(path, content)
+
+        with (
+            patch.object(self.u, "fetch_revision", return_value=(PIN, self.root / "cache")),
+            patch.object(self.u, "bundle_from_git", return_value=new_files),
+            patch.object(self.u, "require_fast_forward"),
+        ):
+            with patch.object(self.u, "atomic_write", side_effect=interrupt_config):
+                with self.assertRaisesRegex(OSError, "interrupted configuration write"):
+                    self.u.install(self.home, self.skills, **update)
+
+            self.assertEqual(self.config_path.read_bytes(), previous_config)
+            self.assertEqual(self.u.verify_installed(self.config)["revision"], PIN)
+            with self.assertRaisesRegex(self.u.UpdateBlocked, "installed bootstrap drift"):
+                self.u.load_config(self.config_path)
+            self.assertFalse((self.bootstrap / "activation.json").exists())
+            self.u.install(self.home, self.skills, **update)
+
+        loaded = self.u.load_config(self.config_path)
+        self.assertEqual(loaded["remote"], NEW)
+        report = self.u.doctor(loaded)
+        self.assertEqual(report["revision"], PIN)
+        self.assertEqual(report["global_instruction_status"], "READY_FOR_MANUAL_USE")
+        self.assertFalse(report["auto_update"])
+        self.assertEqual(hooks.read_bytes(), hook_bytes)
+        self.assertEqual(self.u.verify_snapshot(Path(self.state["snapshot"]), self.state["manifest_sha256"])["revision"], "a" * 40)
+
     def test_new_locator_cannot_be_silently_selected_for_first_install(self):
         with patch.object(self.u, "fetch_revision", side_effect=AssertionError("unpinned new installation fetch")), self.assertRaisesRegex(self.u.UpdateBlocked, "expected-revision"):
             self.u.install(self.root / "fresh-codex", self.root / "fresh-skills", repository_location="mindset")

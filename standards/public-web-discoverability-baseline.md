@@ -3,7 +3,7 @@ id: std-public-web-discoverability-baseline
 kind: standard
 status: active
 owner: engineering
-version: "0.22"
+version: "0.23"
 applies_to:
   - public-marketing-websites
   - indexable-product-vertical-pages
@@ -34,7 +34,6 @@ sources:
   - src-open-graph-protocol
   - src-google-ai-features
   - src-google-sitelinks
-  - src-google-sitemap-build
   - src-google-crawl-errors
   - src-google-ai-optimization
   - src-google-ai-generative-performance

@@ -239,7 +239,7 @@ def update_lock(bootstrap: Path):
                     if exc.errno not in {errno.EACCES, errno.EAGAIN}:
                         raise
                     if time.monotonic() >= deadline:
-                        raise UpdateBlocked("update lock held by another root preflight; retry session start") from exc
+                        raise UpdateBlocked("Another manual Handbook update holds the lock. Retry the manual operation when it finishes.") from exc
                     time.sleep(0.15)
 
             stream.seek(0)
@@ -258,7 +258,7 @@ def update_lock(bootstrap: Path):
 
             # The OS lock is the actual ownership proof. Write the format
             # marker only once: rewriting/truncating on every preflight would
-            # let a crash between truncate and write poison future starts.
+            # let a crash between truncate and write block later manual operations.
             # Stored pid/created describe initialization, NOT the live owner.
             if not existing:
                 stream.seek(0)
@@ -388,7 +388,7 @@ def git_command(config: dict, args: list[str], *, input_bytes: bytes | None = No
                "-c", "gc.auto=0", "-c", "maintenance.auto=false", "-c", "fetch.fsckObjects=true", "-c", "transfer.fsckObjects=true", *args]
     remaining = config.get("_deadline", time.monotonic() + timeout) - time.monotonic()
     if remaining <= 0:
-        raise UpdateBlocked("preflight time budget exhausted; retry before starting work")
+        raise UpdateBlocked("The manual Handbook update reached its time limit. Retry the manual operation when needed.")
     kwargs = {"capture_output": True, "env": git_environment(bootstrap), "cwd": str(bootstrap), "timeout": min(timeout, remaining)}
     if input_bytes is None:
         kwargs["stdin"] = subprocess.DEVNULL

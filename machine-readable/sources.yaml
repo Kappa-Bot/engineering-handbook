@@ -960,6 +960,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-dotnet-10-binarywriter-string-length-prefix
+    title: "BinaryWriter string encoding and length prefix"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/dotnet/api/system.io.binarywriter.write?view=net-10.0#system-io-binarywriter-write(system-string)
+    canonical_language: en
+    applies_to: [dotnet, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-dotnet-10-stream-read
     title: ".NET 10 - Stream.Read returned byte counts"
     tier: A

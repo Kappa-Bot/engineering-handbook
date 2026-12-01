@@ -3,11 +3,13 @@ id: pat-risk-based-verification-matrix
 kind: pattern
 status: active
 owner: engineering
-version: "0.30"
+version: "0.31"
 applies_to:
   - verification-plans
   - test-strategies
 sources:
+  - src-rfc-8297-early-hints
+  - src-node-2414-http-write-early-hints
   - src-dotnet-10-fileinfo-cached-length
   - src-dotnet-10-filesysteminfo-refresh
   - src-dotnet-10-sortedset-bounded-view
@@ -328,6 +330,13 @@ Use a changed length and fresh metadata control. A metadata refresh
 establishes the observed snapshot at that point. See
 `src-dotnet-10-fileinfo-cached-length`,
 `src-dotnet-10-filesysteminfo-refresh`.
+
+When a receiver observes HTTP `103 Early Hints` on an existing path, capture
+those messages in order and independently read the final status, header
+fields and body. Compare a final error after hints with a successful
+response and a response without hints. Use the final response for claims
+about the delivered representation. See `src-rfc-8297-early-hints`,
+`src-node-2414-http-write-early-hints`.
 
 ## Status vocabulary
 

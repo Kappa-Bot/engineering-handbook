@@ -4283,6 +4283,32 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-rfc-8297-early-hints
+    title: "RFC 8297 Early Hints - informational status (Experimental)"
+    tier: A
+    kind: ietf-rfc
+    url: https://www.rfc-editor.org/rfc/rfc8297.html#section-2
+    canonical_language: en
+    applies_to: [http, release-verification, performance]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-node-2414-http-write-early-hints
+    title: "Node.js 24.14.1 HTTP - send Early Hints"
+    tier: A
+    kind: official-tool-implementation
+    url: https://github.com/nodejs/node/blob/v24.14.1/doc/api/http.md#L2553-L2573
+    canonical_language: en
+    applies_to: [nodejs, http, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-node-2414-serverresponse-finish
     title: "Node.js 24.14.1 HTTP ServerResponse - close and finish"
     tier: A

@@ -6038,6 +6038,32 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-css-color-4-opacity-interaction
+    title: "CSS Color 4 opacity"
+    tier: A
+    kind: official-standard
+    url: https://drafts.csswg.org/css-color-4/#transparency
+    canonical_language: en
+    applies_to: [web-platform, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-css-ui-pointer-events-hit-testing-receipt
+    title: "CSS Basic User Interface pointer-events hit-testing"
+    tier: A
+    kind: official-standard
+    url: https://drafts.csswg.org/css-ui/#propdef-pointer-events
+    canonical_language: en
+    applies_to: [web-platform, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-w3c-css-images-object-fit-content-box
     title: "CSS Images Level 3 object-fit and the concrete object size"
     tier: A

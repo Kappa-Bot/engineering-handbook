@@ -3,10 +3,11 @@ id: pat-performance-budgeting
 kind: pattern
 status: active
 owner: engineering
-version: "0.33"
+version: "0.34"
 applies_to:
   - performance-sensitive-products
 sources:
+  - src-rust-195-binaryheap-iter-pop-delivery
   - src-rust-195-cow-owned-mutation
   - src-node-24-timerify-promise-completion
   - src-python-312-weakref-finalize-owner
@@ -359,6 +360,8 @@ Examples:
 - “quote generation at representative data size must stay under an agreed latency”.
 
 ## Optimize the constraint, not the score
+
+When a Rust priority-queue change feeds an ordered consumer, compare delivered order across the actual drain and verify the retained items. `BinaryHeap::iter()` visits arbitrary order. A drain using successive `pop()` calls produces priority order according to the heap's ordering. See `src-rust-195-binaryheap-iter-pop-delivery`.
 
 Do not degrade accessibility, correctness, maintainability or product identity merely to improve a synthetic score.
 

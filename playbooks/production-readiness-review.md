@@ -3,11 +3,12 @@ id: pb-production-readiness-review
 kind: playbook
 status: active
 owner: engineering
-version: "0.7"
+version: "0.8"
 applies_to:
   - production-readiness
   - production-releases
 sources:
+  - src-whatwg-dom-abort-signal-event-listener-registration
   - src-dotnet-10-channel-writer-trycomplete-fault
   - src-dotnet-10-channel-reader-completion-receipt
   - src-node-24141-event-emitter-capture-rejections
@@ -71,6 +72,8 @@ Separate:
 - physical/native/manual checks.
 
 ## 5. Runtime operability
+
+When a browser interaction uses an abort signal to manage an event listener, verify a real action before and after the abort. Include a signal already aborted at registration and a separate ordinary listener that should continue to receive the action. See `src-whatwg-dom-abort-signal-event-listener-registration`.
 
 When a .NET channel reports a terminal writer failure, verify admitted buffered values and the actual reader completion receipt separately. Include a rejected later write, the observed terminal failure after the expected drain, and a successful completion control. See `src-dotnet-10-channel-writer-trycomplete-fault` and `src-dotnet-10-channel-reader-completion-receipt`.
 

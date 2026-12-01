@@ -9805,6 +9805,19 @@ sources:
     volatility: medium
     reuse: synthesize-and-link
 
+  - id: src-whatwg-dom-abort-signal-event-listener-registration
+    title: "DOM event listener signal registration and removal"
+    tier: A
+    kind: official-standard
+    url: https://dom.spec.whatwg.org/#dom-eventtarget-addeventlistener
+    canonical_language: en
+    applies_to: [web-platform, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-whatwg-dom-event-dispatch
     title: "WHATWG DOM Living Standard - Event dispatch, cancellation and listener reporting"
     tier: A

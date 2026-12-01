@@ -3,12 +3,13 @@ id: pat-api-contract-evolution
 kind: pattern
 status: active
 owner: engineering
-version: "0.51"
+version: "0.52"
 applies_to:
   - http-apis
   - external-integrations
   - multi-consumer-interfaces
 sources:
+  - src-node-2414-remove-listener-during-emit
   - src-openapi-spec
   - src-sqlite-row-values
   - src-json-schema-2020-12-enum
@@ -577,6 +578,15 @@ Verify any claimed application completion separately. See
 `src-ndjson-specification` §§3.1–3.2 and `src-whatwg-textdecoderstream` §7.5.
 
 A syntactically valid OpenAPI document does not prove implementation behavior unless the implementation is also checked against it.
+
+When an existing Node.js `EventEmitter` removes a listener during an
+emission, record which listeners actually run in that emission and in the
+next one. The active emission retains the listeners registered when it began.
+Exercise removal before emission as a separate control. If a listener emits again before returning, check that nested
+call's delivery separately using the registrations present at its start.
+Where a consumer promises immediate cancellation, verify its own check
+before it performs the affected work.
+See `src-node-2414-remove-listener-during-emit`.
 
 ## Agent context contract
 

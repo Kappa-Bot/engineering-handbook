@@ -3919,6 +3919,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-node-2414-remove-listener-during-emit
+    title: "Node.js 24.14.1 EventEmitter - removing listeners during emission"
+    tier: A
+    kind: official-tool-implementation
+    url: https://github.com/nodejs/node/blob/v24.14.1/doc/api/events.md#L867-L1008
+    canonical_language: en
+    applies_to: [nodejs, api-contracts, events]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-node-2414-writable-cork
     title: "Node.js 24.14.1 streams - Writable cork and sink batching"
     tier: A

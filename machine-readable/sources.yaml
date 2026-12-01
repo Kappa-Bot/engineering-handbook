@@ -2299,6 +2299,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-python-312-typing-runtime-protocol
+    title: "Python runtime-checkable protocol attribute checks"
+    tier: A
+    kind: official-documentation
+    url: https://docs.python.org/3.12/library/typing.html#typing.runtime_checkable
+    canonical_language: en
+    applies_to: [python, capability, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-python-312-inspect-signature-wrapped
     title: "Python 3.12 inspect.signature - wrapped callables"
     tier: A

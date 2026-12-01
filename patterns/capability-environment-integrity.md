@@ -3,12 +3,13 @@ id: pat-capability-environment-integrity
 kind: pattern
 status: active
 owner: engineering
-version: "0.1"
+version: "0.2"
 applies_to:
   - multi-environment-repositories
   - demos
   - production-applications
 sources:
+  - src-python-312-typing-runtime-protocol
   - src-nist-ssdf-11
   - src-github-deployment-environments
 last_verified: 2026-08-15
@@ -39,6 +40,8 @@ For non-trivial repositories, keep an explicit mental or documented matrix:
 Only document rows that matter.
 
 ## Promotion path
+
+When a Python capability check uses a `runtime_checkable` protocol, exercise the required operation before treating the dependency as usable. Runtime structural checks establish required attribute presence. Verify a representative call with the arguments and result the capability actually requires. See `src-python-312-typing-runtime-protocol`.
 
 A capability often evolves through:
 

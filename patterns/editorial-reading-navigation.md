@@ -3,11 +3,13 @@ id: pat-editorial-reading-navigation
 kind: pattern
 status: active
 owner: engineering
-version: "0.8"
+version: "0.9"
 applies_to:
   - long-form-web-documents
   - editorial-reference-surfaces
 sources:
+  - src-whatwg-html-anchor-href
+  - src-whatwg-url-relative-state
   - src-w3c-wcag-22
   - src-w3c-aria-apg
   - src-rfc-9110
@@ -66,6 +68,13 @@ Compare `document.baseURI`, the resolved relative link and the received
 route after activation. Include an omitted-header control and exercise an
 explicit HTML base when the route uses one. See §8.7 of `src-rfc-9110`
 and §2.4.3 of `src-whatwg-html-document-base-url`.
+
+When an editorial placeholder and its intended link share markup, inspect
+whether the anchor has an `href` attribute. An anchor with no `href` is a
+placeholder. An empty `href` is a hyperlink and can resolve to the current
+document URL. Check keyboard focus, the resolved URL and the visible
+destination after activation. Compare an actual link to a known chapter.
+See `src-whatwg-html-anchor-href` and `src-whatwg-url-relative-state`.
 
 When an editorial link targets content inside `hidden="until-found"`, activate
 the link by keyboard in a supported browser. Observe `beforematch` on the

@@ -4959,6 +4959,32 @@ sources:
     volatility: medium
     reuse: synthesize-and-link
 
+  - id: src-whatwg-html-anchor-href
+    title: "WHATWG HTML Living Standard - anchor href and placeholders"
+    tier: A
+    kind: official-standard
+    url: https://html.spec.whatwg.org/multipage/text-level-semantics.html#the-a-element
+    canonical_language: en
+    applies_to: [html, editorial, navigation]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-whatwg-url-relative-state
+    title: "WHATWG URL Standard - relative state in URL parsing"
+    tier: A
+    kind: official-standard
+    url: https://url.spec.whatwg.org/#relative-state
+    canonical_language: en
+    applies_to: [url, html, navigation]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-w3c-css-scroll-snap-1-offsets
     title: "W3C CSS Scroll Snap Level 1 Candidate Recommendation Snapshot (2021-03-11) - Scroll padding and margin"
     tier: A

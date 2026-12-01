@@ -9896,6 +9896,19 @@ sources:
     volatility: medium
     reuse: synthesize-and-link
 
+  - id: src-whatwg-html-reading-plain-text-documents
+    title: "WHATWG HTML \u2014 reading text documents"
+    tier: A
+    kind: official-specification
+    url: https://html.spec.whatwg.org/multipage/document-lifecycle.html#read-text
+    canonical_language: en
+    applies_to: [web-platform, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-w3c-wasm-web-api-streaming
     title: "W3C WebAssembly Web API - Streaming Module Compilation and Instantiation"
     tier: A

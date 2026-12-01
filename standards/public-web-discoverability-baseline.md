@@ -3,7 +3,7 @@ id: std-public-web-discoverability-baseline
 kind: standard
 status: active
 owner: engineering
-version: "0.19"
+version: "0.20"
 applies_to:
   - public-marketing-websites
   - indexable-product-vertical-pages
@@ -11,6 +11,7 @@ applies_to:
   - public-documentation-and-apis
   - public-agent-services
 sources:
+  - src-whatwg-html-reading-plain-text-documents
   - src-ecma402-displaynames-of-fallback
   - src-whatwg-html-parser-document-readiness
   - src-ecma402-canonical-locale-list
@@ -137,6 +138,13 @@ including the actual content selected when a formatter falls back. See
 `src-ecma402-numberformat-supported-locales`.
 
 ## 3. Page metadata and genuinely useful information
+
+When the source of a public page contains an expected anchor but its route is
+missing from the rendered document, check the final response media type.
+Identical markup served as `text/plain` can be displayed as literal text.
+Compare the response bytes, `document.contentType`, live links and an actual
+navigation on the HTML response.
+See `src-whatwg-html-reading-plain-text-documents`.
 
 When a public locale selector uses `Intl.DisplayNames`, check an available
 localized name and a valid code for which the runtime has no display name.

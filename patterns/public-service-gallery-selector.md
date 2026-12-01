@@ -3,13 +3,14 @@ id: pat-public-service-gallery-selector
 kind: pattern
 status: active
 owner: engineering
-version: "0.3"
+version: "0.4"
 applies_to:
   - public-marketing-websites
   - client-business-websites
   - product-vertical-public-pages
   - demos
 sources:
+  - src-w3c-css-images-object-fit-content-box
   - src-21st-minhxthanh-interactive-selector
   - src-w3c-wcag-22
   - src-w3c-aria-apg
@@ -26,6 +27,13 @@ Use this Pattern when a public service website has **three to five visually dist
 The reference is [Interactive Selector by @minhxthanh](https://21st.dev/@minhxthanh/components/interactive-selector). Its public page documents a premium-camping React/Tailwind selector; its component source requires an account and its reuse license was not verified. Rebuild the observed **interaction grammar**, never reproduce the camping wording/assets, assume its source is licensed or force a React dependency onto a static site. The first independently implemented reference is **Pinturas García**: `Kappa-Bot/pinturas-garcia` at commit `ea4f3ac408a5aa4ee52394bbaf0f8a0289691304` (gallery and responsive fix). It is an implementation example, not a global visual theme.
 
 ## 1. Content and image contract
+
+When a gallery interprets clicks as positions in a fitted image, compare the
+element's hit area with its painted image. With `object-fit: contain`, a click
+on a letterbox margin can hit the element outside the image pixels. Check a
+margin and an interior pixel in the rendered gallery, then verify the position
+received by the gallery action. Repeat at a matching aspect ratio.
+See `src-w3c-css-images-object-fit-content-box`.
 
 1. Plan the categories and labels from the site's *actual* service offer (e.g. interiors, façades, commercial premises, details). Each photo must have a useful one-sentence explanation and a truthful image provenance. **Conceptual, licensed stock or AI-generated work must never be described as a completed client commission**; use "inspiración", "escena ilustrativa" or other accurate context where appropriate.
 2. Source a distinct and intentional composition for **each desktop landscape image and its corresponding mobile portrait image**. A dedicated ~9:16 mobile rendition often preserves the subject more convincingly than an automatic center crop. Record the original, rights, intended focal point, sizes and optimization in a local media manifest.

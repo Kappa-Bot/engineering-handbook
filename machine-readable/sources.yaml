@@ -7507,6 +7507,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-w3c-font-loading-ready-cycle-receipt
+    title: "CSS Font Loading FontFaceSet ready"
+    tier: A
+    kind: official-standard
+    url: https://drafts.csswg.org/css-font-loading/#dom-fontfaceset-ready
+    canonical_language: en
+    applies_to: [web-platform, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-w3c-css-fonts-4-font-fetching-20261112
     title: "W3C CSS Fonts Module Level 4 Working Draft - Font fetching requirements"
     tier: A

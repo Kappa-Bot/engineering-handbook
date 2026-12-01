@@ -3,11 +3,12 @@ id: pb-modern-web-platform-workflow
 kind: playbook
 status: active
 owner: engineering
-version: "1.22"
+version: "1.23"
 applies_to:
   - user-facing-web-surfaces
   - browser-platform-changes
 sources:
+  - src-whatwg-url-search-params
   - src-whatwg-html-slot-flattened-elements
   - src-whatwg-dom-composed-event-path
   - src-whatwg-html-messageport-start
@@ -104,6 +105,8 @@ Apply the reuse policy: remove speculative work, trace the owning implementation
 For each material capability record a compact decision: **need → source/guide → support evidence/date → essential or enhancement → adopted/retained/deferred → fallback → verification**. Reuse the existing task/PR evidence; no separate report is required for every attribute change. An incompatible suggestion is a reasoned rejection, not a mandate to weaken types, support or product behavior.
 
 ## 4. Integrate safely with the real framework and product
+
+When an existing URL builder modifies an ordered repeated parameter, verify the serialized URL and the pairs read by the next parser. URLSearchParams.set updates the first match and removes additional matches. Append adds a pair at the end. Include an interleaved parameter and compare the actual decoded order in both cases. See `src-whatwg-url-search-params`.
 
 | Tempting shortcut | Required adaptation for the affected contract |
 | --- | --- |

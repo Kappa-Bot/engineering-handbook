@@ -2455,6 +2455,32 @@ sources:
     volatility: medium
     reuse: synthesize-and-link
 
+  - id: src-microsoft-windows-powershell-51-tee-object
+    title: "Windows PowerShell 5.1 Tee-Object - file and downstream pipeline"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/tee-object?view=powershell-5.1
+    canonical_language: en
+    applies_to: [powershell, artifact-verification, dependency-management]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-microsoft-powershell-76-tee-object
+    title: "PowerShell 7.6 Tee-Object - file encoding and downstream pipeline"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/tee-object?view=powershell-7.6
+    canonical_language: en
+    applies_to: [powershell, artifact-verification, dependency-management]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-microsoft-powershell-native-redirection
     title: "Microsoft PowerShell - about_Redirection, native command byte streams"
     tier: A

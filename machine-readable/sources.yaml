@@ -2403,6 +2403,19 @@ sources:
     volatility: medium
     reuse: synthesize-and-link
 
+  - id: src-csharp-multicast-delegate-invocation-results
+    title: "C# language specification - multicast delegate invocation and return values"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/language-specification/delegates#216-delegate-invocation
+    canonical_language: en
+    applies_to: [dotnet, release-verification, test-results]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-microsoft-dotnet-task-whenany
     title: "Microsoft .NET - Task.WhenAny completion and member outcomes"
     tier: A

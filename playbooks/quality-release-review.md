@@ -3,7 +3,7 @@ id: pb-quality-release-review
 kind: playbook
 status: active
 owner: engineering
-version: "0.6"
+version: "0.7"
 applies_to:
   - release-reviews
   - ci-cd-changes
@@ -11,6 +11,7 @@ applies_to:
 sources:
   - src-nist-ssdf-11
   - src-github-deployment-environments
+  - src-csharp-multicast-delegate-invocation-results
   - src-microsoft-powershell-native-redirection
   - src-ecc
   - src-git-shallow-history
@@ -147,6 +148,15 @@ explicit release
 ```
 
 The exact commands and budgets remain repository-local.
+
+When a release gate requires every check to pass and invokes a C#
+multicast delegate returning a Boolean, inspect the result of each required
+check. A normal invocation returns the last delegate's value. With an
+earlier false and a later true, the caller can receive true. An unhandled
+exception in a delegate also stops the remaining calls. Reverse two
+different results and include a throwing middle check in a fixture.
+Record which checks ran, their outcomes and the gate's final decision.
+See `src-csharp-multicast-delegate-invocation-results`.
 
 ### Keep a compact evidence ledger
 

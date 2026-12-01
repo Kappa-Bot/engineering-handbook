@@ -3,12 +3,13 @@ id: std-testing-release-quality-baseline
 kind: standard
 status: active
 owner: engineering
-version: "0.30"
+version: "0.31"
 applies_to:
   - application-repositories
   - services
   - releaseable-products
 sources:
+  - src-python-312-unittest-assertlogs-scope
   - src-python-312-unittest-subtest-result-count
   - src-python-312-mock-patch-dict-restoration
   - src-python-312-unittest-setup-cleanups
@@ -78,6 +79,12 @@ Rules involving money, permissions, tenant isolation, history, scheduling confli
 Happy-path-only coverage is insufficient for permission/integrity-sensitive behavior.
 
 ## 3. Clean and reproducible setup
+
+When a test uses assertLogs as a delivery receipt, verify the captured logger
+name, severity and message. Compare the selected logger with a propagating
+child, an unrelated logger and an event below the threshold. Include the
+actual assertion result when no eligible record is received.
+See `src-python-312-unittest-assertlogs-scope`.
 
 When a Python test reports parameter cases with `subTest()`, record the failed
 subtest and any later cases reached alongside the parent test count. One test

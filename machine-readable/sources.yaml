@@ -9350,6 +9350,19 @@ sources:
     volatility: medium
     reuse: synthesize-and-link
 
+  - id: src-whatwg-dom-text-normalize-live-range
+    title: "WHATWG DOM - Node.normalize Range endpoints"
+    tier: A
+    kind: official-standard
+    url: https://dom.spec.whatwg.org/#dom-node-normalize
+    canonical_language: en
+    applies_to: [interaction-continuity, dom]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-whatwg-html-shadow-active-element
     title: "WHATWG HTML Standard - Focus management and activeElement across shadow roots"
     tier: A

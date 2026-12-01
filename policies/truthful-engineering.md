@@ -3,10 +3,11 @@ id: pol-truthful-engineering
 kind: policy
 status: active
 owner: engineering
-version: "0.1"
+version: "0.2"
 applies_to:
   - all-repositories
 sources:
+  - src-python-312-json-raw-decode-end-index
   - src-nist-ssdf-11
   - src-owasp-asvs-500
 last_verified: 2026-08-15
@@ -64,6 +65,13 @@ Durable architecture/operations documentation SHOULD state the active source of 
 When a capability transitions from mock/scaffold to real production behavior, update the corresponding decisions, verification and operational docs in the same change where practical.
 
 ## Verification
+
+If a Python verifier uses `JSONDecoder.raw_decode` to accept one complete JSON
+document, inspect the returned end index and the remaining input. A valid
+first value can leave another value unconsumed. Exercise an ordinary
+trailing-whitespace control and a non-ASCII value. The index refers to the
+decoded string, so check encoded length separately for a byte-framed contract.
+See `src-python-312-json-raw-decode-end-index`.
 
 Reviewers SHOULD be able to answer:
 

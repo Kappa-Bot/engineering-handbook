@@ -1727,6 +1727,19 @@ sources:
     volatility: medium
     reuse: synthesize-and-link
 
+  - id: src-python-312-json-raw-decode-end-index
+    title: "Python JSONDecoder.raw_decode value and end index"
+    tier: A
+    kind: official-documentation
+    url: https://docs.python.org/3.12/library/json.html#json.JSONDecoder.raw_decode
+    canonical_language: en
+    applies_to: [python, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-python-312-json-parse-float
     title: "Python 3.12 json - decoding fractional numbers with parse_float"
     tier: A

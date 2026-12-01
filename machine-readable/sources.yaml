@@ -3268,6 +3268,19 @@ sources:
     volatility: high
     reuse: synthesize-and-link
 
+  - id: src-python-312-entrypoint-metadata
+    title: "Python 3.12 importlib.metadata entry point selection and loading"
+    tier: A
+    kind: official-docs
+    url: https://docs.python.org/3.12/library/importlib.metadata.html#entry-points
+    canonical_language: en
+    applies_to: [agent-runtime, plugins, metadata]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-openai-agents-api-multi-agent
     title: "OpenAI Agents API - Multi-agent session configuration"
     tier: A

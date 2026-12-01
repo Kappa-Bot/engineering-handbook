@@ -3,11 +3,12 @@ id: pat-interaction-continuity
 kind: pattern
 status: active
 owner: engineering
-version: "0.19"
+version: "0.20"
 applies_to:
   - user-facing-web-surfaces
   - interactive-web-controls
 sources:
+  - src-whatwg-html-text-range-replacement-selection
   - src-whatwg-html-history-state-methods
   - src-whatwg-html-hashchange-event
   - src-w3c-selection-api-native-input-change
@@ -42,6 +43,13 @@ review_due: 2027-05-13
 Apply when motion, a transient layer or multiple input sources can change what the user sees or controls. The [UI baseline](../standards/ui-ux-quality-baseline.md) defines the quality floor. The product owns the visual direction, input priorities and timing.
 
 ## Commit the interaction independently of the effect
+
+When a text-editing action uses `setRangeText()`, verify the next keystroke as
+well as the replacement text. The `select` and `end` modes can produce
+identical text with different selection ranges. Read `selectionStart` and
+`selectionEnd`, then type into the focused control to check whether the next
+character replaces the new text or follows it.
+See `src-whatwg-html-text-range-replacement-selection`.
 
 When an interaction updates its state from `hashchange`, exercise a normal
 fragment link and any `history.pushState()` path that changes the fragment.

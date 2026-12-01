@@ -6698,6 +6698,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-rust-195-iterator-nth-cursor
+    title: "Rust 1.95 Iterator::nth - consumed prefix and advancing cursor"
+    tier: A
+    kind: official-documentation
+    url: https://doc.rust-lang.org/1.95.0/std/iter/trait.Iterator.html#method.nth
+    canonical_language: en
+    applies_to: [rust, iterators, code-quality, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-rust-std-iterator-map-while
     title: "Rust standard library - Iterator::map_while and fused termination"
     tier: A

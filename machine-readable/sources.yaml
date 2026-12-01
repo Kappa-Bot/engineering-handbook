@@ -10702,6 +10702,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-rust-195-iterator-max-by-key-ties
+    title: "Rust Iterator max_by_key equal maxima"
+    tier: A
+    kind: official-documentation
+    url: https://doc.rust-lang.org/1.95.0/std/iter/trait.Iterator.html#method.max_by_key
+    canonical_language: en
+    applies_to: [rust, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-rust-195-btreemap-append-owner
     title: "Rust BTreeMap.append whole-map handoff"
     tier: A

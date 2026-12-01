@@ -3,11 +3,12 @@ id: pat-risk-based-verification-matrix
 kind: pattern
 status: active
 owner: engineering
-version: "0.38"
+version: "0.39"
 applies_to:
   - verification-plans
   - test-strategies
 sources:
+  - src-rust-195-iterator-max-by-key-ties
   - src-rust-195-btreemap-range-bounds
   - src-sqlite-case-expression-branch-evaluation
   - src-sqlite-name-resolution-temp-main-qualified
@@ -95,6 +96,8 @@ Example:
 | grounding of in-product AI answers | approved-source claims and missing-source abstention | local fixture / separately authorized model or hosted environment | affected answer or source behavior |
 
 ## Principles
+
+When a Rust consumer uses `max_by_key` where maxima can tie, verify which record reaches the caller. Include two distinct records with an equal maximum and repeat in reverse input order to expose any unstated tie policy. See `src-rust-195-iterator-max-by-key-ties`.
 
 When a Rust `BTreeMap` range contributes to a boundary-sensitive result, verify which keys and values the recipient receives. Include a stored key at each relevant inclusion or exclusion boundary and a legitimate empty range. See `src-rust-195-btreemap-range-bounds`.
 

@@ -2650,6 +2650,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-python-312-re-sub-replacement-template
+    title: "Python 3.12 re.sub string and function replacement"
+    tier: A
+    kind: official-documentation
+    url: https://docs.python.org/3.12/library/re.html#re.sub
+    canonical_language: en
+    applies_to: [python, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-python-312-difflib-autojunk-alignment
     title: "Python 3.12 difflib.SequenceMatcher automatic junk"
     tier: A

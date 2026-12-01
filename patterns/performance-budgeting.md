@@ -3,10 +3,11 @@ id: pat-performance-budgeting
 kind: pattern
 status: active
 owner: engineering
-version: "0.34"
+version: "0.35"
 applies_to:
   - performance-sensitive-products
 sources:
+  - src-rust-binaryheap-peek-mut-released-order
   - src-rust-195-binaryheap-iter-pop-delivery
   - src-rust-195-cow-owned-mutation
   - src-node-24-timerify-promise-completion
@@ -72,6 +73,8 @@ Examples:
 - API integration latency.
 
 ## Measure before optimizing
+
+When an existing Rust priority queue edits its top item through BinaryHeap.peek_mut, read the delivered priority after the guard is released. Exercise a decrease that moves the item and an unchanged peek. Verify actual pop order before attributing an observed result to the queue change. See `src-rust-binaryheap-peek-mut-released-order`.
 
 Capture a reproducible baseline before large optimization work when feasible.
 

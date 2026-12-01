@@ -9272,6 +9272,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-rust-binaryheap-peek-mut-released-order
+    title: "Rust BinaryHeap peek_mut guard and delivered priority"
+    tier: A
+    kind: official-documentation
+    url: https://doc.rust-lang.org/std/collections/struct.BinaryHeap.html#method.peek_mut
+    canonical_language: en
+    applies_to: [rust, heap, queue-receipts]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-rust-195-binaryheap-iter-pop-delivery
     title: "Rust 1.95 BinaryHeap iter and pop"
     tier: A

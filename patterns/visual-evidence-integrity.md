@@ -3,11 +3,12 @@ id: pat-visual-evidence-integrity
 kind: pattern
 status: active
 owner: engineering
-version: "0.6"
+version: "0.7"
 applies_to:
   - visual-regression
   - ui-acceptance
 sources:
+  - src-whatwg-canvas-smoothing-enabled
   - src-whatwg-html-canvas-putimagedata-pixel-placement
   - src-whatwg-html-canvas-bitmap-dimensions
   - src-pillow-image-alpha-composite
@@ -131,6 +132,12 @@ Duplicate detection is not a visual-regression algorithm; it is a guard against:
 - stale captures.
 
 ## 7. Review boards/contact sheets
+
+When a review depends on scaled canvas imagery, render the same source with
+image smoothing enabled and disabled. Sample actual pixels on both sides of a
+color boundary and include an unchanged border. Record the observed pixels and
+the scale used for that comparison.
+See `src-whatwg-canvas-smoothing-enabled`.
 
 When producing a visual comparison with putImageData, verify the actual
 destination pixels while a transform and global alpha are active. Compare an

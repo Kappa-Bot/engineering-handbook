@@ -3,11 +3,12 @@ id: pat-source-of-truth-boundaries
 kind: pattern
 status: active
 owner: engineering
-version: "0.3"
+version: "0.4"
 applies_to:
   - data-backed-products
   - integrated-systems
 sources:
+  - src-ecma262-set-intersection-order
   - src-dotnet-10-datatable-getchanges-copy
   - src-rust-195-from-utf8-lossy-replacement
   - src-nist-ssdf-11
@@ -48,6 +49,8 @@ replacement rendering. Verify the strict decode and the actual display value
 under the intended policy. See `src-rust-195-from-utf8-lossy-replacement`.
 
 ## Rules of thumb
+
+When JavaScript `Set.prototype.intersection()` feeds an ordered presentation or delivery, verify the actual result iteration order as well as membership. With ordinary Sets the smaller operand determines the visited member order. Equal sizes use the receiver's order. Apply an explicit ordering step when a separate contract defines the sequence. See `src-ecma262-set-intersection-order`.
 
 When a .NET handoff uses `DataTable.GetChanges`, identify the table whose
 change state the receiver reads. Capture the changed rows, then compare that

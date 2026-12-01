@@ -3,11 +3,14 @@ id: pat-risk-based-verification-matrix
 kind: pattern
 status: active
 owner: engineering
-version: "0.27"
+version: "0.28"
 applies_to:
   - verification-plans
   - test-strategies
 sources:
+  - src-dotnet-10-memorystream-exposed-segment
+  - src-dotnet-10-memorystream-complete-copy
+  - src-dotnet-10-stream-copyto-position
   - src-nist-ssdf-11
   - src-owasp-asvs-500
   - src-ecma262-string-code-units
@@ -295,6 +298,18 @@ a genuinely truncated ending and an ordinary unsplit control. Verify the
 actual consumer text after finalization and its expected handling of missing
 bytes. See `src-nodejs-24-readable-set-encoding` and
 `src-nodejs-24-string-decoder-finalization`.
+
+When an existing .NET byte consumer reads a `MemoryStream` segment, use a
+backing array with distinct bytes on both sides and move the stream
+position before reading. With `TryGetBuffer()`, check exposure success
+and pass along the segment's offset and count. Compare the full logical
+contents copied by `ToArray()` with the remaining bytes sent by
+`CopyTo()` from the current position. If the receiver needs an independent
+snapshot, change an exposed backing byte and verify what the earlier copy
+retains. Include a stream that denies backing-buffer exposure.
+See `src-dotnet-10-memorystream-exposed-segment`,
+`src-dotnet-10-memorystream-complete-copy` and
+`src-dotnet-10-stream-copyto-position`.
 
 ## Status vocabulary
 

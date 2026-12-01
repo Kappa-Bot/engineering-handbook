@@ -2351,6 +2351,45 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-dotnet-10-memorystream-exposed-segment
+    title: "Microsoft .NET 10 MemoryStream.TryGetBuffer - exposed ArraySegment"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/dotnet/api/system.io.memorystream.trygetbuffer?view=net-10.0
+    canonical_language: en
+    applies_to: [dotnet, testing, input-output]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-dotnet-10-memorystream-complete-copy
+    title: "Microsoft .NET 10 MemoryStream.ToArray - full logical contents"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/dotnet/api/system.io.memorystream.toarray?view=net-10.0
+    canonical_language: en
+    applies_to: [dotnet, testing, input-output]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-dotnet-10-stream-copyto-position
+    title: "Microsoft .NET 10 Stream.CopyTo - copy and cursor position"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/dotnet/api/system.io.stream.copyto?view=net-10.0
+    canonical_language: en
+    applies_to: [dotnet, testing, input-output]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-dotnet-10-fileshare-delete
     title: ".NET 10 FileShare.Delete - permission for subsequent deletion"
     tier: A

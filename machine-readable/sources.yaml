@@ -5713,6 +5713,19 @@ sources:
     volatility: medium
     reuse: synthesize-and-link
 
+  - id: src-whatwg-dom-connected-disconnected-order-mask
+    title: "WHATWG DOM - compareDocumentPosition flags"
+    tier: A
+    kind: official-standard
+    url: https://dom.spec.whatwg.org/#dom-node-comparedocumentposition
+    canonical_language: en
+    applies_to: [frontend-quality, dom]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-whatwg-dom-composed-event-path
     title: "WHATWG DOM event composedPath and retargeting"
     tier: A

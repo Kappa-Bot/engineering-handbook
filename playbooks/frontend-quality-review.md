@@ -3,10 +3,11 @@ id: pb-frontend-quality-review
 kind: playbook
 status: active
 owner: engineering
-version: "0.20"
+version: "0.21"
 applies_to:
   - user-facing-web-surfaces
 sources:
+  - src-whatwg-dom-connected-disconnected-order-mask
   - src-w3c-file-api-blob-url-revocation-receipt
   - src-whatwg-html-fieldset-form-attribute-ownership
   - src-whatwg-html-form-entry-list
@@ -433,6 +434,8 @@ For each original finding, record **resolved with evidence**, **retained with pr
 When issue creation is authorized, reuse the existing issue for the same route/component and failure class. Include the exact build/state, reproduction, impact, acceptance condition and redacted evidence. An audit schedules nothing and publishes nothing by itself.
 
 ## 9. Accessibility and interaction review
+
+When inspection relies on compareDocumentPosition for document order, check whether the compared nodes share a tree before accepting an ordering bit. A disconnected result can also contain a preceding or following bit. Verify both directions before attachment and after the nodes share the intended tree. See `src-whatwg-dom-connected-disconnected-order-mask`.
 
 Verify applicable:
 

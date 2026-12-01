@@ -3,11 +3,12 @@ id: pb-modern-web-platform-workflow
 kind: playbook
 status: active
 owner: engineering
-version: "1.18"
+version: "1.19"
 applies_to:
   - user-facing-web-surfaces
   - browser-platform-changes
 sources:
+  - src-whatwg-html-iframe-lazy-loading
   - src-modern-web-guidance
   - src-modern-web-guidance-src
   - src-ponytail
@@ -264,6 +265,14 @@ surrounding content.
 An eager control can show a request before usable image data arrives.
 Record the browser and viewport because the loading distance can vary.
 See `src-whatwg-html-native-image-lazy-loading`.
+
+When an existing iframe uses `loading="lazy"`, compare its actual request
+before and after the frame approaches the viewport. Include a far-offscreen
+fixture with scripting disabled, where the loading mechanism should fetch
+without waiting for scrolling, and an eager reference. Read the loaded frame
+content and keep the existing approved third-party loading and consent
+boundary. See `src-whatwg-html-iframe-lazy-loading`,
+`src-whatwg-html-native-image-lazy-loading`.
 
 When a page changes an image source while awaiting `img.decode()`, hold
 the first image response and confirm that its decode promise is still

@@ -4829,6 +4829,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-whatwg-html-iframe-lazy-loading
+    title: "WHATWG HTML iframe - loading attribute"
+    tier: A
+    kind: official-standard
+    url: https://html.spec.whatwg.org/multipage/iframe-embed-object.html#attr-iframe-loading
+    canonical_language: en
+    applies_to: [web, iframe, lazy-loading]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-whatwg-html-native-image-lazy-loading
     title: "WHATWG HTML Living Standard - Native lazy image loading and resumption"
     tier: A

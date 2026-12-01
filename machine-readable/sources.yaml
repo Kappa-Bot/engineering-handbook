@@ -8531,6 +8531,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-rust-mpsc-receiver-try-iter
+    title: "Rust mpsc Receiver try_iter and try_recv outcomes"
+    tier: A
+    kind: official-documentation
+    url: https://doc.rust-lang.org/std/sync/mpsc/struct.Receiver.html#method.try_iter
+    canonical_language: en
+    applies_to: [rust, concurrency, logical-handoff]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-rust-195-option-take-if
     title: "Rust 1.95 Option.take_if - mutable predicate and conditional extraction"
     tier: A

@@ -5973,6 +5973,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-rust-195-select-nth-unstable-partition
+    title: "Rust 1.95 slice select_nth_unstable"
+    tier: A
+    kind: official-documentation
+    url: https://doc.rust-lang.org/1.95.0/std/primitive.slice.html#method.select_nth_unstable
+    canonical_language: en
+    applies_to: [rust, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-rust-195-slice-sort-cached-key
     title: "Rust 1.95.0 slice - stable sorting with cached keys"
     tier: A

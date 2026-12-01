@@ -8622,6 +8622,32 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-w3c-png3-static-image-animation
+    title: "PNG static image and animation structure"
+    tier: A
+    kind: official-specification
+    url: https://www.w3.org/TR/png-3/#structure
+    canonical_language: en
+    applies_to: [image-processing, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-pillow-apng-default-image-frame-index
+    title: "Pillow APNG decoding and frame indices"
+    tier: A
+    kind: official-documentation
+    url: https://pillow.readthedocs.io/en/stable/handbook/image-file-formats.html#apng-sequences
+    canonical_language: en
+    applies_to: [image-processing, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-playwright-locator-click
     title: "Playwright - Locator click and actionability"
     tier: A

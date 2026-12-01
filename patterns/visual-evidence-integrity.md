@@ -3,11 +3,13 @@ id: pat-visual-evidence-integrity
 kind: pattern
 status: active
 owner: engineering
-version: "0.2"
+version: "0.3"
 applies_to:
   - visual-regression
   - ui-acceptance
 sources:
+  - src-w3c-png3-static-image-animation
+  - src-pillow-apng-default-image-frame-index
   - src-playwright-locator-click
   - src-ecc
 last_verified: 2026-11-05
@@ -71,6 +73,13 @@ Where browser persistence matters:
 An "empty" capture MUST NOT accidentally inherit a draft from a previous scenario. Viewport/theme/project loops MUST NOT leak local/session state unless the scenario explicitly tests persistence.
 
 ## 4. Bind provenance to the artifact
+
+When a still from an animated PNG is used as visual evidence, specify whether
+it should show the static image or the first animation frame. A separate
+static image can precede the animation. In Pillow, check `default_image`
+before selecting the frame index. Reopen the exported still and verify a
+distinguishing pixel or other visible marker for the promised state.
+See `src-w3c-png3-static-image-animation` and `src-pillow-apng-default-image-frame-index`.
 
 When visual evidence is used for durable acceptance/release claims, retain enough metadata to establish what produced it.
 

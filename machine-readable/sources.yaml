@@ -1415,6 +1415,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-python-312-unittest-mock-contiguous-calls
+    title: "Python 3.12 Mock.assert_has_calls and sequential calls"
+    tier: A
+    kind: official-documentation
+    url: https://docs.python.org/3.12/library/unittest.mock.html#unittest.mock.Mock.assert_has_calls
+    canonical_language: en
+    applies_to: [python, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-python-312-asyncmock-await-receipt
     title: "Python 3.12 AsyncMock await assertions"
     tier: A

@@ -4945,6 +4945,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-python-312-os-walk-directory-frontier
+    title: "Python os.walk mutable directory frontier"
+    tier: A
+    kind: official-documentation
+    url: https://docs.python.org/3.12/library/os.html#os.walk
+    canonical_language: en
+    applies_to: [python, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-python-312-pathfinder-locator
     title: "Python 3.12 PathFinder.find_spec path entries"
     tier: A

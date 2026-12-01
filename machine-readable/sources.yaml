@@ -8388,6 +8388,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-rust-195-from-utf8-lossy-replacement
+    title: "Rust 1.95 String.from_utf8_lossy replacement and borrowed values"
+    tier: A
+    kind: official-documentation
+    url: https://doc.rust-lang.org/1.95.0/std/string/struct.String.html#method.from_utf8_lossy
+    canonical_language: en
+    applies_to: [rust, text-decoding, data-integrity]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-rust-std-read-exact-errors
     title: "Rust standard library - Read::read_exact and interrupted reads"
     tier: A

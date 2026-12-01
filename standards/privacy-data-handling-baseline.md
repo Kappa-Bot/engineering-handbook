@@ -3,7 +3,7 @@ id: std-privacy-data-handling-baseline
 kind: standard
 status: active
 owner: engineering
-version: "0.8"
+version: "0.9"
 applies_to:
   - applications
   - services
@@ -11,6 +11,7 @@ applies_to:
   - connected-products
   - ai-agentic-workflows
 sources:
+  - src-whatwg-html-history-state-methods
   - src-whatwg-html-link-noreferrer
   - src-whatwg-html-link-noopener
   - src-whatwg-fetch-request-credentials-mode
@@ -55,6 +56,13 @@ For each material purpose, identify actual data fields/categories, controller an
 Do not infer that a product stores no personal data because its public form is absent or its analytics SDK claims to use no cookies. Do not invent vendors, data locations, legal bases, DPA acceptance or fixed universal retention periods.
 
 ## 2. Minimum necessary data and purpose-specific behavior
+
+When an approved same-document workflow uses `history.pushState()`, inspect
+the data associated with the history entry as well as the visible URL. The
+entry can retain a serialized copy of supplied data. Read the value after
+back/forward traversal and compare it with the requests actually sent before
+describing where that data went.
+See `src-whatwg-html-history-state-methods`.
 
 When a privacy review covers links opened in a new tab, verify opener
 isolation and referrer delivery separately on an approved destination.

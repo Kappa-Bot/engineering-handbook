@@ -3092,6 +3092,32 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-powershell-51-select-string-allmatches
+    title: "Windows PowerShell Select-String AllMatches"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/select-string?view=powershell-5.1#-allmatches
+    canonical_language: en
+    applies_to: [powershell, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-powershell-76-select-string-allmatches
+    title: "PowerShell Select-String AllMatches"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/select-string?view=powershell-7.6#-allmatches
+    canonical_language: en
+    applies_to: [powershell, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-microsoft-windows-powershell-51-tee-object
     title: "Windows PowerShell 5.1 Tee-Object - file and downstream pipeline"
     tier: A

@@ -3,12 +3,14 @@ id: pb-quality-release-review
 kind: playbook
 status: active
 owner: engineering
-version: "0.8"
+version: "0.9"
 applies_to:
   - release-reviews
   - ci-cd-changes
   - high-risk-changes
 sources:
+  - src-powershell-51-select-string-allmatches
+  - src-powershell-76-select-string-allmatches
   - src-python-312-asyncmock-await-receipt
   - src-nist-ssdf-11
   - src-github-deployment-environments
@@ -132,6 +134,13 @@ Remove or consolidate when appropriate:
 Git history is normally the archive. A repository should not pay maintenance or CI cost to keep completed execution machinery alive without a current consumer.
 
 ## 8. Run gates
+
+When a PowerShell release check counts occurrences with `Select-String`,
+distinguish matching lines from the entries in each `MatchInfo.Matches`
+collection. Exercise two matches on one line and another on a separate line.
+Compare default output with `-AllMatches` and check each reported value and
+position before using the count.
+See `src-powershell-51-select-string-allmatches` and `src-powershell-76-select-string-allmatches`.
 
 Prefer deterministic cheap gates first, then scope-dependent local/milestone checks, then expensive remote/native checks only where they add distinct evidence.
 

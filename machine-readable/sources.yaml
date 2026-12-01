@@ -1519,6 +1519,32 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-powershell-51-export-csv-first-object
+    title: "Windows PowerShell 5.1 Export-Csv - first object defines the columns"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/export-csv?view=powershell-5.1#notes
+    canonical_language: en
+    applies_to: [powershell, csv, data-integrity]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-powershell-76-export-csv-first-object
+    title: "PowerShell 7.6 Export-Csv - first object defines the columns"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/export-csv?view=powershell-7.6#notes
+    canonical_language: en
+    applies_to: [powershell, csv, data-integrity]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-powershell-51-export-csv-use-culture
     title: "Windows PowerShell 5.1 Export-Csv - current culture separator"
     tier: A

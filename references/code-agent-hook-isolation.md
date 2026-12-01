@@ -3,9 +3,9 @@ id: ref-coding-agent-hook-isolation
 kind: reference
 status: active
 owner: engineering
-version: "1.2"
+version: "1.3"
 applies_to: [coding-agents, developer-workstations, agent-plugins, engineering-handbook]
-sources: [src-claude-code-hooks-reference, src-cursor-hooks-reference, src-gemini-cli-hooks-reference, src-vscode-agent-hooks-reference, src-github-copilot-hooks-reference, src-cline-hooks-reference, src-opencode-hooks-reference]
+sources: [src-claude-code-hooks-reference, src-cursor-hooks-reference, src-gemini-cli-hooks-reference, src-vscode-agent-hooks-reference, src-github-copilot-hooks-reference, src-cline-hooks-reference, src-opencode-hooks-reference, src-python-312-find-spec-parent-import, src-python-312-pathfinder-locator]
 last_verified: 2026-11-21
 review_due: 2027-02-20
 ---
@@ -38,6 +38,15 @@ An instruction file/skill can provide static guidance without running a command;
 The named events are **illustrations, not a complete vendor-neutral event schema**. Client versions, remote execution, enterprise policy, installed plugins and custom agents may contribute additional sources. A developer workstation audit cannot certify an organization-managed remote agent or an app it has never inspected.
 
 Official references: [Claude Code hooks](https://code.claude.com/docs/en/hooks), [Cursor hooks](https://cursor.com/docs/hooks), [Gemini CLI hooks](https://geminicli.com/docs/hooks/reference/), [VS Code agent hooks](https://code.visualstudio.com/docs/agent-customization/hooks), [Cline hooks](https://docs.cline.bot/customization/hooks), [OpenCode plugin hooks](https://opencode.ai/docs/build/plugins/server). Windsurf hook locations may vary by editor/integration and were partially corroborated from the client-specific documentation mirrored by community integrations; verify the installed client before touching them.
+
+For an existing Python extension inventory that promises passive discovery,
+exercise a dotted importlib.util.find_spec lookup on an owned package with a
+parent initialization marker. The dotted lookup can initialize the parent
+before a child is located. Compare it with a path-directed PathFinder lookup
+on the known package directory and inspect the actual parent and child
+markers. Keep explicit execution in the authorized activation step. See
+`src-python-312-find-spec-parent-import`,
+`src-python-312-pathfinder-locator`.
 
 ## Offline, bounded inventory and recovery
 

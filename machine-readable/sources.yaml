@@ -3281,6 +3281,32 @@ sources:
     volatility: high
     reuse: synthesize-and-link
 
+  - id: src-python-312-find-spec-parent-import
+    title: "Python 3.12 importlib dotted find_spec and parent import"
+    tier: A
+    kind: official-docs
+    url: https://docs.python.org/3.12/library/importlib.html#importlib.util.find_spec
+    canonical_language: en
+    applies_to: [agent-runtime, python, module-discovery]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-python-312-pathfinder-locator
+    title: "Python 3.12 PathFinder.find_spec path entries"
+    tier: A
+    kind: official-docs
+    url: https://docs.python.org/3.12/library/importlib.html#importlib.machinery.PathFinder.find_spec
+    canonical_language: en
+    applies_to: [agent-runtime, python, module-discovery]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-openai-codex-agents
     title: "OpenAI Codex - AGENTS.md"
     tier: A

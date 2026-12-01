@@ -9571,6 +9571,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-fetch-null-body-status-response-construction
+    title: "Fetch Response initialization and null-body statuses"
+    tier: A
+    kind: official-specification
+    url: https://fetch.spec.whatwg.org/#initialize-a-response
+    canonical_language: en
+    applies_to: [web-platform, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-whatwg-html-text-control-selection
     title: "WHATWG HTML Standard - APIs for the text control selections"
     tier: A

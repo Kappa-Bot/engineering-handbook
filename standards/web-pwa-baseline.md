@@ -3,11 +3,12 @@ id: std-web-pwa-baseline
 kind: standard
 status: active
 owner: engineering
-version: "0.6"
+version: "0.7"
 applies_to:
   - installable-web-surfaces
   - pwa-capable-web-apps
 sources:
+  - src-fetch-null-body-status-response-construction
   - src-w3c-appmanifest
   - src-w3c-service-workers
   - src-whatwg-fetch-response-clone
@@ -88,6 +89,12 @@ An installed web app keeps the web application's security model unless the produ
 Install UI SHOULD communicate only what installation actually changes (for example launch convenience or standalone display) and MUST NOT imply unsupported offline/security capabilities.
 
 ## 4. Service workers are optional capabilities
+
+When a service worker constructs a no-content response, exercise a null body
+and explicit zero-length body inputs with the intended status. Verify whether
+construction succeeds and what the caller receives. Compare a status that
+permits an empty stream before treating them as equivalent.
+See `src-fetch-null-body-status-response-construction`.
 
 The Web App Manifest and Service Workers are separate platform mechanisms. Do not add a service worker solely because the product is called a PWA.
 

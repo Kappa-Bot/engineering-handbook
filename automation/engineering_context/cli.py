@@ -281,6 +281,11 @@ def cmd_context(args) -> int:
         capsule_dict["delta"] = delta
     payload = {"schema": AGENT_CONTEXT_SCHEMA, "mode": args.mode, "context_id": capsule.id, "descriptor": descriptor.to_dict(), "repo_route": route, "capsule": capsule_dict, "uncertain": [dict(item) for item in descriptor.uncertain], "planning_ir_seed": ir.to_dict()}
     payload["discovery"] = {"index_hash": index["index_hash"], "suggested_reading": _ranked_reading(canonical_root, index, args.task, limit=5), "absence_of_matches_is_not_clearance": True}
+    if getattr(args, "memory_db", None):
+        from .memory_cli import contextual_recall
+
+        payload["memory"] = contextual_recall(args.memory_db, args.task, index,
+                                             payload["discovery"]["suggested_reading"], args.memory_bytes)
     if args.metrics:
         payload["metrics"] = {
             "candidate_units": capsule.candidate_count,
@@ -495,6 +500,8 @@ def build_parser() -> argparse.ArgumentParser:
     context_cmd.add_argument("--task", required=True)
     context_cmd.add_argument("--changed", action="append", default=[])
     context_cmd.add_argument("--base-context", type=Path)
+    context_cmd.add_argument("--memory-db", type=Path, help="Explicit local Mindset memory projection")
+    context_cmd.add_argument("--memory-bytes", type=int, default=4096, help="Bound the optional memory payload")
     context_cmd.add_argument("--metrics", action="store_true")
     context_cmd.add_argument("--pretty", action="store_true")
     context_cmd.set_defaults(func=cmd_context)
@@ -506,6 +513,9 @@ def build_parser() -> argparse.ArgumentParser:
     doctor_cmd = sub.add_parser("doctor"); doctor_cmd.add_argument("--root", type=Path, required=True); doctor_cmd.add_argument("--repo", type=Path); doctor_cmd.add_argument("--pretty", action="store_true"); doctor_cmd.set_defaults(func=cmd_doctor)
     integrity_cmd = sub.add_parser("integrity"); integrity_cmd.add_argument("--root", type=Path, required=True); integrity_cmd.add_argument("--pretty", action="store_true"); integrity_cmd.set_defaults(func=cmd_integrity)
     visual_cmd = sub.add_parser("visual-directions"); visual_cmd.add_argument("--root", type=Path, required=True); visual_cmd.add_argument("--surface"); visual_cmd.add_argument("--style"); visual_cmd.add_argument("--local-style"); visual_cmd.add_argument("--pretty", action="store_true"); visual_cmd.set_defaults(func=cmd_visual_directions)
+    from .memory_cli import add_memory_commands
+
+    add_memory_commands(sub, _emit)
     return parser
 
 

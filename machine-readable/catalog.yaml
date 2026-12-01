@@ -1,5 +1,11 @@
 version: "0.2"
 documents:
+  - id: ref-melodiq-memory
+    kind: reference
+    path: references/melodiq-memory.md
+    status: active
+    applies_to: [engineering-handbook, agent-tooling, knowledge-management]
+
   - id: pb-engineering-quality-audit
     kind: playbook
     path: playbooks/engineering-quality-audit.md

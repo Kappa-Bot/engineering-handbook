@@ -9545,6 +9545,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-dotnet-10-concurrentqueue-enumerator-snapshot
+    title: ".NET 10 ConcurrentQueue enumeration snapshot"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/dotnet/api/system.collections.concurrent.concurrentqueue-1.getenumerator?view=net-10.0
+    canonical_language: en
+    applies_to: [dotnet, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-dotnet-10-concurrentdictionary-getoradd-factory
     title: ".NET 10 ConcurrentDictionary.GetOrAdd - value factory and returned value"
     tier: A

@@ -3,7 +3,7 @@ id: pb-engineering-quality-audit
 kind: playbook
 status: active
 owner: engineering
-version: "0.1"
+version: "0.2"
 applies_to:
   - application-repositories
   - services
@@ -11,6 +11,7 @@ applies_to:
   - public-websites
   - connected-products
 sources:
+  - src-python-312-difflib-autojunk-alignment
   - src-nist-ssdf-11
   - src-owasp-asvs-500
   - src-w3c-wcag-22
@@ -91,6 +92,14 @@ Classify `Critical`, `Important`, `Minor` by likely consequence, not cosmetic co
 **Quality closure:** reread all material findings against the final tested bytes; attach before/after evidence when it changes the acceptance decision. Report open, deferred, blocked or intentionally scoped exclusions. Do not claim independent review from the author's own read.
 
 **Release:** only if independently authorized, apply [Quality and Release Review](quality-release-review.md) and target-specific readiness gates. Git merge, successful build, Preview, SQL migration, deployed SHA, server logs, production smoke and a physical-device pass are separate proof states. No new metered CI job or external payment is implied.
+
+When an existing diff-based review metric depends on line alignment,
+exercise repetitive inputs and a distinct-line control. With Python
+difflib.SequenceMatcher, compare default autojunk with the explicit
+alternative. Verify reconstructed output and report how matched lines
+changed before trusting the similarity score. Measure the actual cost when
+performance affects adoption. See
+`src-python-312-difflib-autojunk-alignment`.
 
 ## Agent context contract
 

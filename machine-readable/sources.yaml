@@ -843,6 +843,19 @@ sources:
     volatility: medium
     reuse: synthesize-and-link
 
+  - id: src-dotnet-10-cancellation-registration-unregister
+    title: "CancellationTokenRegistration.Unregister return and running callbacks"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtokenregistration.unregister?view=net-10.0#system-threading-cancellationtokenregistration-unregister
+    canonical_language: en
+    applies_to: [dotnet, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-dotnet-10-cancellation-source-tryreset
     title: ".NET 10 CancellationTokenSource.TryReset - prior registration and token scope"
     tier: A
@@ -986,6 +999,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-ecma262-promise-allsettled-receipts
+    title: "ECMAScript Promise.allSettled and per-input terminal records"
+    tier: A
+    kind: official-standard
+    url: https://tc39.es/ecma262/multipage/control-abstraction-objects.html#sec-promise.allsettled
+    canonical_language: en
+    applies_to: [javascript, async, operability]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-dotnet-10-blockingcollection-is-completed
     title: ".NET 10 BlockingCollection.IsCompleted - closed and empty"
     tier: A
@@ -1114,6 +1140,19 @@ sources:
     last_verified: 2026-11-30
     review_due: 2027-05-30
     volatility: medium
+    reuse: synthesize-and-link
+
+  - id: src-dotnet-10-ziparchive-dispose
+    title: "ZipArchive.Dispose completes writing the archive"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/dotnet/api/system.io.compression.ziparchive.dispose?view=net-10.0#system-io-compression-ziparchive-dispose
+    canonical_language: en
+    applies_to: [dotnet, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
     reuse: synthesize-and-link
 
   - id: src-dotnet-ziparchive-getentry
@@ -1246,6 +1285,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-python-312-asyncmock-await-receipt
+    title: "Python 3.12 AsyncMock await assertions"
+    tier: A
+    kind: official-documentation
+    url: https://docs.python.org/3.12/library/unittest.mock.html#unittest.mock.AsyncMock.assert_awaited
+    canonical_language: en
+    applies_to: [python, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-python-312-mock-mutable-call-arguments
     title: "Python 3.12 unittest.mock - recorded calls with mutable arguments"
     tier: A
@@ -1253,6 +1305,19 @@ sources:
     url: https://docs.python.org/3.12/library/unittest.mock-examples.html#coping-with-mutable-arguments
     canonical_language: en
     applies_to: [python, observability, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-python-312-counter-zero-counts
+    title: "Python collections.Counter zeros and equality"
+    tier: A
+    kind: official-documentation
+    url: https://docs.python.org/3.12/library/collections.html#collections.Counter
+    canonical_language: en
+    applies_to: [python, observability, metrics]
     status: active
     last_verified: 2026-12-01
     review_due: 2027-06-01
@@ -1376,6 +1441,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-python-312-graphlib-cycle-recovery
+    title: "Python graphlib recovery after a cycle"
+    tier: A
+    kind: official-documentation
+    url: https://docs.python.org/3.12/library/graphlib.html#graphlib.TopologicalSorter.prepare
+    canonical_language: en
+    applies_to: [python, dependencies, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-python-312-asyncio-task-group
     title: "Python 3.12 - Task groups, cancellation and grouped failures"
     tier: A
@@ -1435,6 +1513,19 @@ sources:
     url: https://docs.python.org/3.12/library/argparse.html#partial-parsing
     canonical_language: en
     applies_to: [python, cli, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-python-312-argparse-filetype-output
+    title: "Python 3.12 argparse FileType and file opening"
+    tier: A
+    kind: official-documentation
+    url: https://docs.python.org/3.12/library/argparse.html#filetype-objects
+    canonical_language: en
+    applies_to: [python, command-line, output-files]
     status: active
     last_verified: 2026-12-01
     review_due: 2027-06-01
@@ -2208,6 +2299,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-python-312-typing-runtime-protocol
+    title: "Python runtime-checkable protocol attribute checks"
+    tier: A
+    kind: official-documentation
+    url: https://docs.python.org/3.12/library/typing.html#typing.runtime_checkable
+    canonical_language: en
+    applies_to: [python, capability, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-python-312-inspect-signature-wrapped
     title: "Python 3.12 inspect.signature - wrapped callables"
     tier: A
@@ -2228,6 +2332,19 @@ sources:
     url: https://docs.python.org/3.12/library/functools.html#functools.wraps
     canonical_language: en
     applies_to: [python, api-contract, reflection]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-python-312-difflib-autojunk-alignment
+    title: "Python 3.12 difflib.SequenceMatcher automatic junk"
+    tier: A
+    kind: official-documentation
+    url: https://docs.python.org/3.12/library/difflib.html#difflib.SequenceMatcher
+    canonical_language: en
+    applies_to: [python, review-evidence, diffs]
     status: active
     last_verified: 2026-12-01
     review_due: 2027-06-01
@@ -2689,6 +2806,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-microsoft-powershell-pipeline-property-binding
+    title: "PowerShell advanced parameter binding by property name"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_functions_advanced_parameters?view=powershell-7.5#valuefrompipelinebypropertyname-argument
+    canonical_language: en
+    applies_to: [powershell, shell, testing]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-microsoft-powershell-76-select-object-wait
     title: "Microsoft PowerShell 7.6 - Select-Object -Wait"
     tier: A
@@ -2712,6 +2842,32 @@ sources:
     status: active
     last_verified: 2026-11-30
     review_due: 2027-05-30
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-powershell-51-common-error-action
+    title: "Windows PowerShell 5.1 common parameters and ErrorAction"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_commonparameters?view=powershell-5.1#-erroraction
+    canonical_language: en
+    applies_to: [powershell, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-powershell-76-common-error-action
+    title: "PowerShell 7.6 common parameters and ErrorAction"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_commonparameters?view=powershell-7.6#-erroraction
+    canonical_language: en
+    applies_to: [powershell, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
     volatility: low
     reuse: synthesize-and-link
 
@@ -2806,6 +2962,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-dotnet-10-hashset-lookup-stored-value
+    title: ".NET HashSet.TryGetValue and the stored value"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.hashset-1.trygetvalue?view=net-10.0#system-collections-generic-hashset-1-trygetvalue(-0-0@)
+    canonical_language: en
+    applies_to: [dotnet, data-integrity]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-dotnet-10-sortedset-bounded-view
     title: "Microsoft .NET 10 SortedSet.GetViewBetween - shared bounded view"
     tier: A
@@ -2813,6 +2982,19 @@ sources:
     url: https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.sortedset-1.getviewbetween?view=net-10.0
     canonical_language: en
     applies_to: [dotnet, testing, collection-ownership]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-dotnet-10-file-openwrite-tail
+    title: "File.OpenWrite and existing file length"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/dotnet/api/system.io.file.openwrite?view=net-10.0#system-io-file-openwrite(system-string)
+    canonical_language: en
+    applies_to: [dotnet, verification]
     status: active
     last_verified: 2026-12-01
     review_due: 2027-06-01
@@ -3463,6 +3645,19 @@ sources:
     volatility: high
     reuse: synthesize-and-link
 
+  - id: src-python-312-venv-running-prefix
+    title: "Python 3.12 venv interpreter and prefixes"
+    tier: A
+    kind: official-documentation
+    url: https://docs.python.org/3.12/library/venv.html#how-venvs-work
+    canonical_language: en
+    applies_to: [python, local-adoption, virtual-environments]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-python-312-entrypoint-metadata
     title: "Python 3.12 importlib.metadata entry point selection and loading"
     tier: A
@@ -3489,6 +3684,19 @@ sources:
     volatility: high
     reuse: synthesize-and-link
 
+  - id: src-python-312-inspect-getattr-static
+    title: "Python 3.12 static attribute inspection"
+    tier: A
+    kind: official-documentation
+    url: https://docs.python.org/3.12/library/inspect.html#inspect.getattr_static
+    canonical_language: en
+    applies_to: [python, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-python-312-find-spec-parent-import
     title: "Python 3.12 importlib dotted find_spec and parent import"
     tier: A
@@ -3496,6 +3704,19 @@ sources:
     url: https://docs.python.org/3.12/library/importlib.html#importlib.util.find_spec
     canonical_language: en
     applies_to: [agent-runtime, python, module-discovery]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-python-312-tokenize-source-encoding
+    title: "Python 3.12 tokenize.open and source encoding"
+    tier: A
+    kind: official-documentation
+    url: https://docs.python.org/3.12/library/tokenize.html#tokenize.open
+    canonical_language: en
+    applies_to: [python, static-analysis, source-read]
     status: active
     last_verified: 2026-12-01
     review_due: 2027-06-01
@@ -3526,6 +3747,19 @@ sources:
     last_verified: 2026-08-15
     review_due: 2026-11-15
     volatility: high
+    reuse: synthesize-and-link
+
+  - id: src-python-312-importlib-as-file-lease
+    title: "Python 3.12 importlib resources as_file lifetime"
+    tier: A
+    kind: official-documentation
+    url: https://docs.python.org/3.12/library/importlib.resources.html#importlib.resources.as_file
+    canonical_language: en
+    applies_to: [python, bundle-verification, temporary-file]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
     reuse: synthesize-and-link
 
   - id: src-openai-codex-skills
@@ -3684,6 +3918,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-git-244-update-ref-transaction
+    title: "Git update-ref multi-reference transaction"
+    tier: A
+    kind: official-documentation
+    url: https://github.com/git/git/blob/v2.44.0/Documentation/git-update-ref.txt#L144-L148
+    canonical_language: en
+    applies_to: [git, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-git-244-bundle-recipient-prerequisites
     title: "Git 2.44 bundle - verify recipient prerequisites and list advertised refs"
     tier: A
@@ -3697,6 +3944,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-git-244-checkout-index-temp-mapping
+    title: "Git v2.44 checkout-index temporary path mapping"
+    tier: A
+    kind: official-documentation
+    url: https://github.com/git/git/blob/v2.44.0/Documentation/git-checkout-index.txt#L100-L145
+    canonical_language: en
+    applies_to: [git, release-provenance, index]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-git-244-cat-file-batch-missing
     title: "Git 2.44 cat-file - missing object in batch output"
     tier: A
@@ -3704,6 +3964,19 @@ sources:
     url: https://github.com/git/git/blob/v2.44.0/Documentation/git-cat-file.txt#L336-L341
     canonical_language: en
     applies_to: [git, release-verification, object-identity]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-git-244-ls-remote-match-status
+    title: "Git ls-remote exit status for a matching reference"
+    tier: A
+    kind: official-documentation
+    url: https://github.com/git/git/blob/v2.44.0/Documentation/git-ls-remote.txt#L48-L52
+    canonical_language: en
+    applies_to: [git, verification]
     status: active
     last_verified: 2026-12-01
     review_due: 2027-06-01
@@ -3951,6 +4224,19 @@ sources:
     url: https://github.com/git/git/blob/v2.44.0/Documentation/git-merge-base.txt#L55-L59
     canonical_language: en
     applies_to: [git, ancestry, workspace-hygiene]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-git-244-for-each-ref-merged
+    title: "Git for-each-ref merged and unmerged tip filters"
+    tier: A
+    kind: official-documentation
+    url: https://git-scm.com/docs/git-for-each-ref/2.44.0#Documentation/git-for-each-ref.txt---mergedltobjectgt
+    canonical_language: en
+    applies_to: [git, workspace, provenance]
     status: active
     last_verified: 2026-12-01
     review_due: 2027-06-01
@@ -4320,6 +4606,19 @@ sources:
     last_verified: 2026-11-22
     review_due: 2027-02-22
     volatility: medium
+    reuse: synthesize-and-link
+
+  - id: src-whatwg-html-messageport-start
+    title: "HTML MessagePort start and activation"
+    tier: A
+    kind: official-documentation
+    url: https://html.spec.whatwg.org/multipage/web-messaging.html#dom-messageport-start
+    canonical_language: en
+    applies_to: [web-platform, messaging, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
     reuse: synthesize-and-link
 
   - id: src-whatwg-html-popover-hint
@@ -4797,6 +5096,19 @@ sources:
     url: https://nodejs.org/download/release/v24.14.1/docs/api/process.html#processargv
     canonical_language: en
     applies_to: [node, cli, arguments]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-python-312-weakref-finalize-owner
+    title: "Python weakref.finalize callback ownership"
+    tier: A
+    kind: official-documentation
+    url: https://docs.python.org/3.12/library/weakref.html#weakref.finalize
+    canonical_language: en
+    applies_to: [python, lifecycle, performance]
     status: active
     last_verified: 2026-12-01
     review_due: 2027-06-01
@@ -5768,6 +6080,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-dotnet-10-base64-try-decode-destination
+    title: ".NET Convert.TryFromBase64String failure destination"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/dotnet/api/system.convert.tryfrombase64string?view=net-10.0#system-convert-tryfrombase64string(system-string-system-span((system-byte))-system-int32@)
+    canonical_language: en
+    applies_to: [dotnet, api-contract, buffers]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-dotnet-10-fixedtimeequals-width
     title: ".NET 10 CryptographicOperations.FixedTimeEquals - byte sequences and length"
     tier: A
@@ -5934,6 +6259,19 @@ sources:
     status: active
     last_verified: 2026-11-21
     review_due: 2027-05-21
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-node-24-module-is-builtin
+    title: "Node v24.14.1 module isBuiltin classification"
+    tier: A
+    kind: official-documentation
+    url: https://github.com/nodejs/node/blob/v24.14.1/doc/api/module.md#L138-L180
+    canonical_language: en
+    applies_to: [node, module-inventory, dependencies]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
     volatility: low
     reuse: synthesize-and-link
 
@@ -6631,6 +6969,19 @@ sources:
     status: active
     last_verified: 2026-11-30
     review_due: 2027-05-30
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-python-312-dataclasses-replace-init-false
+    title: "Python dataclasses.replace and fields excluded from initialization"
+    tier: A
+    kind: official-documentation
+    url: https://docs.python.org/3.12/library/dataclasses.html#dataclasses.replace
+    canonical_language: en
+    applies_to: [python, data-integrity]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
     volatility: low
     reuse: synthesize-and-link
 
@@ -7478,6 +7829,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-python-312-contextlib-suppress-groups
+    title: "Python 3.12 contextlib.suppress with exception groups"
+    tier: A
+    kind: official-documentation
+    url: https://docs.python.org/3.12/library/contextlib.html#contextlib.suppress
+    canonical_language: en
+    applies_to: [python, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-python-312-exitstack-pop-all
     title: "Python 3.12 contextlib - ExitStack cleanup transfer"
     tier: A
@@ -7501,6 +7865,19 @@ sources:
     status: active
     last_verified: 2026-11-30
     review_due: 2027-05-30
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-python-312-contextlib-redirect-stdout
+    title: "Python 3.12 contextlib.redirect_stdout and subprocess output"
+    tier: A
+    kind: official-documentation
+    url: https://docs.python.org/3.12/library/contextlib.html#contextlib.redirect_stdout
+    canonical_language: en
+    applies_to: [python, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
     volatility: low
     reuse: synthesize-and-link
 
@@ -7907,6 +8284,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-python-312-unittest-named-loader-errors
+    title: "Python 3.12 unittest named loading errors"
+    tier: A
+    kind: official-documentation
+    url: https://docs.python.org/3.12/library/unittest.html#unittest.TestLoader.loadTestsFromName
+    canonical_language: en
+    applies_to: [python, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-python-312-unittest-expected-failure
     title: "Python 3.12 unittest - expected failures and unexpected successes"
     tier: A
@@ -7914,6 +8304,19 @@ sources:
     url: https://docs.python.org/3.12/library/unittest.html#unittest.expectedFailure
     canonical_language: en
     applies_to: [python, verification, test-results]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-python-312-functools-singledispatch
+    title: "Python functools.singledispatch abstract base class dispatch"
+    tier: A
+    kind: official-documentation
+    url: https://docs.python.org/3.12/library/functools.html#functools.singledispatch
+    canonical_language: en
+    applies_to: [python, dependencies, adapter]
     status: active
     last_verified: 2026-12-01
     review_due: 2027-06-01

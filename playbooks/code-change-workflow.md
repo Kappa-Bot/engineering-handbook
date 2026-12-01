@@ -3,13 +3,14 @@ id: pb-code-change-workflow
 kind: playbook
 status: active
 owner: engineering
-version: "0.2"
+version: "0.3"
 applies_to:
   - application-repositories
   - services
   - libraries
   - engineering-tooling
 sources:
+  - src-microsoft-powershell-pipeline-property-binding
   - src-nist-ssdf-11
   - src-powershell-76-switch-binding
   - src-powershell-51-switch-binding
@@ -63,6 +64,8 @@ Before adding, removing or replacing a package:
 The normative details and exceptions belong in [Dependency and Software Supply-Chain Baseline](../standards/dependency-supply-chain-baseline.md), not in another policy here.
 
 ## 5. Close the actual failure classes
+
+For a PowerShell command that binds pipeline arguments by property name, pipe representative objects through the actual command and verify the value and type the body receives. Cover the supported parameter property and aliases, and check what happens when the source object lacks that property. See `src-microsoft-powershell-pipeline-property-binding`.
 
 Select gates by affected boundary, using project-local commands:
 

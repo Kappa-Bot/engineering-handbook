@@ -3,10 +3,11 @@ id: pol-workspace-git-hygiene
 kind: policy
 status: active
 owner: engineering
-version: "0.21"
+version: "0.22"
 applies_to:
   - all-repositories
 sources:
+  - src-git-244-for-each-ref-merged
   - src-git-244-config-multivalue-reader
   - src-git-244-bundle-recipient-prerequisites
   - src-git-244-cat-file-batch-missing
@@ -214,6 +215,8 @@ Agents MUST NOT:
 Cleanup automation, when introduced, MUST delete only state proven safe by deterministic rules (for example, clearly merged branches).
 
 ## Branch lifecycle
+
+When deciding whether Git work is integrated, use `git for-each-ref --merged=<commit>` for branch tips reachable from the selected commit. Squashed work can yield the same tree with an unreachable original tip. Review content and unique history before using ancestry output to inform an authorized branch retirement. See `src-git-244-for-each-ref-merged`.
 
 - Prefer short task branches.
 - After merge, stale remote task branches SHOULD be deleted when repository policy permits it.

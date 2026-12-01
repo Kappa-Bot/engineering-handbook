@@ -3,11 +3,12 @@ id: pat-observability-signals
 kind: pattern
 status: active
 owner: engineering
-version: "0.17"
+version: "0.18"
 applies_to:
   - production-applications
   - services
 sources:
+  - src-python-312-counter-zero-counts
   - src-whatwg-html-input-commit-events
   - src-whatwg-dom-event-is-trusted
   - src-node-2414-serverresponse-finish
@@ -137,6 +138,8 @@ finish. If an event promises downstream receipt, require the evidence
 emitted by that receiver. See `src-node-2414-serverresponse-finish`.
 
 ### Metrics
+
+When a metric receiver distinguishes an absent category from a reported zero, check the exact emitted keys as well as numeric counts. Python `Counter` equality treats a missing entry as zero, while a present zero can still appear in the serialized mapping. See `src-python-312-counter-zero-counts`.
 
 Best for aggregate rates, counts, latency distributions, saturation/capacity and business-operational indicators.
 

@@ -3,11 +3,12 @@ id: std-production-operability-baseline
 kind: standard
 status: active
 owner: engineering
-version: "0.21"
+version: "0.22"
 applies_to:
   - production-applications
   - production-services
 sources:
+  - src-ecma262-promise-allsettled-receipts
   - src-node-2414-fs-dir-iterator-close
   - src-nist-ssdf-11
   - src-opentelemetry-signals
@@ -314,6 +315,14 @@ A production-operability change is complete when:
 - telemetry does not intentionally expose credentials/sensitive data;
 - unknown/partial data is not presented as meaningful zero;
 - any unverified backup/restore/native/provider assumptions are disclosed.
+
+When an existing JavaScript batch requires a terminal receipt for every
+input, hold an owned receiver and reject another input first. Observe that
+Promise.all can reject while a sibling operation remains pending. With
+Promise.allSettled, read the per-input outcomes after settlement and verify
+the actual consumer result. Preserve the existing disposition for partial
+effects, retries and compensation. See
+`src-ecma262-promise-allsettled-receipts`.
 
 ## Agent context contract
 

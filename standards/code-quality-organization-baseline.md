@@ -3,13 +3,14 @@ id: std-code-quality-organization-baseline
 kind: standard
 status: active
 owner: engineering
-version: "0.62"
+version: "0.63"
 applies_to:
   - application-repositories
   - services
   - libraries
   - engineering-tooling
 sources:
+  - src-python-312-argparse-filetype-output
   - src-node-2414-process-execargv
   - src-node-2414-process-argv
   - src-python-312-itertools-groupby
@@ -650,6 +651,14 @@ the consumer receives the original values once in order. See
 ## Applicability, exceptions and adoption
 
 New or changed code uses the repository's current conventions without bulk rewriting legacy files. Existing products are **not** required to re-layout or rename entire codebases to adopt this baseline. When conventions conflict, resolve against local active architecture and higher-priority security/data contracts; record an intentional durable exception where future contributors would otherwise repeat the debate. Universal stylistic preferences are not sufficient grounds for a breaking migration.
+
+When a Python CLI promises to preserve an existing output after argument
+validation fails, exercise the normal rejected command with owned output
+bytes. A writable argparse.FileType conversion opens the path during parsing
+and may already truncate it before a later option fails. Keep the output
+path unmodified until validation is complete where the CLI requires that
+boundary. Read exact bytes after rejection and after a successful
+invocation. See `src-python-312-argparse-filetype-output`.
 
 ## Agent context contract
 

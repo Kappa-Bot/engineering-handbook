@@ -3,9 +3,9 @@ id: ref-coding-agent-hook-isolation
 kind: reference
 status: active
 owner: engineering
-version: "1.3"
+version: "1.4"
 applies_to: [coding-agents, developer-workstations, agent-plugins, engineering-handbook]
-sources: [src-claude-code-hooks-reference, src-cursor-hooks-reference, src-gemini-cli-hooks-reference, src-vscode-agent-hooks-reference, src-github-copilot-hooks-reference, src-cline-hooks-reference, src-opencode-hooks-reference, src-python-312-find-spec-parent-import, src-python-312-pathfinder-locator]
+sources: [src-claude-code-hooks-reference, src-cursor-hooks-reference, src-gemini-cli-hooks-reference, src-vscode-agent-hooks-reference, src-github-copilot-hooks-reference, src-cline-hooks-reference, src-opencode-hooks-reference, src-python-312-find-spec-parent-import, src-python-312-pathfinder-locator, src-python-312-inspect-getattr-static]
 last_verified: 2026-11-21
 review_due: 2027-02-20
 ---
@@ -47,6 +47,14 @@ on the known package directory and inspect the actual parent and child
 markers. Keep explicit execution in the authorized activation step. See
 `src-python-312-find-spec-parent-import`,
 `src-python-312-pathfinder-locator`.
+
+When an approved inventory inspects an already available Python object,
+`inspect.getattr_static` can retrieve a declared attribute without invoking
+its descriptor or dynamic lookup hooks. It can return the descriptor itself
+or miss a dynamically supplied name. Record the static result and any lookup
+error. Exercise activation separately on a disposable object when the runtime
+value is required.
+See `src-python-312-inspect-getattr-static`.
 
 ## Offline, bounded inventory and recovery
 

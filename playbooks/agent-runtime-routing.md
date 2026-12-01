@@ -3,12 +3,13 @@ id: pb-agent-runtime-routing
 kind: playbook
 status: active
 owner: engineering
-version: "2.1"
+version: "2.2"
 applies_to:
   - all-repositories
   - codex
   - multi-agent-execution
 sources:
+  - src-python-312-contextlib-suppress-groups
   - src-python-312-entrypoint-metadata
   - src-openai-codex-agents
   - src-openai-codex-skills
@@ -146,6 +147,14 @@ Use the Standard's enlarged advisory dispatch/handoff budgets, citing source pat
 Keep one worker for its cohesive responsibility. Send only changed authority, head or blocker information. Use focused checks while fixing and completion events/waits rather than repeated progress polling. Serialize shared writes. Never let a worker spawn an uncontrolled second hierarchy.
 
 Do not rerun a verified implementation on a stronger model merely for reassurance. At the Standard's repeated-failure boundary, diagnose the cause before another attempt: environment, authority, code defect, method, capability, context overload or changed risk. Do not implement an automatic model ladder. Route subsequent tasks on their own merits; do not inherit an emergency `max` or force Luna/low.
+
+When a Python 3.12 worker uses `contextlib.suppress` during cleanup, inspect
+the exception group that reaches its caller. Matching exceptions can be
+removed while a nested subgroup containing other failures propagates. Compare
+an all-matching group with a mixed group. Record the remaining types and the
+work actually completed before classifying the worker outcome or selecting a
+retry.
+See `src-python-312-contextlib-suppress-groups`.
 
 ## 7. Review the actual risk
 

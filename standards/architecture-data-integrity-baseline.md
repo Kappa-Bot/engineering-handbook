@@ -3,12 +3,13 @@ id: std-architecture-data-integrity-baseline
 kind: standard
 status: active
 owner: engineering
-version: "0.47"
+version: "0.48"
 applies_to:
   - application-repositories
   - services
   - data-backed-products
 sources:
+  - src-python-312-dataclasses-replace-init-false
   - src-python-312-asyncio-shield-ownership
   - src-python-312-sqlite-executemany-returning
   - src-cpython-3122-sqlite-executemany-loop
@@ -128,6 +129,8 @@ When reuse emerges, identify:
 - what evidence demonstrates the abstraction is better than duplication.
 
 ## 5. Data integrity before convenience
+
+When a Python data contract uses `dataclasses.replace()`, verify the replacement's derived values at the consumer. Fields declared with `init=False` are initialized by the new object's construction logic when applicable. Check the result if the source instance changed such a field after construction, and verify any rejected attempt to pass it explicitly. See `src-python-312-dataclasses-replace-init-false`.
 
 Where data has operational, financial, legal, security or historical meaning:
 

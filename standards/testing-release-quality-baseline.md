@@ -3,12 +3,13 @@ id: std-testing-release-quality-baseline
 kind: standard
 status: active
 owner: engineering
-version: "0.25"
+version: "0.26"
 applies_to:
   - application-repositories
   - services
   - releaseable-products
 sources:
+  - src-dotnet-10-ziparchive-dispose
   - src-nist-ssdf-11
   - src-owasp-asvs-500
   - src-github-deployment-environments
@@ -330,6 +331,14 @@ from that attempt. Check whether the helper surfaces a write failure
 before it reports delivery. Include an ordinary successful flush and
 readback. Verify any promised crash durability separately. See
 `src-rust-std-bufwriter-finalization`.
+
+When a .NET release helper constructs a ZIP, close the `ZipArchive` before
+handing its bytes to the recipient. Closing an entry and flushing its output
+stream can still leave an unfinished package. Compare a snapshot taken at
+that boundary with the finalized bytes. Open the delivered archive
+independently and read the expected member. Check the underlying stream's
+ownership separately if the helper uses `leaveOpen`.
+See `src-dotnet-10-ziparchive-dispose`.
 
 ## 8. CI evidence is scoped evidence
 

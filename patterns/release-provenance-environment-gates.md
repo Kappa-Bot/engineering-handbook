@@ -3,12 +3,13 @@ id: pat-release-provenance-environment-gates
 kind: pattern
 status: active
 owner: engineering
-version: "0.5"
+version: "0.6"
 applies_to:
   - ci-cd
   - deployments
   - production-releases
 sources:
+  - src-git-244-checkout-index-temp-mapping
   - src-github-deployment-environments
   - src-github-actions-security
   - src-nist-ssdf-11
@@ -67,6 +68,13 @@ mixed rollout against its declared cohort. Record controller completion and
 observed runtime responses separately when both are available. See
 `src-kubernetes-deployment-rollout-status` for an example of controller
 completion evidence.
+
+If an existing release check consumes a staged regular file, compare the
+actual bytes it receives with the selected index entry. Git checkout-index
+with --temp can materialize an owned copy and report its path mapping.
+Exercise differing working and staged bytes, read the tracked path and
+temporary receipt exactly, and verify that the working file stays intact.
+See `src-git-244-checkout-index-temp-mapping`.
 
 ## Environment-scoped credentials
 

@@ -3,11 +3,12 @@ id: pb-codex-handbook-skill-adoption
 kind: playbook
 status: active
 owner: engineering
-version: "0.4"
+version: "0.5"
 applies_to:
   - codex
   - developer-workstations
 sources:
+  - src-python-312-importlib-as-file-lease
   - src-openai-codex-skills
   - src-microsoft-powershell-shouldprocess-preview
 last_verified: 2026-11-21
@@ -154,6 +155,13 @@ pwsh -File .\automation\codex\sync-handbook-skill.ps1 -Mode Install -SkillsHome 
 pwsh -File .\automation\codex\sync-handbook-skill.ps1 -Mode Check -SkillsHome $tempSkillsHome
 Remove-Item -Recurse -Force $tempSkillsHome
 ```
+
+If an existing Python bundle verifier passes an archive resource to a
+path-based reader, exercise the consumer inside the
+importlib.resources.as_file context. Read exact resource bytes and verify
+that the archive-backed temporary path ends with the lease. Include an
+ordinary disk-backed resource. Keep any explicitly retained output in a
+separately owned destination. See `src-python-312-importlib-as-file-lease`.
 
 ## Rollback
 

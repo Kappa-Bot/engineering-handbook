@@ -3,9 +3,9 @@ id: pb-handbook-discovery-and-update
 kind: playbook
 status: active
 owner: engineering
-version: "1.11"
+version: "1.12"
 applies_to: [engineering-handbook, codex, developer-workstations, all-repositories]
-sources: [src-openai-codex-hooks, src-openai-codex-skills, src-openai-codex-agents]
+sources: [src-openai-codex-hooks, src-openai-codex-skills, src-openai-codex-agents, src-python-312-tokenize-source-encoding]
 last_verified: 2026-11-30
 review_due: 2027-02-19
 ---
@@ -199,6 +199,13 @@ python -m unittest discover -s tests/engineering_context -p 'test_*.py'
 ```
 
 Source tests cover Git ancestry, object materialization, manual install/refresh and preservation of unrelated hooks. Native Windows acceptance is independent of Linux/unit coverage. **No Handbook task-start hook is expected or required.** Publication requires no GitHub Actions run or paid service.
+
+When a verification tool reads Python program source for inert parsing,
+verify the decoding used by the consumer. Python tokenize.open observes the
+source encoding declaration and UTF-8 byte order mark rules. Compare a
+declared non-default encoding, normal UTF-8 and a conflicting declaration
+with owned files. Keep this check scoped to Python source. See
+`src-python-312-tokenize-source-encoding`.
 
 ## Agent context contract
 

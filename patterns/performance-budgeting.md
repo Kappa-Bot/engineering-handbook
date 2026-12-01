@@ -3,10 +3,11 @@ id: pat-performance-budgeting
 kind: pattern
 status: active
 owner: engineering
-version: "0.29"
+version: "0.30"
 applies_to:
   - performance-sensitive-products
 sources:
+  - src-w3c-resource-timing-buffer-full
   - src-w3c-wd-server-timing-exposure
   - src-w3c-wd-server-timing-metric-list
   - src-w3c-performanceobserver-buffered-type
@@ -327,6 +328,14 @@ access and timing exposure with separate controls for CORS and
 `Timing-Allow-Origin`. Keep the existing approved metric exposure boundary.
 See `src-w3c-wd-server-timing-exposure`,
 `src-w3c-wd-server-timing-metric-list`.
+
+When a browser measurement depends on Resource Timing history, test a
+controlled buffer limit with known successful resource requests. Compare the
+entries delivered to a live observer with the retained timeline and a later
+buffered observer after `resourcetimingbufferfull`. Test subsequent
+collection after clearing the timeline. Record the observed gap between the
+requests and the entries each consumer receives. See
+`src-w3c-resource-timing-buffer-full`.
 
 ## Budgets
 

@@ -4790,6 +4790,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-w3c-resource-timing-buffer-full
+    title: "W3C Resource Timing CRD - limited resource buffer and full event"
+    tier: A
+    kind: official-candidate-recommendation
+    url: https://www.w3.org/TR/2026/CRD-resource-timing-20261130/#dfn-fire-a-buffer-full-event
+    canonical_language: en
+    applies_to: [web, performance, observation-retention]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-w3c-resource-timing
     title: "W3C Web Performance Working Group - Resource Timing"
     tier: A

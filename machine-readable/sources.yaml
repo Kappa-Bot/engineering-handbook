@@ -5102,6 +5102,19 @@ sources:
     volatility: medium
     reuse: synthesize-and-link
 
+  - id: src-whatwg-url-search-params-delete-value
+    title: "WHATWG URL - URLSearchParams deletion by name and value"
+    tier: A
+    kind: official-standard
+    url: https://url.spec.whatwg.org/#dom-urlsearchparams-delete
+    canonical_language: en
+    applies_to: [web, api-contracts, query-parameters]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-whatwg-url-search-params
     title: "WHATWG URL Living Standard - Ordered URL search parameter tuples"
     tier: A

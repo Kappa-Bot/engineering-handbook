@@ -3,12 +3,13 @@ id: pat-api-contract-evolution
 kind: pattern
 status: active
 owner: engineering
-version: "0.55"
+version: "0.56"
 applies_to:
   - http-apis
   - external-integrations
   - multi-consumer-interfaces
 sources:
+  - src-whatwg-url-search-params-delete-value
   - src-cpython-3122-static-handler-ims
   - src-python-312-memoryview-cast
   - src-microsoft-powershell-validateset-ignorecase
@@ -614,6 +615,13 @@ for the current bytes. Include a later-date control. Where the contract
 needs exact representation identity, verify the expected content digest or
 an appropriate strong validator. See `src-rfc-9110`,
 `src-cpython-3122-static-handler-ims`.
+
+When an existing URL operation removes a particular repeated query value,
+compare `URLSearchParams.delete(name, value)` with deletion by name only.
+Exercise repeated matching values, a distinct value and an empty value.
+Compare the ordered pairs that remain and the actual receiver query under
+the supported runtime. Use deletion by name only for a contract that removes
+every value of that name. See `src-whatwg-url-search-params-delete-value`.
 
 ## Agent context contract
 

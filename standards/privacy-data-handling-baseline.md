@@ -3,7 +3,7 @@ id: std-privacy-data-handling-baseline
 kind: standard
 status: active
 owner: engineering
-version: "0.5"
+version: "0.6"
 applies_to:
   - applications
   - services
@@ -11,6 +11,7 @@ applies_to:
   - connected-products
   - ai-agentic-workflows
 sources:
+  - src-whatwg-html-hyperlink-auditing
   - src-eu-gdpr
   - src-aepd-privacy-clause-faq
   - src-nist-ssdf-11
@@ -56,6 +57,14 @@ Do not infer that a product stores no personal data because its public form is a
 - Gate optional terminal access/analytics/cross-site providers when legally/contractually required; test that rejection/withdrawal actually stops future optional calls without disabling the essential service. UI label alone is insufficient.
 - Avoid PII in query parameters, referrers, third-party analytics payloads, telemetry, exception strings, share links, screenshots, test fixtures and public logs. A hash or pseudonymous identifier can remain personal data depending on context; treat it proportionately.
 - Preserve private data in access-controlled server/storage paths. Client-only hiding, unguessable identifiers and CSS are not access controls. Secure file upload includes content/type validation, metadata handling, access TTL and retention as appropriate to the real workflow.
+
+For an existing approved review of hyperlink tracking, inspect any `ping`
+destinations on the rendered link and activate it in a controlled browser.
+Compare the actual navigation and audit requests against an otherwise
+equivalent link without tracking. Include scripts disabled when verifying
+scriptless delivery. Record the request's fields and recipients at the owned
+boundary and compare them with the approved purpose and scope. See
+`src-whatwg-html-hyperlink-auditing`.
 
 ## 3. Access, data boundaries and agency/agent use
 

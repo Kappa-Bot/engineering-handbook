@@ -1519,6 +1519,32 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-powershell-51-export-csv-first-object
+    title: "Windows PowerShell 5.1 Export-Csv - first object defines the columns"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/export-csv?view=powershell-5.1#notes
+    canonical_language: en
+    applies_to: [powershell, csv, data-integrity]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-powershell-76-export-csv-first-object
+    title: "PowerShell 7.6 Export-Csv - first object defines the columns"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/export-csv?view=powershell-7.6#notes
+    canonical_language: en
+    applies_to: [powershell, csv, data-integrity]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-powershell-51-export-csv-use-culture
     title: "Windows PowerShell 5.1 Export-Csv - current culture separator"
     tier: A
@@ -1594,6 +1620,19 @@ sources:
     status: active
     last_verified: 2026-11-21
     review_due: 2027-11-21
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-cpython-3122-static-handler-ims
+    title: "CPython 3.12.2 static handler - conditional date comparison"
+    tier: A
+    kind: official-tool-implementation
+    url: https://github.com/python/cpython/blob/v3.12.2/Lib/http/server.py#L738-L771
+    canonical_language: en
+    applies_to: [python, http, cache-verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
     volatility: low
     reuse: synthesize-and-link
 
@@ -2481,6 +2520,32 @@ sources:
     volatility: medium
     reuse: synthesize-and-link
 
+  - id: src-dotnet-10-incrementalhash-current
+    title: ".NET 10 IncrementalHash.GetCurrentHash - read the accumulated hash"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/dotnet/api/system.security.cryptography.incrementalhash.getcurrenthash?view=net-10.0#system-security-cryptography-incrementalhash-getcurrenthash
+    canonical_language: en
+    applies_to: [dotnet, artifact-verification, supply-chain]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-dotnet-10-incrementalhash-reset
+    title: ".NET 10 IncrementalHash.GetHashAndReset - read and reset the accumulator"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/dotnet/api/system.security.cryptography.incrementalhash.gethashandreset?view=net-10.0#system-security-cryptography-incrementalhash-gethashandreset
+    canonical_language: en
+    applies_to: [dotnet, artifact-verification, supply-chain]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-microsoft-windows-powershell-51-tee-object
     title: "Windows PowerShell 5.1 Tee-Object - file and downstream pipeline"
     tier: A
@@ -2647,6 +2712,19 @@ sources:
     status: active
     last_verified: 2026-11-21
     review_due: 2027-05-21
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-whatwg-fetch-keepalive-inflight-bytes
+    title: "WHATWG Fetch - inflight keepalive body length"
+    tier: A
+    kind: official-standard
+    url: https://fetch.spec.whatwg.org/#http-network-or-cache-fetch
+    canonical_language: en
+    applies_to: [web, conversion-measurement, request-budgets]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
     volatility: low
     reuse: synthesize-and-link
 
@@ -2990,6 +3068,19 @@ sources:
     volatility: high
     reuse: synthesize-and-link
 
+  - id: src-whatwg-html-hyperlink-auditing
+    title: "WHATWG HTML hyperlink auditing - declarative request fields"
+    tier: A
+    kind: official-standard
+    url: https://html.spec.whatwg.org/multipage/links.html#hyperlink-auditing
+    canonical_language: en
+    applies_to: [web, privacy, measurement-integrity]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-google-analytics-pii
     title: "Google Analytics - Best practices to avoid sending personally identifiable information"
     tier: A
@@ -3304,6 +3395,19 @@ sources:
     status: active
     last_verified: 2026-11-24
     review_due: 2027-05-24
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-git-244-cat-file-batch-missing
+    title: "Git 2.44 cat-file - missing object in batch output"
+    tier: A
+    kind: official-tool-implementation
+    url: https://github.com/git/git/blob/v2.44.0/Documentation/git-cat-file.txt#L336-L341
+    canonical_language: en
+    applies_to: [git, release-verification, object-identity]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
     volatility: low
     reuse: synthesize-and-link
 
@@ -3789,6 +3893,19 @@ sources:
     volatility: medium
     reuse: synthesize-and-link
 
+  - id: src-whatwg-html-get-form-action-query
+    title: "WHATWG HTML Living Standard - native GET form action query"
+    tier: A
+    kind: official-standard
+    url: https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#submit-mutate-action
+    canonical_language: en
+    applies_to: [html, forms, url-verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-whatwg-html-form-entry-list
     title: "WHATWG HTML Living Standard - Form entry list and multipart encoding"
     tier: A
@@ -4244,6 +4361,32 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-rfc-8297-early-hints
+    title: "RFC 8297 Early Hints - informational status (Experimental)"
+    tier: A
+    kind: ietf-rfc
+    url: https://www.rfc-editor.org/rfc/rfc8297.html#section-2
+    canonical_language: en
+    applies_to: [http, release-verification, performance]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-node-2414-http-write-early-hints
+    title: "Node.js 24.14.1 HTTP - send Early Hints"
+    tier: A
+    kind: official-tool-implementation
+    url: https://github.com/nodejs/node/blob/v24.14.1/doc/api/http.md#L2553-L2573
+    canonical_language: en
+    applies_to: [nodejs, http, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-node-2414-serverresponse-finish
     title: "Node.js 24.14.1 HTTP ServerResponse - close and finish"
     tier: A
@@ -4528,6 +4671,32 @@ sources:
     last_verified: 2026-11-21
     review_due: 2027-02-21
     volatility: medium
+    reuse: synthesize-and-link
+
+  - id: src-w3c-wd-server-timing-exposure
+    title: "W3C Server Timing WD - cross-origin exposure"
+    tier: A
+    kind: official-working-draft
+    url: https://www.w3.org/TR/2026/WD-server-timing-20261102/#privacy-and-security
+    canonical_language: en
+    applies_to: [web, performance, privacy]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-w3c-wd-server-timing-metric-list
+    title: "W3C Server Timing WD - browser metric entries"
+    tier: A
+    kind: official-working-draft
+    url: https://www.w3.org/TR/2026/WD-server-timing-20261102/#dom-performanceresourcetiming-servertiming
+    canonical_language: en
+    applies_to: [web, performance, observability]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
     reuse: synthesize-and-link
 
   - id: src-w3c-performanceobserver-buffered-type
@@ -6672,6 +6841,19 @@ sources:
     volatility: medium
     reuse: synthesize-and-link
 
+  - id: src-whatwg-html-empty-navigation-response
+    title: "WHATWG HTML Living Standard - empty navigation response"
+    tier: A
+    kind: official-standard
+    url: https://html.spec.whatwg.org/multipage/browsing-the-web.html#populating-a-session-history-entry
+    canonical_language: en
+    applies_to: [html, navigation, interaction]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-whatwg-html-focus-prevent-scroll
     title: "WHATWG HTML Standard - FocusOptions preventScroll and focus management"
     tier: A
@@ -7441,6 +7623,19 @@ sources:
     last_verified: 2026-11-02
     review_due: 2027-02-02
     volatility: high
+    reuse: synthesize-and-link
+
+  - id: src-whatwg-html-noscript-parser-state
+    title: "WHATWG HTML noscript - parser scripting state"
+    tier: A
+    kind: official-standard
+    url: https://html.spec.whatwg.org/multipage/scripting.html#the-noscript-element
+    canonical_language: en
+    applies_to: [web, discoverability, progressive-enhancement]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
     reuse: synthesize-and-link
 
   - id: src-w3c-jsonld11-embedded-blocks

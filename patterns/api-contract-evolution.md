@@ -3,12 +3,13 @@ id: pat-api-contract-evolution
 kind: pattern
 status: active
 owner: engineering
-version: "0.54"
+version: "0.55"
 applies_to:
   - http-apis
   - external-integrations
   - multi-consumer-interfaces
 sources:
+  - src-cpython-3122-static-handler-ims
   - src-python-312-memoryview-cast
   - src-microsoft-powershell-validateset-ignorecase
   - src-node-2414-remove-listener-during-emit
@@ -605,6 +606,14 @@ a write through a writable alias. Check an invalid extent and an unsupported
 noncontiguous cast. When a caller needs a stable snapshot, verify that its
 copied bytes survive a later change to the original. See
 `src-python-312-memoryview-cast`.
+
+When conditional HTTP verification relies on `Last-Modified`, exercise two
+known representations published within the same HTTP-date second. Read the
+conditional response and compare it with a controlled unconditional receiver
+for the current bytes. Include a later-date control. Where the contract
+needs exact representation identity, verify the expected content digest or
+an appropriate strong validator. See `src-rfc-9110`,
+`src-cpython-3122-static-handler-ims`.
 
 ## Agent context contract
 

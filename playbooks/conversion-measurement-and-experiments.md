@@ -3,12 +3,13 @@ id: pb-conversion-measurement-and-experiments
 kind: playbook
 status: active
 owner: engineering
-version: "0.3"
+version: "0.4"
 applies_to:
   - marketing-workflows
   - public-marketing-websites
   - analytics
 sources:
+  - src-whatwg-fetch-keepalive-inflight-bytes
   - src-marketingskills
   - src-microsoft-ab-srm
   - src-w3c-beacon
@@ -60,6 +61,14 @@ An HTTP success can acknowledge receipt even when the receiver filters the
 event. If the contract claims a durable record, verify that record after
 the destination's commit and mark any unobserved stage as unverified.
 See `src-w3c-beacon` §3.1.
+
+If existing Beacon deliveries can overlap, hold one keepalive request in a
+controlled receiver and compare a second event alone, during the hold and
+after completion. Check encoded request bytes and browser admission for each
+attempt, then read the actual receipts. Include a smaller event during the
+hold. Apply the same approved collection boundary and evidence requirements
+to each attempt. See `src-w3c-beacon`,
+`src-whatwg-fetch-keepalive-inflight-bytes`.
 
 Record exact revision, environment, contract/event version, test inputs, expected versus observed counts and `PASS` / `FAIL` / `NOT RUN`. If access to a destination is missing, report that boundary as unverified. Do not create a real lead, send a real message or spend money to obtain proof without authority.
 

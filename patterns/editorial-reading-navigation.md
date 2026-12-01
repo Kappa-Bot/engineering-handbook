@@ -3,7 +3,7 @@ id: pat-editorial-reading-navigation
 kind: pattern
 status: active
 owner: engineering
-version: "0.7"
+version: "0.8"
 applies_to:
   - long-form-web-documents
   - editorial-reference-surfaces
@@ -59,6 +59,13 @@ fragment-only `href` can resolve to another document on the same origin.
 Activate the link and verify the actual document, fragment and visible
 target. For a jump intended to stay in the current page, confirm that
 the document stays the same. See `src-whatwg-html-document-base-url` §2.4.3.
+
+When a served editorial page supplies `Content-Location`, read its value
+as representation metadata and verify the actual document base separately.
+Compare `document.baseURI`, the resolved relative link and the received
+route after activation. Include an omitted-header control and exercise an
+explicit HTML base when the route uses one. See §8.7 of `src-rfc-9110`
+and §2.4.3 of `src-whatwg-html-document-base-url`.
 
 When an editorial link targets content inside `hidden="until-found"`, activate
 the link by keyboard in a supported browser. Observe `beforematch` on the

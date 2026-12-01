@@ -3,7 +3,7 @@ id: std-architecture-data-integrity-baseline
 kind: standard
 status: active
 owner: engineering
-version: "0.45"
+version: "0.46"
 applies_to:
   - application-repositories
   - services
@@ -56,6 +56,8 @@ sources:
   - src-sqlite-wal-snapshot-isolation
   - src-python-312-csv-dictreader-fields
   - src-cpython-3122-csv-dictreader-zip
+  - src-powershell-51-export-csv-first-object
+  - src-powershell-76-export-csv-first-object
   - src-powershell-51-export-csv-use-culture
   - src-powershell-51-import-csv-use-culture
   - src-powershell-76-export-csv-use-culture
@@ -346,6 +348,14 @@ names can cause a later column to replace an earlier value. A short row
 can also apply `restval` to a repeated name. Exercise distinct values, a
 short row and a valid unique-column control, and verify which rows reach
 the consumer. See `src-python-312-csv-dictreader-fields` and `src-cpython-3122-csv-dictreader-zip`.
+
+When a PowerShell `Export-Csv` handoff writes a new file with specific
+columns, check the header against the properties of the first input object. Properties found
+only on later objects can be omitted from the file. Export the same records
+in both orders and read the header and field values with the intended
+importer. If the columns must stay fixed, verify an explicit projection of
+the required properties, including a value present only on a later record.
+See `src-powershell-51-export-csv-first-object` and `src-powershell-76-export-csv-first-object`.
 
 When a PowerShell CSV handoff uses `Export-Csv -UseCulture`, check the
 producer culture and the actual separator at the receiver. Both commands'

@@ -3,13 +3,14 @@ id: pb-search-visibility-service-operations
 kind: playbook
 status: active
 owner: engineering
-version: "1.4"
+version: "1.5"
 applies_to:
   - marketing-workflows
   - client-business-websites
   - public-marketing-websites
   - organic-search-services
 sources:
+  - src-whatwg-html-noscript-parser-state
   - src-w3c-jsonld11-embedded-blocks
   - src-rfc-9309-rule-precedence
   - src-cpython-3122-robotparser-first-match
@@ -131,6 +132,13 @@ scope. See `src-w3c-jsonld11-embedded-blocks`.
 - Inspect external mentions and links for relevance/legitimacy; reject paid link schemes, private networks, reciprocal spam and fabricated testimonials.
 - Check local listings, duplicate profiles, owner access, categories, business hours, service area versus storefront, photos and review policies. Never claim an ineligible address is public-facing.
 - Check privacy and accessibility through existing standards: [`std-public-website-legal-trust-baseline](../standards/public-website-legal-trust-baseline.md), [`std-ui-ux-quality-baseline](../standards/ui-ux-quality-baseline.md) and [`pb-conversion-measurement-and-experiments](conversion-measurement-and-experiments.md).
+
+When a served page relies on `noscript` copy or navigation, inspect the
+final HTML and the rendered states with scripting disabled and with
+scripting enabled but the enhancement unavailable. Check which fallback
+links are actionable and open the intended destination with scripts
+disabled. Record which state delivered each required item. See
+`src-whatwg-html-noscript-parser-state`.
 
 ### D. Performance and experience
 

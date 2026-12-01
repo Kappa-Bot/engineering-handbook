@@ -3016,6 +3016,19 @@ sources:
     volatility: high
     reuse: synthesize-and-link
 
+  - id: src-whatwg-html-hyperlink-auditing
+    title: "WHATWG HTML hyperlink auditing - declarative request fields"
+    tier: A
+    kind: official-standard
+    url: https://html.spec.whatwg.org/multipage/links.html#hyperlink-auditing
+    canonical_language: en
+    applies_to: [web, privacy, measurement-integrity]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-google-analytics-pii
     title: "Google Analytics - Best practices to avoid sending personally identifiable information"
     tier: A

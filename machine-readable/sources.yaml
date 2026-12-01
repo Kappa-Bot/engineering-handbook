@@ -84,6 +84,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-ecma402-list-format-parts
+    title: "ECMA-402 Intl.ListFormat - ordered element and literal parts"
+    tier: A
+    kind: official-standard
+    url: https://tc39.es/ecma402/#sec-Intl.ListFormat.prototype.formatToParts
+    canonical_language: en
+    applies_to: [localization, accessible-interaction, web]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-ecma402-intl-segmenter-preview
     title: "ECMA-402 Intl.Segmenter - locale and granularity"
     tier: A

@@ -5309,6 +5309,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-git-244-log-limit-before-order
+    title: "Git log commit limiting and reverse order"
+    tier: A
+    kind: official-documentation
+    url: https://git-scm.com/docs/git-log/2.44.0#_commit_limiting
+    canonical_language: en
+    applies_to: [git, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-git-244-for-each-ref-merged
     title: "Git for-each-ref merged and unmerged tip filters"
     tier: A

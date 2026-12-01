@@ -3,10 +3,11 @@ id: pol-workspace-git-hygiene
 kind: policy
 status: active
 owner: engineering
-version: "0.25"
+version: "0.26"
 applies_to:
   - all-repositories
 sources:
+  - src-git-244-log-limit-before-order
   - src-git-244-blame-ignore-one-rev-attribution
   - src-git-244-log-first-parent-projection
   - src-git-244-symbolic-ref-detached
@@ -286,6 +287,8 @@ When a worktree exception is used:
 - remove the worktree only after confirming its work is safely merged/preserved.
 
 ## Handoff state
+
+When a Git handoff uses a limited history view, verify the selected commit IDs and display order separately. `git log -2 --reverse` selects two commits before reversing their presentation. Read the resulting IDs before using the view as the beginning of a history. See `src-git-244-log-limit-before-order`.
 
 A normal handoff SHOULD leave:
 

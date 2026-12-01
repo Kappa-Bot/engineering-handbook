@@ -1285,6 +1285,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-python-312-contextvars-copy-and-run
+    title: "Python 3.12 ContextVar bindings and shallow context copy"
+    tier: A
+    kind: official-documentation
+    url: https://docs.python.org/3.12/library/contextvars.html#contextvars.Context
+    canonical_language: en
+    applies_to: [python, agent-runtime, context-state]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-python-312-asyncio-thread-context
     title: "Python 3.12 asyncio - to_thread and context propagation"
     tier: A

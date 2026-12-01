@@ -8362,6 +8362,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-rust-195-refcell-try-borrow-mut
+    title: "Rust 1.95 RefCell runtime borrow guard"
+    tier: A
+    kind: official-documentation
+    url: https://doc.rust-lang.org/1.95.0/std/cell/struct.RefCell.html#method.try_borrow_mut
+    canonical_language: en
+    applies_to: [rust, borrowing, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-rust-std-mutex-poison-recovery
     title: "Rust standard library - Mutex poisoning and clear_poison"
     tier: A

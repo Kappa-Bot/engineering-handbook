@@ -3,11 +3,12 @@ id: pat-risk-based-verification-matrix
 kind: pattern
 status: active
 owner: engineering
-version: "0.33"
+version: "0.34"
 applies_to:
   - verification-plans
   - test-strategies
 sources:
+  - src-rust-195-refcell-try-borrow-mut
   - src-python-312-graphlib-cycle-recovery
   - src-python-312-argparse-partial-options
   - src-python-312-argparse-allow-abbrev
@@ -349,6 +350,12 @@ contract requires exact option names, exercise `allow_abbrev=False` and
 include a control with a full option name at each boundary. See
 `src-python-312-argparse-partial-options` and
 `src-python-312-argparse-allow-abbrev`.
+
+When a Rust component uses RefCell to manage single-threaded dynamic
+borrows, exercise the actual conflicting borrow and the same operation after
+the active guards are released. Read the returned error and final data at
+the receiver. Keep this proof scoped to the single-threaded contract. See
+`src-rust-195-refcell-try-borrow-mut`.
 
 ## Status vocabulary
 

@@ -7677,6 +7677,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-whatwg-html-parser-document-readiness
+    title: "WHATWG HTML parser - document readiness and script completion"
+    tier: A
+    kind: official-standard
+    url: https://html.spec.whatwg.org/multipage/parsing.html#the-end
+    canonical_language: en
+    applies_to: [web, discoverability, document-readiness]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-w3c-jsonld11-embedded-blocks
     title: "W3C JSON-LD 1.1 - embedded document script collection"
     tier: A

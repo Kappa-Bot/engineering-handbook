@@ -3723,6 +3723,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-git-244-ls-remote-match-status
+    title: "Git ls-remote exit status for a matching reference"
+    tier: A
+    kind: official-documentation
+    url: https://github.com/git/git/blob/v2.44.0/Documentation/git-ls-remote.txt#L48-L52
+    canonical_language: en
+    applies_to: [git, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-git-244-log-single-path-follow
     title: "Git 2.44 log --follow - single-path history beyond renames"
     tier: A

@@ -3,11 +3,12 @@ id: pb-new-repository-bootstrap
 kind: playbook
 status: active
 owner: engineering
-version: "0.1"
+version: "0.2"
 applies_to:
   - new-repositories
   - all-repositories
-sources: []
+sources:
+  - src-git-244-ls-remote-match-status
 last_verified: 2026-08-15
 review_due: 2027-02-15
 ---
@@ -206,6 +207,14 @@ A broader security baseline will belong in a future applicable Standard; this bo
 Follow `pol-workspace-git-hygiene` from the first real change. When the repository is hosted on GitHub, use `pb-github-repository-lifecycle` to decide merge methods, branch cleanup, enforcement, and eventual retirement.
 
 The bootstrap requirement is only that the repository has an intentional stable/default branch and a workable short-lived change flow. Do not add branch rulesets, required reviewers, CODEOWNERS, release workflows, labels, bots, or reusable CI merely to imitate a large organization.
+
+When verifying that a bootstrap source advertises a required branch, request
+its full ref with `git ls-remote --refs --exit-code`. The ordinary command
+can exit successfully with empty output. With `--exit-code`, a reachable
+repository with no matching ref yields status 2. Capture the returned object
+ID and ref name for a known match, and distinguish an absent match from a
+transport error.
+See `src-git-244-ls-remote-match-status`.
 
 ## 11. Verify the bootstrap itself
 

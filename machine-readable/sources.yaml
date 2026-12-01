@@ -188,6 +188,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-ecma402-locale-week-info-first-day
+    title: "ECMA-402 Intl.Locale.getWeekInfo and effective first day"
+    tier: A
+    kind: official-standard
+    url: https://tc39.es/ecma402/#sec-intl.locale.prototype.getweekinfo
+    canonical_language: en
+    applies_to: [ui, localization]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-ecma402-numeric-range-partition
     title: "ECMA-402 - numeric range partition and approximate presentation"
     tier: A

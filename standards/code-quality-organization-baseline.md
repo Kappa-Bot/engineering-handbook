@@ -3,13 +3,14 @@ id: std-code-quality-organization-baseline
 kind: standard
 status: active
 owner: engineering
-version: "0.56"
+version: "0.57"
 applies_to:
   - application-repositories
   - services
   - libraries
   - engineering-tooling
 sources:
+  - src-rust-195-iterator-nth-cursor
   - src-nist-ssdf-11
   - src-rust-std-mutex-poison-recovery
   - src-rust-std-arc-make-mut
@@ -340,6 +341,13 @@ Follow [Reuse First § Minimum complete change](../policies/reuse-first.md#minim
   the consumer receives only the records before the delimiter. If the reader
   instead skips delimiters, check that it delivers the next valid record.
   See `src-rust-std-iterator-map-while`.
+- When an existing Rust consumer selects with `Iterator::nth()`, observe
+  the returned item and the cursor used by its next read. `nth` consumes
+  the preceding items and the selected item. Exercise two selections on
+  the same iterator and a request beyond the end of a finite fixture,
+  then read the remaining state. If the contract requires independent
+  selections, compare them against separately initialized iterators.
+  See `src-rust-195-iterator-nth-cursor`.
 - When two Rust readers need independent positions in the same regular file,
   check what each reads after the other reads or seeks. `File::try_clone`
   shares the file position. Compare it with a separate `File::open` placed

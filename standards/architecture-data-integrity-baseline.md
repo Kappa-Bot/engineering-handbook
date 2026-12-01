@@ -3,12 +3,13 @@ id: std-architecture-data-integrity-baseline
 kind: standard
 status: active
 owner: engineering
-version: "0.42"
+version: "0.43"
 applies_to:
   - application-repositories
   - services
   - data-backed-products
 sources:
+  - src-sqlite-select-limit-finite-scope
   - src-nist-ssdf-11
   - src-madr
   - src-rfc-9110
@@ -374,6 +375,15 @@ explicit tie-breaker. Record the indexes and query plans. An ordering index
 can already limit calls in the original query, and the outer query may still
 sort. Measure latency separately if the claim concerns elapsed time.
 See `src-sqlite-deferred-result-projection` section 12.1.
+
+When a SQLite reader promises finite pages, validate the requested
+length under its page contract before binding it to `LIMIT`. SQLite
+treats a negative limit as unbounded. Exercise a negative value, zero
+where allowed and the maximum accepted length. For valid inputs,
+compare ordered row identities and counts at the requested offset.
+For rejected inputs, verify that the consumer stops before issuing the
+query.
+See `src-sqlite-select-limit-finite-scope`.
 
 When an existing SQLite query uses a CTE materialization hint, compare
 it with the same query without the hint on the supported engine and schema.

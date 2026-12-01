@@ -3,11 +3,12 @@ id: pat-observability-signals
 kind: pattern
 status: active
 owner: engineering
-version: "0.13"
+version: "0.14"
 applies_to:
   - production-applications
   - services
 sources:
+  - src-python-pep567-contextvar-token-owner
   - src-opentelemetry-signals
   - src-rfc-5545-calendar-recurrence
   - src-opentelemetry-semantic-conventions
@@ -83,6 +84,14 @@ context, and an awaited coroutine can start after its caller changed a
 value. If the service uses an executor directly, exercise any explicit
 context copy and the same worker's next job. Use fixture labels to check
 isolation. See `src-python-312-asyncio-thread-context`.
+
+When an existing Python diagnostic scope restores a `ContextVar` using
+a token, exercise restoration on the variable and context that issued
+it. A different variable or context rejects the token. A successful
+reset consumes it. Read the prior diagnostic value after that reset,
+then check that any copied context used by the receiver keeps its own
+captured value. Exercise a second reset and use synthetic labels.
+See `src-python-pep567-contextvar-token-owner`.
 
 When an existing Node.js listener sets diagnostic context with
 `AsyncLocalStorage.enterWith()`, observe the later listeners of the same

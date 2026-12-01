@@ -1064,6 +1064,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-python-pep567-contextvar-token-owner
+    title: "Python PEP 567 - ContextVar reset token ownership and one-time use"
+    tier: A
+    kind: official-documentation
+    url: https://peps.python.org/pep-0567/#contextvars-contextvar
+    canonical_language: en
+    applies_to: [python, observability, context-propagation]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-python-312-logrecord-filter-replacement
     title: "Python 3.12 logging - replacement LogRecord from handler filters"
     tier: A
@@ -2351,6 +2364,45 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-dotnet-10-memorystream-exposed-segment
+    title: "Microsoft .NET 10 MemoryStream.TryGetBuffer - exposed ArraySegment"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/dotnet/api/system.io.memorystream.trygetbuffer?view=net-10.0
+    canonical_language: en
+    applies_to: [dotnet, testing, input-output]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-dotnet-10-memorystream-complete-copy
+    title: "Microsoft .NET 10 MemoryStream.ToArray - full logical contents"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/dotnet/api/system.io.memorystream.toarray?view=net-10.0
+    canonical_language: en
+    applies_to: [dotnet, testing, input-output]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-dotnet-10-stream-copyto-position
+    title: "Microsoft .NET 10 Stream.CopyTo - copy and cursor position"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/dotnet/api/system.io.stream.copyto?view=net-10.0
+    canonical_language: en
+    applies_to: [dotnet, testing, input-output]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-dotnet-10-fileshare-delete
     title: ".NET 10 FileShare.Delete - permission for subsequent deletion"
     tier: A
@@ -3047,6 +3099,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-git-244-clean-preview-scope
+    title: "Git 2.44 git clean - dry run, directories, ignore rules and pathspec"
+    tier: A
+    kind: official-tool-implementation
+    url: https://github.com/git/git/blob/v2.44.0/Documentation/git-clean.txt#L28-L62
+    canonical_language: en
+    applies_to: [git, workspace-hygiene, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-git-stash-apply-index
     title: "Git - Stash apply and index restoration"
     tier: A
@@ -3698,6 +3763,19 @@ sources:
     volatility: medium
     reuse: synthesize-and-link
 
+  - id: src-csswg-scrollintoview-container
+    title: "CSSOM View Module - scrollIntoView() and its scrolling container"
+    tier: A
+    kind: official-draft-specification
+    url: https://drafts.csswg.org/cssom-view/#dom-element-scrollintoview
+    canonical_language: en
+    applies_to: [css, scrollports, browser-platform, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-csswg-scrollbar-gutter
     title: "CSS Overflow Level 3 - scrollbar gutter reservation and geometry"
     tier: A
@@ -3913,6 +3991,19 @@ sources:
     url: https://github.com/nodejs/node/blob/v24.14.1/doc/api/fs.md#L609-L627
     canonical_language: en
     applies_to: [nodejs, file-io, api-contracts]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-node-2414-remove-listener-during-emit
+    title: "Node.js 24.14.1 EventEmitter - removing listeners during emission"
+    tier: A
+    kind: official-tool-implementation
+    url: https://github.com/nodejs/node/blob/v24.14.1/doc/api/events.md#L867-L1008
+    canonical_language: en
+    applies_to: [nodejs, api-contracts, events]
     status: active
     last_verified: 2026-12-01
     review_due: 2027-06-01
@@ -5412,6 +5503,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-sqlite-select-limit-finite-scope
+    title: "SQLite SELECT LIMIT - negative bound, zero and offset"
+    tier: A
+    kind: official-documentation
+    url: https://www.sqlite.org/lang_select.html#the_limit_clause
+    canonical_language: en
+    applies_to: [sqlite, architecture, pagination, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-sqlite-bare-aggregate-maximum
     title: "SQLite SELECT - bare columns in an aggregate query"
     tier: A
@@ -6617,6 +6721,19 @@ sources:
     status: active
     last_verified: 2026-11-30
     review_due: 2027-05-30
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-rust-195-iterator-nth-cursor
+    title: "Rust 1.95 Iterator::nth - consumed prefix and advancing cursor"
+    tier: A
+    kind: official-documentation
+    url: https://doc.rust-lang.org/1.95.0/std/iter/trait.Iterator.html#method.nth
+    canonical_language: en
+    applies_to: [rust, iterators, code-quality, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
     volatility: low
     reuse: synthesize-and-link
 

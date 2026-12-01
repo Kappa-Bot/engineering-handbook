@@ -3,7 +3,7 @@ id: pb-modern-web-platform-workflow
 kind: playbook
 status: active
 owner: engineering
-version: "1.17"
+version: "1.18"
 applies_to:
   - user-facing-web-surfaces
   - browser-platform-changes
@@ -19,6 +19,7 @@ sources:
   - src-whatwg-html-dir-auto-contained-text
   - src-csswg-content-visibility-auto-state
   - src-w3c-cssom-view
+  - src-csswg-scrollintoview-container
   - src-csswg-scrollbar-gutter
   - src-w3c-intersection-observer-record-delivery
   - src-whatwg-html-modal-dialog-inert-subtrees
@@ -225,6 +226,16 @@ entry. A timeout can cause the callback to run with no idle time
 remaining. Check which deferred work actually finished and what the user
 can do next, including when the result is still pending. See
 `src-w3c-idle-callback-deadline` sections 4.3 and 5.2–5.3.
+
+When a control inside nested scrollports must become reachable through
+`scrollIntoView()`, start with the target outside the inner scrollport
+and that scrollport clipped by the outer one. On the supported browser,
+compare `container: "nearest"` with the default `"all"` from the same
+starting positions. The inner scrollport can reveal the target while an
+outer scrollport still clips it. Record both scroll offsets and the
+viewport position. Before allowing test automation to scroll again, hit
+test the intended point and verify that the reachable control receives
+the pointer action. See `src-csswg-scrollintoview-container`.
 
 When an existing interactive scrollport reserves space with
 `scrollbar-gutter`, measure the content width and position before and after

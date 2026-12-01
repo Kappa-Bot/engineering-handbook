@@ -7882,6 +7882,32 @@ sources:
     volatility: high
     reuse: synthesize-and-link
 
+  - id: src-whatwg-html-history-state-methods
+    title: "WHATWG HTML Living Standard - History state navigation methods"
+    tier: A
+    kind: official-standard
+    url: https://html.spec.whatwg.org/multipage/nav-history-apis.html#dom-history-pushstate
+    canonical_language: en
+    applies_to: [html, navigation, web]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-whatwg-html-document-title
+    title: "WHATWG HTML Living Standard - document title"
+    tier: A
+    kind: official-standard
+    url: https://html.spec.whatwg.org/multipage/dom.html#document.title
+    canonical_language: en
+    applies_to: [html, navigation, metadata]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-google-js-seo-canonicals
     title: "Google Search Central - JavaScript SEO and canonical links"
     tier: A

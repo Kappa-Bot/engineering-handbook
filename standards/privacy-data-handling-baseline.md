@@ -3,7 +3,7 @@ id: std-privacy-data-handling-baseline
 kind: standard
 status: active
 owner: engineering
-version: "0.6"
+version: "0.7"
 applies_to:
   - applications
   - services
@@ -11,6 +11,8 @@ applies_to:
   - connected-products
   - ai-agentic-workflows
 sources:
+  - src-whatwg-fetch-request-credentials-mode
+  - src-whatwg-fetch-cors-check
   - src-whatwg-html-hyperlink-auditing
   - src-eu-gdpr
   - src-aepd-privacy-clause-faq
@@ -65,6 +67,15 @@ equivalent link without tracking. Include scripts disabled when verifying
 scriptless delivery. Record the request's fields and recipients at the owned
 boundary and compare them with the approved purpose and scope. See
 `src-whatwg-html-hyperlink-auditing`.
+
+For an existing, approved optional browser request that uses Fetch, verify
+its credentials mode and the actual cookies sent to the approved receiver
+with synthetic data. Compare the default path and an explicit `omit` control.
+For a same-site request across origins, check the receiver and response
+sharing separately. The receiver can observe cookies on a sent request
+while its response remains unavailable to script. Repeat the product's consent
+or withdrawal check where applicable. See
+`src-whatwg-fetch-request-credentials-mode` and `src-whatwg-fetch-cors-check`.
 
 ## 3. Access, data boundaries and agency/agent use
 

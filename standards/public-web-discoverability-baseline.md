@@ -3,7 +3,7 @@ id: std-public-web-discoverability-baseline
 kind: standard
 status: active
 owner: engineering
-version: "0.17"
+version: "0.18"
 applies_to:
   - public-marketing-websites
   - indexable-product-vertical-pages
@@ -11,6 +11,7 @@ applies_to:
   - public-documentation-and-apis
   - public-agent-services
 sources:
+  - src-whatwg-html-parser-document-readiness
   - src-ecma402-canonical-locale-list
   - src-ecma402-numberformat-supported-locales
   - src-whatwg-html-rel-keyword-comparison
@@ -155,6 +156,14 @@ Google can show a page as a supporting link in AI Overviews or AI Mode only when
 **Measure each search/AI channel separately.** As of 2026, Google Search Console offers separate generative-AI performance views (including Search and Discover), and multimodal Search reporting where available; Bing Webmaster Tools offers AI Performance citations, cited pages and grounding queries plus a Topics Portfolio beta. Their counts/availability vary by property and do **not** equal individual answer placement, guaranteed citation, user intent, clicks, paid conversions or search ranking. Record report names, time ranges and query cohorts, compare to classic Search/Maps data, and mark unavailable/unauthorized views `NOT RUN`. Do not infer demand from a single AI answer screenshot.
 
 **Other answer engines use independent crawler policies.** For optional ChatGPT Search discoverability, OpenAI documents `OAI-SearchBot` access via `robots.txt` and verified IP ranges; `GPTBot` is a separate model-training control. The owner decides whether search inclusion and training uses are permitted. Do not enable an AI crawler, weaken a WAF, expose noindex/private pages, or treat `ChatGPT-User` as an automatic indexing bot without the site's authorized policy.
+
+When an existing public page depends on a script for content under review,
+capture the served markup, the browser's document readiness and the actual
+rendered content signal. Hold a controlled deferred script and compare the
+visible page before and after it executes. If asynchronous scripts also
+affect the content, exercise their independent completion and confirm the
+content itself at the receiver. See
+`src-whatwg-html-parser-document-readiness`.
 
 ## 4. Entity, structured data and local business truth
 

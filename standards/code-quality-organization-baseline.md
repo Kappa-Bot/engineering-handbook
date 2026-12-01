@@ -3,7 +3,7 @@ id: std-code-quality-organization-baseline
 kind: standard
 status: active
 owner: engineering
-version: "0.60"
+version: "0.61"
 applies_to:
   - application-repositories
   - services
@@ -26,6 +26,7 @@ sources:
   - src-rust-195-option-take-if
   - src-powershell-51-write-output-noenumerate
   - src-powershell-76-write-output-noenumerate
+  - src-dotnet-10-concurrentdictionary-getoradd-factory
   - src-rust-std-hashmap-entry-default
   - src-rust-std-lazylock-poisoning
   - src-rust-195-atomic-try-update
@@ -328,6 +329,12 @@ Follow [Reuse First § Minimum complete change](../policies/reuse-first.md#minim
   the exact value returned in the successful case. Include a successful
   first-access control. See
   `src-rust-std-oncelock-init-panic` and `src-rust-std-lazylock-poisoning`.
+- When code uses `ConcurrentDictionary.GetOrAdd` with a value factory,
+  competing callers for one missing key can both run the factory. Check
+  which value each caller receives and which value is stored. If the factory
+  produces an observable effect, record each invocation separately. Exercise
+  overlapping calls that propose different values and a call for an already
+  populated key. See `src-dotnet-10-concurrentdictionary-getoradd-factory`.
 - When an existing Rust integer atomic uses `try_update` with a closure,
   hold its first proposal and let another thread change the observed value.
   Resume the operation and record each closure input and the stored result.

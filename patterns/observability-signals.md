@@ -3,11 +3,13 @@ id: pat-observability-signals
 kind: pattern
 status: active
 owner: engineering
-version: "0.15"
+version: "0.16"
 applies_to:
   - production-applications
   - services
 sources:
+  - src-whatwg-html-input-commit-events
+  - src-whatwg-dom-event-is-trusted
   - src-node-2414-serverresponse-finish
   - src-python-pep567-contextvar-token-owner
   - src-opentelemetry-signals
@@ -168,6 +170,14 @@ in bytes for current resident memory and `process.resourceUsage().maxRSS`
 in KiB (1,024 bytes each) for the process lifetime peak. Compare later
 samples with a control that keeps its buffer reachable. The counters can
 update at different times after release. See `src-node-24-process-memory-and-peak-rss`.
+
+When an existing metric counts a committed text-field change, exercise
+editing and the control's commit action separately. Compare the browser's
+`input` and `change` events with the downstream count. Include a script
+assignment and an explicitly dispatched event as controls. Record the
+event's `isTrusted` flag as a diagnostic and read the authorized aggregate
+at the receiver without sending the draft text. See
+`src-whatwg-html-input-commit-events` and `src-whatwg-dom-event-is-trusted`.
 
 ### Traces
 

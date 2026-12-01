@@ -1285,6 +1285,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-python-312-logging-memoryhandler-delivery
+    title: "Python 3.12 logging.handlers.MemoryHandler - target flush and close"
+    tier: A
+    kind: official-documentation
+    url: https://docs.python.org/3.12/library/logging.handlers.html#logging.handlers.MemoryHandler
+    canonical_language: en
+    applies_to: [python, observability, production-operability]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-python-312-asyncio-queue-completion
     title: "Python 3.12 asyncio Queue - join and unfinished task acknowledgement"
     tier: A
@@ -1725,6 +1738,32 @@ sources:
     last_verified: 2026-11-30
     review_due: 2027-05-30
     volatility: medium
+    reuse: synthesize-and-link
+
+  - id: src-whatwg-fetch-request-credentials-mode
+    title: "WHATWG Fetch Standard - request credentials mode"
+    tier: A
+    kind: official-standard
+    url: https://fetch.spec.whatwg.org/#concept-request-credentials-mode
+    canonical_language: en
+    applies_to: [fetch, browser, privacy]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-whatwg-fetch-cors-check
+    title: "WHATWG Fetch Standard - CORS response check"
+    tier: A
+    kind: official-standard
+    url: https://fetch.spec.whatwg.org/#cors-check
+    canonical_language: en
+    applies_to: [fetch, cors, privacy]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
     reuse: synthesize-and-link
 
   - id: src-whatwg-fetch-response-clone
@@ -3398,6 +3437,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-git-244-bundle-recipient-prerequisites
+    title: "Git 2.44 bundle - verify recipient prerequisites and list advertised refs"
+    tier: A
+    kind: official-tool-implementation
+    url: https://github.com/git/git/blob/v2.44.0/Documentation/git-bundle.txt#L71-L87
+    canonical_language: en
+    applies_to: [git, release-verification, artifact-delivery]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-git-244-cat-file-batch-missing
     title: "Git 2.44 cat-file - missing object in batch output"
     tier: A
@@ -4205,6 +4257,32 @@ sources:
     volatility: high
     reuse: synthesize-and-link
 
+  - id: src-whatwg-html-input-commit-events
+    title: "WHATWG HTML Living Standard - input and change event behaviors"
+    tier: A
+    kind: official-standard
+    url: https://html.spec.whatwg.org/multipage/input.html#common-input-element-events
+    canonical_language: en
+    applies_to: [html, observability, events]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-whatwg-dom-event-is-trusted
+    title: "WHATWG DOM Standard - Event isTrusted"
+    tier: A
+    kind: official-standard
+    url: https://dom.spec.whatwg.org/#dom-event-istrusted
+    canonical_language: en
+    applies_to: [dom, observability, events]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-whatwg-html-input-reset
     title: "WHATWG HTML Living Standard - Input value and checkedness reset"
     tier: A
@@ -4790,6 +4868,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-w3c-resource-timing-buffer-full
+    title: "W3C Resource Timing CRD - limited resource buffer and full event"
+    tier: A
+    kind: official-candidate-recommendation
+    url: https://www.w3.org/TR/2026/CRD-resource-timing-20261130/#dfn-fire-a-buffer-full-event
+    canonical_language: en
+    applies_to: [web, performance, observation-retention]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-w3c-resource-timing
     title: "W3C Web Performance Working Group - Resource Timing"
     tier: A
@@ -4810,6 +4901,19 @@ sources:
     url: https://html.spec.whatwg.org/multipage/embedded-content.html#dom-img-decode
     canonical_language: en
     applies_to: [html, native-images, decoding, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-whatwg-html-iframe-lazy-loading
+    title: "WHATWG HTML iframe - loading attribute"
+    tier: A
+    kind: official-standard
+    url: https://html.spec.whatwg.org/multipage/iframe-embed-object.html#attr-iframe-loading
+    canonical_language: en
+    applies_to: [web, iframe, lazy-loading]
     status: active
     last_verified: 2026-12-01
     review_due: 2027-06-01
@@ -4905,6 +5009,32 @@ sources:
     last_verified: 2026-11-30
     review_due: 2027-05-30
     volatility: medium
+    reuse: synthesize-and-link
+
+  - id: src-whatwg-html-anchor-href
+    title: "WHATWG HTML Living Standard - anchor href and placeholders"
+    tier: A
+    kind: official-standard
+    url: https://html.spec.whatwg.org/multipage/text-level-semantics.html#the-a-element
+    canonical_language: en
+    applies_to: [html, editorial, navigation]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-whatwg-url-relative-state
+    title: "WHATWG URL Standard - relative state in URL parsing"
+    tier: A
+    kind: official-standard
+    url: https://url.spec.whatwg.org/#relative-state
+    canonical_language: en
+    applies_to: [url, html, navigation]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
     reuse: synthesize-and-link
 
   - id: src-w3c-css-scroll-snap-1-offsets
@@ -5074,6 +5204,19 @@ sources:
     last_verified: 2026-11-21
     review_due: 2027-05-21
     volatility: medium
+    reuse: synthesize-and-link
+
+  - id: src-whatwg-url-search-params-delete-value
+    title: "WHATWG URL - URLSearchParams deletion by name and value"
+    tier: A
+    kind: official-standard
+    url: https://url.spec.whatwg.org/#dom-urlsearchparams-delete
+    canonical_language: en
+    applies_to: [web, api-contracts, query-parameters]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
     reuse: synthesize-and-link
 
   - id: src-whatwg-url-search-params
@@ -7166,6 +7309,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-dotnet-10-concurrentdictionary-getoradd-factory
+    title: ".NET 10 ConcurrentDictionary.GetOrAdd - value factory and returned value"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/dotnet/api/system.collections.concurrent.concurrentdictionary-2.getoradd?view=net-10.0#system-collections-concurrent-concurrentdictionary-2-getoradd(-0-system-func((-0-1)))
+    canonical_language: en
+    applies_to: [dotnet, code-quality, concurrency]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-rust-std-hashmap-entry-default
     title: "Rust standard library HashMap Entry - eager and factory defaults"
     tier: A
@@ -7439,6 +7595,32 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-python-312-unittest-filter
+    title: "Python 3.12 unittest - filter tests by name"
+    tier: A
+    kind: official-documentation
+    url: https://docs.python.org/3.12/library/unittest.html#cmdoption-unittest-k
+    canonical_language: en
+    applies_to: [python, verification, test-selection]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-cpython-3122-unittest-result-exit
+    title: "CPython 3.12.2 unittest - exit status after selection and execution"
+    tier: A
+    kind: official-tool-implementation
+    url: https://github.com/python/cpython/blob/v3.12.2/Lib/unittest/main.py#L281-L290
+    canonical_language: en
+    applies_to: [python, verification, test-selection]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-playwright-test-retry-outcomes
     title: "Playwright - Test retries and outcomes"
     tier: A
@@ -7638,6 +7820,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-whatwg-html-parser-document-readiness
+    title: "WHATWG HTML parser - document readiness and script completion"
+    tier: A
+    kind: official-standard
+    url: https://html.spec.whatwg.org/multipage/parsing.html#the-end
+    canonical_language: en
+    applies_to: [web, discoverability, document-readiness]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-w3c-jsonld11-embedded-blocks
     title: "W3C JSON-LD 1.1 - embedded document script collection"
     tier: A
@@ -7802,6 +7997,32 @@ sources:
     last_verified: 2026-11-13
     review_due: 2027-02-13
     volatility: high
+    reuse: synthesize-and-link
+
+  - id: src-whatwg-html-history-state-methods
+    title: "WHATWG HTML Living Standard - History state navigation methods"
+    tier: A
+    kind: official-standard
+    url: https://html.spec.whatwg.org/multipage/nav-history-apis.html#dom-history-pushstate
+    canonical_language: en
+    applies_to: [html, navigation, web]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-whatwg-html-document-title
+    title: "WHATWG HTML Living Standard - document title"
+    tier: A
+    kind: official-standard
+    url: https://html.spec.whatwg.org/multipage/dom.html#document.title
+    canonical_language: en
+    applies_to: [html, navigation, metadata]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
     reuse: synthesize-and-link
 
   - id: src-google-js-seo-canonicals

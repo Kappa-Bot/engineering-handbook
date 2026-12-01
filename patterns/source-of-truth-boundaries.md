@@ -3,11 +3,12 @@ id: pat-source-of-truth-boundaries
 kind: pattern
 status: active
 owner: engineering
-version: "0.4"
+version: "0.5"
 applies_to:
   - data-backed-products
   - integrated-systems
 sources:
+  - src-python-312-csv-dialect-strict
   - src-ecma262-set-intersection-order
   - src-dotnet-10-datatable-getchanges-copy
   - src-rust-195-from-utf8-lossy-replacement
@@ -49,6 +50,8 @@ replacement rendering. Verify the strict decode and the actual display value
 under the intended policy. See `src-rust-195-from-utf8-lossy-replacement`.
 
 ## Rules of thumb
+
+When a Python CSV import requires the parser to reject malformed quoted input, verify the chosen dialect and the receiver's actual result. Exercise a known bad record under the supported strict setting and an ordinary valid quoted record. Preserve the observed parser error or accepted rows as the actual admission receipt. See `src-python-312-csv-dialect-strict`.
 
 When JavaScript `Set.prototype.intersection()` feeds an ordered presentation or delivery, verify the actual result iteration order as well as membership. With ordinary Sets the smaller operand determines the visited member order. Equal sizes use the receiver's order. Apply an explicit ordering step when a separate contract defines the sequence. See `src-ecma262-set-intersection-order`.
 

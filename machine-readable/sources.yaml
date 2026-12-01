@@ -2091,6 +2091,19 @@ sources:
     volatility: medium
     reuse: synthesize-and-link
 
+  - id: src-python-312-csv-dialect-strict
+    title: "Python 3.12 csv Dialect.strict"
+    tier: A
+    kind: official-documentation
+    url: https://docs.python.org/3.12/library/csv.html#csv.Dialect.strict
+    canonical_language: en
+    applies_to: [python, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-python-312-csv-dictreader-fields
     title: "Python 3.12 csv.DictReader - fieldnames and short row filling"
     tier: A

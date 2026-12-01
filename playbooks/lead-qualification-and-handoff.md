@@ -3,11 +3,12 @@ id: pb-lead-qualification-and-handoff
 kind: playbook
 status: active
 owner: engineering
-version: "0.4"
+version: "0.5"
 applies_to:
   - marketing-workflows
   - business-development
 sources:
+  - src-whatwg-html-text-field-length
   - src-whatwg-html-textarea-wrap-hard-form-value
   - src-whatwg-html-textarea-default-live-value
   - src-whatwg-html-form-owner-association
@@ -59,6 +60,12 @@ When authorized to update records, check identity/deduplication and fresh activi
 Handoff format: **business and fit evidence → current stage → permitted next action → owner → unresolved question**. Use dates or response targets only when the owner actually agreed them. Sending, enrollment in a sequence and reminders require their own authorization; no default cadence follows from this playbook.
 
 ## Verification
+
+When a lead form can populate a field through either editing or script,
+exercise both paths at its maxlength boundary. Compare the live value,
+validity and submitted field with the value received. Include a programmatic
+value that exceeds the limit applied during user editing.
+See `src-whatwg-html-text-field-length`.
 
 When exact line breaks matter in a lead handoff, compare the edited textarea
 value with the decoded field received by the submission endpoint. Exercise

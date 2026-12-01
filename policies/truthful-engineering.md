@@ -3,10 +3,11 @@ id: pol-truthful-engineering
 kind: policy
 status: active
 owner: engineering
-version: "0.2"
+version: "0.3"
 applies_to:
   - all-repositories
 sources:
+  - src-powershell-select-object-expandproperty-source-object
   - src-python-312-json-raw-decode-end-index
   - src-nist-ssdf-11
   - src-owasp-asvs-500
@@ -65,6 +66,8 @@ Durable architecture/operations documentation SHOULD state the active source of 
 When a capability transitions from mock/scaffold to real production behavior, update the corresponding decisions, verification and operational docs in the same change where practical.
 
 ## Verification
+
+When PowerShell `Select-Object` expands an object with `-ExpandProperty` and also projects `-Property`, check the expanded result and the original nested object after the operation. Selected properties can be added to the expanded object itself. Where the source must stay unchanged, verify an explicitly constructed projection against both objects. See `src-powershell-select-object-expandproperty-source-object`.
 
 If a Python verifier uses `JSONDecoder.raw_decode` to accept one complete JSON
 document, inspect the returned end index and the remaining input. A valid

@@ -3144,6 +3144,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-powershell-select-object-expandproperty-source-object
+    title: "Microsoft PowerShell Select-Object ExpandProperty"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/select-object?view=powershell-7.5#example-14-expandproperty-alters-the-original-object
+    canonical_language: en
+    applies_to: [powershell, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-microsoft-powershell-pipeline-property-binding
     title: "PowerShell advanced parameter binding by property name"
     tier: A

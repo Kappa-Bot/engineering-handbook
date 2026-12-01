@@ -4673,6 +4673,19 @@ sources:
     volatility: medium
     reuse: synthesize-and-link
 
+  - id: src-whatwg-dom-composed-event-path
+    title: "WHATWG DOM event composedPath and retargeting"
+    tier: A
+    kind: official-standard
+    url: https://dom.spec.whatwg.org/#dom-event-composedpath
+    canonical_language: en
+    applies_to: [web, components, events]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-whatwg-html-messageport-start
     title: "HTML MessagePort start and activation"
     tier: A

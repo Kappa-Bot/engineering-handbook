@@ -3,10 +3,11 @@ id: pat-performance-budgeting
 kind: pattern
 status: active
 owner: engineering
-version: "0.27"
+version: "0.28"
 applies_to:
   - performance-sensitive-products
 sources:
+  - src-w3c-performanceobserver-buffered-type
   - src-w3c-resource-timing-opaque-status
   - src-webdev-core-web-vitals-thresholds
   - src-chrome-devtools-rendering-performance
@@ -307,6 +308,14 @@ produced no entry even with timing permission. Compare a readable CORS
 response and use native image decoding if the journey consumes an image.
 Record the mode, initiator and timing exposure. See
 `src-w3c-resource-timing-opaque-status`.
+
+When a browser measurement consumer registers after earlier measures, record
+the entries available before registration and what each callback receives.
+Compare `observe({type: "measure", buffered: true})` with registration by
+`entryTypes` from the same boundary. Include a later measure and check its
+delivered identity. A recorded historical entry and a live callback measure
+different aspects of collection. See
+`src-w3c-performanceobserver-buffered-type`.
 
 ## Budgets
 

@@ -4348,6 +4348,19 @@ sources:
     volatility: medium
     reuse: synthesize-and-link
 
+  - id: src-w3c-performanceobserver-buffered-type
+    title: "W3C Performance Timeline - observer mode and buffered registration"
+    tier: A
+    kind: official-candidate-recommendation
+    url: https://www.w3.org/TR/2025/CRD-performance-timeline-20250521/#dom-performanceobserver-observe
+    canonical_language: en
+    applies_to: [web-performance, observability, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-w3c-performance-timeline-observer
     title: "W3C Performance Timeline - PerformanceObserver and direct timeline filtering (Candidate Recommendation Draft)"
     tier: A

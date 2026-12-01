@@ -5401,6 +5401,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-whatwg-html-form-dirname-entry
+    title: "WHATWG HTML dirname and direction of submitted text"
+    tier: A
+    kind: official-specification
+    url: https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#attr-fe-dirname
+    canonical_language: en
+    applies_to: [web-platform, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-whatwg-html-input-reset
     title: "WHATWG HTML Living Standard - Input value and checkedness reset"
     tier: A

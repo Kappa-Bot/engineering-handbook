@@ -3242,6 +3242,19 @@ sources:
     volatility: high
     reuse: synthesize-and-link
 
+  - id: src-dotnet-10-processstartinfo-argumentlist
+    title: "NET 10 ProcessStartInfo.ArgumentList argument transport"
+    tier: A
+    kind: official-docs
+    url: https://learn.microsoft.com/en-us/dotnet/api/system.diagnostics.processstartinfo.argumentlist?view=net-10.0#system-diagnostics-processstartinfo-argumentlist
+    canonical_language: en
+    applies_to: [windows, process-arguments, compatibility]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-openai-codex-config-reference
     title: "OpenAI Codex - Configuration Reference"
     tier: A

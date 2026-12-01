@@ -1597,6 +1597,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-cpython-3122-static-handler-ims
+    title: "CPython 3.12.2 static handler - conditional date comparison"
+    tier: A
+    kind: official-tool-implementation
+    url: https://github.com/python/cpython/blob/v3.12.2/Lib/http/server.py#L738-L771
+    canonical_language: en
+    applies_to: [python, http, cache-verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-rfc-9111
     title: "RFC 9111 - HTTP Caching"
     tier: A

@@ -9922,6 +9922,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-rust-195-iterator-zip-unpaired-progress
+    title: "Rust 1.95 - Iterator.zip source progress"
+    tier: A
+    kind: official-documentation
+    url: https://doc.rust-lang.org/1.95.0/std/iter/trait.Iterator.html#method.zip
+    canonical_language: en
+    applies_to: [architecture-data, rust]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-rust-195-btreemap-split-off
     title: "Rust 1.95 BTreeMap::split_off - inclusive boundary"
     tier: A

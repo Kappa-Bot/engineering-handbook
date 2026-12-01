@@ -58,6 +58,32 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-ecma402-intl-mathematical-value
+    title: "ECMA-402 ToIntlMathematicalValue - exact decimals"
+    tier: A
+    kind: official-documentation
+    url: https://tc39.es/ecma402/#sec-tointlmathematicalvalue
+    canonical_language: en
+    applies_to: [javascript, localization, data-integrity]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-ecma402-format-to-parts-decimal
+    title: "ECMA-402 NumberFormat.formatToParts - numeric parts"
+    tier: A
+    kind: official-documentation
+    url: https://tc39.es/ecma402/#sec-intl.numberformat.prototype.formattoparts
+    canonical_language: en
+    applies_to: [javascript, localization, data-integrity]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-ecma402-numeric-range-partition
     title: "ECMA-402 - numeric range partition and approximate presentation"
     tier: A

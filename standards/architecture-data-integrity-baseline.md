@@ -3,12 +3,14 @@ id: std-architecture-data-integrity-baseline
 kind: standard
 status: active
 owner: engineering
-version: "0.43"
+version: "0.44"
 applies_to:
   - application-repositories
   - services
   - data-backed-products
 sources:
+  - src-ecma402-intl-mathematical-value
+  - src-ecma402-format-to-parts-decimal
   - src-sqlite-select-limit-finite-scope
   - src-nist-ssdf-11
   - src-madr
@@ -516,6 +518,15 @@ See `src-ecma262-json-stringify` §25.5.4.
 Client filters and hidden routes MUST NOT be the sole protection for sensitive data.
 
 Provider-specific mechanisms such as PostgreSQL constraints, RLS, Supabase policies or equivalent remain repo-local implementation choices.
+
+When an existing display receives exact decimal strings, verify the
+localized integer and fraction through the actual formatting operation.
+Compare direct `Intl.NumberFormat.formatToParts()` input with prior `Number`
+conversion using a fixture beyond integer precision and one ordinary amount.
+Check signs and currency parts where the product relies on them. Keep
+authoritative arithmetic and its rounding policy in the existing data owner.
+See `src-ecma402-intl-mathematical-value`,
+`src-ecma402-format-to-parts-decimal`.
 
 ## 7. Environment-specific architecture is allowed
 

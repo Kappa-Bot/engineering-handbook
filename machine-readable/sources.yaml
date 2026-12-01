@@ -947,6 +947,19 @@ sources:
     volatility: medium
     reuse: synthesize-and-link
 
+  - id: src-dotnet-10-linq-concat-deferred-sources
+    title: "NET 10 Enumerable Concat enumeration"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/dotnet/api/system.linq.enumerable.concat?view=net-10.0
+    canonical_language: en
+    applies_to: [dotnet, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-dotnet-10-linq-groupby-deferred
     title: "LINQ GroupBy and deferred execution"
     tier: A

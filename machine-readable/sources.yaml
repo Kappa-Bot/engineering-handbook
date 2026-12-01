@@ -2665,6 +2665,19 @@ sources:
     volatility: high
     reuse: synthesize-and-link
 
+  - id: src-sitemaps-protocol-xml-escaping
+    title: "Sitemap protocol - XML namespace and location escaping"
+    tier: A
+    kind: official-documentation
+    url: https://www.sitemaps.org/protocol.html#escaping
+    canonical_language: en
+    applies_to: [seo, sitemaps, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-google-sitemap-build
     title: "Google Search Central - Build and submit a sitemap"
     tier: A

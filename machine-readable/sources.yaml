@@ -804,6 +804,32 @@ sources:
     volatility: medium
     reuse: synthesize-and-link
 
+  - id: src-python-312-zipfile-date-time
+    title: "Python 3.12 ZipInfo date_time"
+    tier: A
+    kind: official-documentation
+    url: https://docs.python.org/3.12/library/zipfile.html#zipfile.ZipInfo.date_time
+    canonical_language: en
+    applies_to: [python, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-cpython-3122-zipfile-dos-time-packing
+    title: "CPython 3.12.2 ZipInfo local-header DOS seconds"
+    tier: A
+    kind: official-tool-implementation
+    url: https://github.com/python/cpython/blob/v3.12.2/Lib/zipfile/__init__.py#L450-L468
+    canonical_language: en
+    applies_to: [python, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-python-312-zipfile-entries
     title: "Python 3.12 - Reading individual ZIP members with ZipInfo"
     tier: A

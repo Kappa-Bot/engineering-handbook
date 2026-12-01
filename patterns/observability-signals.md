@@ -3,11 +3,12 @@ id: pat-observability-signals
 kind: pattern
 status: active
 owner: engineering
-version: "0.20"
+version: "0.21"
 applies_to:
   - production-applications
   - services
 sources:
+  - src-python-312-decimal-quantize
   - src-ecma402-number-sign-display
   - src-dotnet-10-captured-exception-stack-dispatch
   - src-python-312-counter-zero-counts
@@ -56,6 +57,8 @@ Examples:
 Then choose signals.
 
 ## Signal guide
+
+When an existing Python report fixes the scale of a Decimal with quantize, verify the exact value and the context signals at the receiver. Exercise exact and rounded controls and a coefficient that exceeds the selected precision after quantization. Verify the configured trap or the explicitly handled invalid result. See `src-python-312-decimal-quantize`.
 
 When a report uses Intl.NumberFormat signDisplay, test native negative zero and a small negative value that rounds to zero. Read the returned sign and magnitude parts under the configured modes. Verify a nonzero signed control and keep the input value available for decisions that use its underlying sign. See `src-ecma402-number-sign-display`.
 

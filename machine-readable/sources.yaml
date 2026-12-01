@@ -2702,6 +2702,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-dotnet-10-captured-exception-stack-dispatch
+    title: "ExceptionDispatchInfo.Throw and the captured stack"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/dotnet/api/system.runtime.exceptionservices.exceptiondispatchinfo.throw?view=net-10.0
+    canonical_language: en
+    applies_to: [dotnet, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-microsoft-csharp-async-exception-observation
     title: "Microsoft C# - Observing exceptions from asynchronous work"
     tier: A

@@ -3,11 +3,12 @@ id: pat-observability-signals
 kind: pattern
 status: active
 owner: engineering
-version: "0.18"
+version: "0.19"
 applies_to:
   - production-applications
   - services
 sources:
+  - src-dotnet-10-captured-exception-stack-dispatch
   - src-python-312-counter-zero-counts
   - src-whatwg-html-input-commit-events
   - src-whatwg-dom-event-is-trusted
@@ -220,6 +221,13 @@ completion separately against execution evidence. For a calendar recurrence
 example, see `src-rfc-5545-calendar-recurrence` sections 3.3.6 and 3.8.5.3.
 
 ## Correlation
+
+When a .NET diagnostic handoff promises to retain an earlier failure site,
+capture the exception there with `ExceptionDispatchInfo` and verify the stack
+observed after `Throw` at the receiving boundary. Check the expected origin
+and relay methods by name. Compare with an ordinary rethrow inside the catch
+and a later throw of the exception variable.
+See `src-dotnet-10-captured-exception-stack-dispatch`.
 
 Where multiple signals exist, propagate safe correlation/release/environment context so an operator can move from an alert to relevant diagnostic evidence.
 

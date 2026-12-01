@@ -6711,6 +6711,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-microsoft-powershell-validateset-ignorecase
+    title: "Microsoft PowerShell ValidateSetAttribute.IgnoreCase"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/dotnet/api/system.management.automation.validatesetattribute.ignorecase?view=powershellsdk-7.4.0
+    canonical_language: en
+    applies_to: [powershell, api-contracts, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-powershell-76-split-maximum
     title: "PowerShell 7.6 Split operator - negative maximum from the right"
     tier: A

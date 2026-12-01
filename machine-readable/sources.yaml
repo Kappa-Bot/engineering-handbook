@@ -9506,6 +9506,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-dotnet-10-windows-relative-path-case
+    title: ".NET Path.GetRelativePath Windows path comparison"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/dotnet/api/system.io.path.getrelativepath?view=net-10.0
+    canonical_language: en
+    applies_to: [dotnet, windows, path-receipts]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-rust-195-path-join-rooted-receiver
     title: "Rust Path.join rooted input"
     tier: A

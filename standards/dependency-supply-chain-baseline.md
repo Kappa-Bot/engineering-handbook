@@ -3,12 +3,13 @@ id: std-dependency-supply-chain-baseline
 kind: standard
 status: active
 owner: engineering
-version: "0.27"
+version: "0.28"
 applies_to:
   - repositories-with-third-party-dependencies
   - ci-cd
   - agent-tooling
 sources:
+  - src-python-312-make-archive-root-members
   - src-python-312-packagepath-recorded-hash
   - src-python-312-blake2b-digest-size
   - src-git-244-describe-exact-tag-policy
@@ -136,6 +137,13 @@ A Scorecard result MUST NOT be treated as proof that a dependency is safe or uns
 Combine automated signals with applicability, maintenance, provenance and the security sensitivity of the dependency.
 
 ## 6. Artifact provenance, SBOMs and signing
+
+When a Python archive is delivered to a consumer that requires specific member
+paths, inspect that archive with its reader. Changing root_dir or base_dir can
+change both which files are included and the names of their members. Verify
+the required path and contents and check a sibling that must stay outside the
+package.
+See `src-python-312-make-archive-root-members`.
 
 When verifying an installed artifact through Python distribution metadata,
 compare the PackagePath hash and size with bytes opened from the corresponding

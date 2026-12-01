@@ -3,12 +3,13 @@ id: pb-conversion-measurement-and-experiments
 kind: playbook
 status: active
 owner: engineering
-version: "0.7"
+version: "0.8"
 applies_to:
   - marketing-workflows
   - public-marketing-websites
   - analytics
 sources:
+  - src-whatwg-html-native-range-default
   - src-whatwg-number-step-up-delivered-value
   - src-whatwg-html-date-state-utc-conversion
   - src-whatwg-html-image-submit-coordinates
@@ -54,6 +55,12 @@ Use an allowlist, not an unrestricted payload dump. Do not send form free text, 
 Prevent double counting across browser/server/native senders, retries, double taps and reloads using the chosen destination's actual deduplication contract. Exclude test, preview, demo and internal traffic using explicit environment rules. Keep aggregate limitations visible: blocked/denied tracking, missing journeys and model-dependent attribution mean analytics may not equal the CRM's actual lead count. Do not “repair” the difference by collecting disallowed data.
 
 ## 3. Verify the complete authorized path
+
+When an enquiry records a range value as evidence of a user's choice, submit
+the form once with the control untouched and once after a real change. Read
+the value received in each request and compare it with the configured range,
+the control's initial value and the observed interaction.
+See `src-whatwg-html-native-range-default`.
 
 When an existing numeric control adjusts a quantity in steps, verify the live
 value and submitted field after stepping in each direction from an off-step

@@ -3,11 +3,12 @@ id: pb-modern-web-platform-workflow
 kind: playbook
 status: active
 owner: engineering
-version: "1.19"
+version: "1.20"
 applies_to:
   - user-facing-web-surfaces
   - browser-platform-changes
 sources:
+  - src-whatwg-html-messageport-start
   - src-whatwg-html-iframe-lazy-loading
   - src-modern-web-guidance
   - src-modern-web-guidance-src
@@ -134,6 +135,8 @@ See `src-whatwg-html-modal-dialog-inert-subtrees`.
 Do not import unpinned CDN polyfills or copy node_modules files. Use a reviewed pinned dependency only if it is the best compatible solution; no automatic polyfill for an optional enhancement. Browser built-in AI, WebMCP and experimental features require their own authority/support/data review; custom product agents do not make them necessary.
 
 ## 5. Verify the whole affected behavior
+
+When a web messaging adapter switches how it attaches a `MessagePort` receiver, verify queued messages reach the real listener after activation. Setting `onmessage` starts the port's message queue. With an event listener alone, explicitly start the queue and verify the admitted messages arrive in order. See `src-whatwg-html-messageport-start`.
 
 Use `pat-risk-based-verification-matrix`, not a line count or single-test quota. At the relevant boundary verify:
 

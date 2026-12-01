@@ -4413,6 +4413,19 @@ sources:
     volatility: medium
     reuse: synthesize-and-link
 
+  - id: src-whatwg-html-messageport-start
+    title: "HTML MessagePort start and activation"
+    tier: A
+    kind: official-documentation
+    url: https://html.spec.whatwg.org/multipage/web-messaging.html#dom-messageport-start
+    canonical_language: en
+    applies_to: [web-platform, messaging, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-whatwg-html-popover-hint
     title: "WHATWG HTML - Native hint and auto popover modes"
     tier: A

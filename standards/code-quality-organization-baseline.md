@@ -3,13 +3,14 @@ id: std-code-quality-organization-baseline
 kind: standard
 status: active
 owner: engineering
-version: "0.64"
+version: "0.65"
 applies_to:
   - application-repositories
   - services
   - libraries
   - engineering-tooling
 sources:
+  - src-dotnet-10-array-constrained-copy
   - src-python-312-weakkey-equal-key-lifetime
   - src-python-312-argparse-filetype-output
   - src-node-2414-process-execargv
@@ -138,6 +139,8 @@ Follow [Reuse First § Minimum complete change](../policies/reuse-first.md#minim
 **Illustrative only:** a feature-oriented repository may colocate `features/billing/invoice.*` and its tests; a conventional Python package or Java module may group by package instead. The right layout is what makes the *actual* owners and boundaries discoverable, not what matches this example.
 
 ## 4. Functions, errors, state and comments
+
+When an existing .NET array handoff must preserve its destination after a rejected copy, read every destination slot, including untouched bounds. Array.ConstrainedCopy preserves the destination on failure. For Array.Copy the destination state after an exception is unspecified. Compare a rejected conversion and a successful same-type copy at the actual receiver. See `src-dotnet-10-array-constrained-copy`.
 
 - Keep externally observable behavior explicit: validate inputs at the right trust boundary, represent invalid states/errors deliberately, and preserve typed/validated interfaces where the local ecosystem supports them. Do not quietly swallow an exception, return fake success, broaden privileges, or hide a broken contract under a fallback.
 - When a Rust caller promises to recover data protected by a `Mutex` after

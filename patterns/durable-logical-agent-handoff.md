@@ -3,12 +3,13 @@ id: pat-durable-logical-agent-handoff
 kind: pattern
 status: active
 owner: engineering
-version: "1.2"
+version: "1.3"
 applies_to:
   - agentic-workflows
   - long-running-tasks
   - multi-agent-execution
 sources:
+  - src-ecma262-promise-any-reason-order
   - src-python-312-contextlib-redirect-stdout
   - src-openai-codex-agents
   - src-openai-codex-subagents
@@ -48,6 +49,8 @@ runtime generation
 Reuse one live generation for its complete cohesive workstream while that context remains reliable. When the generation is lost, create a replacement generation for the same logical role from durable state.
 
 ## Required durable state
+
+When a handoff records all reasons from a rejected Promise.any, associate each reason with the original input position. Compare the received error list with actual rejection events and retain an expected success control. Keep the event chronology separate when it is itself required evidence. See `src-ecma262-promise-any-reason-order`.
 
 At minimum record:
 

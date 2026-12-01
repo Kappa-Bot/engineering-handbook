@@ -3,10 +3,11 @@ id: pol-workspace-git-hygiene
 kind: policy
 status: active
 owner: engineering
-version: "0.22"
+version: "0.23"
 applies_to:
   - all-repositories
 sources:
+  - src-git-244-symbolic-ref-detached
   - src-git-244-for-each-ref-merged
   - src-git-244-config-multivalue-reader
   - src-git-244-bundle-recipient-prerequisites
@@ -53,6 +54,8 @@ Keep repository state understandable, recoverable, and safe. Cleanup must never 
 A methodology or agent convenience is not sufficient reason to create a worktree.
 
 ## Start-of-task checks
+
+When preparing work from a detached Git checkout, verify the actual commit and tree separately from the branch name. Git symbolic-ref --quiet HEAD exits with status 1 for a detached HEAD. Compare the attached branch case and read the intended bytes from the selected commit before handing off evidence. See `src-git-244-symbolic-ref-detached`.
 
 Before material edits, establish enough state to avoid overwriting or mixing work:
 

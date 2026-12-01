@@ -3,13 +3,14 @@ id: pb-code-change-workflow
 kind: playbook
 status: active
 owner: engineering
-version: "0.4"
+version: "0.5"
 applies_to:
   - application-repositories
   - services
   - libraries
   - engineering-tooling
 sources:
+  - src-node-24-parseargs-token-order
   - src-dotnet-10-datarow-field-dbnull
   - src-microsoft-powershell-pipeline-property-binding
   - src-nist-ssdf-11
@@ -65,6 +66,8 @@ Before adding, removing or replacing a package:
 The normative details and exceptions belong in [Dependency and Software Supply-Chain Baseline](../standards/dependency-supply-chain-baseline.md), not in another policy here.
 
 ## 5. Close the actual failure classes
+
+When a Node command needs the origin or order of individual option occurrences, compare the tokens from util.parseArgs with its aggregated values. Check repeated options, short aliases, inline values and the actual positional boundary. Use the resulting value and provenance the caller contract requires. See `src-node-24-parseargs-token-order`.
 
 For a PowerShell command that binds pipeline arguments by property name, pipe representative objects through the actual command and verify the value and type the body receives. Cover the supported parameter property and aliases, and check what happens when the source object lacks that property. See `src-microsoft-powershell-pipeline-property-binding`.
 

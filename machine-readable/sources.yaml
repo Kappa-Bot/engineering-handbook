@@ -791,6 +791,32 @@ sources:
     volatility: medium
     reuse: synthesize-and-link
 
+  - id: src-dotnet-10-linq-groupby-deferred
+    title: "LINQ GroupBy and deferred execution"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/dotnet/api/system.linq.enumerable.groupby?view=net-10.0
+    canonical_language: en
+    applies_to: [dotnet, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-dotnet-10-linq-groupby-first-movenext
+    title: ".NET runtime GroupBy iterator first MoveNext"
+    tier: A
+    kind: official-documentation
+    url: https://github.com/dotnet/runtime/blob/v10.0.0/src/libraries/System.Linq/src/System/Linq/Grouping.cs#L293-L323
+    canonical_language: en
+    applies_to: [dotnet, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-dotnet-10-linq-try-count
     title: ".NET 10 - Enumerable.TryGetNonEnumeratedCount and the unknown-size result"
     tier: A
@@ -934,6 +960,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-dotnet-10-binarywriter-string-length-prefix
+    title: "BinaryWriter string encoding and length prefix"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/dotnet/api/system.io.binarywriter.write?view=net-10.0#system-io-binarywriter-write(system-string)
+    canonical_language: en
+    applies_to: [dotnet, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-dotnet-10-stream-read
     title: ".NET 10 - Stream.Read returned byte counts"
     tier: A
@@ -1006,6 +1045,19 @@ sources:
     url: https://learn.microsoft.com/en-us/dotnet/api/system.collections.concurrent.blockingcollection-1.completeadding?view=net-10.0
     canonical_language: en
     applies_to: [dotnet, queues, operability]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-ecma262-promise-any-reason-order
+    title: "ECMAScript Promise.any aggregate rejection order"
+    tier: A
+    kind: official-standard
+    url: https://tc39.es/ecma262/multipage/control-abstraction-objects.html#sec-promise.any
+    canonical_language: en
+    applies_to: [javascript, verification]
     status: active
     last_verified: 2026-12-01
     review_due: 2027-06-01
@@ -1298,6 +1350,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-python-312-chainmap-layered-receiver
+    title: "Python ChainMap lookup and first-layer changes"
+    tier: A
+    kind: official-documentation
+    url: https://docs.python.org/3.12/library/collections.html#collections.ChainMap
+    canonical_language: en
+    applies_to: [python, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-python-312-contextvars-copy-and-run
     title: "Python 3.12 ContextVar bindings and shallow context copy"
     tier: A
@@ -1376,6 +1441,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-python-312-bisect-insertion-membership
+    title: "Python bisect sorted insertion boundaries"
+    tier: A
+    kind: official-documentation
+    url: https://docs.python.org/3.12/library/bisect.html#bisect.bisect_left
+    canonical_language: en
+    applies_to: [python, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-python-312-counter-zero-counts
     title: "Python collections.Counter zeros and equality"
     tier: A
@@ -1399,6 +1477,19 @@ sources:
     status: active
     last_verified: 2026-11-30
     review_due: 2027-05-30
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-python-312-warning-filter-observation
+    title: "Python warning filters and testing warnings"
+    tier: A
+    kind: official-documentation
+    url: https://docs.python.org/3.12/library/warnings.html#testing-warnings
+    canonical_language: en
+    applies_to: [python, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
     volatility: low
     reuse: synthesize-and-link
 
@@ -1673,6 +1764,19 @@ sources:
     last_verified: 2026-11-30
     review_due: 2027-05-30
     volatility: medium
+    reuse: synthesize-and-link
+
+  - id: src-python-312-json-raw-decode-end-index
+    title: "Python JSONDecoder.raw_decode value and end index"
+    tier: A
+    kind: official-documentation
+    url: https://docs.python.org/3.12/library/json.html#json.JSONDecoder.raw_decode
+    canonical_language: en
+    applies_to: [python, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
     reuse: synthesize-and-link
 
   - id: src-python-312-json-parse-float
@@ -2130,6 +2234,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-dotnet-jsonserializer-options-first-use
+    title: "System.Text.Json reuse and configuration of JsonSerializerOptions"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/dotnet/standard/serialization/system-text-json/configure-options
+    canonical_language: en
+    applies_to: [dotnet, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-rfc-7396-json-merge-patch
     title: "RFC 7396 - JSON Merge Patch"
     tier: A
@@ -2312,6 +2429,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-dotnet-10-array-constrained-copy
+    title: ".NET Array.ConstrainedCopy failure preservation"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/dotnet/api/system.array.constrainedcopy?view=net-10.0
+    canonical_language: en
+    applies_to: [dotnet, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-dotnet-10-json-element-clone
     title: "Microsoft .NET 10 - JsonElement Clone and JsonDocument lifetime"
     tier: A
@@ -2397,6 +2527,19 @@ sources:
     url: https://docs.python.org/3.12/library/functools.html#functools.wraps
     canonical_language: en
     applies_to: [python, api-contract, reflection]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-python-312-filecmp-shallow-signature
+    title: "Python filecmp shallow metadata equality"
+    tier: A
+    kind: official-documentation
+    url: https://docs.python.org/3.12/library/filecmp.html#filecmp.cmp
+    canonical_language: en
+    applies_to: [python, verification]
     status: active
     last_verified: 2026-12-01
     review_due: 2027-06-01
@@ -2634,6 +2777,19 @@ sources:
     status: active
     last_verified: 2026-11-30
     review_due: 2027-05-30
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-dotnet-10-captured-exception-stack-dispatch
+    title: "ExceptionDispatchInfo.Throw and the captured stack"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/dotnet/api/system.runtime.exceptionservices.exceptiondispatchinfo.throw?view=net-10.0
+    canonical_language: en
+    applies_to: [dotnet, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
     volatility: low
     reuse: synthesize-and-link
 
@@ -2923,6 +3079,32 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-powershell-51-outvariable-retained-output
+    title: "Windows PowerShell OutVariable replace and append"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_commonparameters?view=powershell-5.1#-outvariable
+    canonical_language: en
+    applies_to: [powershell, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-powershell-76-outvariable-retained-output
+    title: "PowerShell OutVariable replace and append"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_commonparameters?view=powershell-7.6#-outvariable
+    canonical_language: en
+    applies_to: [powershell, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-powershell-51-common-error-action
     title: "Windows PowerShell 5.1 common parameters and ErrorAction"
     tier: A
@@ -3001,6 +3183,32 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-powershell-51-select-string-allmatches
+    title: "Windows PowerShell Select-String AllMatches"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/select-string?view=powershell-5.1#-allmatches
+    canonical_language: en
+    applies_to: [powershell, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-powershell-76-select-string-allmatches
+    title: "PowerShell Select-String AllMatches"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/select-string?view=powershell-7.6#-allmatches
+    canonical_language: en
+    applies_to: [powershell, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-microsoft-windows-powershell-51-tee-object
     title: "Windows PowerShell 5.1 Tee-Object - file and downstream pipeline"
     tier: A
@@ -3066,6 +3274,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-dotnet-10-datatable-getchanges-copy
+    title: "DataTable.GetChanges copied rows and local tracking baseline"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/dotnet/api/system.data.datatable.getchanges?view=net-10.0
+    canonical_language: en
+    applies_to: [dotnet, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-dotnet-10-sortedset-bounded-view
     title: "Microsoft .NET 10 SortedSet.GetViewBetween - shared bounded view"
     tier: A
@@ -3073,6 +3294,19 @@ sources:
     url: https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.sortedset-1.getviewbetween?view=net-10.0
     canonical_language: en
     applies_to: [dotnet, testing, collection-ownership]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-dotnet-10-string-split-options
+    title: ".NET StringSplitOptions whitespace and empty entries"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/dotnet/api/system.stringsplitoptions?view=net-10.0
+    canonical_language: en
+    applies_to: [dotnet, verification]
     status: active
     last_verified: 2026-12-01
     review_due: 2027-06-01
@@ -4061,6 +4295,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-git-244-notes-separate-provenance-ref
+    title: "Git notes storage in a separate ref"
+    tier: A
+    kind: official-documentation
+    url: https://github.com/git/git/blob/v2.44.0/Documentation/git-notes.txt#L26-L34
+    canonical_language: en
+    applies_to: [git, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-git-244-bundle-recipient-prerequisites
     title: "Git 2.44 bundle - verify recipient prerequisites and list advertised refs"
     tier: A
@@ -4068,6 +4315,19 @@ sources:
     url: https://github.com/git/git/blob/v2.44.0/Documentation/git-bundle.txt#L71-L87
     canonical_language: en
     applies_to: [git, release-verification, artifact-delivery]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-git-244-mailmap-display-authority
+    title: "Git mailmap display identity and original commit"
+    tier: A
+    kind: official-documentation
+    url: https://git-scm.com/docs/gitmailmap/2.44.0
+    canonical_language: en
+    applies_to: [git, verification]
     status: active
     last_verified: 2026-12-01
     review_due: 2027-06-01
@@ -4198,6 +4458,19 @@ sources:
     url: https://github.com/git/git/blob/v2.44.0/Documentation/git-ls-files.txt#L166-L170
     canonical_language: en
     applies_to: [git, work-preservation, workspace-hygiene]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-git-244-porcelain-v1-z-rename-order
+    title: "Git porcelain v1 NUL-delimited rename fields"
+    tier: A
+    kind: official-documentation
+    url: https://github.com/git/git/blob/v2.44.0/Documentation/git-status.txt#L278-L286
+    canonical_language: en
+    applies_to: [git, verification]
     status: active
     last_verified: 2026-12-01
     review_due: 2027-06-01
@@ -4354,6 +4627,19 @@ sources:
     url: https://github.com/git/git/blob/v2.44.0/Documentation/git-merge-base.txt#L55-L59
     canonical_language: en
     applies_to: [git, ancestry, workspace-hygiene]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-git-244-symbolic-ref-detached
+    title: "Git symbolic-ref status and detached HEAD"
+    tier: A
+    kind: official-documentation
+    url: https://git-scm.com/docs/git-symbolic-ref/2.44.0
+    canonical_language: en
+    applies_to: [git, verification]
     status: active
     last_verified: 2026-12-01
     review_due: 2027-06-01
@@ -4758,6 +5044,19 @@ sources:
     url: https://html.spec.whatwg.org/multipage/web-messaging.html#dom-messageport-start
     canonical_language: en
     applies_to: [web-platform, messaging, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-whatwg-html-slot-flattened-elements
+    title: "HTMLSlotElement assignedElements and flattened fallback"
+    tier: A
+    kind: official-standard
+    url: https://html.spec.whatwg.org/multipage/scripting.html#dom-slot-assignedelements
+    canonical_language: en
+    applies_to: [web-platform, verification]
     status: active
     last_verified: 2026-12-01
     review_due: 2027-06-01
@@ -6457,6 +6756,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-node-24-parseargs-token-order
+    title: "Node.js 24 util.parseArgs option tokens"
+    tier: A
+    kind: official-documentation
+    url: https://nodejs.org/download/release/v24.14.1/docs/api/util.html#parseargs-tokens
+    canonical_language: en
+    applies_to: [node, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-node-24-create-require-owner
     title: "Node v24.14.1 module.createRequire owner resolution"
     tier: A
@@ -6790,6 +7102,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-sqlite-pragma-query-only-scope
+    title: "SQLite PRAGMA query_only connection scope"
+    tier: A
+    kind: official-documentation
+    url: https://www.sqlite.org/pragma.html#pragma_query_only
+    canonical_language: en
+    applies_to: [sqlite, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-sqlite-pragma-data-version
     title: "SQLite - PRAGMA data_version on the observing connection"
     tier: A
@@ -7021,6 +7346,19 @@ sources:
     status: active
     last_verified: 2026-11-30
     review_due: 2027-05-30
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-sqlite-quote-text-with-nul
+    title: "SQLite quote and embedded NUL representation"
+    tier: A
+    kind: official-documentation
+    url: https://www.sqlite.org/lang_corefunc.html#quote
+    canonical_language: en
+    applies_to: [sqlite, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
     volatility: low
     reuse: synthesize-and-link
 
@@ -8232,6 +8570,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-rust-std-bufread-read-until-delimiter
+    title: "Rust BufRead read_until delimiter and append behavior"
+    tier: A
+    kind: official-documentation
+    url: https://doc.rust-lang.org/std/io/trait.BufRead.html#method.read_until
+    canonical_language: en
+    applies_to: [rust, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-rust-195-read-to-end-partial-buffer
     title: "Rust 1.95.0 Read::read_to_end - appended bytes and error outcome"
     tier: A
@@ -8304,6 +8655,19 @@ sources:
     url: https://doc.rust-lang.org/1.95.0/std/iter/trait.Iterator.html#method.nth
     canonical_language: en
     applies_to: [rust, iterators, code-quality, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-rust-195-btreemap-append-owner
+    title: "Rust BTreeMap.append whole-map handoff"
+    tier: A
+    kind: official-documentation
+    url: https://doc.rust-lang.org/1.95.0/std/collections/struct.BTreeMap.html#method.append
+    canonical_language: en
+    applies_to: [rust, verification]
     status: active
     last_verified: 2026-12-01
     review_due: 2027-06-01
@@ -8427,6 +8791,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-rust-195-cow-owned-mutation
+    title: "Rust Cow.to_mut and borrowed value preservation"
+    tier: A
+    kind: official-documentation
+    url: https://doc.rust-lang.org/1.95.0/std/borrow/enum.Cow.html#method.to_mut
+    canonical_language: en
+    applies_to: [rust, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-rust-195-from-utf8-lossy-replacement
     title: "Rust 1.95 String.from_utf8_lossy replacement and borrowed values"
     tier: A
@@ -8434,6 +8811,19 @@ sources:
     url: https://doc.rust-lang.org/1.95.0/std/string/struct.String.html#method.from_utf8_lossy
     canonical_language: en
     applies_to: [rust, text-decoding, data-integrity]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-rust-195-path-join-rooted-receiver
+    title: "Rust Path.join rooted input"
+    tier: A
+    kind: official-documentation
+    url: https://doc.rust-lang.org/1.95.0/std/path/struct.Path.html#method.join
+    canonical_language: en
+    applies_to: [rust, verification]
     status: active
     last_verified: 2026-12-01
     review_due: 2027-06-01
@@ -8502,6 +8892,19 @@ sources:
     status: active
     last_verified: 2026-11-22
     review_due: 2027-05-22
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-python-312-unittest-setup-cleanups
+    title: "Python unittest registered cleanups after setup failure"
+    tier: A
+    kind: official-documentation
+    url: https://docs.python.org/3.12/library/unittest.html#unittest.TestCase.addCleanup
+    canonical_language: en
+    applies_to: [python, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
     volatility: low
     reuse: synthesize-and-link
 
@@ -8593,6 +8996,32 @@ sources:
     status: active
     last_verified: 2026-11-21
     review_due: 2027-05-21
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-w3c-png3-static-image-animation
+    title: "PNG static image and animation structure"
+    tier: A
+    kind: official-specification
+    url: https://www.w3.org/TR/png-3/#structure
+    canonical_language: en
+    applies_to: [image-processing, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-pillow-apng-default-image-frame-index
+    title: "Pillow APNG decoding and frame indices"
+    tier: A
+    kind: official-documentation
+    url: https://pillow.readthedocs.io/en/stable/handbook/image-file-formats.html#apng-sequences
+    canonical_language: en
+    applies_to: [image-processing, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
     volatility: low
     reuse: synthesize-and-link
 

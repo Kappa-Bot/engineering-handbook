@@ -3,12 +3,13 @@ id: pb-architecture-data-review
 kind: playbook
 status: active
 owner: engineering
-version: "0.4"
+version: "0.5"
 applies_to:
   - architecture-changes
   - data-model-changes
   - persistence-changes
 sources:
+  - src-rust-195-btreemap-append-owner
   - src-cpython-3122-sqlite-row-name-lookup
   - src-dotnet-10-hashset-lookup-stored-value
   - src-python-312-threading-local-data
@@ -58,6 +59,8 @@ For each new abstraction/service/table/queue/package ask:
 - does the abstraction remove meaningful duplication or only rename it?
 
 ## 5. Review data failure modes
+
+When a Rust BTreeMap hands its entries to another map through append, verify both resulting owners. The donor becomes empty and its value is used at an overlapping key. Read the actual ordered entries and confirm the contract for the collision and unaffected ranges. See `src-rust-195-btreemap-append-owner`.
 
 Cover, where applicable:
 

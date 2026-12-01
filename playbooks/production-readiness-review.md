@@ -3,11 +3,12 @@ id: pb-production-readiness-review
 kind: playbook
 status: active
 owner: engineering
-version: "0.4"
+version: "0.5"
 applies_to:
   - production-readiness
   - production-releases
 sources:
+  - src-rust-std-bufread-read-until-delimiter
   - src-dotnet-10-cancellation-registration-unregister
   - src-python-312-asyncio-timeout-scope
   - src-nist-ssdf-11
@@ -67,6 +68,13 @@ Separate:
 - physical/native/manual checks.
 
 ## 5. Runtime operability
+
+For a Rust record reader using `BufRead::read_until`, verify the bytes newly
+appended on each call and the payload handed to the next consumer. A found
+delimiter is included, and reusing a buffer preserves its earlier bytes.
+Exercise adjacent delimiters, an unterminated final record and a subsequent
+EOF read with a nonempty buffer.
+See `src-rust-std-bufread-read-until-delimiter`.
 
 Answer:
 

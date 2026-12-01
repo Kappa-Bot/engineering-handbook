@@ -3,10 +3,12 @@ id: pb-external-solution-evaluation
 kind: playbook
 status: active
 owner: engineering
-version: "0.4"
+version: "0.5"
 applies_to:
   - all-repositories
 sources:
+  - src-dotnet-10-linq-groupby-deferred
+  - src-dotnet-10-linq-groupby-first-movenext
   - src-python-312-functools-singledispatch
   - src-node-24-create-require-owner
   - src-ecc
@@ -77,6 +79,13 @@ Register external sources in `machine-readable/sources.yaml` when they materiall
 Record uncertainty explicitly. Do not convert an unverified assumption into a negative or positive finding.
 
 ## 4. Evaluate applicability
+
+When evaluating LINQ `GroupBy` for a consumer that needs its first group
+before the input is exhausted, observe source enumeration through the first
+successful `MoveNext`. Query construction can defer work while the first
+result still requires the source to be read. Use a finite source with a late
+error and compare it with a streaming projection on the same runtime.
+See `src-dotnet-10-linq-groupby-deferred` and `src-dotnet-10-linq-groupby-first-movenext`.
 
 Evaluate the dimensions that could materially change the decision. Mark irrelevant dimensions as `not material` rather than inventing analysis.
 

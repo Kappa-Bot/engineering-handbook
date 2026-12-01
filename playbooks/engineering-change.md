@@ -3,10 +3,11 @@ id: pb-engineering-change
 kind: playbook
 status: active
 owner: engineering
-version: "0.8"
+version: "0.9"
 applies_to:
   - all-repositories
 sources:
+  - src-dotnet-10-string-split-options
   - src-dotnet-10-arraypool-rent-minimum
   - src-dotnet-10-file-openwrite-tail
   - src-ponytail
@@ -235,6 +236,8 @@ A diff review is evidence about scope, not evidence that runtime behavior works.
 One small test is a useful starting point, not a ceiling. Keep the allowed and denied paths, concurrency/replay and real integration/browser checks required by the affected risk; do not replace them with assertions about source text to shorten the change.
 
 ### Composition and consumer evidence
+
+When a .NET split carries positional input fields, verify the exact strings and indexes delivered by the configured options. Combining TrimEntries and RemoveEmptyEntries omits whitespace-only fields as well as empty fields. Exercise both cases and compare the ordinary nonempty control. See `src-dotnet-10-string-split-options`.
 
 For behavior whose correctness depends on wiring, verify the configured entrypoint and its real collaborators, not only a helper with an injected mock registry. Trace the route/job through authorization, persistence, dispatch, consumer application and observable postconditions as applicable. A typed interface or successful idle run does not prove that required implementations are registered.
 

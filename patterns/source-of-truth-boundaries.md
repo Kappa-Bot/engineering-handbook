@@ -3,11 +3,12 @@ id: pat-source-of-truth-boundaries
 kind: pattern
 status: active
 owner: engineering
-version: "0.2"
+version: "0.3"
 applies_to:
   - data-backed-products
   - integrated-systems
 sources:
+  - src-dotnet-10-datatable-getchanges-copy
   - src-rust-195-from-utf8-lossy-replacement
   - src-nist-ssdf-11
 last_verified: 2026-08-15
@@ -47,6 +48,13 @@ replacement rendering. Verify the strict decode and the actual display value
 under the intended policy. See `src-rust-195-from-utf8-lossy-replacement`.
 
 ## Rules of thumb
+
+When a .NET handoff uses `DataTable.GetChanges`, identify the table whose
+change state the receiver reads. Capture the changed rows, then compare that
+copy with the original after a local reject or `AcceptChanges`. Inspect the
+values and `RowState` in both. If the contract also requires durable
+persistence, verify that separately at its owner.
+See `src-dotnet-10-datatable-getchanges-copy`.
 
 - One concern can have multiple representations but SHOULD have one authoritative owner for each decision.
 - A cache MUST NOT silently become the write authority.

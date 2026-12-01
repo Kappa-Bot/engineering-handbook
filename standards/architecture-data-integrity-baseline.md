@@ -3,12 +3,13 @@ id: std-architecture-data-integrity-baseline
 kind: standard
 status: active
 owner: engineering
-version: "0.49"
+version: "0.50"
 applies_to:
   - application-repositories
   - services
   - data-backed-products
 sources:
+  - src-sqlite-pragma-query-only-scope
   - src-python-312-defaultdict-read-init
   - src-python-312-dataclasses-replace-init-false
   - src-python-312-asyncio-shield-ownership
@@ -130,6 +131,8 @@ When reuse emerges, identify:
 - what evidence demonstrates the abstraction is better than duplication.
 
 ## 5. Data integrity before convenience
+
+When a SQLite check uses PRAGMA query_only, verify the result on that connection. Read a valid query, the rejection of a write on the configured handle and committed data from a separately authorized writer where that topology is supported. Keep the claim scoped to the SQLite connection and observed rows. See `src-sqlite-pragma-query-only-scope`.
 
 When a Python data contract uses `dataclasses.replace()`, verify the replacement's derived values at the consumer. Fields declared with `init=False` are initialized by the new object's construction logic when applicable. Check the result if the source instance changed such a field after construction, and verify any rejected attempt to pass it explicitly. See `src-python-312-dataclasses-replace-init-false`.
 

@@ -3,10 +3,11 @@ id: pat-performance-budgeting
 kind: pattern
 status: active
 owner: engineering
-version: "0.32"
+version: "0.33"
 applies_to:
   - performance-sensitive-products
 sources:
+  - src-rust-195-cow-owned-mutation
   - src-node-24-timerify-promise-completion
   - src-python-312-weakref-finalize-owner
   - src-w3c-resource-timing-buffer-full
@@ -364,6 +365,8 @@ Do not degrade accessibility, correctness, maintainability or product identity m
 Large visual/3D/motion experiences MAY intentionally spend more resources when the business/design value justifies it; they still need deliberate loading/interactivity behavior.
 
 ## Regression gate
+
+When an existing Rust Cow receiver mutates its value, verify that the changes reach the receiving owner. Exercise to_mut on both a borrowed and already owned value. Read the original borrowed source and the actual mutated result after the handoff. See `src-rust-195-cow-owned-mutation`.
 
 Where a Python cleanup callback relies on `weakref.finalize()`, verify whether the watched object remains reachable through the callback or arguments. A bound method can retain its own instance. Compare against a callback with independent state and check the actual cleanup receipt under controlled lifetime conditions. See `src-python-312-weakref-finalize-owner`.
 

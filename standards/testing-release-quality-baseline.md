@@ -3,12 +3,13 @@ id: std-testing-release-quality-baseline
 kind: standard
 status: active
 owner: engineering
-version: "0.27"
+version: "0.28"
 applies_to:
   - application-repositories
   - services
   - releaseable-products
 sources:
+  - src-python-312-unittest-setup-cleanups
   - src-python-312-mock-patch-consumer-binding
   - src-dotnet-10-ziparchive-dispose
   - src-nist-ssdf-11
@@ -75,6 +76,13 @@ Rules involving money, permissions, tenant isolation, history, scheduling confli
 Happy-path-only coverage is insufficient for permission/integrity-sensitive behavior.
 
 ## 3. Clean and reproducible setup
+
+If a Python `unittest` fixture acquires resources in `setUp`, register each
+successful acquisition with `addCleanup` when its release must survive a later
+setup failure. Exercise that failure and check the recorded error, which test
+phases ran and which resources closed. Registered cleanups run in reverse
+order even when setup fails before `tearDown` can run.
+See `src-python-312-unittest-setup-cleanups`.
 
 Automated verification SHOULD start from a known state.
 

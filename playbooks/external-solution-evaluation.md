@@ -3,10 +3,11 @@ id: pb-external-solution-evaluation
 kind: playbook
 status: active
 owner: engineering
-version: "0.8"
+version: "0.9"
 applies_to:
   - all-repositories
 sources:
+  - src-dotnet-10-ordered-dictionary-get-at
   - src-dotnet-10-linq-concat-deferred-sources
   - src-dotnet-10-concurrentqueue-enumerator-snapshot
   - src-dotnet-10-regex-nonbacktracking-capture-history
@@ -82,6 +83,8 @@ Register external sources in `machine-readable/sources.yaml` when they materiall
 Record uncertainty explicitly. Do not convert an unverified assumption into a negative or positive finding.
 
 ## 4. Evaluate applicability
+
+When evaluating a .NET ordered dictionary used with integer keys, verify keyed lookup separately from `GetAt` positional access. Include the effect of deleting an earlier entry on a later position and confirm the surviving keyed value. See `src-dotnet-10-ordered-dictionary-get-at`.
 
 When an evaluated .NET adapter returns an `Enumerable.Concat` sequence, check when the downstream consumer starts each source. Include a partial read and a fixture with a changed later source before its first item is requested. See `src-dotnet-10-linq-concat-deferred-sources`.
 

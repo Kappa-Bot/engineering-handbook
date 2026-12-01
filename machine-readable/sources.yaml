@@ -1051,6 +1051,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-ecma262-promise-any-reason-order
+    title: "ECMAScript Promise.any aggregate rejection order"
+    tier: A
+    kind: official-standard
+    url: https://tc39.es/ecma262/multipage/control-abstraction-objects.html#sec-promise.any
+    canonical_language: en
+    applies_to: [javascript, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-ecma262-promise-allsettled-receipts
     title: "ECMAScript Promise.allSettled and per-input terminal records"
     tier: A

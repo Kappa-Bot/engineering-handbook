@@ -3,13 +3,14 @@ id: pb-public-web-discoverability-launch
 kind: playbook
 status: active
 owner: engineering
-version: "0.9"
+version: "0.10"
 applies_to:
   - public-marketing-websites
   - product-vertical-public-pages
   - client-business-websites
   - seo-brand-audits
 sources:
+  - src-sitemaps-protocol-xml-escaping
   - src-google-seo-starter-guide
   - src-google-block-indexing
   - src-google-search-robots-response-header
@@ -138,6 +139,14 @@ Record Google's actual indexing status separately if authorized evidence
 is available. See `src-google-search-robots-response-header`.
 
 Follow the consumer repo's real test framework and TDD discipline for code changes. **Do not defeat the test by making a noindex page blocked from crawling** when expecting the engine to observe noindex. Once the owner's release gate is approved, update crawl/index directives together, verify the actual HTTP/HTML, and never guess if publication occurred.
+
+Read the served sitemap's UTF-8 XML using the Sitemap namespace and compare
+its decoded `loc` values with the approved canonical inventory. Include a
+permitted location with an ampersand in its query and a percent-encoded
+path. An XML escape is decoded once by the XML parser. Check absent and
+double escaping, and verify that the parser recognizes the intended
+namespace. An accepted local sitemap check establishes the emitted
+inventory. See `src-sitemaps-protocol-xml-escaping`.
 
 ## T3 — Give search engines the right identity and editorial signals
 

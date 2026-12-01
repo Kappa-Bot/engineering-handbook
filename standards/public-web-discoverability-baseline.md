@@ -3,7 +3,7 @@ id: std-public-web-discoverability-baseline
 kind: standard
 status: active
 owner: engineering
-version: "0.14"
+version: "0.15"
 applies_to:
   - public-marketing-websites
   - indexable-product-vertical-pages
@@ -11,6 +11,9 @@ applies_to:
   - public-documentation-and-apis
   - public-agent-services
 sources:
+  - src-whatwg-html-rel-keyword-comparison
+  - src-whatwg-dom-rellist-membership
+  - src-w3c-selectors-ascii-case
   - src-google-seo-starter-guide
   - src-google-international-hreflang
   - src-google-canonical-url-guidance
@@ -111,6 +114,15 @@ the file's own response. See `src-google-canonical-url-guidance` (the
 canonical HTTP header method) and `src-rfc-8288` §3.
 
 Scope matters: a one-page brochure may not need an elaborate sitemap generator, but it still requires explicit indexability/canonical behavior. Never force PWA/offline, CMS, SEO SDKs, cookies, analytics or automated page factories for the sake of a checklist.
+
+When collecting canonical links from served HTML, compare the emitted `rel`
+keyword under HTML's ASCII case and whitespace rules. Include uppercase and
+mixed-case declarations, an ordinary lowercase control and a
+nonbreaking-space boundary. A literal `relList.contains()` call checks the
+actual token spelling. Verify the matched elements and their declared target
+URLs against the scoped route fixture. Record external search evidence
+separately. See `src-whatwg-html-rel-keyword-comparison`,
+`src-whatwg-dom-rellist-membership`, `src-w3c-selectors-ascii-case`.
 
 ## 3. Page metadata and genuinely useful information
 

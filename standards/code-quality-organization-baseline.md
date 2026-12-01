@@ -3,13 +3,14 @@ id: std-code-quality-organization-baseline
 kind: standard
 status: active
 owner: engineering
-version: "0.57"
+version: "0.58"
 applies_to:
   - application-repositories
   - services
   - libraries
   - engineering-tooling
 sources:
+  - src-whatwg-encodeinto-progress
   - src-rust-195-iterator-nth-cursor
   - src-nist-ssdf-11
   - src-rust-std-mutex-poison-recovery
@@ -551,6 +552,14 @@ and consumer output. If rejection must preserve the value, evaluate the
 condition through an immutable borrow and take it only after the condition
 passes. Include an empty option and a successful take as controls.
 See `src-rust-195-option-take-if`.
+
+- When a JavaScript consumer encodes into a fixed byte view with
+  `TextEncoder.encodeInto()`, advance the source by `read` UTF-16 code units
+  and forward only `written` bytes. Include a supplementary character and a
+  view too small for its complete UTF-8 bytes. Handle a zero-progress result
+  according to the existing receiver contract. Verify the resulting bytes
+  and the untouched suffix with a sufficiently sized control. See
+  `src-whatwg-encodeinto-progress`.
 
 ## 5. Libraries and toolchain are not style accessories
 

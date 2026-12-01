@@ -3,10 +3,11 @@ id: pat-performance-budgeting
 kind: pattern
 status: active
 owner: engineering
-version: "0.26"
+version: "0.27"
 applies_to:
   - performance-sensitive-products
 sources:
+  - src-w3c-resource-timing-opaque-status
   - src-webdev-core-web-vitals-thresholds
   - src-chrome-devtools-rendering-performance
   - src-w3c-high-resolution-time
@@ -297,6 +298,15 @@ required refresh in the actual restored state. See `src-whatwg-html-page-transit
 For motion, measure the user-visible interval and next usable action, including rapid repeated input or interruption where relevant. Pair equivalent builds and workloads with the same browser, compiler/configuration, viewport, cache, throttling and timing window. Repeat noisy comparisons in interleaved order where practical. Record interval distributions or missed frames, scripting/long tasks, layout and paint/compositing as separate signals. Frame callback intervals are a useful lab proxy and do not alone identify presented or dropped frames. Event Timing in a controlled run is lab evidence. Field INP needs representative real interactions and field aggregation.
 
 Prefer changes such as a transform on a contained progress fill when they preserve geometry and avoid repeated layout. Measure the result. Transform, clipping, blur and composited snapshots still have paint, memory or compositing costs. Report the metrics that improved, stayed similar or moved adversely, with sample count and dispersion. Keep outliers and distinct per-run or aggregate outcomes visible. Treat an independent rerun as a second series with its own conditions rather than replacing an inconvenient sample. See `src-chrome-devtools-rendering-performance`.
+
+When a browser performance review reports resource status, compare the
+receiver's HTTP record, the Fetch response and any PerformanceResourceTiming
+entry. Confirm that the entry exists before reading its status. An opaque
+entry can expose zero. In the tested Chromium builds some opaque fetches
+produced no entry even with timing permission. Compare a readable CORS
+response and use native image decoding if the journey consumes an image.
+Record the mode, initiator and timing exposure. See
+`src-w3c-resource-timing-opaque-status`.
 
 ## Budgets
 

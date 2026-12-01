@@ -3,12 +3,13 @@ id: std-dependency-supply-chain-baseline
 kind: standard
 status: active
 owner: engineering
-version: "0.18"
+version: "0.19"
 applies_to:
   - repositories-with-third-party-dependencies
   - ci-cd
   - agent-tooling
 sources:
+  - src-cpython-3122-zipfile-shared-seek
   - src-nist-ssdf-11
   - src-rfc-5280-x509-path-time
   - src-dotnet-10-x509-revocation-mode
@@ -235,6 +236,15 @@ matching asset loads and that a mismatching asset is refused. Check actual
 asset use in the required user flow. Record the observed HTTP status and
 whether the browser used the asset as separate results. See
 `src-w3c-subresource-integrity` §§3.3.1 and 3.4.
+
+When Python archive member readers use seek(), verify the bytes at the
+requested offset alongside tell(). In the tested CPython 3.12.2 stored
+member case, a forward seek on a shared archive reported the intended
+position and delivered a different slice. Include separately opened archive
+handles as an isolation control. Exercise the supported compression modes
+and check a new open on the closed archive separately from reads by retained
+readers. See `src-python-312-zipfile-entries`,
+`src-cpython-3122-zipfile-shared-seek`.
 
 ## 7. CI/CD is privileged software
 

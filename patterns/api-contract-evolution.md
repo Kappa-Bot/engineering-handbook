@@ -3,12 +3,13 @@ id: pat-api-contract-evolution
 kind: pattern
 status: active
 owner: engineering
-version: "0.52"
+version: "0.53"
 applies_to:
   - http-apis
   - external-integrations
   - multi-consumer-interfaces
 sources:
+  - src-microsoft-powershell-validateset-ignorecase
   - src-node-2414-remove-listener-during-emit
   - src-openapi-spec
   - src-sqlite-row-values
@@ -587,6 +588,14 @@ call's delivery separately using the registrations present at its start.
 Where a consumer promises immediate cancellation, verify its own check
 before it performs the affected work.
 See `src-node-2414-remove-listener-during-emit`.
+
+When a PowerShell command uses `ValidateSet` and the downstream value is
+case-sensitive, capture the value the receiver gets. The default comparison
+ignores case while the supplied spelling can reach the command. Test
+allowed, differently cased and nonmember inputs. Exercise `IgnoreCase =
+$false` when exact spelling forms part of the existing contract and compare
+both supported shell editions. See
+`src-microsoft-powershell-validateset-ignorecase`.
 
 ## Agent context contract
 

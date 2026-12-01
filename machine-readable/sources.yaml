@@ -58,6 +58,32 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-ecma402-intl-mathematical-value
+    title: "ECMA-402 ToIntlMathematicalValue - exact decimals"
+    tier: A
+    kind: official-documentation
+    url: https://tc39.es/ecma402/#sec-tointlmathematicalvalue
+    canonical_language: en
+    applies_to: [javascript, localization, data-integrity]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-ecma402-format-to-parts-decimal
+    title: "ECMA-402 NumberFormat.formatToParts - numeric parts"
+    tier: A
+    kind: official-documentation
+    url: https://tc39.es/ecma402/#sec-intl.numberformat.prototype.formattoparts
+    canonical_language: en
+    applies_to: [javascript, localization, data-integrity]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-ecma402-numeric-range-partition
     title: "ECMA-402 - numeric range partition and approximate presentation"
     tier: A
@@ -606,6 +632,19 @@ sources:
     status: active
     last_verified: 2026-11-21
     review_due: 2027-05-21
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-cpython-3122-zipfile-shared-seek
+    title: "CPython 3.12.2 zipfile - shared seek implementation"
+    tier: A
+    kind: official-tool-implementation
+    url: https://github.com/python/cpython/blob/v3.12.2/Lib/zipfile/__init__.py#L783-L791
+    canonical_language: en
+    applies_to: [python, archive-integrity, release]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
     volatility: low
     reuse: synthesize-and-link
 
@@ -1649,6 +1688,19 @@ sources:
     volatility: medium
     reuse: synthesize-and-link
 
+  - id: src-whatwg-encodeinto-progress
+    title: "WHATWG Encoding TextEncoder.encodeInto - read and written counts"
+    tier: A
+    kind: official-standard
+    url: https://encoding.spec.whatwg.org/#dom-textencoder-encodeinto
+    canonical_language: en
+    applies_to: [javascript, encoding, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-whatwg-textdecoderstream
     title: "WHATWG Encoding Living Standard - TextDecoderStream"
     tier: A
@@ -2637,6 +2689,19 @@ sources:
     last_verified: 2026-11-22
     review_due: 2027-02-22
     volatility: high
+    reuse: synthesize-and-link
+
+  - id: src-sitemaps-protocol-xml-escaping
+    title: "Sitemap protocol - XML namespace and location escaping"
+    tier: A
+    kind: official-documentation
+    url: https://www.sitemaps.org/protocol.html#escaping
+    canonical_language: en
+    applies_to: [seo, sitemaps, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
     reuse: synthesize-and-link
 
   - id: src-google-sitemap-build
@@ -4346,6 +4411,19 @@ sources:
     last_verified: 2026-11-21
     review_due: 2027-05-21
     volatility: medium
+    reuse: synthesize-and-link
+
+  - id: src-w3c-resource-timing-opaque-status
+    title: "W3C Resource Timing - response status exposure"
+    tier: A
+    kind: official-candidate-recommendation
+    url: https://www.w3.org/TR/2026/CRD-resource-timing-20261130/#dom-performanceresourcetiming-responsestatus
+    canonical_language: en
+    applies_to: [web-performance, http, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
     reuse: synthesize-and-link
 
   - id: src-w3c-resource-timing
@@ -6174,6 +6252,32 @@ sources:
     volatility: high
     reuse: synthesize-and-link
 
+  - id: src-rfc-9309-rule-precedence
+    title: "RFC 9309 Robots Exclusion Protocol - rule specificity"
+    tier: A
+    kind: official-standard
+    url: https://www.rfc-editor.org/rfc/rfc9309.html#section-2.2.2
+    canonical_language: en
+    applies_to: [seo, robots, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-cpython-3122-robotparser-first-match
+    title: "CPython 3.12.2 RobotFileParser - ordered rule matching"
+    tier: A
+    kind: official-tool-implementation
+    url: https://github.com/python/cpython/blob/v3.12.2/Lib/urllib/robotparser.py#L266-L273
+    canonical_language: en
+    applies_to: [python, seo, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-google-sitemaps
     title: "Google Search Central - Build and submit a sitemap"
     tier: A
@@ -6601,6 +6705,19 @@ sources:
     url: https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_split?view=powershell-5.1#parameters
     canonical_language: en
     applies_to: [powershell, parsing, api-contracts]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-microsoft-powershell-validateset-ignorecase
+    title: "Microsoft PowerShell ValidateSetAttribute.IgnoreCase"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/dotnet/api/system.management.automation.validatesetattribute.ignorecase?view=powershellsdk-7.4.0
+    canonical_language: en
+    applies_to: [powershell, api-contracts, verification]
     status: active
     last_verified: 2026-12-01
     review_due: 2027-06-01
@@ -7243,6 +7360,45 @@ sources:
     last_verified: 2026-11-21
     review_due: 2027-02-21
     volatility: high
+    reuse: synthesize-and-link
+
+  - id: src-whatwg-html-rel-keyword-comparison
+    title: "WHATWG HTML link type keywords and ASCII comparison"
+    tier: A
+    kind: official-standard
+    url: https://html.spec.whatwg.org/multipage/links.html#linkTypes
+    canonical_language: en
+    applies_to: [html, discoverability, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-whatwg-dom-rellist-membership
+    title: "WHATWG DOMTokenList.contains - literal token membership"
+    tier: A
+    kind: official-standard
+    url: https://dom.spec.whatwg.org/#dom-domtokenlist-contains
+    canonical_language: en
+    applies_to: [dom, discoverability, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-w3c-selectors-ascii-case
+    title: "W3C Selectors - explicit ASCII case-insensitive attributes"
+    tier: A
+    kind: official-draft-specification
+    url: https://www.w3.org/TR/selectors-4/#attribute-case
+    canonical_language: en
+    applies_to: [css, discoverability, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
     reuse: synthesize-and-link
 
   - id: src-google-canonical-url-guidance

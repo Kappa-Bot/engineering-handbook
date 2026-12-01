@@ -3,10 +3,11 @@ id: pol-verification-definition-of-done
 kind: policy
 status: active
 owner: engineering
-version: "0.3"
+version: "0.4"
 applies_to:
   - all-repositories
 sources:
+  - src-python-312-filecmp-shallow-signature
   - src-node-24-subtest-parent-lifetime
   - src-python-312-unittest-named-loader-errors
 last_verified: 2026-08-15
@@ -90,6 +91,8 @@ Bad:
 when only one check was run.
 
 ## Scope-sensitive verification
+
+When Python compares files for a claim about exact content, verify current bytes. The default shallow filecmp comparison can accept matching type, size and modification time. Exercise different bytes with equal metadata and an identical-content control. Account for the comparison cache if the application reuses it. See `src-python-312-filecmp-shallow-signature`.
 
 Verification SHOULD target the risk of the change.
 

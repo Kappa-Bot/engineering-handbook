@@ -3,11 +3,12 @@ id: std-production-operability-baseline
 kind: standard
 status: active
 owner: engineering
-version: "0.25"
+version: "0.26"
 applies_to:
   - production-applications
   - production-services
 sources:
+  - src-sqlite-pragma-table-list-strict-rowid
   - src-sqlite-total-changes-connection-scope
   - src-sqlite-quote-text-with-nul
   - src-python-312-bounded-semaphore-release
@@ -122,6 +123,8 @@ Do not manufacture a metric to fill a dashboard.
 Metrics and alerts SHOULD exist because they influence diagnosis, product decisions or response—not because an observability stack offers a widget.
 
 ## 6. Recovery is part of readiness
+
+When a restored SQLite consumer depends on STRICT or WITHOUT ROWID, check the actual table_list flags as well as object names. Verify the intended schema and one affected read or write using the restored database. Include ordinary tables or views as applicable controls. See `src-sqlite-pragma-table-list-strict-rowid`.
 
 For material production risks, know the practical recovery mechanism:
 

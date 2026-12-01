@@ -8571,6 +8571,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-sqlite-pragma-table-list-strict-rowid
+    title: "SQLite PRAGMA table_list"
+    tier: A
+    kind: official-documentation
+    url: https://www.sqlite.org/pragma.html#pragma_table_list
+    canonical_language: en
+    applies_to: [sqlite, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-sqlite-pragma-integrity-checks
     title: "SQLite - Structural integrity and foreign-key checks"
     tier: A

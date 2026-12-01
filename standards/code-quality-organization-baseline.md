@@ -3,13 +3,14 @@ id: std-code-quality-organization-baseline
 kind: standard
 status: active
 owner: engineering
-version: "0.58"
+version: "0.59"
 applies_to:
   - application-repositories
   - services
   - libraries
   - engineering-tooling
 sources:
+  - src-rust-195-btreemap-split-off
   - src-whatwg-encodeinto-progress
   - src-rust-195-iterator-nth-cursor
   - src-nist-ssdf-11
@@ -560,6 +561,13 @@ See `src-rust-195-option-take-if`.
   according to the existing receiver contract. Verify the resulting bytes
   and the untouched suffix with a sufficiently sized control. See
   `src-whatwg-encodeinto-progress`.
+
+- When a Rust consumer uses `BTreeMap::split_off`, read the original and
+  returned maps after a boundary that exists and one between keys. The
+  returned range starts at the boundary key when present. Compare ordered
+  key-value pairs in both owners and an empty-result control. Verify where a
+  moved value is subsequently consumed or mutated. See
+  `src-rust-195-btreemap-split-off`.
 
 ## 5. Libraries and toolchain are not style accessories
 

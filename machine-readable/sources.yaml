@@ -84,6 +84,32 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-ecma402-intl-segmenter-preview
+    title: "ECMA-402 Intl.Segmenter - locale and granularity"
+    tier: A
+    kind: official-documentation
+    url: https://tc39.es/ecma402/#sec-intl.segmenter.prototype.segment
+    canonical_language: en
+    applies_to: [localization, preview, accessibility]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-ecma402-intl-segmenter-source-index
+    title: "ECMA-402 Segment Data - original string index"
+    tier: A
+    kind: official-documentation
+    url: https://tc39.es/ecma402/#sec-createsegmentdataobject
+    canonical_language: en
+    applies_to: [localization, preview, accessibility]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-ecma402-numeric-range-partition
     title: "ECMA-402 - numeric range partition and approximate presentation"
     tier: A
@@ -2416,6 +2442,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-dotnet-10-sortedset-bounded-view
+    title: "Microsoft .NET 10 SortedSet.GetViewBetween - shared bounded view"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.sortedset-1.getviewbetween?view=net-10.0
+    canonical_language: en
+    applies_to: [dotnet, testing, collection-ownership]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-dotnet-10-memorystream-exposed-segment
     title: "Microsoft .NET 10 MemoryStream.TryGetBuffer - exposed ArraySegment"
     tier: A
@@ -4075,6 +4114,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-node-2414-serverresponse-finish
+    title: "Node.js 24.14.1 HTTP ServerResponse - close and finish"
+    tier: A
+    kind: official-tool-implementation
+    url: https://github.com/nodejs/node/blob/v24.14.1/doc/api/http.md#L2034-L2064
+    canonical_language: en
+    applies_to: [nodejs, http, observability]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-node-2414-writable-cork
     title: "Node.js 24.14.1 streams - Writable cork and sink batching"
     tier: A
@@ -4346,6 +4398,19 @@ sources:
     last_verified: 2026-11-21
     review_due: 2027-02-21
     volatility: medium
+    reuse: synthesize-and-link
+
+  - id: src-w3c-performanceobserver-buffered-type
+    title: "W3C Performance Timeline - observer mode and buffered registration"
+    tier: A
+    kind: official-candidate-recommendation
+    url: https://www.w3.org/TR/2025/CRD-performance-timeline-20250521/#dom-performanceobserver-observe
+    canonical_language: en
+    applies_to: [web-performance, observability, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
     reuse: synthesize-and-link
 
   - id: src-w3c-performance-timeline-observer
@@ -5578,6 +5643,32 @@ sources:
     status: active
     last_verified: 2026-11-30
     review_due: 2027-05-30
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-python-312-sqlite-executemany-returning
+    title: "Python 3.12 sqlite3.Cursor.executemany - result rows and batch execution"
+    tier: A
+    kind: official-documentation
+    url: https://docs.python.org/3.12/library/sqlite3.html#sqlite3.Cursor.executemany
+    canonical_language: en
+    applies_to: [python, sqlite, architecture]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-cpython-3122-sqlite-executemany-loop
+    title: "CPython 3.12.2 SQLite cursor - batch binding and result handling"
+    tier: A
+    kind: official-tool-implementation
+    url: https://github.com/python/cpython/blob/v3.12.2/Modules/_sqlite/cursor.c#L879-L947
+    canonical_language: en
+    applies_to: [python, sqlite, data-integrity]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
     volatility: low
     reuse: synthesize-and-link
 
@@ -6854,6 +6945,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-rust-195-btreemap-split-off
+    title: "Rust 1.95 BTreeMap::split_off - inclusive boundary"
+    tier: A
+    kind: official-tool-implementation
+    url: https://github.com/rust-lang/rust/blob/1.95.0/library/alloc/src/collections/btree/map.rs#L1530-L1623
+    canonical_language: en
+    applies_to: [rust, code-quality, collection-ownership]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-rust-std-iterator-map-while
     title: "Rust standard library - Iterator::map_while and fused termination"
     tier: A
@@ -7194,6 +7298,19 @@ sources:
     last_verified: 2026-11-02
     review_due: 2027-02-02
     volatility: high
+    reuse: synthesize-and-link
+
+  - id: src-w3c-jsonld11-embedded-blocks
+    title: "W3C JSON-LD 1.1 - embedded document script collection"
+    tier: A
+    kind: official-standard
+    url: https://www.w3.org/TR/json-ld11/#embedding-json-ld-in-html-documents
+    canonical_language: en
+    applies_to: [seo, linked-data, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
     reuse: synthesize-and-link
 
   - id: src-google-review-structured-data

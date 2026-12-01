@@ -3,13 +3,14 @@ id: pb-public-web-discoverability-launch
 kind: playbook
 status: active
 owner: engineering
-version: "0.10"
+version: "0.11"
 applies_to:
   - public-marketing-websites
   - product-vertical-public-pages
   - client-business-websites
   - seo-brand-audits
 sources:
+  - src-whatwg-html-template-content-fragment
   - src-sitemaps-protocol-xml-escaping
   - src-google-seo-starter-guide
   - src-google-block-indexing
@@ -116,6 +117,13 @@ Determine who owns domain/DNS, Search Console, brand pack, copy, business facts 
 Implement the repo-specific **single source** for host + route eligibility. In Next.js this may use route metadata, `robots.ts` and `sitemap.ts`; in another stack use its native equivalents. Do not refactor a working architecture merely to centralize a small metadata list.
 
 ## T2 — Fix the crawl/index layer with tests
+
+When public navigation appears inside an HTML template, inspect
+`template.content` and the live document links separately. Verify when the
+link enters the rendered navigation, whether a user can reach it by keyboard,
+and which route opens on activation. Record the observed document and
+destination for that state.
+See `src-whatwg-html-template-content-fragment`.
 
 Before implementation, create focused tests/fixtures for real regressions:
 

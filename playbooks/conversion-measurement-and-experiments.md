@@ -3,12 +3,13 @@ id: pb-conversion-measurement-and-experiments
 kind: playbook
 status: active
 owner: engineering
-version: "0.4"
+version: "0.5"
 applies_to:
   - marketing-workflows
   - public-marketing-websites
   - analytics
 sources:
+  - src-whatwg-html-image-submit-coordinates
   - src-whatwg-fetch-keepalive-inflight-bytes
   - src-marketingskills
   - src-microsoft-ab-srm
@@ -51,6 +52,13 @@ Use an allowlist, not an unrestricted payload dump. Do not send form free text, 
 Prevent double counting across browser/server/native senders, retries, double taps and reloads using the chosen destination's actual deduplication contract. Exclude test, preview, demo and internal traffic using explicit environment rules. Keep aggregate limitations visible: blocked/denied tracking, missing journeys and model-dependent attribution mean analytics may not equal the CRM's actual lead count. Do not “repair” the difference by collecting disallowed data.
 
 ## 3. Verify the complete authorized path
+
+When an approved conversion form uses an image submit button, inspect the
+entries received for a real pointer submission. A named image button
+contributes its name with `.x` and `.y` suffixes. An unnamed image button
+contributes `x` and `y`. Click two positions, read the coordinates alongside
+the ordinary fields, and compare a submission through a regular button.
+See `src-whatwg-html-image-submit-coordinates`.
 
 Test with synthetic/minimized data and an approved destination. Cover success, client/server validation failures, backend failure, retries, repeated submissions, reload/back navigation, denied consent, accepted consent and withdrawal. Check the browser payload and actual destination receipt/count; a tag firing locally is not end-to-end proof. Verify no success event on failure, no unexpected duplicates, no fixture pollution and no disallowed personal parameters.
 

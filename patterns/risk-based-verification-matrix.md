@@ -3,11 +3,12 @@ id: pat-risk-based-verification-matrix
 kind: pattern
 status: active
 owner: engineering
-version: "0.35"
+version: "0.36"
 applies_to:
   - verification-plans
   - test-strategies
 sources:
+  - src-sqlite-name-resolution-temp-main-qualified
   - src-rust-195-path-join-rooted-receiver
   - src-rust-195-refcell-try-borrow-mut
   - src-python-312-graphlib-cycle-recovery
@@ -92,6 +93,8 @@ Example:
 | grounding of in-product AI answers | approved-source claims and missing-source abstention | local fixture / separately authorized model or hosted environment | affected answer or source behavior |
 
 ## Principles
+
+When a SQLite connection uses a temporary table with the same name as a permanent one, verify the actual rows delivered by unqualified and schema-qualified reads. Check a separate connection for the durable table when persistence matters. Qualify the schema deliberately when the consumer expects one specific source. See `src-sqlite-name-resolution-temp-main-qualified`.
 
 When Rust composes paths at an existing file receiver, verify the actual file and bytes for supported path shapes. Path.join uses the fully absolute right-hand path in place of its base. Compare an ordinary relative segment and a fully qualified owned path when the contract supports both. See `src-rust-195-path-join-rooted-receiver`.
 

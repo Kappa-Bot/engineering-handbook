@@ -3,12 +3,13 @@ id: pat-design-context-layering
 kind: pattern
 status: active
 owner: engineering
-version: "0.2"
+version: "0.3"
 applies_to:
   - user-facing-surfaces
   - multi-tenant-products
   - vertical-products
 sources:
+  - src-csswg-cssom-setproperty-priority
   - src-awesome-design-md
   - src-emil-ui-skills
   - src-unslop
@@ -89,6 +90,13 @@ Tenant customization MUST NOT arbitrarily replace accessibility, interaction sem
 A local unit is operational scope, **not a new design-system tier by default**. Give it distinct visual identity only when the product explicitly supports that requirement. Avoid combinatorial theme inheritance for every organizational resource.
 
 ## Design contracts
+
+When a theme-control tool changes a CSS declaration through `setProperty()`,
+pass the value and priority separately. For a nonempty value, an unsupported
+priority can leave the existing declaration intact. Read the stored value and
+priority, compare the computed style under a competing rule, and verify that
+the intended change or removal reaches the rendered surface.
+See `src-csswg-cssom-setproperty-priority`.
 
 For material UI work, use a compact project-owned design contract rather than repeated prompt prose. Separate **fixed facts and invariants** (capabilities, domain meaning, rights, permissions, truthful claims) from **revisable design decisions**. The latter include:
 

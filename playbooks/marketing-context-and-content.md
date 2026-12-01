@@ -3,12 +3,13 @@ id: pb-marketing-context-and-content
 kind: playbook
 status: active
 owner: engineering
-version: "0.2"
+version: "0.3"
 applies_to:
   - marketing-workflows
   - public-marketing-websites
   - client-business-websites
 sources:
+  - src-ecma402-relative-time-format-parts
   - src-python-312-template-missing-placeholders
   - src-marketingskills
 last_verified: 2026-11-09
@@ -64,6 +65,14 @@ the actual artifact before certifying readiness. See
 `src-python-312-template-missing-placeholders`.
 
 ## 4. Verify and maintain
+
+When localized content builds a relative date label from
+`Intl.RelativeTimeFormat` parts, check the rendered result for the chosen
+locale and `numeric` option. With `numeric: "auto"`, a term such as yesterday
+can consist entirely of a literal. Compare a numeric case, reconstruct the
+complete text from the returned parts, and retain the intended date or link
+destination independently.
+See `src-ecma402-relative-time-format-parts`.
 
 Before approval, check each material claim against the local proof record; test the actual CTA destination and content; preserve demo disclosures and the existing release gate. Confirm the message remains readable on its real surface. Record whether evidence was observed, missing or not tested. Use `pb-conversion-measurement-and-experiments` for outcome instrumentation or experimentation; editorial opinion is not an experiment result.
 

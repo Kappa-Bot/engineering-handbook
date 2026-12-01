@@ -3,12 +3,13 @@ id: pb-agent-runtime-routing
 kind: playbook
 status: active
 owner: engineering
-version: "2.4"
+version: "2.5"
 applies_to:
   - all-repositories
   - codex
   - multi-agent-execution
 sources:
+  - src-python-312-deque-bounded-overflow-operations
   - src-python-312-chainmap-layered-receiver
   - src-python-312-filefinder-refresh
   - src-python-312-contextlib-suppress-groups
@@ -174,6 +175,8 @@ Apply the unchanged independent-review triggers in the Standard. A low-risk mech
 A thorough review consumes the final diff, relevant contracts/invariants, focused tests and observed results, expanding where risk needs more context. Sol/high–xhigh is normal for integrated review and Astra/xhigh for complex security/architecture. Missing review capability means BLOCKED for that gate, not PASS or permission to weaken acceptance.
 
 ## 8. Integrate, measure and hand off
+
+When routing collected work through an existing bounded Python `deque`, verify the items actually delivered at capacity. Appending can discard entries at the opposite end. A positional `insert()` that would exceed the maximum length raises `IndexError`. Retain the expected full-queue policy explicitly. See `src-python-312-deque-bounded-overflow-operations`.
 
 The controller reconciles outputs with the current head, preserves others' work, runs the required exact-candidate gates and makes final claims. Provider/Production actions retain their separate authorization and cost boundaries.
 

@@ -3,12 +3,13 @@ id: pat-operator-console-shell-interactions
 kind: pattern
 status: active
 owner: engineering
-version: "0.2"
+version: "0.3"
 applies_to:
   - authenticated-operational-consoles
   - admin-workspaces
   - vertical-products
 sources:
+  - src-whatwg-html-meter-actual-value
   - src-21st-curtain-theme-toggle
   - src-21st-manual-sidebar
   - src-aceternity-sidebar
@@ -90,6 +91,13 @@ Treat route changes as state transitions with consistent shell, not page flashes
 - Reduced-motion, browser history, slow data, authorization failures, hard refresh and theme changes must keep truthful content and operable controls. Do not let transitions capture stale or unauthorized tenant information.
 
 ## 4. Adoption workflow for any console
+
+When a console gauge uses a native `meter`, compare the input value with the
+bounded reading exposed by the element. The `value` attribute can contain a
+number outside the declared range while `meter.value` reports the nearest
+boundary. Check an interior value, each limit and the reading the user
+receives from the gauge's details action.
+See `src-whatwg-html-meter-actual-value`.
 
 1. **Establish scope and direction:** read `AGENTS.md`, `DESIGN.md`, the current brief, theme/navigation model and privacy constraints. Apply `std-ui-ux-quality-baseline` §1; supersede inadequate aesthetics within delegated redesign authority, while recording explicit current theme restrictions and independent release freezes. An external demo alone grants no authority.
 2. **Inventory the real shell:** header controls, sidebar states, login/auth shell, route boundaries, desktop/mobile/zoom, source of preferences, loading/error paths and existing accessibility.

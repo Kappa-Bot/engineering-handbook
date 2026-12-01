@@ -3,11 +3,12 @@ id: std-production-operability-baseline
 kind: standard
 status: active
 owner: engineering
-version: "0.24"
+version: "0.25"
 applies_to:
   - production-applications
   - production-services
 sources:
+  - src-sqlite-total-changes-connection-scope
   - src-sqlite-quote-text-with-nul
   - src-python-312-bounded-semaphore-release
   - src-ecma262-promise-allsettled-receipts
@@ -245,6 +246,8 @@ See `src-dotnet-10-blockingcollection-complete-adding` and
 `src-dotnet-10-blockingcollection-is-completed`.
 
 ## 7. Data durability
+
+When an existing SQLite health check reports total_changes, confirm actual stored rows separately from its connection counter. Exercise a rolled-back write and an independently committed write on a second connection in an owned fixture. Read the resulting rows through an intended consumer before treating a count as completion evidence. See `src-sqlite-total-changes-connection-scope`.
 
 When loss of durable data would be materially harmful, the product SHOULD have a provider-appropriate backup/restore or recovery strategy and enough knowledge to verify that the strategy is usable.
 

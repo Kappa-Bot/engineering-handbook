@@ -3,12 +3,13 @@ id: pat-durable-logical-agent-handoff
 kind: pattern
 status: active
 owner: engineering
-version: "1.3"
+version: "1.4"
 applies_to:
   - agentic-workflows
   - long-running-tasks
   - multi-agent-execution
 sources:
+  - src-rust-mpsc-receiver-try-iter
   - src-ecma262-promise-any-reason-order
   - src-python-312-contextlib-redirect-stdout
   - src-openai-codex-agents
@@ -136,6 +137,8 @@ A path transfer is explicit:
 5. concurrent writes to that path remain prohibited.
 
 ## Recovery procedure
+
+When an existing Rust handoff drains available channel work through Receiver.try_iter, verify the receiver disposition before treating an empty drain as the end. Exercise a temporarily empty connected channel, a later delivered item and disconnection after the remaining items are consumed. See `src-rust-mpsc-receiver-try-iter`.
 
 When a runtime generation disappears:
 

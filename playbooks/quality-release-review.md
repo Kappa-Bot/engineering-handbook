@@ -3,12 +3,13 @@ id: pb-quality-release-review
 kind: playbook
 status: active
 owner: engineering
-version: "0.9"
+version: "0.10"
 applies_to:
   - release-reviews
   - ci-cd-changes
   - high-risk-changes
 sources:
+  - src-python-312-unittest-mock-contiguous-calls
   - src-powershell-51-select-string-allmatches
   - src-powershell-76-select-string-allmatches
   - src-python-312-asyncmock-await-receipt
@@ -134,6 +135,13 @@ Remove or consolidate when appropriate:
 Git history is normally the archive. A repository should not pay maintenance or CI cost to keep completed execution machinery alive without a current consumer.
 
 ## 8. Run gates
+
+When a Python release test uses `Mock.assert_has_calls()` to verify a
+sequence, compare the assertion with the complete call receipt. With
+`any_order=False`, the expected calls must be consecutive, and extra calls may
+occur before or after them. Include an interleaved call and a reversed pair to
+verify which sequences the handoff accepts.
+See `src-python-312-unittest-mock-contiguous-calls`.
 
 When a PowerShell release check counts occurrences with `Select-String`,
 distinguish matching lines from the entries in each `MatchInfo.Matches`

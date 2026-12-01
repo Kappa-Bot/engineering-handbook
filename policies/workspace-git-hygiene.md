@@ -3,10 +3,11 @@ id: pol-workspace-git-hygiene
 kind: policy
 status: active
 owner: engineering
-version: "0.23"
+version: "0.24"
 applies_to:
   - all-repositories
 sources:
+  - src-git-244-log-first-parent-projection
   - src-git-244-symbolic-ref-detached
   - src-git-244-for-each-ref-merged
   - src-git-244-config-multivalue-reader
@@ -218,6 +219,8 @@ Agents MUST NOT:
 Cleanup automation, when introduced, MUST delete only state proven safe by deterministic rules (for example, clearly merged branches).
 
 ## Branch lifecycle
+
+When a Git release or review receipt uses `git log --first-parent`, check the published tree or the relevant ancestry question separately if it matters. The first-parent history follows only one incoming path at a merge. A side commit can stay absent from that projection while its contribution is present in the integrated tree. See `src-git-244-log-first-parent-projection`.
 
 When deciding whether Git work is integrated, use `git for-each-ref --merged=<commit>` for branch tips reachable from the selected commit. Squashed work can yield the same tree with an unreachable original tip. Review content and unique history before using ancestry output to inform an authorized branch retirement. See `src-git-244-for-each-ref-merged`.
 

@@ -3,7 +3,7 @@ id: std-public-web-discoverability-baseline
 kind: standard
 status: active
 owner: engineering
-version: "0.18"
+version: "0.19"
 applies_to:
   - public-marketing-websites
   - indexable-product-vertical-pages
@@ -11,6 +11,7 @@ applies_to:
   - public-documentation-and-apis
   - public-agent-services
 sources:
+  - src-ecma402-displaynames-of-fallback
   - src-whatwg-html-parser-document-readiness
   - src-ecma402-canonical-locale-list
   - src-ecma402-numberformat-supported-locales
@@ -136,6 +137,13 @@ including the actual content selected when a formatter falls back. See
 `src-ecma402-numberformat-supported-locales`.
 
 ## 3. Page metadata and genuinely useful information
+
+When a public locale selector uses `Intl.DisplayNames`, check an available
+localized name and a valid code for which the runtime has no display name.
+Depending on the configured fallback, `of()` can return the code itself or
+`undefined`. Verify the visible fallback and the destination it opens. Keep a
+malformed code as a separate input check.
+See `src-ecma402-displaynames-of-fallback`.
 
 Each important indexable page SHOULD provide:
 

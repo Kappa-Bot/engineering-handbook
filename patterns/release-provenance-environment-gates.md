@@ -3,12 +3,13 @@ id: pat-release-provenance-environment-gates
 kind: pattern
 status: active
 owner: engineering
-version: "0.7"
+version: "0.8"
 applies_to:
   - ci-cd
   - deployments
   - production-releases
 sources:
+  - src-python-312-pathlib-with-suffix-last-component
   - src-git-244-mailmap-display-authority
   - src-git-244-checkout-index-temp-mapping
   - src-github-deployment-environments
@@ -28,6 +29,8 @@ review_due: 2027-02-15
 Make it possible to answer exactly what was deployed, where, with which protected context and what happened afterwards.
 
 ## Release identity
+
+When deriving a release artifact name from a path with a compound suffix, verify the exact filename and reopened artifact expected by the consumer. Python `PurePath.with_suffix()` replaces the last suffix or adds one if absent. Define compound-suffix replacement explicitly when the artifact naming contract requires it. See `src-python-312-pathlib-with-suffix-last-component`.
 
 When Git release evidence includes an author identity, record which view the receiver uses. A mailmap can change the name or email presented by a report. Verify the raw commit and the mapped display against an owned control when provenance depends on the distinction. See `src-git-244-mailmap-display-authority`.
 

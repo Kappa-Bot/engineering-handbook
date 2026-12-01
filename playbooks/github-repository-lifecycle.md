@@ -3,10 +3,11 @@ id: pb-github-repository-lifecycle
 kind: playbook
 status: active
 owner: engineering
-version: "0.6"
+version: "0.7"
 applies_to:
   - github-repositories
 sources:
+  - src-git-244-unmerged-index-stage-bytes
   - src-git-244-porcelain-v1-z-rename-order
   - src-git-244-update-ref-transaction
   - src-github-pull-request-merges
@@ -197,6 +198,8 @@ Before requiring one:
 Do not require a future CI job by name before the workflow exists and has proven stable.
 
 ## 8. Keep PR lifecycle aligned with the engineering workflow
+
+When a review tool inventories an unmerged Git index, read the stage numbers and object IDs for the path. Compare each reported blob with its expected ancestor, current and incoming bytes in an owned merge fixture. Verify the path's ordinary stage-zero record under the clean control. See `src-git-244-unmerged-index-stage-bytes`.
 
 When a review tool consumes Git porcelain v1 with `-z`, check the two
 NUL-delimited paths of a detected rename against the committed source and

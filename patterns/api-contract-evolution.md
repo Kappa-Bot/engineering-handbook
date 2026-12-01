@@ -3,12 +3,13 @@ id: pat-api-contract-evolution
 kind: pattern
 status: active
 owner: engineering
-version: "0.60"
+version: "0.61"
 applies_to:
   - http-apis
   - external-integrations
   - multi-consumer-interfaces
 sources:
+  - src-python-312-zip-longest-padding-identity
   - src-dotnet-10-binarywriter-string-length-prefix
   - src-python-312-struct-iter-unpack-record-size
   - src-dotnet-10-base64-try-decode-destination
@@ -140,6 +141,8 @@ Choose whether the contract is:
 Whichever model is selected, avoid two independently maintained “canonical” contracts that can drift.
 
 ## Verification
+
+When an existing Python contract aligns uneven ordered feeds with itertools.zip_longest, verify which values were delivered by each feed and which mark missing entries. Use a distinct fill marker when None is a valid delivered value. Exercise an uneven pair and verify the actual emitted tuple sequence. See `src-python-312-zip-longest-padding-identity`.
 
 For a .NET binary format that uses `BinaryWriter.Write(string)`, verify the
 encoded byte length and its length prefix with the encoding selected by the

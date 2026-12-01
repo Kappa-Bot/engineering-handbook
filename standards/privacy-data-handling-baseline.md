@@ -3,7 +3,7 @@ id: std-privacy-data-handling-baseline
 kind: standard
 status: active
 owner: engineering
-version: "0.7"
+version: "0.8"
 applies_to:
   - applications
   - services
@@ -11,6 +11,8 @@ applies_to:
   - connected-products
   - ai-agentic-workflows
 sources:
+  - src-whatwg-html-link-noreferrer
+  - src-whatwg-html-link-noopener
   - src-whatwg-fetch-request-credentials-mode
   - src-whatwg-fetch-cors-check
   - src-whatwg-html-hyperlink-auditing
@@ -53,6 +55,14 @@ For each material purpose, identify actual data fields/categories, controller an
 Do not infer that a product stores no personal data because its public form is absent or its analytics SDK claims to use no cookies. Do not invent vendors, data locations, legal bases, DPA acceptance or fixed universal retention periods.
 
 ## 2. Minimum necessary data and purpose-specific behavior
+
+When a privacy review covers links opened in a new tab, verify opener
+isolation and referrer delivery separately on an approved destination.
+`noopener` controls the opener relationship. `noreferrer` also suppresses the
+referrer. Under the page's actual referrer policy, inspect the opened context,
+the destination's HTTP `Referer` header and a regular navigation control with
+synthetic data.
+See `src-whatwg-html-link-noreferrer` and `src-whatwg-html-link-noopener`.
 
 - Collect, expose and keep the minimum information necessary for the verified product purpose. Required/optional fields, default values, attachments and secondary enrichment should reflect that purpose rather than the database's full schema.
 - Separate requested service delivery, account/security operations, optional analytics/attribution and unrelated commercial communications. A consent checkbox is **not** universally the appropriate legal basis; assess each purpose with the responsible owner.

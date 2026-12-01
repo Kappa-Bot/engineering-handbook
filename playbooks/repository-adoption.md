@@ -3,11 +3,12 @@ id: pb-repository-adoption
 kind: playbook
 status: active
 owner: engineering
-version: "0.4"
+version: "0.5"
 applies_to:
   - all-repositories
   - codex
 sources:
+  - src-python-312-configparser-read-files
   - src-powershell-51-outvariable-retained-output
   - src-powershell-76-outvariable-retained-output
   - src-python-312-configparser-literal-values
@@ -66,6 +67,13 @@ Do not copy:
 If removing a paragraph from `AGENTS.md` would not change an agent's behavior in this repository, it is probably unnecessary permanent context.
 
 ## Adoption procedure
+
+When a repository configuration uses `ConfigParser.read()`, compare the
+filenames it returns with the required inputs and inspect the resulting
+setting. A missing file can leave an earlier value in effect. A present empty
+file can appear in the returned list without adding a setting. For a required
+file opened explicitly, check the open and `read_file()` outcomes separately.
+See `src-python-312-configparser-read-files`.
 
 ### 1. Inspect before writing
 

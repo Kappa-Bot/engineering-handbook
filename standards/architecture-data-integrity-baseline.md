@@ -3,12 +3,13 @@ id: std-architecture-data-integrity-baseline
 kind: standard
 status: active
 owner: engineering
-version: "0.50"
+version: "0.51"
 applies_to:
   - application-repositories
   - services
   - data-backed-products
 sources:
+  - src-sqlite-unique-constraints-null-distinct
   - src-sqlite-pragma-query-only-scope
   - src-python-312-defaultdict-read-init
   - src-python-312-dataclasses-replace-init-false
@@ -131,6 +132,8 @@ When reuse emerges, identify:
 - what evidence demonstrates the abstraction is better than duplication.
 
 ## 5. Data integrity before convenience
+
+When a SQLite report projects distinct values of a nullable unique key, verify stored rows and projected distinct values separately. A `UNIQUE` constraint can admit several NULLs; `SELECT DISTINCT` groups those NULL values into one projected result. Check the non-NULL duplicate rejection if the constraint is part of the data contract. See `src-sqlite-unique-constraints-null-distinct`.
 
 When a SQLite check uses PRAGMA query_only, verify the result on that connection. Read a valid query, the rejection of a write on the configured handle and committed data from a separately authorized writer where that topology is supported. Keep the claim scoped to the SQLite connection and observed rows. See `src-sqlite-pragma-query-only-scope`.
 

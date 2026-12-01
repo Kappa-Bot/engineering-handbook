@@ -3,12 +3,13 @@ id: std-security-identity-baseline
 kind: standard
 status: active
 owner: engineering
-version: "0.6"
+version: "0.7"
 applies_to:
   - applications
   - services
   - authenticated-surfaces
 sources:
+  - src-python-312-hashlib-copy-owned-prefix
   - src-nist-ssdf-11
   - src-owasp-asvs-500
   - src-owasp-authorization-cheat-sheet
@@ -166,6 +167,8 @@ Do not convert a security failure into a successful-looking local fallback.
 Apply `pol-truthful-engineering`.
 
 ## 10. Security verification
+
+If a local artifact receipt branches a partially calculated Python `hashlib` digest with `copy()`, check each completed digest against an independent digest of its complete bytes. Include a read of the original prefix state after the copies receive their separate suffixes. See `src-python-312-hashlib-copy-owned-prefix`.
 
 Verification depth is proportional to risk, but material auth/authz changes SHOULD include:
 

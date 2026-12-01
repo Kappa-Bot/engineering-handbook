@@ -3,13 +3,14 @@ id: pb-public-client-website-delivery
 kind: playbook
 status: active
 owner: engineering
-version: "0.6"
+version: "0.7"
 applies_to:
   - public-marketing-websites
   - client-business-websites
   - product-vertical-public-pages
   - demos
 sources:
+  - src-whatwg-html-form-dirname-entry
   - src-w3c-wcag-22
   - src-w3c-aria-apg
   - src-21st-minhxthanh-interactive-selector
@@ -138,6 +139,13 @@ Consult `pat-public-client-reviews-marquee` for spacing, CSS-only animation, pau
 Visual polish is not permission to fabricate social proof. The García demo’s original decorative review styling is a design precedent only; apply the stricter demo-safe trust contract above on new sites.
 
 ## 6. Lead flow and release
+
+When an approved lead form collects text direction with `dirname`, verify both
+entries at the receiving route. For a `dir="auto"` text input, submit samples
+beginning with a strong left-to-right and a strong right-to-left character.
+Read the original text, the separate direction field and an ordinary control.
+Verify the form's declared direction-field name.
+See `src-whatwg-html-form-dirname-entry`.
 
 **Legal, consent and trust:** apply `std-public-website-legal-trust-baseline` for verified responsible-party details, sector-specific healthcare advertising, real third-party consent/revocation, privacy inventories, AI imagery and reviews. The present playbook owns the **delivery sequence and visual experience**; the Standard is the **only normative home** for these cross-client legal/consent gates. A noindex demo still requires truthful disclosures and safe third-party behavior.
 

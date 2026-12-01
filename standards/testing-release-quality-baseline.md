@@ -3,12 +3,13 @@ id: std-testing-release-quality-baseline
 kind: standard
 status: active
 owner: engineering
-version: "0.28"
+version: "0.29"
 applies_to:
   - application-repositories
   - services
   - releaseable-products
 sources:
+  - src-python-312-mock-patch-dict-restoration
   - src-python-312-unittest-setup-cleanups
   - src-python-312-mock-patch-consumer-binding
   - src-dotnet-10-ziparchive-dispose
@@ -76,6 +77,14 @@ Rules involving money, permissions, tenant isolation, history, scheduling confli
 Happy-path-only coverage is insufficient for permission/integrity-sensitive behavior.
 
 ## 3. Clean and reproducible setup
+
+When a release test temporarily changes environment variables with
+`patch.dict()`, read only the dedicated fixture keys in a child started during
+the scope and in another child started after it. Include a replaced key and a
+newly added key. If the test relies on restoration after an exception,
+exercise that exit and compare the later child's values with the original
+fixture state.
+See `src-python-312-mock-patch-dict-restoration`.
 
 If a Python `unittest` fixture acquires resources in `setUp`, register each
 successful acquisition with `addCleanup` when its release must survive a later

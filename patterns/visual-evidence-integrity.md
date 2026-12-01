@@ -3,11 +3,13 @@ id: pat-visual-evidence-integrity
 kind: pattern
 status: active
 owner: engineering
-version: "0.3"
+version: "0.4"
 applies_to:
   - visual-regression
   - ui-acceptance
 sources:
+  - src-pillow-image-alpha-composite
+  - src-pillow-image-masked-paste
   - src-w3c-png3-static-image-animation
   - src-pillow-apng-default-image-frame-index
   - src-playwright-locator-click
@@ -127,6 +129,14 @@ Duplicate detection is not a visual-regression algorithm; it is a guard against:
 - stale captures.
 
 ## 7. Review boards/contact sheets
+
+When a visual evidence export overlays translucent RGBA pixels, verify the
+reopened image against the intended compositing operation. Pasting an RGBA
+foreground using itself as the mask blends the alpha channel too. On a
+transparent background this can yield a lower output alpha than source-over
+compositing with `alpha_composite()`. Sample an actual translucent pixel and
+include opaque and transparent controls.
+See `src-pillow-image-alpha-composite` and `src-pillow-image-masked-paste`.
 
 Contact sheets/boards can accelerate human visual review but are derived artifacts.
 

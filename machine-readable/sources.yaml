@@ -9207,6 +9207,32 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-pillow-image-alpha-composite
+    title: "Pillow Image.alpha_composite"
+    tier: A
+    kind: official-documentation
+    url: https://pillow.readthedocs.io/en/stable/reference/Image.html#PIL.Image.alpha_composite
+    canonical_language: en
+    applies_to: [image-processing, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-pillow-image-masked-paste
+    title: "Pillow Image.paste with a mask"
+    tier: A
+    kind: official-documentation
+    url: https://pillow.readthedocs.io/en/stable/reference/Image.html#PIL.Image.Image.paste
+    canonical_language: en
+    applies_to: [image-processing, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-pillow-apng-default-image-frame-index
     title: "Pillow APNG decoding and frame indices"
     tier: A

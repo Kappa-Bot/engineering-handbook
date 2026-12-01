@@ -4230,6 +4230,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-git-244-for-each-ref-merged
+    title: "Git for-each-ref merged and unmerged tip filters"
+    tier: A
+    kind: official-documentation
+    url: https://git-scm.com/docs/git-for-each-ref/2.44.0#Documentation/git-for-each-ref.txt---mergedltobjectgt
+    canonical_language: en
+    applies_to: [git, workspace, provenance]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-git-merge-base
     title: "Git merge-base - Testing commit ancestry and exit status"
     tier: A

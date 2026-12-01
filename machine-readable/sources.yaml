@@ -7494,6 +7494,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-cssom-escaped-identifier-selector
+    title: "CSSOM CSS.escape for selector identifiers"
+    tier: A
+    kind: official-draft-specification
+    url: https://drafts.csswg.org/cssom/#dom-css-escape
+    canonical_language: en
+    applies_to: [web-platform, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-whatwg-html-fragment-scroll-focus
     title: "WHATWG HTML Living Standard - Scrolling to a fragment and focus"
     tier: A

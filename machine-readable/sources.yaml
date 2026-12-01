@@ -3248,6 +3248,19 @@ sources:
     volatility: medium
     reuse: synthesize-and-link
 
+  - id: src-node-24141-http-headers-distinct-receivers
+    title: "Node.js 24.14.1 - IncomingMessage.headersDistinct"
+    tier: A
+    kind: official-tool-implementation
+    url: https://raw.githubusercontent.com/nodejs/node/v24.14.1/doc/api/http.md
+    canonical_language: en
+    applies_to: [api-contracts, http]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-node-24-http-trailers-distinct
     title: "Node.js 24.14.1 HTTP - trailersDistinct and terminal field values"
     tier: A

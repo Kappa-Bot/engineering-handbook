@@ -3,12 +3,13 @@ id: pat-api-contract-evolution
 kind: pattern
 status: active
 owner: engineering
-version: "0.63"
+version: "0.64"
 applies_to:
   - http-apis
   - external-integrations
   - multi-consumer-interfaces
 sources:
+  - src-node-24141-http-headers-distinct-receivers
   - src-dotnet-10-unix-seconds-negative-fraction
   - src-ecma262-splice-delete-count-presence
   - src-python-312-zip-longest-padding-identity
@@ -143,6 +144,8 @@ Choose whether the contract is:
 Whichever model is selected, avoid two independently maintained “canonical” contracts that can drift.
 
 ## Verification
+
+When a Node HTTP receiver treats repeated header entries as distinct values, compare headersDistinct, the combined string seen in headers and the ordered wire pairs available from rawHeaders. Include a repeated value containing a comma, a single-entry control and the ordinary response body. See `src-node-24141-http-headers-distinct-receivers`.
 
 When a managed contract serializes Unix seconds, exercise the actual DateTimeOffset.ToUnixTimeSeconds receiver on both sides of the epoch. A fractional value before the epoch can produce an earlier second than truncating the signed elapsed duration. Compare the signed wire integers and one equivalent instant with a different offset. See `src-dotnet-10-unix-seconds-negative-fraction`.
 

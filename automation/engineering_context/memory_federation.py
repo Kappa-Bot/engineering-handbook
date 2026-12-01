@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 from collections.abc import Callable, Collection, Mapping
-from uuid import UUID
+from uuid import RFC_4122, UUID
 
 from .memory_contract import now, when
 
@@ -19,8 +19,12 @@ OBSERVED_EVIDENCE = frozenset({
 RESULT_SCHEMA = "melodiq-memory/core-reference/v1"
 
 
-def _id(value: str) -> str:
-    if not isinstance(value, str) or str(UUID(value)) != value.lower():
+def core_uuid(value: str) -> str:
+    if not isinstance(value, str):
+        raise ValueError("invalid Core reference identifier")
+    parsed = UUID(value)
+    if (str(parsed) != value.lower() or (parsed.int not in {0, 2**128 - 1} and
+            (parsed.variant != RFC_4122 or not 1 <= parsed.version <= 8))):
         raise ValueError("invalid Core reference identifier")
     return value
 
@@ -35,7 +39,7 @@ def request(scope: Mapping[str, str], advertised: Collection[str]) -> dict | Non
     expected = {"kind", field} if field else {"kind"}
     if set(scope) != expected:
         raise ValueError("Core Assistant scope does not match the selected kind")
-    exact = {"kind": kind, field: _id(scope[field])} if field else {"kind": kind}
+    exact = {"kind": kind, field: core_uuid(scope[field])} if field else {"kind": kind}
     return {"tool": CORE_READ_TOOL, "arguments": {"query": {"name": "explain_context", "scope": exact}}}
 
 
@@ -52,7 +56,7 @@ def _evidence(row: dict) -> dict:
         expected.add("version")
     if kind not in VERSIONED_EVIDENCE | OBSERVED_EVIDENCE or set(row) != expected:
         raise ValueError("unsupported Core reference kind")
-    result = {"kind": kind, "id": _id(row["id"]), "observedAt": when(row["observedAt"])}
+    result = {"kind": kind, "id": core_uuid(row["id"]), "observedAt": when(row["observedAt"])}
     if "version" in row:
         result["version"] = _version(row["version"])
     return result
@@ -94,9 +98,10 @@ def read_references(scope: Mapping[str, str], *, advertised: Collection[str],
         sources = [_evidence(row) for row in sources]
         if any(set(row) != {"id", "version"} for row in rules):
             return unavailable
-        rules = [{"id": _id(row["id"]), "version": _version(row["version"])} for row in rules]
+        rules = [{"id": core_uuid(row["id"]), "version": _version(row["version"])} for row in rules]
         if any(source["observedAt"] > checked for source in sources):
             return unavailable
+        correlation = {"correlation_id": core_uuid(result["correlationId"])} if "correlationId" in result else {}
         if authorized(dict(selected)) is not True:
             return unavailable
     except (OSError, KeyError, TypeError, ValueError, AttributeError):
@@ -104,4 +109,4 @@ def read_references(scope: Mapping[str, str], *, advertised: Collection[str],
     return {"schema": RESULT_SCHEMA, "status": "PARTIAL", "source": "core",
             "scope": selected, "observedAt": observed, "sourceRefs": sources, "ruleRefs": rules,
             "moreInCore": bool(conflicts), "persistence": "request_only",
-            "reviewOwner": "core"}
+            "reviewOwner": "core"} | correlation

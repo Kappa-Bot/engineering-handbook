@@ -1,5 +1,11 @@
 version: "0.2"
 documents:
+  - id: ref-melodiq-cognition
+    kind: reference
+    path: references/melodiq-cognition.md
+    status: active
+    applies_to: [engineering-handbook, agent-tooling, knowledge-management, business-operations]
+
   - id: ref-melodiq-memory
     kind: reference
     path: references/melodiq-memory.md

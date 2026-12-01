@@ -19,7 +19,8 @@
     {"id":"visual-directions","title":"MelodIQ visual direction catalog and material selection","aliases":["glassmorphism neumorphism neomorphism neumorfismo soft ui efecto cristal catálogo visual catalogo materiales elegir estilo consola interna","visual directions glass materials material design internal console selectable styles local DESIGN"],"artifacts":["pat-visual-direction-catalog"]},
     {"id":"release","title":"Verification, CI and release evidence","aliases":["pruebas tests verificacion despliegue produccion ci release evidencias gates workflows"],"artifacts":["pol-verification-definition-of-done","std-testing-release-quality-baseline","pb-quality-release-review"]},
     {"id":"governance","title":"Governance, authority and knowledge promotion","aliases":["gobernanza autoridad aprendizaje conocimiento fuentes reglas"],"artifacts":["gov-handbook-governance","gov-source-authority","gov-knowledge-promotion","gov-document-lifecycle"]},
-    {"id":"melodiq-memory","title":"Temporal and federated organizational memory","aliases":["memoria bitemporal grafo procedencia impacto historial vigencia contradicciones retirada revocacion","temporal memory evidence graph impact provenance history validity conflicts retirement revocation"],"artifacts":["ref-melodiq-memory"]}
+    {"id":"melodiq-memory","title":"Temporal and federated organizational memory","aliases":["memoria bitemporal grafo procedencia impacto historial vigencia contradicciones retirada revocacion","temporal memory evidence graph impact provenance history validity conflicts retirement revocation"],"artifacts":["ref-melodiq-memory"]},
+    {"id":"melodiq-cognition","title":"Reasoning, Executive, Guardian, Learning and Runtime","aliases":["razonar alternativas simular escenario priorizar iniciativas guardian consolidar aprendizaje runtime autonomia","reason alternatives simulate scenario executive prioritize initiatives guardian risk learning runtime autonomy"],"artifacts":["ref-melodiq-cognition"]}
   ],
   "edges":[
     {"from":"pb-engineering-quality-audit","to":"pat-risk-based-verification-matrix","type":"requires"},
@@ -50,6 +51,9 @@
     {"from":"pb-handbook-discovery-and-update","to":"std-agent-runtime-routing","type":"requires"},
     {"from":"ref-melodiq-memory","to":"gov-knowledge-promotion","type":"requires"},
     {"from":"ref-melodiq-memory","to":"std-privacy-data-handling-baseline","type":"related"},
+    {"from":"ref-melodiq-cognition","to":"ref-melodiq-memory","type":"requires"},
+    {"from":"ref-melodiq-cognition","to":"gov-knowledge-promotion","type":"related"},
+    {"from":"ref-melodiq-cognition","to":"pb-engineering-quality-audit","type":"related"},
     {"from":"pb-agent-runtime-routing","to":"std-agent-runtime-routing","type":"requires"},
     {"from":"std-agent-runtime-routing","to":"pol-agent-operating-model","type":"requires"},
     {"from":"pb-security-review","to":"std-security-identity-baseline","type":"requires"},

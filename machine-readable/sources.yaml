@@ -3874,6 +3874,32 @@ sources:
     volatility: high
     reuse: synthesize-and-link
 
+  - id: src-whatwg-html-link-noreferrer
+    title: "WHATWG HTML noreferrer link relationship"
+    tier: A
+    kind: official-specification
+    url: https://html.spec.whatwg.org/multipage/links.html#link-type-noreferrer
+    canonical_language: en
+    applies_to: [web-platform, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-whatwg-html-link-noopener
+    title: "WHATWG HTML noopener link relationship"
+    tier: A
+    kind: official-specification
+    url: https://html.spec.whatwg.org/multipage/links.html#link-type-noopener
+    canonical_language: en
+    applies_to: [web-platform, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-whatwg-html-hyperlink-auditing
     title: "WHATWG HTML hyperlink auditing - declarative request fields"
     tier: A

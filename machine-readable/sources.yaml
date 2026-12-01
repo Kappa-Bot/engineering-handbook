@@ -5503,6 +5503,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-sqlite-select-limit-finite-scope
+    title: "SQLite SELECT LIMIT - negative bound, zero and offset"
+    tier: A
+    kind: official-documentation
+    url: https://www.sqlite.org/lang_select.html#the_limit_clause
+    canonical_language: en
+    applies_to: [sqlite, architecture, pagination, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-sqlite-bare-aggregate-maximum
     title: "SQLite SELECT - bare columns in an aggregate query"
     tier: A

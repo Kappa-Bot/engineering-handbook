@@ -3027,6 +3027,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-dotnet-10-datarow-field-dbnull
+    title: "NET 10 DataRow.Field nullable and required reads"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/dotnet/api/system.data.datarowextensions.field?view=net-10.0#system-data-datarowextensions-field-1(system-data-datarow-system-string)
+    canonical_language: en
+    applies_to: [dotnet, typed-data, data-shape]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-dotnet-10-hashset-lookup-stored-value
     title: ".NET HashSet.TryGetValue and the stored value"
     tier: A

@@ -8765,6 +8765,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-rust-195-cow-owned-mutation
+    title: "Rust Cow.to_mut and borrowed value preservation"
+    tier: A
+    kind: official-documentation
+    url: https://doc.rust-lang.org/1.95.0/std/borrow/enum.Cow.html#method.to_mut
+    canonical_language: en
+    applies_to: [rust, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-rust-195-from-utf8-lossy-replacement
     title: "Rust 1.95 String.from_utf8_lossy replacement and borrowed values"
     tier: A

@@ -3,12 +3,13 @@ id: pat-durable-logical-agent-handoff
 kind: pattern
 status: active
 owner: engineering
-version: "1.1"
+version: "1.2"
 applies_to:
   - agentic-workflows
   - long-running-tasks
   - multi-agent-execution
 sources:
+  - src-python-312-contextlib-redirect-stdout
   - src-openai-codex-agents
   - src-openai-codex-subagents
   - src-git-worktree
@@ -77,6 +78,14 @@ updated_at
 ```
 
 The record may be Markdown, YAML or JSON according to repository conventions. It is not a transcript and must not copy hidden reasoning.
+
+When a Python worker hands off output from a child process, identify which
+stream supplied the receipt. `contextlib.redirect_stdout` captures Python
+writes to `sys.stdout` within the scope. A child inheriting standard output
+can still write outside that capture. Compare an owned parent marker with a
+child marker and read the child's own pipe when the handoff requires its
+bytes.
+See `src-python-312-contextlib-redirect-stdout`.
 
 ## Stable identity rules
 

@@ -1220,6 +1220,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-python-312-mock-mutable-call-arguments
+    title: "Python 3.12 unittest.mock - recorded calls with mutable arguments"
+    tier: A
+    kind: official-documentation
+    url: https://docs.python.org/3.12/library/unittest.mock-examples.html#coping-with-mutable-arguments
+    canonical_language: en
+    applies_to: [python, observability, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-python-312-logrecord-filter-replacement
     title: "Python 3.12 logging - replacement LogRecord from handler filters"
     tier: A

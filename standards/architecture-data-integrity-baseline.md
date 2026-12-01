@@ -3,12 +3,13 @@ id: std-architecture-data-integrity-baseline
 kind: standard
 status: active
 owner: engineering
-version: "0.53"
+version: "0.54"
 applies_to:
   - application-repositories
   - services
   - data-backed-products
 sources:
+  - src-sqlite-pragma-encoding-initial-database-write
   - src-rust-195-iterator-zip-unpaired-progress
   - src-sqlite-pragma-index-xinfo-keys
   - src-sqlite-unique-constraints-null-distinct
@@ -134,6 +135,8 @@ When reuse emerges, identify:
 - what evidence demonstrates the abstraction is better than duplication.
 
 ## 5. Data integrity before convenience
+
+For an owned SQLite format that chooses its encoding, verify the setting before the first schema write and read the written header and text after reopening. An attempted encoding change after creation can be ignored. Verify the actual encoding when choosing the expected receiver. See `src-sqlite-pragma-encoding-initial-database-write`.
 
 When Rust zip pairs two stateful iterators and one can end early, check delivered pairs and each underlying reader's progress separately. A short right input can consume one unmatched left item. Compare completing the zip with stopping immediately after the final expected pair. See `src-rust-195-iterator-zip-unpaired-progress`.
 

@@ -9195,6 +9195,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-sqlite-pragma-encoding-initial-database-write
+    title: "SQLite PRAGMA encoding and file creation boundary"
+    tier: A
+    kind: official-documentation
+    url: https://www.sqlite.org/pragma.html#pragma_encoding
+    canonical_language: en
+    applies_to: [architecture-data, sqlite]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-sqlite-pragma-integrity-checks
     title: "SQLite - Structural integrity and foreign-key checks"
     tier: A

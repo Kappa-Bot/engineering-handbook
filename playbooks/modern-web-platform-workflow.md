@@ -3,11 +3,12 @@ id: pb-modern-web-platform-workflow
 kind: playbook
 status: active
 owner: engineering
-version: "1.23"
+version: "1.24"
 applies_to:
   - user-facing-web-surfaces
   - browser-platform-changes
 sources:
+  - src-whatwg-dom-event-dispatch
   - src-whatwg-url-search-params
   - src-whatwg-html-slot-flattened-elements
   - src-whatwg-dom-composed-event-path
@@ -146,6 +147,8 @@ evidence and externally observed host evidence scoped to their recipients.
 See `src-whatwg-dom-composed-event-path`.
 
 ## 5. Verify the whole affected behavior
+
+When an existing browser contract sends an event with dispatchEvent, read the returned boolean and the event's defaultPrevented state. Include ordinary cancelable and noncancelable controls while the same listener requests prevention. Capture the actual listener order and the programmatic event's trust state where those details matter. See `src-whatwg-dom-event-dispatch`.
 
 When an existing component uses the elements assigned to a slot, verify the receiver against the actual rendered content. Compare assignedElements() with the flattened result where nested fallback is supported. Exercise a direct assignment that replaces the fallback and confirm which visible content remains. See `src-whatwg-html-slot-flattened-elements`.
 

@@ -2403,6 +2403,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-dotnet-10-array-constrained-copy
+    title: ".NET Array.ConstrainedCopy failure preservation"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/dotnet/api/system.array.constrainedcopy?view=net-10.0
+    canonical_language: en
+    applies_to: [dotnet, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-dotnet-10-json-element-clone
     title: "Microsoft .NET 10 - JsonElement Clone and JsonDocument lifetime"
     tier: A

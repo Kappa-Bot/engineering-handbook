@@ -4959,6 +4959,19 @@ sources:
     volatility: medium
     reuse: synthesize-and-link
 
+  - id: src-whatwg-html-image-submit-coordinates
+    title: "WHATWG HTML image button submission coordinates"
+    tier: A
+    kind: official-specification
+    url: https://html.spec.whatwg.org/multipage/input.html#image-button-state-(type=image)
+    canonical_language: en
+    applies_to: [web-platform, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-whatwg-html-form-submission
     title: "WHATWG HTML Living Standard - Form submission methods and submitters"
     tier: A

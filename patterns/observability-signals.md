@@ -3,11 +3,12 @@ id: pat-observability-signals
 kind: pattern
 status: active
 owner: engineering
-version: "0.14"
+version: "0.15"
 applies_to:
   - production-applications
   - services
 sources:
+  - src-node-2414-serverresponse-finish
   - src-python-pep567-contextvar-token-owner
   - src-opentelemetry-signals
   - src-rfc-5545-calendar-recurrence
@@ -124,6 +125,13 @@ according to the configured fallback. Retain one `Encoder` for the
 logical value and flush it at completion. Compare the receiver's exact
 bytes with a whole-value encoding and include a simple ASCII control.
 See `src-dotnet-10-stringbuilder-getchunks` and `src-dotnet-10-text-encoder`.
+
+When an existing Node HTTP flow records `ServerResponse` finish, associate
+it with the server's handoff of the response for transmission. Pause a
+controlled client reader and observe its completion separately. Compare the
+body read by the client when it resumes and a connection closed before
+finish. If an event promises downstream receipt, require the evidence
+emitted by that receiver. See `src-node-2414-serverresponse-finish`.
 
 ### Metrics
 

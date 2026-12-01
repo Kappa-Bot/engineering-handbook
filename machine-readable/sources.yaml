@@ -4114,6 +4114,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-node-2414-serverresponse-finish
+    title: "Node.js 24.14.1 HTTP ServerResponse - close and finish"
+    tier: A
+    kind: official-tool-implementation
+    url: https://github.com/nodejs/node/blob/v24.14.1/doc/api/http.md#L2034-L2064
+    canonical_language: en
+    applies_to: [nodejs, http, observability]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-node-2414-writable-cork
     title: "Node.js 24.14.1 streams - Writable cork and sink batching"
     tier: A

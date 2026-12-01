@@ -3,12 +3,13 @@ id: pb-quality-release-review
 kind: playbook
 status: active
 owner: engineering
-version: "0.7"
+version: "0.8"
 applies_to:
   - release-reviews
   - ci-cd-changes
   - high-risk-changes
 sources:
+  - src-python-312-asyncmock-await-receipt
   - src-nist-ssdf-11
   - src-github-deployment-environments
   - src-csharp-multicast-delegate-invocation-results
@@ -157,6 +158,13 @@ exception in a delegate also stops the remaining calls. Reverse two
 different results and include a throwing middle check in a fixture.
 Record which checks ran, their outcomes and the gate's final decision.
 See `src-csharp-multicast-delegate-invocation-results`.
+
+When a release check promises that a Python async operation ran, inspect the
+await receipt for the expected arguments. Calling `AsyncMock` creates an
+awaitable and records a call before anything awaits it. Compare the call
+list, the await list and the effect at the receiver. If ordering matters,
+create two awaitables and await them in reverse order.
+See `src-python-312-asyncmock-await-receipt`.
 
 ### Keep a compact evidence ledger
 

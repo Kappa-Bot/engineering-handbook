@@ -3,12 +3,13 @@ id: std-architecture-data-integrity-baseline
 kind: standard
 status: active
 owner: engineering
-version: "0.46"
+version: "0.47"
 applies_to:
   - application-repositories
   - services
   - data-backed-products
 sources:
+  - src-python-312-asyncio-shield-ownership
   - src-python-312-sqlite-executemany-returning
   - src-cpython-3122-sqlite-executemany-loop
   - src-ecma402-intl-mathematical-value
@@ -165,6 +166,14 @@ control, then compare the exact week labels and record membership.
 If the consumer reconstructs dates, verify the round trip from ISO year,
 week and weekday to the original date. See `src-python-312-date-isocalendar`
 and `src-dotnet-10-isoweek`.
+
+When an existing Python caller shields a separately owned task, keep the
+task referenced and verify its actual terminal receipt. Exercise caller
+cancellation with the producer still pending, its later delivery and
+producer-origin cancellation. Compare an ordinary await. The caller can
+receive CancelledError while the shielded work remains active. Check
+delivery or durable readback at the owner wherever the operation makes that
+claim. See `src-python-312-asyncio-shield-ownership`.
 
 When a PostgreSQL Serializable operation already retries SQLSTATE `40001` (`serialization_failure`), start a fresh transaction and rerun the reads and application logic that choose statements and values. Use a controlled conflict that changes a read-dependent decision. Check the committed outcome and the failure reported when the caller reaches its attempt limit. If the operation triggers an external effect, verify that retrying an aborted attempt cannot duplicate it. Record delivery separately from the database commit. [PostgreSQL §13.5](https://www.postgresql.org/docs/19/mvcc-serialization-failure-handling.html).
 

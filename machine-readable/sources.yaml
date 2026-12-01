@@ -5429,6 +5429,19 @@ sources:
     license: CC-BY-SA-4.0
     reuse: synthesize-and-link
 
+  - id: src-python-312-asyncio-shield-ownership
+    title: "Python 3.12 asyncio shield and caller cancellation"
+    tier: A
+    kind: official-docs
+    url: https://docs.python.org/3.12/library/asyncio-task.html#asyncio.shield
+    canonical_language: en
+    applies_to: [python, cancellation, delivery-evidence]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-madr
     title: "Markdown Architectural Decision Records (MADR)"
     tier: B

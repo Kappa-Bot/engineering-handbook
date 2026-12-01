@@ -3619,6 +3619,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-python-312-tokenize-source-encoding
+    title: "Python 3.12 tokenize.open and source encoding"
+    tier: A
+    kind: official-documentation
+    url: https://docs.python.org/3.12/library/tokenize.html#tokenize.open
+    canonical_language: en
+    applies_to: [python, static-analysis, source-read]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-python-312-pathfinder-locator
     title: "Python 3.12 PathFinder.find_spec path entries"
     tier: A

@@ -357,6 +357,19 @@ sources:
     volatility: medium
     reuse: synthesize-and-link
 
+  - id: src-ecma262-splice-delete-count-presence
+    title: "ECMAScript Array splice omitted delete count"
+    tier: A
+    kind: official-standard
+    url: https://tc39.es/ecma262/#sec-array.prototype.splice
+    canonical_language: en
+    applies_to: [ecmascript, arrays, api-contract]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-ecma262-array-copy-sort-holes
     title: "ECMAScript - Array.prototype.toSorted and sparse indexed slots"
     tier: A

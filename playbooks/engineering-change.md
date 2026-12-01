@@ -3,10 +3,11 @@ id: pb-engineering-change
 kind: playbook
 status: active
 owner: engineering
-version: "0.9"
+version: "0.10"
 applies_to:
   - all-repositories
 sources:
+  - src-dotnet-10-linkedlist-addlast-node-ownership
   - src-dotnet-10-string-split-options
   - src-dotnet-10-arraypool-rent-minimum
   - src-dotnet-10-file-openwrite-tail
@@ -236,6 +237,8 @@ A diff review is evidence about scope, not evidence that runtime behavior works.
 One small test is a useful starting point, not a ceiling. Keep the allowed and denied paths, concurrency/replay and real integration/browser checks required by the affected risk; do not replace them with assertions about source text to shorten the change.
 
 ### Composition and consumer evidence
+
+When handing a .NET `LinkedListNode<T>` from one owned list to another, verify both lists and the identity of the receiver's node. Adding an already attached node raises `InvalidOperationException`. If deliberate reuse is required, remove it from its current list before adding it to the next list and verify the resulting sequence. See `src-dotnet-10-linkedlist-addlast-node-ownership`.
 
 When a .NET split carries positional input fields, verify the exact strings and indexes delivered by the configured options. Combining TrimEntries and RemoveEmptyEntries omits whitespace-only fields as well as empty fields. Exercise both cases and compare the ordinary nonempty control. See `src-dotnet-10-string-split-options`.
 

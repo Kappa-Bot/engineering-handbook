@@ -6816,6 +6816,19 @@ sources:
     volatility: medium
     reuse: synthesize-and-link
 
+  - id: src-cpython-3122-sqlite-row-name-lookup
+    title: "CPython v3.12.2 sqlite Row repeated name lookup"
+    tier: A
+    kind: official-documentation
+    url: https://github.com/python/cpython/blob/v3.12.2/Modules/_sqlite/row.c#L128-L203
+    canonical_language: en
+    applies_to: [python, sqlite, result-shape]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-python-312-sqlite-executescript
     title: "Python 3.12 - sqlite3 executescript and legacy transaction control"
     tier: A

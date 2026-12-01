@@ -3,12 +3,13 @@ id: pb-architecture-data-review
 kind: playbook
 status: active
 owner: engineering
-version: "0.3"
+version: "0.4"
 applies_to:
   - architecture-changes
   - data-model-changes
   - persistence-changes
 sources:
+  - src-cpython-3122-sqlite-row-name-lookup
   - src-dotnet-10-hashset-lookup-stored-value
   - src-python-312-threading-local-data
   - src-cpython-3122-threading-local-slots
@@ -76,6 +77,12 @@ an ordinary thread-local attribute with the slot in a controlled handoff
 and read the values at each actual worker. See
 `src-python-312-threading-local-data` and
 `src-cpython-3122-threading-local-slots`.
+
+When a CPython SQLite consumer reads sqlite3.Row fields by name, verify
+distinct aliases and the delivered values. Include a query whose aliases
+differ only in case alongside a distinct-alias control. Read both positions
+and names to establish exactly which values the consumer can recover. See
+`src-cpython-3122-sqlite-row-name-lookup`.
 
 ## 6. Record durable decisions
 

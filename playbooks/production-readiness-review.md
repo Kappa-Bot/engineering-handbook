@@ -3,11 +3,13 @@ id: pb-production-readiness-review
 kind: playbook
 status: active
 owner: engineering
-version: "0.6"
+version: "0.7"
 applies_to:
   - production-readiness
   - production-releases
 sources:
+  - src-dotnet-10-channel-writer-trycomplete-fault
+  - src-dotnet-10-channel-reader-completion-receipt
   - src-node-24141-event-emitter-capture-rejections
   - src-rust-std-bufread-read-until-delimiter
   - src-dotnet-10-cancellation-registration-unregister
@@ -69,6 +71,8 @@ Separate:
 - physical/native/manual checks.
 
 ## 5. Runtime operability
+
+When a .NET channel reports a terminal writer failure, verify admitted buffered values and the actual reader completion receipt separately. Include a rejected later write, the observed terminal failure after the expected drain, and a successful completion control. See `src-dotnet-10-channel-writer-trycomplete-fault` and `src-dotnet-10-channel-reader-completion-receipt`.
 
 For a Node.js EventEmitter deliberately configured with `captureRejections`, confirm the actual receiver for a rejected asynchronous listener and the ordinary successful listener path. The truthy return from `emit()` reports listener presence. Verify the rejection receiver and any successful downstream outcome separately. See `src-node-24141-event-emitter-capture-rejections`.
 

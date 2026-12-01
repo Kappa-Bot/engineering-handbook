@@ -3,11 +3,13 @@ id: pat-mobile-responsive-interaction
 kind: pattern
 status: active
 owner: engineering
-version: "0.2"
+version: "0.3"
 applies_to:
   - mobile-web
   - touch-heavy-web-surfaces
 sources:
+  - src-css-color-4-opacity-interaction
+  - src-css-ui-pointer-events-hit-testing-receipt
   - src-w3c-wcag-22
   - src-w3c-cssom-view
   - src-w3c-css-env
@@ -117,6 +119,8 @@ When camera/scanner behavior is part of the product, design for the physical con
 Desktop emulation cannot prove camera ergonomics.
 
 ## 8. Touch targets and focus
+
+When an overlay fades to zero opacity and the intended pointer target changes, verify the actual delivered pointer action under the inactive-state policy. Check the target at the same geometry before and after the opacity change and exercise the explicit hit-testing control. See `src-css-color-4-opacity-interaction` and `src-css-ui-pointer-events-hit-testing-receipt`.
 
 Use the `std-ui-ux-quality-baseline` target-size/accessibility floor.
 

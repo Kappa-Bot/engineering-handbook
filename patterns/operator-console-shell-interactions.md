@@ -3,12 +3,13 @@ id: pat-operator-console-shell-interactions
 kind: pattern
 status: active
 owner: engineering
-version: "0.3"
+version: "0.4"
 applies_to:
   - authenticated-operational-consoles
   - admin-workspaces
   - vertical-products
 sources:
+  - src-whatwg-html-output-form-control
   - src-whatwg-html-meter-actual-value
   - src-21st-curtain-theme-toggle
   - src-21st-manual-sidebar
@@ -91,6 +92,12 @@ Treat route changes as state transitions with consistent shell, not page flashes
 - Reduced-motion, browser history, slow data, authorization failures, hard refresh and theme changes must keep truthful content and operable controls. Do not let transitions capture stale or unauthorized tenant information.
 
 ## 4. Adoption workflow for any console
+
+When an operator form presents a calculated result in a named `output`,
+compare the displayed value with the form payload. An `output` can belong to a
+form and respond to reset while contributing no entry to submission. Check the
+actual receiver if a later operation needs that calculated value.
+See `src-whatwg-html-output-form-control`.
 
 When a console gauge uses a native `meter`, compare the input value with the
 bounded reading exposed by the element. The `value` attribute can contain a

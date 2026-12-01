@@ -3,11 +3,12 @@ id: pb-repository-adoption
 kind: playbook
 status: active
 owner: engineering
-version: "0.5"
+version: "0.6"
 applies_to:
   - all-repositories
   - codex
 sources:
+  - src-dotnet-10-windows-relative-path-case
   - src-python-312-configparser-read-files
   - src-powershell-51-outvariable-retained-output
   - src-powershell-76-outvariable-retained-output
@@ -110,6 +111,8 @@ Prefer a compact command map such as:
 
 ````markdown
 ## Working commands
+
+When an existing .NET adoption tool constructs a relative path, verify the runtime's path-comparison behavior and open the intended owned file through the result. Exercise equal paths, an ordinary descendant under a case-varied Windows base and a sibling. Keep the actual file receipt with the calculated path. See `src-dotnet-10-windows-relative-path-case`.
 
 When an adopted PowerShell command retains pipeline output with
 `-OutVariable`, check both the records delivered downstream and the variable

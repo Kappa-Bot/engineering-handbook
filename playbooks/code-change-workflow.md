@@ -3,13 +3,14 @@ id: pb-code-change-workflow
 kind: playbook
 status: active
 owner: engineering
-version: "0.6"
+version: "0.7"
 applies_to:
   - application-repositories
   - services
   - libraries
   - engineering-tooling
 sources:
+  - src-dotnet-10-priorityqueue-combined-ops
   - src-rust-peekable-pull-receiver
   - src-node-24-parseargs-token-order
   - src-dotnet-10-datarow-field-dbnull
@@ -67,6 +68,8 @@ Before adding, removing or replacing a package:
 The normative details and exceptions belong in [Dependency and Software Supply-Chain Baseline](../standards/dependency-supply-chain-baseline.md), not in another policy here.
 
 ## 5. Close the actual failure classes
+
+When changing an existing .NET PriorityQueue operation, verify both the returned item and the remaining priorities. EnqueueDequeue can return the incoming item. DequeueEnqueue first removes a queued item. Compare both calls on the intended input order and verify the ordinary empty-queue control. See `src-dotnet-10-priorityqueue-combined-ops`.
 
 When an existing Rust Peekable wrapper exposes lookahead, compare underlying next calls with values delivered by the wrapper. An initial peek can pull and cache a value. Exercise repeated peek, consumption and exhaustion while recording calls at the owned source. See `src-rust-peekable-pull-receiver`.
 

@@ -3,13 +3,14 @@ id: pb-public-web-discoverability-launch
 kind: playbook
 status: active
 owner: engineering
-version: "0.11"
+version: "0.12"
 applies_to:
   - public-marketing-websites
   - product-vertical-public-pages
   - client-business-websites
   - seo-brand-audits
 sources:
+  - src-whatwg-html-indicated-fragment-selection
   - src-whatwg-html-template-content-fragment
   - src-sitemaps-protocol-xml-escaping
   - src-google-seo-starter-guide
@@ -117,6 +118,13 @@ Determine who owns domain/DNS, Search Console, brand pack, copy, business facts 
 Implement the repo-specific **single source** for host + route eligibility. In Next.js this may use route metadata, `robots.ts` and `sitemap.ts`; in another stack use its native equivalents. Do not refactor a working architecture merely to centralize a small metadata list.
 
 ## T2 — Fix the crawl/index layer with tests
+
+For an existing public link with percent escapes in its fragment, activate it
+and inspect the resulting `:target`. HTML first looks for the serialized
+fragment spelling and then tries its UTF-8 percent-decoded spelling if needed.
+If both spellings occur as IDs, identifying a target by decoding the URL alone
+can point the review at the wrong element.
+See `src-whatwg-html-indicated-fragment-selection`.
 
 When public navigation appears inside an HTML template, inspect
 `template.content` and the live document links separately. Verify when the

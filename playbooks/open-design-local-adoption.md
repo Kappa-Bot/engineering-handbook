@@ -3,12 +3,13 @@ id: pb-open-design-local-adoption
 kind: playbook
 status: active
 owner: engineering
-version: "1.1"
+version: "1.2"
 applies_to:
   - developer-workstations
   - design-production
   - all-repositories
 sources:
+  - src-pillow-indexed-image-transparency
   - src-pillow-imageops-exif-transpose
   - src-open-design
   - src-openai-codex-agents
@@ -79,6 +80,13 @@ Products/tenants require distinct derivations and owner-approved acceptance. Nev
 It does **not** overwrite or replace an existing approved Gmail proposal/template.
 
 ## Acceptance sequence
+
+When an adopted visual asset is a paletted PNG, inspect the reopened file's
+transparency information before deciding that its pixels are opaque. A `P`
+image can carry a transparency table without an alpha band. Convert the
+received image to RGBA and check representative pixels on the intended
+background, including an opaque palette control.
+See `src-pillow-indexed-image-transparency`.
 
 When a local design package imports raster artwork with EXIF orientation,
 verify the delivered orientation with an asymmetric fixture. Compare the

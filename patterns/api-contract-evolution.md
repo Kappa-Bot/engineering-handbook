@@ -3,12 +3,13 @@ id: pat-api-contract-evolution
 kind: pattern
 status: active
 owner: engineering
-version: "0.61"
+version: "0.62"
 applies_to:
   - http-apis
   - external-integrations
   - multi-consumer-interfaces
 sources:
+  - src-ecma262-splice-delete-count-presence
   - src-python-312-zip-longest-padding-identity
   - src-dotnet-10-binarywriter-string-length-prefix
   - src-python-312-struct-iter-unpack-record-size
@@ -141,6 +142,8 @@ Choose whether the contract is:
 Whichever model is selected, avoid two independently maintained “canonical” contracts that can drift.
 
 ## Verification
+
+When an existing splice wrapper forwards an optional delete count, verify how the argument is supplied. Omitting deleteCount after a start can remove the suffix. An explicitly supplied undefined produces a zero delete count. Read the removed values and the actual resulting array under both supported calls. See `src-ecma262-splice-delete-count-presence`.
 
 When an existing Python contract aligns uneven ordered feeds with itertools.zip_longest, verify which values were delivered by each feed and which mark missing entries. Use a distinct fill marker when None is a valid delivered value. Exercise an uneven pair and verify the actual emitted tuple sequence. See `src-python-312-zip-longest-padding-identity`.
 

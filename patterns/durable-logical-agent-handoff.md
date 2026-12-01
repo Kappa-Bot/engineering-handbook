@@ -3,12 +3,13 @@ id: pat-durable-logical-agent-handoff
 kind: pattern
 status: active
 owner: engineering
-version: "1.4"
+version: "1.5"
 applies_to:
   - agentic-workflows
   - long-running-tasks
   - multi-agent-execution
 sources:
+  - src-ecma262-serialize-json-property-tojson-order
   - src-rust-mpsc-receiver-try-iter
   - src-ecma262-promise-any-reason-order
   - src-python-312-contextlib-redirect-stdout
@@ -50,6 +51,8 @@ runtime generation
 Reuse one live generation for its complete cohesive workstream while that context remains reliable. When the generation is lost, create a replacement generation for the same logical role from durable state.
 
 ## Required durable state
+
+When an existing JavaScript handoff DTO provides toJSON and a replacer, verify the actual input observed by the replacer and the parsed payload at the receiver. JSON.stringify processes the object's toJSON result before the function replacer handles that value. See `src-ecma262-serialize-json-property-tojson-order`.
 
 When a handoff records all reasons from a rejected Promise.any, associate each reason with the original input position. Compare the received error list with actual rejection events and retain an expected success control. Keep the event chronology separate when it is itself required evidence. See `src-ecma262-promise-any-reason-order`.
 

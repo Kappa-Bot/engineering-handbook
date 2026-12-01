@@ -3,12 +3,14 @@ id: ref-agent-runtime-manifest
 kind: reference
 status: active
 owner: engineering
-version: "1.4"
+version: "1.5"
 applies_to:
   - agentic-workflows
   - multi-agent-execution
   - codex
 sources:
+  - src-powershell-76-get-command-list-imported
+  - src-windows-powershell-51-get-command-list-imported
   - src-powershell-76-convertto-json-enums-as-strings
   - src-python-312-contextvars-copy-and-run
   - src-powershell-51-common-error-action
@@ -64,6 +66,8 @@ updated_at: <ISO-8601>
 ```
 
 ## Worker record
+
+When a worker uses PowerShell command discovery as a capability receipt, distinguish a discoverable module command from one imported into the current session. Compare Get-Command with ListImported under a documented lookup shape and verify an actual owned command result after the intended loading step. See `src-powershell-76-get-command-list-imported` and `src-windows-powershell-51-get-command-list-imported`.
 
 ```yaml
 worker_id: <stable id>

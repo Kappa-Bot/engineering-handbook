@@ -3,12 +3,13 @@ id: pb-architecture-data-review
 kind: playbook
 status: active
 owner: engineering
-version: "0.6"
+version: "0.7"
 applies_to:
   - architecture-changes
   - data-model-changes
   - persistence-changes
 sources:
+  - src-node-2414-dirent-recursive-parent-path
   - src-python-312-sqlite-cursor-row-factory
   - src-rust-195-btreemap-append-owner
   - src-cpython-3122-sqlite-row-name-lookup
@@ -32,6 +33,8 @@ Write the concrete behavior that must remain true.
 Avoid beginning with a technology choice.
 
 ## 2. Map authoritative owners
+
+When an existing recursive Node readdir consumer receives Dirent objects, bind each basename to its own parentPath before opening a file. Exercise same-named files in separate owned directories. Read the actual bytes at each resulting path and check the nonrecursive receiver when it is also supported. See `src-node-2414-dirent-recursive-parent-path`.
 
 When a .NET set supplies the retained value for a lookup, verify the value actually returned by `HashSet<T>.TryGetValue()`. A configured comparer can accept an equal probe with a different spelling or object reference. Check the receiver preserves the stored value when the contract requires it. See `src-dotnet-10-hashset-lookup-stored-value`.
 

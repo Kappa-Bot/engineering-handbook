@@ -3,12 +3,13 @@ id: pb-quality-release-review
 kind: playbook
 status: active
 owner: engineering
-version: "0.10"
+version: "0.11"
 applies_to:
   - release-reviews
   - ci-cd-changes
   - high-risk-changes
 sources:
+  - src-python-312-mock-iterable-side-effects
   - src-python-312-unittest-mock-contiguous-calls
   - src-powershell-51-select-string-allmatches
   - src-powershell-76-select-string-allmatches
@@ -135,6 +136,12 @@ Remove or consolidate when appropriate:
 Git history is normally the archive. A repository should not pay maintenance or CI cost to keep completed execution machinery alive without a current consumer.
 
 ## 8. Run gates
+
+When a release test gives a mock an iterable `side_effect`, compare the call
+record with the values and exceptions delivered to the consumer. Exhausting
+the iterable raises `StopIteration`. A recorded call can therefore represent
+an attempt for which the consumer received no value.
+See `src-python-312-mock-iterable-side-effects`.
 
 When a Python release test uses `Mock.assert_has_calls()` to verify a
 sequence, compare the assertion with the complete call receipt. With

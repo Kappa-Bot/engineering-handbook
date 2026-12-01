@@ -3,12 +3,13 @@ id: std-dependency-supply-chain-baseline
 kind: standard
 status: active
 owner: engineering
-version: "0.25"
+version: "0.26"
 applies_to:
   - repositories-with-third-party-dependencies
   - ci-cd
   - agent-tooling
 sources:
+  - src-python-312-blake2b-digest-size
   - src-git-244-describe-exact-tag-policy
   - src-git-244-notes-separate-provenance-ref
   - src-node-24-module-is-builtin
@@ -134,6 +135,12 @@ A Scorecard result MUST NOT be treated as proof that a dependency is safe or uns
 Combine automated signals with applicability, maintenance, provenance and the security sensitivity of the dependency.
 
 ## 6. Artifact provenance, SBOMs and signing
+
+When a supplied artifact receipt specifies a BLAKE2b digest length, set that
+length before hashing the received bytes. BLAKE2b takes the output size as a
+parameter. A prefix of a longer digest can differ from the digest computed at
+the requested size. Check the complete value against the receipt.
+See `src-python-312-blake2b-digest-size`.
 
 When a dependency release must carry an exact tag, check the selected commit
 with the tag policy that the release accepts. By default, `git describe

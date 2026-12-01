@@ -3,10 +3,11 @@ id: pb-external-solution-evaluation
 kind: playbook
 status: active
 owner: engineering
-version: "0.6"
+version: "0.7"
 applies_to:
   - all-repositories
 sources:
+  - src-dotnet-10-concurrentqueue-enumerator-snapshot
   - src-dotnet-10-regex-nonbacktracking-capture-history
   - src-dotnet-10-linq-groupby-deferred
   - src-dotnet-10-linq-groupby-first-movenext
@@ -80,6 +81,8 @@ Register external sources in `machine-readable/sources.yaml` when they materiall
 Record uncertainty explicitly. Do not convert an unverified assumption into a negative or positive finding.
 
 ## 4. Evaluate applicability
+
+When evaluating a .NET ConcurrentQueue for an existing consumer, verify the difference between an earlier enumerator and a newly obtained one after producer state changes. A retained queue enumerator represents a snapshot. Check ordinary dequeue and enqueue receipts independently when the downstream consumer expects current queue values. See `src-dotnet-10-concurrentqueue-enumerator-snapshot`.
 
 When evaluating .NET's nonbacktracking regex mode for a parser that consumes repeated capture groups, verify the actual `Captures` delivered in addition to the match and final group value. Supported patterns can yield the same overall match while the nonbacktracking engine records only the last capture of a repeated group. See `src-dotnet-10-regex-nonbacktracking-capture-history`.
 

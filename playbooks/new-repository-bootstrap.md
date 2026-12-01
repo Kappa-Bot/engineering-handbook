@@ -3,11 +3,12 @@ id: pb-new-repository-bootstrap
 kind: playbook
 status: active
 owner: engineering
-version: "0.2"
+version: "0.3"
 applies_to:
   - new-repositories
   - all-repositories
 sources:
+  - src-node-24141-fs-cp-existing-destination-policy
   - src-git-244-ls-remote-match-status
 last_verified: 2026-08-15
 review_due: 2027-02-15
@@ -217,6 +218,8 @@ transport error.
 See `src-git-244-ls-remote-match-status`.
 
 ## 11. Verify the bootstrap itself
+
+When a Node bootstrap copies an owned seed artifact, verify the existing-destination behavior through the actual caller. With fs.cp and force disabled, explicit errorOnExist changes an existing destination from a tolerated skip to a rejection. Check the destination bytes and the successful new-path receipt. See `src-node-24141-fs-cp-existing-destination-policy`.
 
 Before calling the repository bootstrapped, verify:
 

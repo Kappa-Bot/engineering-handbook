@@ -3,13 +3,14 @@ id: pb-public-client-website-delivery
 kind: playbook
 status: active
 owner: engineering
-version: "0.7"
+version: "0.8"
 applies_to:
   - public-marketing-websites
   - client-business-websites
   - product-vertical-public-pages
   - demos
 sources:
+  - src-whatwg-html-downloading-resources
   - src-whatwg-html-form-dirname-entry
   - src-w3c-wcag-22
   - src-w3c-aria-apg
@@ -139,6 +140,12 @@ Consult `pat-public-client-reviews-marquee` for spacing, CSS-only animation, pau
 Visual polish is not permission to fabricate social proof. The García demo’s original decorative review styling is a design precedent only; apply the stricter demo-safe trust contract above on new sites.
 
 ## 6. Lead flow and release
+
+When a client page offers a same-origin file for download, activate its link
+and check the suggested filename and bytes of the completed download. An
+ordinary link to the same inline resource can navigate instead. Capture the
+final response and the user action used for each outcome.
+See `src-whatwg-html-downloading-resources`.
 
 When an approved lead form collects text direction with `dirname`, verify both
 entries at the receiving route. For a `dir="auto"` text input, submit samples

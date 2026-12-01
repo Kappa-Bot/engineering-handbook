@@ -3,12 +3,14 @@ id: pat-release-provenance-environment-gates
 kind: pattern
 status: active
 owner: engineering
-version: "0.8"
+version: "0.9"
 applies_to:
   - ci-cd
   - deployments
   - production-releases
 sources:
+  - src-python-312-zipfile-date-time
+  - src-cpython-3122-zipfile-dos-time-packing
   - src-python-312-pathlib-with-suffix-last-component
   - src-git-244-mailmap-display-authority
   - src-git-244-checkout-index-temp-mapping
@@ -29,6 +31,8 @@ review_due: 2027-02-15
 Make it possible to answer exactly what was deployed, where, with which protected context and what happened afterwards.
 
 ## Release identity
+
+When archive timestamps are part of an artifact receipt, compare the entry timestamp read from the generated archive with the original metadata and check the actual entry bytes separately. Include odd and even seconds when verifying a Python ZIP writer that uses the DOS timestamp fields. See `src-python-312-zipfile-date-time` and `src-cpython-3122-zipfile-dos-time-packing`.
 
 When deriving a release artifact name from a path with a compound suffix, verify the exact filename and reopened artifact expected by the consumer. Python `PurePath.with_suffix()` replaces the last suffix or adds one if absent. Define compound-suffix replacement explicitly when the artifact naming contract requires it. See `src-python-312-pathlib-with-suffix-last-component`.
 

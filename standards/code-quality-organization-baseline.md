@@ -3,13 +3,14 @@ id: std-code-quality-organization-baseline
 kind: standard
 status: active
 owner: engineering
-version: "0.66"
+version: "0.67"
 applies_to:
   - application-repositories
   - services
   - libraries
   - engineering-tooling
 sources:
+  - src-node-2414-buffer-swap16-owner-bytes
   - src-dotnet-10-ordinal-ignore-case
   - src-dotnet-10-array-constrained-copy
   - src-python-312-weakkey-equal-key-lifetime
@@ -142,6 +143,8 @@ When an existing .NET identifier map uses case-insensitive lookup, verify the co
 **Illustrative only:** a feature-oriented repository may colocate `features/billing/invoice.*` and its tests; a conventional Python package or Java module may group by package instead. The right layout is what makes the *actual* owners and boundaries discoverable, not what matches this example.
 
 ## 4. Functions, errors, state and comments
+
+When an existing Node tool swaps words through Buffer.swap16, verify the actual changed bytes and the shared owner of any view. Include an odd-length control and read whether the receiver was changed after rejection. Record the observed bytes before handing them to the intended parser. See `src-node-2414-buffer-swap16-owner-bytes`.
 
 When an existing .NET array handoff must preserve its destination after a rejected copy, read every destination slot, including untouched bounds. Array.ConstrainedCopy preserves the destination on failure. For Array.Copy the destination state after an exception is unspecified. Compare a rejected conversion and a successful same-type copy at the actual receiver. See `src-dotnet-10-array-constrained-copy`.
 

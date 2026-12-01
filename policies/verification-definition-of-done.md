@@ -3,10 +3,11 @@ id: pol-verification-definition-of-done
 kind: policy
 status: active
 owner: engineering
-version: "0.5"
+version: "0.6"
 applies_to:
   - all-repositories
 sources:
+  - src-rust-195-str-char-indices-byte-boundaries
   - src-python-312-textiowrapper-detach-receiver
   - src-python-312-filecmp-shallow-signature
   - src-node-24-subtest-parent-lifetime
@@ -92,6 +93,8 @@ Bad:
 when only one check was run.
 
 ## Scope-sensitive verification
+
+When a Rust consumer uses offsets from str::char_indices to slice source text, verify the exact bytes for a multibyte string. The offsets are UTF-8 byte positions. Include an ordinary ASCII control and a range that the checked slice operation rejects at an interior byte. See `src-rust-195-str-char-indices-byte-boundaries`.
 
 When transferring a Python `TextIOWrapper`'s underlying buffer with `detach()`, verify the bytes at the new owner and the detached wrapper's unusable state. For a required text-to-bytes handoff, include observable delivery of text buffered before detachment in the target runtime. See `src-python-312-textiowrapper-detach-receiver`.
 

@@ -3,11 +3,12 @@ id: pb-lead-qualification-and-handoff
 kind: playbook
 status: active
 owner: engineering
-version: "0.2"
+version: "0.3"
 applies_to:
   - marketing-workflows
   - business-development
 sources:
+  - src-whatwg-html-textarea-default-live-value
   - src-whatwg-html-form-owner-association
   - src-marketingskills
   - src-boe-lssi
@@ -57,6 +58,13 @@ When authorized to update records, check identity/deduplication and fresh activi
 Handoff format: **business and fit evidence → current stage → permitted next action → owner → unresolved question**. Use dates or response targets only when the owner actually agreed them. Sending, enrollment in a sequence and reminders require their own authorization; no default cadence follows from this playbook.
 
 ## Verification
+
+When a lead form updates the default text of an existing `textarea`, check the
+live draft and the value actually submitted. After an edit, changing
+`defaultValue` can change the control's child text while the draft remains
+intact. Exercise a pristine control and a real form reset to see which value
+reaches the receiver in each case.
+See `src-whatwg-html-textarea-default-live-value`.
 
 When a lead form uses an external native input with a `form` attribute, read
 the input's current `form` owner and the fields received on submission. If the

@@ -3,11 +3,12 @@ id: pat-risk-based-verification-matrix
 kind: pattern
 status: active
 owner: engineering
-version: "0.36"
+version: "0.37"
 applies_to:
   - verification-plans
   - test-strategies
 sources:
+  - src-sqlite-case-expression-branch-evaluation
   - src-sqlite-name-resolution-temp-main-qualified
   - src-rust-195-path-join-rooted-receiver
   - src-rust-195-refcell-try-borrow-mut
@@ -93,6 +94,8 @@ Example:
 | grounding of in-product AI answers | approved-source claims and missing-source abstention | local fixture / separately authorized model or hosted environment | affected answer or source behavior |
 
 ## Principles
+
+When a SQLite CASE expression is used to conditionally compute a value, test the returned value and which branch expressions actually execute. Include a NULL condition and a positive branch control when relevant. For a CASE with a base expression, verify the base evaluation when the caller depends on it. See `src-sqlite-case-expression-branch-evaluation`.
 
 When a SQLite connection uses a temporary table with the same name as a permanent one, verify the actual rows delivered by unqualified and schema-qualified reads. Check a separate connection for the durable table when persistence matters. Qualify the schema deliberately when the consumer expects one specific source. See `src-sqlite-name-resolution-temp-main-qualified`.
 

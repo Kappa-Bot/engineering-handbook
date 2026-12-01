@@ -3,12 +3,13 @@ id: std-agent-runtime-routing
 kind: standard
 status: active
 owner: engineering
-version: "2.1"
+version: "2.2"
 applies_to:
   - all-repositories
   - codex
   - multi-agent-execution
 sources:
+  - src-python-312-inspect-boundarguments-defaults
   - src-python-312-asyncio-as-completed-receipt
   - src-openai-codex-agents
   - src-openai-codex-skills
@@ -106,6 +107,8 @@ Use `medium` when a focused, well-specified task has strong tests and deep analy
 Current tier hints are efficient and visual `gpt-6.1-terra`, compatible Sol `gpt-6.1-sol`, balanced `gpt-6.2-sol`, frontier `gpt-6.2-astra`. Official API catalog availability is **not** proof of access in Codex CLI, app, IDE, this account or its spawn allowlist. Resolve at invocation time. Do not bind implementation to one tier or review to another: classify the actual work. Neither additional API credits, a paid speed tier, a new provider, GitHub Actions nor other billable services are authorized by this routing change.
 
 ## Explicit and effective configuration
+
+When a Python dispatch receipt is built from inspect binding, compare the supplied arguments and the effective call values. BoundArguments.apply_defaults can materialize omitted parameter defaults. Verify the defaulted receipt against an actual call, including keyword-only and variadic parameters when the interface uses them. See `src-python-312-inspect-boundarguments-defaults`.
 
 Every spawn MUST set model and reasoning effort explicitly when supported. However, **explicit spawn values are not always the effective result**: in current Codex, the selected custom agent TOML's `model` and `model_reasoning_effort` take precedence over explicit spawn values; otherwise the resolution order is explicit spawn → `[agents]` defaults → inherited parent, with model-default effort when a new model is selected without effort. Check custom files, resumptions and actual worker metadata; reject incompatible combinations before execution.
 

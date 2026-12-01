@@ -3,7 +3,7 @@ id: pb-engineering-quality-audit
 kind: playbook
 status: active
 owner: engineering
-version: "0.4"
+version: "0.5"
 applies_to:
   - application-repositories
   - services
@@ -11,6 +11,7 @@ applies_to:
   - public-websites
   - connected-products
 sources:
+  - src-rust-195-select-nth-unstable-partition
   - src-python-312-re-sub-replacement-template
   - src-python-312-warning-filter-observation
   - src-python-312-difflib-autojunk-alignment
@@ -73,6 +74,8 @@ For material frontend reviews, follow [Frontend Quality Review](frontend-quality
 For material security reviews, use the [Security Review](security-review.md) to select **applicable** OWASP ASVS 5.0.0 areas by the threat boundary; never claim the entire catalog was checked from a small scan. For privacy, data collection/storage/retention and provider decisions require actual product facts and appropriate legal-owner approval.
 
 ## 4. Record findings as actionable evidence
+
+When a Rust change uses select_nth_unstable to pick a boundary, verify the selected rank and both partition relationships against an independently sorted control. Include a duplicated boundary value. If the receiver also requires ordered members, check its final sequence after the ordering step. See `src-rust-195-select-nth-unstable-partition`.
 
 When substituting dynamically generated literal text through Python `re.sub()`, verify the exact downstream text with data containing replacement-template syntax. A string replacement interprets supported escapes and group references. Return the intended data from a replacement function when the consumer needs those characters literally. See `src-python-312-re-sub-replacement-template`.
 

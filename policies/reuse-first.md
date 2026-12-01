@@ -3,10 +3,11 @@ id: pol-reuse-first
 kind: policy
 status: active
 owner: engineering
-version: "0.4"
+version: "0.5"
 applies_to:
   - all-repositories
 sources:
+  - src-dotnet-10-streamwriter-autoflush-encoder-state
   - src-rust-195-vec-swap-remove-order
   - src-ponytail
 last_verified: 2026-11-17
@@ -92,6 +93,8 @@ An intentional `shortcut:` or debt comment is evidence to inspect, not an exempt
 This method is adapted from Ponytail under [ADR 0010 and the attributed assessment](../references/modern-web-ponytail-adoption-assessment.md); it introduces no persona, hook, mode or line-count metric.
 
 ## Evaluation criteria
+
+When reusing a .NET StreamWriter with AutoFlush in a byte-sensitive path, inspect the bytes received at the chosen handoff. AutoFlush can pass buffered bytes while retaining an incomplete character in the encoder. Check the completed character and the explicit flush outcome under the encoding policy the consumer uses. See `src-dotnet-10-streamwriter-autoflush-encoder-state`.
 
 When substituting Rust `Vec::swap_remove()` for an existing removal operation, compare the removed value and remaining sequence at the actual consumer. `swap_remove()` fills the removed slot with the last element. Use an order-preserving removal when the existing consumer relies on that sequence. See `src-rust-195-vec-swap-remove-order`.
 

@@ -3,12 +3,13 @@ id: pat-design-context-layering
 kind: pattern
 status: active
 owner: engineering
-version: "0.3"
+version: "0.4"
 applies_to:
   - user-facing-surfaces
   - multi-tenant-products
   - vertical-products
 sources:
+  - src-w3c-css-variables-computed-value-invalid
   - src-csswg-cssom-setproperty-priority
   - src-awesome-design-md
   - src-emil-ui-skills
@@ -90,6 +91,13 @@ Tenant customization MUST NOT arbitrarily replace accessibility, interaction sem
 A local unit is operational scope, **not a new design-system tier by default**. Give it distinct visual identity only when the product explicitly supports that requirement. Avoid combinatorial theme inheritance for every organizational resource.
 
 ## Design contracts
+
+When a design token is used through `var()`, check the resolved property on
+the rendered element. A missing variable can select the written fallback. A
+present variable containing tokens invalid for that property can instead
+invalidate the declaration after substitution. Compare the missing, valid and
+invalid cases using the actual property and a visible sample.
+See `src-w3c-css-variables-computed-value-invalid`.
 
 When a theme-control tool changes a CSS declaration through `setProperty()`,
 pass the value and priority separately. For a nonempty value, an unsupported

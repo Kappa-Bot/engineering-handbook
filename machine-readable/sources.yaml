@@ -45,6 +45,19 @@ sources:
     volatility: medium
     reuse: synthesize-and-link
 
+  - id: src-ecma262-serialize-json-property-tojson-order
+    title: "ECMAScript SerializeJSONProperty"
+    tier: A
+    kind: official-standard
+    url: https://tc39.es/ecma262/multipage/structured-data.html#sec-serializejsonproperty
+    canonical_language: en
+    applies_to: [javascript, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-ecma262-json-stringify
     title: "ECMAScript - JSON.stringify object members and array positions"
     tier: A
@@ -143,6 +156,19 @@ sources:
     url: https://tc39.es/ecma402/#sec-createsegmentdataobject
     canonical_language: en
     applies_to: [localization, preview, accessibility]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-ecma402-plural-rules-select-category
+    title: "ECMA-402 \u2014 Intl.PluralRules.prototype.select"
+    tier: A
+    kind: official-specification
+    url: https://tc39.es/ecma402/#sec-intl.pluralrules.prototype.select
+    canonical_language: en
+    applies_to: [web-platform, verification]
     status: active
     last_verified: 2026-12-01
     review_due: 2027-06-01
@@ -357,6 +383,19 @@ sources:
     volatility: medium
     reuse: synthesize-and-link
 
+  - id: src-ecma262-splice-delete-count-presence
+    title: "ECMAScript Array splice omitted delete count"
+    tier: A
+    kind: official-standard
+    url: https://tc39.es/ecma262/#sec-array.prototype.splice
+    canonical_language: en
+    applies_to: [ecmascript, arrays, api-contract]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-ecma262-array-copy-sort-holes
     title: "ECMAScript - Array.prototype.toSorted and sparse indexed slots"
     tier: A
@@ -497,6 +536,32 @@ sources:
     status: active
     last_verified: 2026-11-30
     review_due: 2027-05-30
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-dotnet-10-channel-writer-trycomplete-fault
+    title: ".NET 10 ChannelWriter TryComplete"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/dotnet/api/system.threading.channels.channelwriter-1.trycomplete?view=net-10.0
+    canonical_language: en
+    applies_to: [dotnet, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-dotnet-10-channel-reader-completion-receipt
+    title: ".NET 10 ChannelReader Completion"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/dotnet/api/system.threading.channels.channelreader-1.completion?view=net-10.0
+    canonical_language: en
+    applies_to: [dotnet, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
     volatility: low
     reuse: synthesize-and-link
 
@@ -776,6 +841,32 @@ sources:
     last_verified: 2026-11-30
     review_due: 2027-05-30
     volatility: medium
+    reuse: synthesize-and-link
+
+  - id: src-python-312-zipfile-date-time
+    title: "Python 3.12 ZipInfo date_time"
+    tier: A
+    kind: official-documentation
+    url: https://docs.python.org/3.12/library/zipfile.html#zipfile.ZipInfo.date_time
+    canonical_language: en
+    applies_to: [python, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-cpython-3122-zipfile-dos-time-packing
+    title: "CPython 3.12.2 ZipInfo local-header DOS seconds"
+    tier: A
+    kind: official-tool-implementation
+    url: https://github.com/python/cpython/blob/v3.12.2/Lib/zipfile/__init__.py#L450-L468
+    canonical_language: en
+    applies_to: [python, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
     reuse: synthesize-and-link
 
   - id: src-python-312-zipfile-entries
@@ -1246,6 +1337,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-python-312-timedelta-total-signed-seconds
+    title: "Python 3.12 timedelta total_seconds"
+    tier: A
+    kind: official-documentation
+    url: https://docs.python.org/3.12/library/datetime.html#datetime.timedelta.total_seconds
+    canonical_language: en
+    applies_to: [python, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-python-312-datetime-fold-comparison
     title: "Python 3.12 datetime - aware comparison and fold"
     tier: A
@@ -1532,6 +1636,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-python-312-mock-iterable-side-effects
+    title: "Python unittest.mock \u2014 Mock.side_effect"
+    tier: A
+    kind: official-documentation
+    url: https://docs.python.org/3.12/library/unittest.mock.html#unittest.mock.Mock.side_effect
+    canonical_language: en
+    applies_to: [python, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-python-312-mock-mutable-call-arguments
     title: "Python 3.12 unittest.mock - recorded calls with mutable arguments"
     tier: A
@@ -1792,6 +1909,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-python-312-argparse-boolean-optional-action
+    title: "Python 3.12 argparse BooleanOptionalAction"
+    tier: A
+    kind: official-documentation
+    url: https://docs.python.org/3.12/library/argparse.html#argparse.BooleanOptionalAction
+    canonical_language: en
+    applies_to: [python, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-python-312-argparse-partial-options
     title: "Python 3.12 argparse - partial parsing"
     tier: A
@@ -2000,6 +2130,19 @@ sources:
     volatility: medium
     reuse: synthesize-and-link
 
+  - id: src-python-312-csv-dialect-strict
+    title: "Python 3.12 csv Dialect.strict"
+    tier: A
+    kind: official-documentation
+    url: https://docs.python.org/3.12/library/csv.html#csv.Dialect.strict
+    canonical_language: en
+    applies_to: [python, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-python-312-csv-dictreader-fields
     title: "Python 3.12 csv.DictReader - fieldnames and short row filling"
     tier: A
@@ -2167,6 +2310,19 @@ sources:
     last_verified: 2026-11-21
     review_due: 2027-02-21
     volatility: medium
+    reuse: synthesize-and-link
+
+  - id: src-w3c-mediarecorder-is-type-supported
+    title: "W3C MediaStream Recording \u2014 MediaRecorder.isTypeSupported"
+    tier: A
+    kind: official-draft-specification
+    url: https://www.w3.org/TR/mediastream-recording/#dom-mediarecorder-istypesupported
+    canonical_language: en
+    applies_to: [web-platform, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
     reuse: synthesize-and-link
 
   - id: src-whatwg-streams-pipe-to
@@ -2403,6 +2559,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-whatwg-html-downloading-resources
+    title: "WHATWG HTML \u2014 downloading resources"
+    tier: A
+    kind: official-specification
+    url: https://html.spec.whatwg.org/multipage/links.html#downloading-resources
+    canonical_language: en
+    applies_to: [web-platform, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-rfc-6266-content-disposition
     title: "RFC 6266 - HTTP Content-Disposition"
     tier: A
@@ -2611,6 +2780,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-dotnet-10-priorityqueue-combined-ops
+    title: ".NET PriorityQueue combined operation receiver"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.priorityqueue-2.enqueuedequeue?view=net-10.0
+    canonical_language: en
+    applies_to: [dotnet, priorities, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-dotnet-10-priorityqueue-equal-priorities
     title: ".NET 10 PriorityQueue - dequeue and equal-priority ordering"
     tier: A
@@ -2657,6 +2839,19 @@ sources:
     url: https://docs.python.org/3.12/library/typing.html#typing.runtime_checkable
     canonical_language: en
     applies_to: [python, capability, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-python-312-inspect-boundarguments-defaults
+    title: "Python 3.12 inspect BoundArguments apply_defaults"
+    tier: A
+    kind: official-documentation
+    url: https://docs.python.org/3.12/library/inspect.html#inspect.BoundArguments.apply_defaults
+    canonical_language: en
+    applies_to: [python, verification]
     status: active
     last_verified: 2026-12-01
     review_due: 2027-06-01
@@ -2791,6 +2986,19 @@ sources:
     last_verified: 2026-11-21
     review_due: 2027-05-21
     volatility: medium
+    reuse: synthesize-and-link
+
+  - id: src-python-312-blake2b-digest-size
+    title: "Python hashlib \u2014 using different digest sizes"
+    tier: A
+    kind: official-documentation
+    url: https://docs.python.org/3.12/library/hashlib.html#using-different-digest-sizes
+    canonical_language: en
+    applies_to: [python, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
     reuse: synthesize-and-link
 
   - id: src-python-312-hashlib-file-digest
@@ -3261,6 +3469,32 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-powershell-76-get-command-list-imported
+    title: "PowerShell 7.6 Get-Command ListImported"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/get-command?view=powershell-7.6#-listimported
+    canonical_language: en
+    applies_to: [powershell, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-windows-powershell-51-get-command-list-imported
+    title: "Windows PowerShell 5.1 Get-Command ListImported"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/get-command?view=powershell-5.1#-listimported
+    canonical_language: en
+    applies_to: [powershell, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-microsoft-powershell-76-select-object-wait
     title: "Microsoft PowerShell 7.6 - Select-Object -Wait"
     tier: A
@@ -3580,6 +3814,19 @@ sources:
     url: https://learn.microsoft.com/en-us/dotnet/api/system.io.memorystream.toarray?view=net-10.0
     canonical_language: en
     applies_to: [dotnet, testing, input-output]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-dotnet-10-streamwriter-autoflush-encoder-state
+    title: ".NET 10 StreamWriter AutoFlush and encoder state"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/dotnet/api/system.io.streamwriter.autoflush?view=net-10.0
+    canonical_language: en
+    applies_to: [dotnet, verification]
     status: active
     last_verified: 2026-12-01
     review_due: 2027-06-01
@@ -4581,6 +4828,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-git-244-blame-ignore-one-rev-attribution
+    title: "Git 2.44 blame explicit ignored revision"
+    tier: A
+    kind: official-documentation
+    url: https://git-scm.com/docs/git-blame/2.44.0
+    canonical_language: en
+    applies_to: [git, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-git-244-mailmap-display-authority
     title: "Git mailmap display identity and original commit"
     tier: A
@@ -5167,6 +5427,19 @@ sources:
     volatility: medium
     reuse: synthesize-and-link
 
+  - id: src-whatwg-html-datalist-suggestions
+    title: "WHATWG HTML \u2014 datalist element"
+    tier: A
+    kind: official-specification
+    url: https://html.spec.whatwg.org/multipage/form-elements.html#the-datalist-element
+    canonical_language: en
+    applies_to: [web-platform, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-whatwg-html-custom-form-validity
     title: "WHATWG HTML Living Standard - Constraint validation and custom error messages"
     tier: A
@@ -5219,6 +5492,19 @@ sources:
     volatility: medium
     reuse: synthesize-and-link
 
+  - id: src-whatwg-html-date-state-utc-conversion
+    title: "WHATWG HTML \u2014 Date state and conversion to a Date object"
+    tier: A
+    kind: official-specification
+    url: https://html.spec.whatwg.org/multipage/input.html#date-state-(type=date)
+    canonical_language: en
+    applies_to: [web-platform, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-whatwg-html-get-form-action-query
     title: "WHATWG HTML Living Standard - native GET form action query"
     tier: A
@@ -5256,6 +5542,19 @@ sources:
     last_verified: 2026-11-21
     review_due: 2027-02-21
     volatility: medium
+    reuse: synthesize-and-link
+
+  - id: src-whatwg-html-textarea-default-live-value
+    title: "WHATWG HTML \u2014 textarea defaultValue and the dirty value flag"
+    tier: A
+    kind: official-specification
+    url: https://html.spec.whatwg.org/multipage/form-elements.html#dom-textarea-defaultvalue
+    canonical_language: en
+    applies_to: [web-platform, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
     reuse: synthesize-and-link
 
   - id: src-whatwg-html-select-option-state
@@ -5360,6 +5659,19 @@ sources:
     last_verified: 2026-11-21
     review_due: 2027-02-21
     volatility: medium
+    reuse: synthesize-and-link
+
+  - id: src-whatwg-html-output-form-control
+    title: "WHATWG HTML \u2014 output element"
+    tier: A
+    kind: official-specification
+    url: https://html.spec.whatwg.org/multipage/form-elements.html#the-output-element
+    canonical_language: en
+    applies_to: [web-platform, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
     reuse: synthesize-and-link
 
   - id: src-whatwg-html-form-reset
@@ -5700,6 +6012,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-w3c-css-variables-computed-value-invalid
+    title: "W3C CSS Custom Properties \u2014 invalid at computed-value time"
+    tier: A
+    kind: official-specification
+    url: https://www.w3.org/TR/css-variables-1/#invalid-at-computed-value-time
+    canonical_language: en
+    applies_to: [web-platform, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-w3c-css-cascade5-layer-priority
     title: "W3C CSS Cascade 5 layer priority for normal and important declarations"
     tier: A
@@ -5707,6 +6032,32 @@ sources:
     url: https://www.w3.org/TR/2022/CR-css-cascade-5-20220113/#cascade-sort
     canonical_language: en
     applies_to: [web, cascade, visual-verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-css-color-4-opacity-interaction
+    title: "CSS Color 4 opacity"
+    tier: A
+    kind: official-standard
+    url: https://drafts.csswg.org/css-color-4/#transparency
+    canonical_language: en
+    applies_to: [web-platform, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-css-ui-pointer-events-hit-testing-receipt
+    title: "CSS Basic User Interface pointer-events hit-testing"
+    tier: A
+    kind: official-standard
+    url: https://drafts.csswg.org/css-ui/#propdef-pointer-events
+    canonical_language: en
+    applies_to: [web-platform, verification]
     status: active
     last_verified: 2026-12-01
     review_due: 2027-06-01
@@ -5778,6 +6129,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-rust-195-select-nth-unstable-partition
+    title: "Rust 1.95 slice select_nth_unstable"
+    tier: A
+    kind: official-documentation
+    url: https://doc.rust-lang.org/1.95.0/std/primitive.slice.html#method.select_nth_unstable
+    canonical_language: en
+    applies_to: [rust, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-rust-195-slice-sort-cached-key
     title: "Rust 1.95.0 slice - stable sorting with cached keys"
     tier: A
@@ -5824,6 +6188,19 @@ sources:
     url: https://github.com/nodejs/node/blob/v24.14.1/doc/api/fs.md#L6675-L6859
     canonical_language: en
     applies_to: [nodejs, resource-lifecycle, filesystem]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-node-2414-dirent-recursive-parent-path
+    title: "Node.js 24 Dirent.parentPath and recursive entries"
+    tier: A
+    kind: official-documentation
+    url: https://github.com/nodejs/node/blob/v24.14.1/doc/api/fs.md#direntparentpath
+    canonical_language: en
+    applies_to: [node, file-inventory, verification]
     status: active
     last_verified: 2026-12-01
     review_due: 2027-06-01
@@ -6090,6 +6467,19 @@ sources:
     volatility: medium
     reuse: synthesize-and-link
 
+  - id: src-node-24141-fs-cp-existing-destination-policy
+    title: "Node.js 24.14.1 fs.promises.cp destination options"
+    tier: A
+    kind: official-documentation
+    url: https://nodejs.org/download/release/v24.14.1/docs/api/fs.html#fspromisescpsrc-dest-options
+    canonical_language: en
+    applies_to: [node, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-nodejs-24-fs-positional-write
     title: "Node.js v24 - FileHandle writes, numeric position and append behavior"
     tier: A
@@ -6165,6 +6555,19 @@ sources:
     status: active
     last_verified: 2026-11-30
     review_due: 2027-05-30
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-node-2414-buffer-swap16-owner-bytes
+    title: "Node.js 24 Buffer swap16 in-place changes"
+    tier: A
+    kind: official-documentation
+    url: https://github.com/nodejs/node/blob/v24.14.1/doc/api/buffer.md#bufswap16
+    canonical_language: en
+    applies_to: [node, byte-order, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
     volatility: low
     reuse: synthesize-and-link
 
@@ -6402,6 +6805,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-whatwg-html-image-natural-width-density
+    title: "WHATWG HTML \u2014 image natural dimensions"
+    tier: A
+    kind: official-specification
+    url: https://html.spec.whatwg.org/multipage/embedded-content.html#dom-img-naturalwidth
+    canonical_language: en
+    applies_to: [web-platform, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-whatwg-html-native-image-lazy-loading
     title: "WHATWG HTML Living Standard - Native lazy image loading and resumption"
     tier: A
@@ -6493,6 +6909,19 @@ sources:
     volatility: medium
     reuse: synthesize-and-link
 
+  - id: src-w3c-file-api-blob-url-revocation-receipt
+    title: "File API revokeObjectURL"
+    tier: A
+    kind: official-standard
+    url: https://w3c.github.io/FileAPI/#dfn-revokeObjectURL
+    canonical_language: en
+    applies_to: [web-platform, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-whatwg-html-template-content-fragment
     title: "WHATWG HTML template contents and DocumentFragment"
     tier: A
@@ -6545,6 +6974,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-whatwg-html-indicated-fragment-selection
+    title: "WHATWG HTML \u2014 selecting the indicated part of a document"
+    tier: A
+    kind: official-specification
+    url: https://html.spec.whatwg.org/multipage/browsing-the-web.html#the-indicated-part-of-the-document
+    canonical_language: en
+    applies_to: [web-platform, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-whatwg-html-fragment-scroll-focus
     title: "WHATWG HTML Living Standard - Scrolling to a fragment and focus"
     tier: A
@@ -6582,6 +7024,19 @@ sources:
     last_verified: 2026-11-21
     review_due: 2027-02-21
     volatility: medium
+    reuse: synthesize-and-link
+
+  - id: src-whatwg-storage-traversable-session-clone
+    title: "WHATWG Storage \u2014 cloning a traversable storage shed"
+    tier: A
+    kind: official-specification
+    url: https://storage.spec.whatwg.org/#legacy-clone-a-traversable-storage-shed
+    canonical_language: en
+    applies_to: [web-platform, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
     reuse: synthesize-and-link
 
   - id: src-whatwg-html-web-storage
@@ -6764,6 +7219,19 @@ sources:
     last_verified: 2026-11-30
     review_due: 2027-05-30
     volatility: medium
+    reuse: synthesize-and-link
+
+  - id: src-pillow-indexed-image-transparency
+    title: "Pillow handbook \u2014 transparency"
+    tier: A
+    kind: official-documentation
+    url: https://pillow.readthedocs.io/en/stable/handbook/concepts.html#transparency
+    canonical_language: en
+    applies_to: [image-processing, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
     reuse: synthesize-and-link
 
   - id: src-pillow-imageops-exif-transpose
@@ -7895,6 +8363,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-sqlite-pragma-index-xinfo-keys
+    title: "SQLite PRAGMA index_xinfo and auxiliary columns"
+    tier: A
+    kind: official-documentation
+    url: https://www.sqlite.org/pragma.html#pragma_index_xinfo
+    canonical_language: en
+    applies_to: [sqlite, indexes, data-integrity]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-sqlite-explain-query-plan
     title: "SQLite EXPLAIN QUERY PLAN - observed index use and output scope"
     tier: A
@@ -8009,6 +8490,19 @@ sources:
     status: active
     last_verified: 2026-11-22
     review_due: 2027-05-22
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-sqlite-case-expression-branch-evaluation
+    title: "SQLite CASE expression evaluation"
+    tier: A
+    kind: official-documentation
+    url: https://www.sqlite.org/lang_expr.html#the_case_expression
+    canonical_language: en
+    applies_to: [sqlite, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
     volatility: low
     reuse: synthesize-and-link
 
@@ -8139,6 +8633,19 @@ sources:
     status: active
     last_verified: 2026-11-21
     review_due: 2027-05-21
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-sqlite-pragma-table-list-strict-rowid
+    title: "SQLite PRAGMA table_list"
+    tier: A
+    kind: official-documentation
+    url: https://www.sqlite.org/pragma.html#pragma_table_list
+    canonical_language: en
+    applies_to: [sqlite, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
     volatility: low
     reuse: synthesize-and-link
 
@@ -8726,6 +9233,19 @@ sources:
     volatility: medium
     reuse: synthesize-and-link
 
+  - id: src-whatwg-html-meta-refresh-processing
+    title: "WHATWG HTML \u2014 refresh pragma directive"
+    tier: A
+    kind: official-specification
+    url: https://html.spec.whatwg.org/multipage/semantics.html#attr-meta-http-equiv-refresh
+    canonical_language: en
+    applies_to: [web-platform, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-whatwg-html-empty-navigation-response
     title: "WHATWG HTML Living Standard - empty navigation response"
     tier: A
@@ -8776,6 +9296,19 @@ sources:
     last_verified: 2026-11-21
     review_due: 2027-05-21
     volatility: medium
+    reuse: synthesize-and-link
+
+  - id: src-whatwg-html-text-range-replacement-selection
+    title: "WHATWG HTML \u2014 setRangeText selection modes"
+    tier: A
+    kind: official-specification
+    url: https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#dom-textarea/input-setrangetext
+    canonical_language: en
+    applies_to: [web-platform, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
     reuse: synthesize-and-link
 
   - id: src-whatwg-html-text-control-selection
@@ -9090,6 +9623,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-dotnet-10-concurrentqueue-enumerator-snapshot
+    title: ".NET 10 ConcurrentQueue enumeration snapshot"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/dotnet/api/system.collections.concurrent.concurrentqueue-1.getenumerator?view=net-10.0
+    canonical_language: en
+    applies_to: [dotnet, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-dotnet-10-concurrentdictionary-getoradd-factory
     title: ".NET 10 ConcurrentDictionary.GetOrAdd - value factory and returned value"
     tier: A
@@ -9097,6 +9643,19 @@ sources:
     url: https://learn.microsoft.com/en-us/dotnet/api/system.collections.concurrent.concurrentdictionary-2.getoradd?view=net-10.0#system-collections-concurrent-concurrentdictionary-2-getoradd(-0-system-func((-0-1)))
     canonical_language: en
     applies_to: [dotnet, code-quality, concurrency]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-rust-195-hashmap-remove-entry-key
+    title: "Rust 1.95 HashMap remove_entry"
+    tier: A
+    kind: official-documentation
+    url: https://doc.rust-lang.org/1.95.0/std/collections/struct.HashMap.html#method.remove_entry
+    canonical_language: en
+    applies_to: [rust, verification]
     status: active
     last_verified: 2026-12-01
     review_due: 2027-06-01
@@ -9233,6 +9792,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-rust-binaryheap-peek-mut-released-order
+    title: "Rust BinaryHeap peek_mut guard and delivered priority"
+    tier: A
+    kind: official-documentation
+    url: https://doc.rust-lang.org/std/collections/struct.BinaryHeap.html#method.peek_mut
+    canonical_language: en
+    applies_to: [rust, heap, queue-receipts]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-rust-195-binaryheap-iter-pop-delivery
     title: "Rust 1.95 BinaryHeap iter and pop"
     tier: A
@@ -9279,6 +9851,19 @@ sources:
     url: https://github.com/rust-lang/rust/blob/1.95.0/library/alloc/src/collections/btree/map.rs#L1530-L1623
     canonical_language: en
     applies_to: [rust, code-quality, collection-ownership]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-rust-195-iterator-by-ref-prefix-remainder
+    title: "Rust 1.95 Iterator by_ref"
+    tier: A
+    kind: official-documentation
+    url: https://doc.rust-lang.org/1.95.0/std/iter/trait.Iterator.html#method.by_ref
+    canonical_language: en
+    applies_to: [rust, verification]
     status: active
     last_verified: 2026-12-01
     review_due: 2027-06-01
@@ -9415,6 +10000,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-rust-195-str-char-indices-byte-boundaries
+    title: "Rust 1.95 str char_indices"
+    tier: A
+    kind: official-documentation
+    url: https://doc.rust-lang.org/1.95.0/std/primitive.str.html#method.char_indices
+    canonical_language: en
+    applies_to: [rust, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-rust-195-from-utf8-lossy-replacement
     title: "Rust 1.95 String.from_utf8_lossy replacement and borrowed values"
     tier: A
@@ -9422,6 +10020,19 @@ sources:
     url: https://doc.rust-lang.org/1.95.0/std/string/struct.String.html#method.from_utf8_lossy
     canonical_language: en
     applies_to: [rust, text-decoding, data-integrity]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-dotnet-10-windows-relative-path-case
+    title: ".NET Path.GetRelativePath Windows path comparison"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/dotnet/api/system.io.path.getrelativepath?view=net-10.0
+    canonical_language: en
+    applies_to: [dotnet, windows, path-receipts]
     status: active
     last_verified: 2026-12-01
     review_due: 2027-06-01
@@ -9503,6 +10114,19 @@ sources:
     status: active
     last_verified: 2026-11-22
     review_due: 2027-05-22
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-python-312-unittest-subtest-result-count
+    title: "Python unittest \u2014 distinguishing test iterations using subtests"
+    tier: A
+    kind: official-documentation
+    url: https://docs.python.org/3.12/library/unittest.html#distinguishing-test-iterations-using-subtests
+    canonical_language: en
+    applies_to: [python, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
     volatility: low
     reuse: synthesize-and-link
 
@@ -9623,6 +10247,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-whatwg-html-canvas-bitmap-dimensions
+    title: "WHATWG HTML \u2014 setting canvas bitmap dimensions"
+    tier: A
+    kind: official-specification
+    url: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-set-bitmap-dimensions
+    canonical_language: en
+    applies_to: [web-platform, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-pillow-image-alpha-composite
     title: "Pillow Image.alpha_composite"
     tier: A
@@ -9673,6 +10310,19 @@ sources:
     last_verified: 2026-11-13
     review_due: 2027-05-13
     volatility: medium
+    reuse: synthesize-and-link
+
+  - id: src-whatwg-html-reading-plain-text-documents
+    title: "WHATWG HTML \u2014 reading text documents"
+    tier: A
+    kind: official-specification
+    url: https://html.spec.whatwg.org/multipage/document-lifecycle.html#read-text
+    canonical_language: en
+    applies_to: [web-platform, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
     reuse: synthesize-and-link
 
   - id: src-w3c-wasm-web-api-streaming

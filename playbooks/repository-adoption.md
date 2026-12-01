@@ -3,11 +3,12 @@ id: pb-repository-adoption
 kind: playbook
 status: active
 owner: engineering
-version: "0.2"
+version: "0.3"
 applies_to:
   - all-repositories
   - codex
 sources:
+  - src-python-312-configparser-literal-values
   - src-python-312-venv-running-prefix
   - src-openai-codex-agents
 last_verified: 2026-08-15
@@ -151,6 +152,12 @@ directly in an owned fixture without shell activation. Read its sys.prefix,
 sys.base_prefix and relevant site directories. A shell label alone leaves
 the interpreter identity unverified. See
 `src-python-312-venv-running-prefix`.
+
+When an existing Python tool reads literal settings from INI, verify the
+reader mode and the actual value. A literal percent in a raw read can be
+invalid under default interpolation. Include the correctly escaped
+interpolating form and read the complete value through the tool's intended
+contract. See `src-python-312-configparser-literal-values`.
 
 ## Existing repositories vs new repositories
 

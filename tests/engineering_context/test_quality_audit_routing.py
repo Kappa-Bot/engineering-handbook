@@ -19,6 +19,33 @@ EMPTY = {"detected": {"capabilities": {}, "landmarks": {}}}
 
 
 class QualityReviewClassificationTests(unittest.TestCase):
+    def test_bilingual_leading_polite_read_only_quality_request(self):
+        examples = (
+            ("¿Puedes revisar la accesibilidad de este formulario?", True),
+            ("Could you please review the accessibility of this form?", True),
+            ("¿Podrías verificar la accesibilidad de este formulario?", True),
+            ("Can you check the accessibility of this form?", True),
+            ("Would you inspect the accessibility of this form?", True),
+            ("¿Puedes comprobar la accesibilidad de este formulario?", False),
+            ("Revisa la accesibilidad de este formulario.", True),
+            ("How can I review the accessibility of a form?", False),
+            ("¿Puedes no revisar la accesibilidad de este formulario?", False),
+            ("Could you not review the accessibility of this form?", False),
+            ("¿Puedes revisar la documentación de accesibilidad del formulario?", False),
+            ('Translate "for training; could you review the accessibility of this form?"', False),
+            ('Traduce "para aprender; ¿Puedes revisar la accesibilidad de este formulario?"', False),
+            ("Could you revise the accessibility documentation for this form?", False),
+        )
+        compiled = _load_compiled(ROOT / "machine-readable/compiled", "verification")
+        for task, expected in examples:
+            with self.subTest(task=task):
+                descriptor = describe_task(task, EMPTY)
+                self.assertEqual("accessibility-review" in descriptor.archetypes, expected)
+                self.assertNotIn("modify", descriptor.intent)
+                self.assertFalse(descriptor.delivery["production_effect"])
+                capsule = solve_context(compiled, descriptor, "verification")
+                self.assertEqual("ui-accessibility-functional-verification" in {unit["id"] for unit in capsule.units}, expected)
+
     def test_http_response_coding_review_requires_scoped_representation_evidence(self):
         cases = (
             ("Review HTTP response compression for the public pricing page.", True),

@@ -3,11 +3,12 @@ id: pb-production-readiness-review
 kind: playbook
 status: active
 owner: engineering
-version: "0.2"
+version: "0.3"
 applies_to:
   - production-readiness
   - production-releases
 sources:
+  - src-python-312-asyncio-timeout-scope
   - src-nist-ssdf-11
   - src-openssf-secure-software-guiding-principles
   - src-opentelemetry-signals
@@ -74,6 +75,13 @@ Answer:
 - what is the first recovery action?
 
 Add logs/metrics/traces/synthetics only where they answer those questions.
+
+When an existing Python runtime path uses asyncio.timeout, exercise its
+expired scope and an independent cancellation of the calling task. Observe
+cleanup inside the scope and the exception caught by its caller. The scope
+converts its own cancellation to TimeoutError outside the context. Preserve
+the existing disposition for external cancellation and verify a completing
+control on the same path. See `src-python-312-asyncio-timeout-scope`.
 
 ## 6. Dependency/supply-chain review
 

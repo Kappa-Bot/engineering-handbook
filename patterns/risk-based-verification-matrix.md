@@ -3,11 +3,13 @@ id: pat-risk-based-verification-matrix
 kind: pattern
 status: active
 owner: engineering
-version: "0.31"
+version: "0.32"
 applies_to:
   - verification-plans
   - test-strategies
 sources:
+  - src-python-312-argparse-partial-options
+  - src-python-312-argparse-allow-abbrev
   - src-rfc-8297-early-hints
   - src-node-2414-http-write-early-hints
   - src-dotnet-10-fileinfo-cached-length
@@ -337,6 +339,15 @@ fields and body. Compare a final error after hints with a successful
 response and a response without hints. Use the final response for claims
 about the delivered representation. See `src-rfc-8297-early-hints`,
 `src-node-2414-http-write-early-hints`.
+
+When a Python CLI wrapper uses `parse_known_args()` to forward
+options, test a downstream option whose name is a prefix of a wrapper
+option. The wrapper can consume that token through abbreviation. Read the
+remaining tokens and the actual receiver's parsed values. If the wrapper
+contract requires exact option names, exercise `allow_abbrev=False` and
+include a control with a full option name at each boundary. See
+`src-python-312-argparse-partial-options` and
+`src-python-312-argparse-allow-abbrev`.
 
 ## Status vocabulary
 

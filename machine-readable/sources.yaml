@@ -973,6 +973,32 @@ sources:
     volatility: medium
     reuse: synthesize-and-link
 
+  - id: src-dotnet-10-blockingcollection-complete-adding
+    title: ".NET 10 BlockingCollection.CompleteAdding - close additions"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/dotnet/api/system.collections.concurrent.blockingcollection-1.completeadding?view=net-10.0
+    canonical_language: en
+    applies_to: [dotnet, queues, operability]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-dotnet-10-blockingcollection-is-completed
+    title: ".NET 10 BlockingCollection.IsCompleted - closed and empty"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/dotnet/api/system.collections.concurrent.blockingcollection-1.iscompleted?view=net-10.0
+    canonical_language: en
+    applies_to: [dotnet, queues, operability]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-dotnet-10-bounded-channel-trywrite
     title: ".NET runtime 10.0.7 - bounded channel TryWrite outcomes"
     tier: B
@@ -1168,6 +1194,32 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-python-312-threading-local-data
+    title: "Python 3.12 threading - thread-local data"
+    tier: A
+    kind: official-documentation
+    url: https://docs.python.org/3.12/library/threading.html#thread-local-data
+    canonical_language: en
+    applies_to: [python, threads, data-integrity]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-cpython-3122-threading-local-slots
+    title: "CPython v3.12.2 threading - local subclasses and shared slots"
+    tier: A
+    kind: official-tool-implementation
+    url: https://github.com/python/cpython/blob/v3.12.2/Lib/_threading_local.py#L107-L128
+    canonical_language: en
+    applies_to: [python, threads, data-integrity]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-python-312-asyncio-thread-context
     title: "Python 3.12 asyncio - to_thread and context propagation"
     tier: A
@@ -1188,6 +1240,19 @@ sources:
     url: https://peps.python.org/pep-0567/#contextvars-contextvar
     canonical_language: en
     applies_to: [python, observability, context-propagation]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-python-312-mock-mutable-call-arguments
+    title: "Python 3.12 unittest.mock - recorded calls with mutable arguments"
+    tier: A
+    kind: official-documentation
+    url: https://docs.python.org/3.12/library/unittest.mock-examples.html#coping-with-mutable-arguments
+    canonical_language: en
+    applies_to: [python, observability, verification]
     status: active
     last_verified: 2026-12-01
     review_due: 2027-06-01
@@ -1360,6 +1425,32 @@ sources:
     status: active
     last_verified: 2026-11-21
     review_due: 2027-05-21
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-python-312-argparse-partial-options
+    title: "Python 3.12 argparse - partial parsing"
+    tier: A
+    kind: official-documentation
+    url: https://docs.python.org/3.12/library/argparse.html#partial-parsing
+    canonical_language: en
+    applies_to: [python, cli, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-python-312-argparse-allow-abbrev
+    title: "Python 3.12 argparse - allow_abbrev"
+    tier: A
+    kind: official-documentation
+    url: https://docs.python.org/3.12/library/argparse.html#allow-abbrev
+    canonical_language: en
+    applies_to: [python, cli, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
     volatility: low
     reuse: synthesize-and-link
 
@@ -2117,6 +2208,32 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-python-312-inspect-signature-wrapped
+    title: "Python 3.12 inspect.signature - wrapped callables"
+    tier: A
+    kind: official-documentation
+    url: https://docs.python.org/3.12/library/inspect.html#inspect.signature
+    canonical_language: en
+    applies_to: [python, api-contract, reflection]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-python-312-functools-wraps
+    title: "Python 3.12 functools.wraps - wrapper metadata"
+    tier: A
+    kind: official-documentation
+    url: https://docs.python.org/3.12/library/functools.html#functools.wraps
+    canonical_language: en
+    applies_to: [python, api-contract, reflection]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-python-312-lru-cache-concurrent-miss
     title: "Python 3.12 - lru_cache and concurrent calls before a result is stored"
     tier: A
@@ -2286,6 +2403,19 @@ sources:
     volatility: medium
     reuse: synthesize-and-link
 
+  - id: src-csharp-multicast-delegate-invocation-results
+    title: "C# language specification - multicast delegate invocation and return values"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/language-specification/delegates#216-delegate-invocation
+    canonical_language: en
+    applies_to: [dotnet, release-verification, test-results]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-microsoft-dotnet-task-whenany
     title: "Microsoft .NET - Task.WhenAny completion and member outcomes"
     tier: A
@@ -2322,6 +2452,32 @@ sources:
     status: active
     last_verified: 2026-11-22
     review_due: 2027-05-22
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-powershell-76-switch-binding
+    title: "PowerShell 7.6 - switch parameter values and bound keys"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_functions_advanced_parameters?view=powershell-7.6#switch-parameter-design-considerations
+    canonical_language: en
+    applies_to: [powershell, cli, compatibility]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-powershell-51-switch-binding
+    title: "Windows PowerShell 5.1 - switch parameter values and bound keys"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_functions_advanced_parameters?view=powershell-5.1#switch-parameter-design-considerations
+    canonical_language: en
+    applies_to: [powershell, cli, compatibility]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
     volatility: low
     reuse: synthesize-and-link
 
@@ -2362,6 +2518,32 @@ sources:
     last_verified: 2026-11-22
     review_due: 2027-05-22
     volatility: medium
+    reuse: synthesize-and-link
+
+  - id: src-microsoft-powershell-51-command-precedence
+    title: "Microsoft PowerShell 5.1 - discover hidden commands"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_command_precedence?view=powershell-5.1#find-hidden-commands
+    canonical_language: en
+    applies_to: [powershell, command-resolution, dependencies]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-microsoft-powershell-75-module-qualified-command
+    title: "Microsoft PowerShell 7.5 - module-qualified commands"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_command_precedence?view=powershell-7.5#use-module-qualified-names
+    canonical_language: en
+    applies_to: [powershell, command-resolution, dependencies]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
     reuse: synthesize-and-link
 
   - id: src-microsoft-powershell-get-filehash-stream
@@ -3242,6 +3424,19 @@ sources:
     volatility: high
     reuse: synthesize-and-link
 
+  - id: src-dotnet-10-processstartinfo-argumentlist
+    title: "NET 10 ProcessStartInfo.ArgumentList argument transport"
+    tier: A
+    kind: official-docs
+    url: https://learn.microsoft.com/en-us/dotnet/api/system.diagnostics.processstartinfo.argumentlist?view=net-10.0#system-diagnostics-processstartinfo-argumentlist
+    canonical_language: en
+    applies_to: [windows, process-arguments, compatibility]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-openai-codex-config-reference
     title: "OpenAI Codex - Configuration Reference"
     tier: A
@@ -3268,6 +3463,19 @@ sources:
     volatility: high
     reuse: synthesize-and-link
 
+  - id: src-python-312-entrypoint-metadata
+    title: "Python 3.12 importlib.metadata entry point selection and loading"
+    tier: A
+    kind: official-docs
+    url: https://docs.python.org/3.12/library/importlib.metadata.html#entry-points
+    canonical_language: en
+    applies_to: [agent-runtime, plugins, metadata]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-openai-agents-api-multi-agent
     title: "OpenAI Agents API - Multi-agent session configuration"
     tier: A
@@ -3279,6 +3487,32 @@ sources:
     last_verified: 2026-11-18
     review_due: 2026-12-18
     volatility: high
+    reuse: synthesize-and-link
+
+  - id: src-python-312-find-spec-parent-import
+    title: "Python 3.12 importlib dotted find_spec and parent import"
+    tier: A
+    kind: official-docs
+    url: https://docs.python.org/3.12/library/importlib.html#importlib.util.find_spec
+    canonical_language: en
+    applies_to: [agent-runtime, python, module-discovery]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-python-312-pathfinder-locator
+    title: "Python 3.12 PathFinder.find_spec path entries"
+    tier: A
+    kind: official-docs
+    url: https://docs.python.org/3.12/library/importlib.html#importlib.machinery.PathFinder.find_spec
+    canonical_language: en
+    applies_to: [agent-runtime, python, module-discovery]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
     reuse: synthesize-and-link
 
   - id: src-openai-codex-agents
@@ -3434,6 +3668,19 @@ sources:
     status: active
     last_verified: 2026-11-24
     review_due: 2027-05-24
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-git-244-config-multivalue-reader
+    title: "Git 2.44 git-config - single and multiple matching values"
+    tier: A
+    kind: official-documentation
+    url: https://git-scm.com/docs/git-config/2.44.0#Documentation/git-config.txt---get-all
+    canonical_language: en
+    applies_to: [git, configuration, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
     volatility: low
     reuse: synthesize-and-link
 
@@ -4530,6 +4777,32 @@ sources:
     volatility: medium
     reuse: synthesize-and-link
 
+  - id: src-node-2414-process-execargv
+    title: "Node.js v24.14.1 process - execArgv"
+    tier: A
+    kind: official-documentation
+    url: https://nodejs.org/download/release/v24.14.1/docs/api/process.html#processexecargv
+    canonical_language: en
+    applies_to: [node, cli, arguments]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-node-2414-process-argv
+    title: "Node.js v24.14.1 process - argv"
+    tier: A
+    kind: official-documentation
+    url: https://nodejs.org/download/release/v24.14.1/docs/api/process.html#processargv
+    canonical_language: en
+    applies_to: [node, cli, arguments]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-node-24-process-memory-and-peak-rss
     title: "Node.js 24.14.1 - Process memoryUsage and resourceUsage maximum resident set size"
     tier: A
@@ -5377,6 +5650,19 @@ sources:
     license: CC-BY-SA-4.0
     reuse: synthesize-and-link
 
+  - id: src-python-312-asyncio-shield-ownership
+    title: "Python 3.12 asyncio shield and caller cancellation"
+    tier: A
+    kind: official-docs
+    url: https://docs.python.org/3.12/library/asyncio-task.html#asyncio.shield
+    canonical_language: en
+    applies_to: [python, cancellation, delivery-evidence]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-madr
     title: "Markdown Architectural Decision Records (MADR)"
     tier: B
@@ -5440,6 +5726,19 @@ sources:
     status: active
     last_verified: 2026-11-21
     review_due: 2027-05-21
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-python-312-asyncio-timeout-scope
+    title: "Python 3.12 asyncio timeout cancellation scope"
+    tier: A
+    kind: official-docs
+    url: https://docs.python.org/3.12/library/asyncio-task.html#timeouts
+    canonical_language: en
+    applies_to: [python, operability, cancellation]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
     volatility: low
     reuse: synthesize-and-link
 
@@ -5635,6 +5934,19 @@ sources:
     status: active
     last_verified: 2026-11-21
     review_due: 2027-05-21
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-node-24-create-require-owner
+    title: "Node v24.14.1 module.createRequire owner resolution"
+    tier: A
+    kind: official-docs
+    url: https://nodejs.org/download/release/v24.14.1/docs/api/module.html#modulecreaterequirefilename
+    canonical_language: en
+    applies_to: [node, module-resolution, dependencies]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
     volatility: low
     reuse: synthesize-and-link
 
@@ -7592,6 +7904,19 @@ sources:
     status: active
     last_verified: 2026-11-22
     review_due: 2027-05-22
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-python-312-unittest-expected-failure
+    title: "Python 3.12 unittest - expected failures and unexpected successes"
+    tier: A
+    kind: official-documentation
+    url: https://docs.python.org/3.12/library/unittest.html#unittest.expectedFailure
+    canonical_language: en
+    applies_to: [python, verification, test-results]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
     volatility: low
     reuse: synthesize-and-link
 

@@ -3,11 +3,12 @@ id: pb-codex-global-adoption
 kind: playbook
 status: active
 owner: engineering
-version: "0.4"
+version: "0.5"
 applies_to:
   - codex
   - developer-workstations
 sources:
+  - src-dotnet-10-processstartinfo-argumentlist
   - src-openai-codex-agents
   - src-openai-codex-skills
   - src-openai-models
@@ -129,6 +130,14 @@ codex --ask-for-approval never "Summarize the current instructions."
 Confirm that the response reflects the global working agreements and, inside a consumer repository, the repo-local `AGENTS.md` additions/overrides as applicable.
 
 Runtime behavior is governed by Codex's own instruction-discovery semantics. The handbook does not redefine that precedence.
+
+If an existing .NET-based Windows adapter starts a trusted application for
+adoption verification, pass discrete arguments with
+ProcessStartInfo.ArgumentList on the supported runtime. Use an owned direct
+child to read back the actual empty argument, whitespace, embedded quotes,
+trailing separator and a non-ASCII value. Keep executable selection and
+permission checks explicit. See
+`src-dotnet-10-processstartinfo-argumentlist`.
 
 ## 6. Configure an explicit, quality-first subagent backstop
 

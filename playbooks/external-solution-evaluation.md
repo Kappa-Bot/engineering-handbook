@@ -3,10 +3,11 @@ id: pb-external-solution-evaluation
 kind: playbook
 status: active
 owner: engineering
-version: "0.2"
+version: "0.3"
 applies_to:
   - all-repositories
 sources:
+  - src-node-24-create-require-owner
   - src-ecc
 last_verified: 2026-11-05
 review_due: 2027-02-05
@@ -177,6 +178,13 @@ If uncertainty is material and cannot be resolved from evidence, run the smalles
 A proof of concept should answer a decision question, not quietly become production code by inertia.
 
 Delete or deliberately promote experimental artifacts after the decision; do not leave unexplained prototype debt in a consumer repository.
+
+For an adopted Node tool that resolves a dependency relative to a specific
+consumer, verify that resolution from the actual consumer file. Use
+module.createRequire with its absolute path or file URL. Compare two owned
+consumer locations that resolve the same requested name to different
+modules. Inspect the resolved path, then verify the selected module at the
+explicit, authorized load step. See `src-node-24-create-require-owner`.
 
 ### Comparing agent workflows, skills and plugins
 

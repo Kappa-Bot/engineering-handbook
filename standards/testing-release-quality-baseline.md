@@ -3,7 +3,7 @@ id: std-testing-release-quality-baseline
 kind: standard
 status: active
 owner: engineering
-version: "0.24"
+version: "0.25"
 applies_to:
   - application-repositories
   - services
@@ -16,6 +16,7 @@ sources:
   - src-git-rev-parse-commit-peeling
   - src-github-actions-workflow-run-attempt
   - src-github-actions-workflow-attempt-jobs
+  - src-python-312-unittest-expected-failure
   - src-python-312-unittest-filter
   - src-cpython-3122-unittest-result-exit
   - src-playwright-test-retry-outcomes
@@ -187,6 +188,14 @@ count toward the reported total and exit successfully without running its
 body. For a required check, verify which test ran and the result it delivered.
 Exercise unmatched, skipped, passing and failing selections in a fixture.
 See `src-python-312-unittest-filter` and `src-cpython-3122-unittest-result-exit`.
+
+When a Python release suite uses `unittest.expectedFailure`, retain the
+named result and the process exit code. A failing marked test body can leave
+the suite successful. A passing marked body is an unexpected success and
+makes the suite unsuccessful. A setup error remains a fixture error.
+Compare these three paths with an ordinary passing test before using the
+suite result as evidence that the required behavior ran and passed.
+See `src-python-312-unittest-expected-failure`.
 
 Delete, merge or replace tests when:
 

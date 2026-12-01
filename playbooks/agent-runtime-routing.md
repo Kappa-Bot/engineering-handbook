@@ -3,12 +3,13 @@ id: pb-agent-runtime-routing
 kind: playbook
 status: active
 owner: engineering
-version: "2.0"
+version: "2.1"
 applies_to:
   - all-repositories
   - codex
   - multi-agent-execution
 sources:
+  - src-python-312-entrypoint-metadata
   - src-openai-codex-agents
   - src-openai-codex-skills
   - src-openai-models
@@ -78,6 +79,14 @@ Never grant yourself extra permissions or suppress required verification.
 **Override precedence matters:** model/effort in the selected custom agent file win; absent that, explicit spawn values win over `[agents]` defaults, which win over parent values. If a different model is selected without an effort, Codex may use that model's default. A custom file setting only `model` preserves previously resolved effort and can produce an incompatible combination. Check both fields together, and do not assume that `--model`, a spawn argument, profile text or resumption overrode the custom TOML.
 
 Custom agent files **cannot** elevate sandbox/approval/provider/MCP permissions. "Read-only" instructions do not create a read-only sandbox. Configure those controls on the parent session, and enforce write ownership operationally. The installed runtime is authoritative about which capability-reduction flags actually exist.
+
+When an existing Python harness discovers extensions through installed
+entry point metadata, verify group and name selection, explicit load and a real invocation
+as distinct actions. Use an owned distribution fixture and inspect the
+selected distribution, import marker and callable result. Listing a metadata
+record leaves activation unverified. Keep tool authority and approval checks
+in the existing activation boundary. See
+`src-python-312-entrypoint-metadata`.
 
 ## 3. Select the specialist and contract
 

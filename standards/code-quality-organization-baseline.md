@@ -3,13 +3,15 @@ id: std-code-quality-organization-baseline
 kind: standard
 status: active
 owner: engineering
-version: "0.61"
+version: "0.62"
 applies_to:
   - application-repositories
   - services
   - libraries
   - engineering-tooling
 sources:
+  - src-node-2414-process-execargv
+  - src-node-2414-process-argv
   - src-python-312-itertools-groupby
   - src-rust-195-btreemap-split-off
   - src-whatwg-encodeinto-progress
@@ -583,6 +585,14 @@ See `src-rust-195-option-take-if`.
   and verify that an earlier materialized copy still contains its values.
   Include a repeated key after a different key when the consumer relies on
   contiguous grouping. See `src-python-312-itertools-groupby`.
+
+When an existing Node.js launcher forwards arguments, observe
+`process.execArgv` and the application arguments after the executable and
+script entries in `process.argv`. A Node-specific option before the
+entry point and an application token with the same spelling after it
+reach different arrays. Check explicitly forwarded tokens at the child
+consumer. See `src-node-2414-process-execargv` and
+`src-node-2414-process-argv`.
 
 ## 5. Libraries and toolchain are not style accessories
 

@@ -44,7 +44,7 @@ def _load_json(path: Path, default: Any) -> Any:
         return default
     try:
         return json.loads(text)
-    except ValueError:
+    except (ValueError, RecursionError):
         return default
 
 

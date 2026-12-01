@@ -3,7 +3,7 @@ id: pb-code-change-workflow
 kind: playbook
 status: active
 owner: engineering
-version: "0.1"
+version: "0.2"
 applies_to:
   - application-repositories
   - services
@@ -11,6 +11,8 @@ applies_to:
   - engineering-tooling
 sources:
   - src-nist-ssdf-11
+  - src-powershell-76-switch-binding
+  - src-powershell-51-switch-binding
   - src-ponytail
 last_verified: 2026-11-19
 review_due: 2027-02-19
@@ -76,6 +78,14 @@ Select gates by affected boundary, using project-local commands:
 Start with fast targeted verification, then the affected broader suite. Run every required repository gate for the accepted scope, not every expensive suite by habit; use permitted local test resources and never create paid branches/containers/environments as a side effect of “just running tests”. A failed check is a failure, not a reason to weaken tests or silently skip it. Read-only reviews may identify missing gates without running live mutations.
 
 Before handoff, inspect the diff plus impacted consumers: no accidental new dependency, renamed public contract, orphaned code/test/script, copied secret, divergent generated artifact, unrelated folder churn or behavior lost during cleanup. Report verified result, test commands/exit results, unrun gates, known compatibility risks and whether any deployment/adoption actually happened.
+
+When changing a PowerShell wrapper that forwards a switch, check the value
+received and the action it controls. An explicit `-Emit:$false` can leave
+`Emit` in `$PSBoundParameters` with a false value. A branch that tests
+only for the key can therefore run on an explicit false. Exercise omission,
+true, false and a splatted false through the wrapper in each supported
+edition. Read the resulting receiver output.
+See `src-powershell-76-switch-binding` and `src-powershell-51-switch-binding`.
 
 ## Navigation and exceptions
 

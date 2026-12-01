@@ -3,10 +3,11 @@ id: pol-workspace-git-hygiene
 kind: policy
 status: active
 owner: engineering
-version: "0.20"
+version: "0.21"
 applies_to:
   - all-repositories
 sources:
+  - src-git-244-config-multivalue-reader
   - src-git-244-bundle-recipient-prerequisites
   - src-git-244-cat-file-batch-missing
   - src-git-244-log-single-path-follow
@@ -157,6 +158,14 @@ Run `git bundle verify` in that repository. In a disposable receiver, test
 the missing-prerequisite case, supply the required history, then verify and
 fetch the same bundle. Read the resulting ref, commit and promised file
 bytes. See `src-git-244-bundle-recipient-prerequisites`.
+
+When a handoff promises every value of a multi-valued Git configuration
+key, record which configuration files and includes the reader used.
+`git config --get` returns the last matching value. Compare its output
+with `--get-all` in the same scope and verify the full list at the receiver.
+With a disposable configuration, check a single value, an absent key and
+a repeated key with a value from an included file.
+See `src-git-244-config-multivalue-reader`.
 
 ## Repository artifacts
 

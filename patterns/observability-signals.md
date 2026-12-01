@@ -3,7 +3,7 @@ id: pat-observability-signals
 kind: pattern
 status: active
 owner: engineering
-version: "0.16"
+version: "0.17"
 applies_to:
   - production-applications
   - services
@@ -16,6 +16,7 @@ sources:
   - src-rfc-5545-calendar-recurrence
   - src-opentelemetry-semantic-conventions
   - src-python-312-queue-logging
+  - src-python-312-mock-mutable-call-arguments
   - src-python-312-logrecord-filter-replacement
   - src-node-2414-async-local-enter-with
   - src-python-312-asyncio-thread-context
@@ -190,6 +191,14 @@ Do not add distributed tracing to a simple single-process application if ordinar
 Useful for externally meaningful availability/behavior that infrastructure health cannot prove.
 
 Keep them deterministic and safe. Prefer read-only or isolated test identities/data for production synthetics.
+
+When a diagnostic test uses a Python `Mock` to establish which payload
+values reached a receiver, check them at delivery. `call_args_list` retains
+references. Reusing and mutating a payload can make two earlier calls show
+the same final value on inspection. Capture the promised fields or emitted
+bytes as each call arrives, mutate the fixture, and compare the two receipts
+with the later mock history. Include an unchanged argument as a control.
+See `src-python-312-mock-mutable-call-arguments`.
 
 ### Domain/operational signals
 

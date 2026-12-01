@@ -3,12 +3,14 @@ id: pb-architecture-data-review
 kind: playbook
 status: active
 owner: engineering
-version: "0.1"
+version: "0.2"
 applies_to:
   - architecture-changes
   - data-model-changes
   - persistence-changes
 sources:
+  - src-python-312-threading-local-data
+  - src-cpython-3122-threading-local-slots
   - src-nist-ssdf-11
   - src-madr
 last_verified: 2026-08-15
@@ -63,6 +65,14 @@ Cover, where applicable:
 - migration rollback/forward-fix;
 - seed/reset safety;
 - external provider outage.
+
+When an existing Python worker design relies on per-thread state, inspect
+how each field is stored on the shared `threading.local` instance. On a
+subclass, a field declared in `__slots__` is shared across threads. Compare
+an ordinary thread-local attribute with the slot in a controlled handoff
+and read the values at each actual worker. See
+`src-python-312-threading-local-data` and
+`src-cpython-3122-threading-local-slots`.
 
 ## 6. Record durable decisions
 

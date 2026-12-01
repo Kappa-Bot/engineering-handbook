@@ -3,12 +3,13 @@ id: std-architecture-data-integrity-baseline
 kind: standard
 status: active
 owner: engineering
-version: "0.48"
+version: "0.49"
 applies_to:
   - application-repositories
   - services
   - data-backed-products
 sources:
+  - src-python-312-defaultdict-read-init
   - src-python-312-dataclasses-replace-init-false
   - src-python-312-asyncio-shield-ownership
   - src-python-312-sqlite-executemany-returning
@@ -387,6 +388,12 @@ member and produces the combined data in order. With an incomplete final
 member, distinguish any records already emitted from successful completion
 of the whole file. Check the consumer's documented handling of partial
 results. See `src-rfc-1952-gzip-members` §§2.2–2.3.
+
+When a Python consumer relies on a read that preserves a missing key,
+exercise both the missing and populated cases. A defaultdict get call
+follows ordinary get behavior, while subscript lookup can invoke the factory
+and store a new value. Check the actual map and the effect of explicit
+initialization. See `src-python-312-defaultdict-read-init`.
 
 ## 6. Schema and authorization are part of architecture
 

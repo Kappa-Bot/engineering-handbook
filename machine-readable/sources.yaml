@@ -7910,6 +7910,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-pillow-verify-and-reopen-image
+    title: "Pillow Image.verify"
+    tier: A
+    kind: official-documentation
+    url: https://pillow.readthedocs.io/en/stable/reference/Image.html#PIL.Image.Image.verify
+    canonical_language: en
+    applies_to: [image-processing, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-pillow-imageops-exif-transpose
     title: "Pillow ImageOps.exif_transpose and orientation metadata"
     tier: A

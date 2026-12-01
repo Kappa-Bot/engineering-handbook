@@ -8427,6 +8427,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-python-312-struct-iter-unpack-record-size
+    title: "Python 3.12 struct.iter_unpack complete records"
+    tier: A
+    kind: official-documentation
+    url: https://docs.python.org/3.12/library/struct.html#struct.iter_unpack
+    canonical_language: en
+    applies_to: [python, api-contract, binary-input]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-rust-slice-chunks-exact-remainder
     title: "Rust slice - exact chunks and explicit remainder"
     tier: A

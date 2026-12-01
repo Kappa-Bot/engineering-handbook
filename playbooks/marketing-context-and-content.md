@@ -3,12 +3,13 @@ id: pb-marketing-context-and-content
 kind: playbook
 status: active
 owner: engineering
-version: "0.5"
+version: "0.6"
 applies_to:
   - marketing-workflows
   - public-marketing-websites
   - client-business-websites
 sources:
+  - src-ecma402-numberformat-currency-display-options
   - src-ecma402-rounded-increment-tie-direction
   - src-ecma402-plural-rules-select-category
   - src-ecma402-relative-time-format-parts
@@ -67,6 +68,12 @@ the actual artifact before certifying readiness. See
 `src-python-312-template-missing-placeholders`.
 
 ## 4. Verify and maintain
+
+When price copy must identify a currency, compare the rendered parts for the
+actual currency and locale with the resolved currency code. Check two
+currencies that share a narrow symbol in that locale and a display that
+explicitly includes their codes.
+See `src-ecma402-numberformat-currency-display-options`.
 
 When localized amount copy promises a specific rounding increment and tie
 rule, verify the resolved options and the rendered values for exact decimal

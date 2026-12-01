@@ -351,7 +351,7 @@ class PipelineContractTests(unittest.TestCase):
                     self.assertEqual(check_compiled_fresh(root, output), [])
             self.assertEqual(compile_handbook(root, output).skipped_sources, ("std-test",))
 
-    def test_compiler_rebuilds_advisory_cache_after_decoder_value_error(self):
+    def test_compiler_rebuilds_advisory_cache_after_decoder_error(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
             source = root / "standards" / "cache.md"
@@ -363,21 +363,22 @@ class PipelineContractTests(unittest.TestCase):
 
             def decode(text):
                 if '"synthetic_decoder_failure"' in text:
-                    raise ValueError("synthetic cached value rejection")
+                    raise decoder_error("synthetic cached value rejection")
                 return json.loads(text)
 
             decoder = SimpleNamespace(loads=decode, JSONDecodeError=json.JSONDecodeError)
-            for filename in ("manifest.json", "planning.json"):
-                with self.subTest(filename=filename):
-                    target = output / filename
-                    cache = json.loads(target.read_bytes())
-                    cache["synthetic_decoder_failure"] = True
-                    target.write_text(json.dumps(cache), encoding="utf-8")
-                    with mock.patch("automation.engineering_context.handbook_compile.json", decoder):
-                        repaired = compile_handbook(root, output)
-                    self.assertEqual(repaired.changed_files, (filename,))
-                    self.assertEqual({path.name: path.read_bytes() for path in output.iterdir()}, expected)
-                    self.assertEqual(check_compiled_fresh(root, output), [])
+            for decoder_error in (ValueError, RecursionError):
+                for filename in ("manifest.json", "planning.json"):
+                    with self.subTest(filename=filename, decoder_error=decoder_error.__name__):
+                        target = output / filename
+                        cache = json.loads(target.read_bytes())
+                        cache["synthetic_decoder_failure"] = True
+                        target.write_text(json.dumps(cache), encoding="utf-8")
+                        with mock.patch("automation.engineering_context.handbook_compile.json", decoder):
+                            repaired = compile_handbook(root, output)
+                        self.assertEqual(repaired.changed_files, (filename,))
+                        self.assertEqual({path.name: path.read_bytes() for path in output.iterdir()}, expected)
+                        self.assertEqual(check_compiled_fresh(root, output), [])
 
     def test_compiler_checks_phase_prerequisites_before_replacing_outputs(self):
         with tempfile.TemporaryDirectory() as temp:

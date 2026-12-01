@@ -1727,6 +1727,32 @@ sources:
     volatility: medium
     reuse: synthesize-and-link
 
+  - id: src-whatwg-fetch-request-credentials-mode
+    title: "WHATWG Fetch Standard - request credentials mode"
+    tier: A
+    kind: official-standard
+    url: https://fetch.spec.whatwg.org/#concept-request-credentials-mode
+    canonical_language: en
+    applies_to: [fetch, browser, privacy]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-whatwg-fetch-cors-check
+    title: "WHATWG Fetch Standard - CORS response check"
+    tier: A
+    kind: official-standard
+    url: https://fetch.spec.whatwg.org/#cors-check
+    canonical_language: en
+    applies_to: [fetch, cors, privacy]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-whatwg-fetch-response-clone
     title: "WHATWG Fetch Standard - Response cloning and Body usability"
     tier: A

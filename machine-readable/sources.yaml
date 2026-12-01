@@ -6519,6 +6519,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-whatwg-html-image-natural-width-density
+    title: "WHATWG HTML \u2014 image natural dimensions"
+    tier: A
+    kind: official-specification
+    url: https://html.spec.whatwg.org/multipage/embedded-content.html#dom-img-naturalwidth
+    canonical_language: en
+    applies_to: [web-platform, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-whatwg-html-native-image-lazy-loading
     title: "WHATWG HTML Living Standard - Native lazy image loading and resumption"
     tier: A

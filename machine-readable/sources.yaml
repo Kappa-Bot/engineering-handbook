@@ -7427,6 +7427,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-sqlite-unique-constraints-null-distinct
+    title: "SQLite UNIQUE constraints and NULL values"
+    tier: A
+    kind: official-documentation
+    url: https://sqlite.org/nulls.html
+    canonical_language: en
+    applies_to: [sqlite, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-sqlite-pragma-query-only-scope
     title: "SQLite PRAGMA query_only connection scope"
     tier: A

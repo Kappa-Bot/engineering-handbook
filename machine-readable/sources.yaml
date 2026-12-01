@@ -8362,6 +8362,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-node-24-subtest-parent-lifetime
+    title: "Node v24.14.1 test runner parent and outstanding subtests"
+    tier: A
+    kind: official-documentation
+    url: https://github.com/nodejs/node/blob/v24.14.1/doc/api/test.md#L110-L121
+    canonical_language: en
+    applies_to: [node, test-runner, execution-evidence]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-python-312-unittest-expected-failure
     title: "Python 3.12 unittest - expected failures and unexpected successes"
     tier: A

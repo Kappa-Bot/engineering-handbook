@@ -3,13 +3,14 @@ id: pb-public-client-website-delivery
 kind: playbook
 status: active
 owner: engineering
-version: "0.9"
+version: "0.10"
 applies_to:
   - public-marketing-websites
   - client-business-websites
   - product-vertical-public-pages
   - demos
 sources:
+  - src-whatwg-html-readonly-validation-state
   - src-whatwg-html-form-text-plain-encoding
   - src-whatwg-html-downloading-resources
   - src-whatwg-html-form-dirname-entry
@@ -141,6 +142,12 @@ Consult `pat-public-client-reviews-marquee` for spacing, CSS-only animation, pau
 Visual polish is not permission to fabricate social proof. The García demo’s original decorative review styling is a design precedent only; apply the stricter demo-safe trust contract above on new sites.
 
 ## 6. Lead flow and release
+
+When an existing form switches between editable and readonly text, verify the
+value that reaches the receiver and whether the control participates in
+constraint validation. Exercise an empty readonly field, the editable required
+state, a filled field and a disabled control.
+See `src-whatwg-html-readonly-validation-state`.
 
 When a client form submits plain text, verify the actual content type and body
 at the receiving endpoint. Exercise a field containing spaces, an ampersand

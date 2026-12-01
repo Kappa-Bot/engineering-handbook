@@ -3,12 +3,13 @@ id: pat-operator-console-shell-interactions
 kind: pattern
 status: active
 owner: engineering
-version: "0.4"
+version: "0.5"
 applies_to:
   - authenticated-operational-consoles
   - admin-workspaces
   - vertical-products
 sources:
+  - src-w3c-uievents-keyboardevent-repeat-delivery
   - src-whatwg-html-output-form-control
   - src-whatwg-html-meter-actual-value
   - src-21st-curtain-theme-toggle
@@ -92,6 +93,12 @@ Treat route changes as state transitions with consistent shell, not page flashes
 - Reduced-motion, browser history, slow data, authorization failures, hard refresh and theme changes must keep truthful content and operable controls. Do not let transitions capture stale or unauthorized tenant information.
 
 ## 4. Adoption workflow for any console
+
+When a console action promises a single change per key press, verify its
+receiver with a held key and two distinct presses. Record keydown repeat
+flags, releases and the actual number of state changes. Scope the result to
+the tested key sequence and device input path.
+See `src-w3c-uievents-keyboardevent-repeat-delivery`.
 
 When an operator form presents a calculated result in a named `output`,
 compare the displayed value with the form payload. An `output` can belong to a

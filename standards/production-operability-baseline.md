@@ -3,7 +3,7 @@ id: std-production-operability-baseline
 kind: standard
 status: active
 owner: engineering
-version: "0.19"
+version: "0.20"
 applies_to:
   - production-applications
   - production-services
@@ -19,6 +19,7 @@ sources:
   - src-rust-195-syncsender-send
   - src-rust-195-syncsender-try-send
   - src-python-312-asyncio-wait-results
+  - src-python-312-logging-memoryhandler-delivery
   - src-python-312-asyncio-queue-completion
   - src-dotnet-10-cancellation-source-dispose
   - src-dotnet-10-cancellation-source-tryreset
@@ -85,6 +86,14 @@ Secrets, bearer credentials and sensitive payloads MUST NOT be intentionally log
 High-volume telemetry SHOULD be bounded by diagnostic value, cost and privacy.
 
 If OpenTelemetry is used, prefer applicable stable semantic conventions instead of inventing incompatible naming where practical. OpenTelemetry itself is NOT required by this Standard.
+
+When a Python service uses `logging.handlers.MemoryHandler` to buffer
+operational records, check delivery at its configured target. Reaching
+capacity or receiving a record at or above `flushLevel` flushes the buffered
+records, including the triggering one. Exercise both paths and inspect the
+target before and after closing with a partial buffer. With `flushOnClose`
+disabled, closing can leave those records undelivered. Include an explicit
+flush as a control. See `src-python-312-logging-memoryhandler-delivery`.
 
 ## 4. User-impact and system health are different
 

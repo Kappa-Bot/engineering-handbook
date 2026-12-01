@@ -175,6 +175,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-ecma402-rounded-increment-tie-direction
+    title: "ECMA-402 unsigned rounding mode on ties"
+    tier: A
+    kind: official-specification
+    url: https://tc39.es/ecma402/#sec-applyunsignedroundingmode
+    canonical_language: en
+    applies_to: [web-platform, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-ecma402-numeric-range-partition
     title: "ECMA-402 - numeric range partition and approximate presentation"
     tier: A

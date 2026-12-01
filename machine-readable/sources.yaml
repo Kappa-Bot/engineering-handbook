@@ -1545,6 +1545,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-python-312-mock-iterable-side-effects
+    title: "Python unittest.mock \u2014 Mock.side_effect"
+    tier: A
+    kind: official-documentation
+    url: https://docs.python.org/3.12/library/unittest.mock.html#unittest.mock.Mock.side_effect
+    canonical_language: en
+    applies_to: [python, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-python-312-mock-mutable-call-arguments
     title: "Python 3.12 unittest.mock - recorded calls with mutable arguments"
     tier: A

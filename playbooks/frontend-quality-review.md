@@ -3,10 +3,11 @@ id: pb-frontend-quality-review
 kind: playbook
 status: active
 owner: engineering
-version: "0.17"
+version: "0.18"
 applies_to:
   - user-facing-web-surfaces
 sources:
+  - src-whatwg-html-form-entry-list
   - src-whatwg-html-get-form-action-query
   - src-w3c-wcag-22
   - src-w3c-aria-apg
@@ -82,6 +83,8 @@ Optimize for:
 Creative latitude: **medium**, but "operational" does not mean generic SaaS.
 
 ### Form / wizard / intake
+
+When an existing native form changes entries in a formdata listener, verify the actual request received by the form destination. Compare an ordinary submit with and without the intended entry changes. Check the displayed controls and the submitted named values separately. See `src-whatwg-html-form-entry-list`.
 
 Optimize for:
 

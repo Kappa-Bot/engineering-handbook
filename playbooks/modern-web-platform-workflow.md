@@ -3,11 +3,12 @@ id: pb-modern-web-platform-workflow
 kind: playbook
 status: active
 owner: engineering
-version: "1.21"
+version: "1.22"
 applies_to:
   - user-facing-web-surfaces
   - browser-platform-changes
 sources:
+  - src-whatwg-html-slot-flattened-elements
   - src-whatwg-dom-composed-event-path
   - src-whatwg-html-messageport-start
   - src-whatwg-html-iframe-lazy-loading
@@ -142,6 +143,8 @@ evidence and externally observed host evidence scoped to their recipients.
 See `src-whatwg-dom-composed-event-path`.
 
 ## 5. Verify the whole affected behavior
+
+When an existing component uses the elements assigned to a slot, verify the receiver against the actual rendered content. Compare assignedElements() with the flattened result where nested fallback is supported. Exercise a direct assignment that replaces the fallback and confirm which visible content remains. See `src-whatwg-html-slot-flattened-elements`.
 
 When a web messaging adapter switches how it attaches a `MessagePort` receiver, verify queued messages reach the real listener after activation. Setting `onmessage` starts the port's message queue. With an event listener alone, explicitly start the queue and verify the admitted messages arrive in order. See `src-whatwg-html-messageport-start`.
 

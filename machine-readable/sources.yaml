@@ -2390,6 +2390,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-python-312-weakkey-equal-key-lifetime
+    title: "Python 3.12 WeakKeyDictionary equivalent-key reference lifecycle"
+    tier: A
+    kind: official-documentation
+    url: https://docs.python.org/3.12/library/weakref.html#weakref.WeakKeyDictionary
+    canonical_language: en
+    applies_to: [python, collections, lifecycle]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-python-312-lru-cache-concurrent-miss
     title: "Python 3.12 - lru_cache and concurrent calls before a result is stored"
     tier: A

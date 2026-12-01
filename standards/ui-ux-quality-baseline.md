@@ -3,7 +3,7 @@ id: std-ui-ux-quality-baseline
 kind: standard
 status: active
 owner: engineering
-version: "0.31"
+version: "0.32"
 applies_to:
   - user-facing-web-surfaces
 sources:
@@ -308,6 +308,14 @@ matching, including an inherited `es-MX`. Direct `[lang]` and `.lang` readings
 show only a local declaration. Check the tag and visible text separately
 from selector matching and assistive-technology behavior. See
 `src-whatwg-html-language-inheritance` and `src-w3c-css-language-pseudo-class`.
+
+When a reviewed response supplies `Content-Language`, capture that field
+alongside explicit, empty and missing `lang` values. Include a descendant
+and a passage with its own declaration. Check actual browser language
+matching for the scoped elements, including when the server lists multiple
+languages. Record browser differences against the HTML language rules and
+keep assistive-technology evidence separate. See
+`src-whatwg-html-language-inheritance`.
 
 ### Accessible authentication
 

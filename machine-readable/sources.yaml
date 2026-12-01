@@ -4231,6 +4231,32 @@ sources:
     volatility: high
     reuse: synthesize-and-link
 
+  - id: src-whatwg-html-input-commit-events
+    title: "WHATWG HTML Living Standard - input and change event behaviors"
+    tier: A
+    kind: official-standard
+    url: https://html.spec.whatwg.org/multipage/input.html#common-input-element-events
+    canonical_language: en
+    applies_to: [html, observability, events]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-whatwg-dom-event-is-trusted
+    title: "WHATWG DOM Standard - Event isTrusted"
+    tier: A
+    kind: official-standard
+    url: https://dom.spec.whatwg.org/#dom-event-istrusted
+    canonical_language: en
+    applies_to: [dom, observability, events]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-whatwg-html-input-reset
     title: "WHATWG HTML Living Standard - Input value and checkedness reset"
     tier: A

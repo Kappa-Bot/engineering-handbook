@@ -31,6 +31,7 @@ Make strong engineering the default across repositories while keeping permanent 
 | Where are security, privacy and runtime reviews? | [Security Review](playbooks/security-review.md), [Privacy/Data Handling](standards/privacy-data-handling-baseline.md), [Production Operability](standards/production-operability-baseline.md) |
 | Where does a rule live? | [Catalog](machine-readable/catalog.yaml), [topic aliases](machine-readable/discovery/taxonomy.v1.json) and the knowledge tree |
 | How do I recall prior evidence or trace its impact? | [MelodIQ Memory](references/melodiq-memory.md) |
+| How do I compare options, assess risk or prepare a governed action? | [MelodIQ Cognition](references/melodiq-cognition.md) |
 | How do I change the Handbook safely? | [Contribution guide](CONTRIBUTING.md), regression tests, compile/check/integrity commands below |
 
 ```mermaid

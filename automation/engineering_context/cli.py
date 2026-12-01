@@ -513,9 +513,11 @@ def build_parser() -> argparse.ArgumentParser:
     doctor_cmd = sub.add_parser("doctor"); doctor_cmd.add_argument("--root", type=Path, required=True); doctor_cmd.add_argument("--repo", type=Path); doctor_cmd.add_argument("--pretty", action="store_true"); doctor_cmd.set_defaults(func=cmd_doctor)
     integrity_cmd = sub.add_parser("integrity"); integrity_cmd.add_argument("--root", type=Path, required=True); integrity_cmd.add_argument("--pretty", action="store_true"); integrity_cmd.set_defaults(func=cmd_integrity)
     visual_cmd = sub.add_parser("visual-directions"); visual_cmd.add_argument("--root", type=Path, required=True); visual_cmd.add_argument("--surface"); visual_cmd.add_argument("--style"); visual_cmd.add_argument("--local-style"); visual_cmd.add_argument("--pretty", action="store_true"); visual_cmd.set_defaults(func=cmd_visual_directions)
+    from .cognition_cli import add_cognition_command
     from .memory_cli import add_memory_commands
 
     add_memory_commands(sub, _emit)
+    add_cognition_command(sub, _emit)
     return parser
 
 

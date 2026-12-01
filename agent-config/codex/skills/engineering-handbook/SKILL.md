@@ -39,6 +39,7 @@ python -m automation.engineering_context doctor --root . --repo "<repo-root>" --
 - Re-run with `--mode implement` or `--mode verify` when scope/risk changes; use `--base-context` for deltas. Classification, prerequisite guidance, model choice and permission remain separate decisions.
 - If the runtime is unavailable, use `references/machine-readable/catalog.yaml` and the topic map in `references/machine-readable/discovery/taxonomy.v1.json`; do not maintain a second hand-written domain router in this skill.
 - For historical recall, evidence paths or dependency impact, use `memory` from the same runtime and consult `ref-melodiq-memory`. Select a local projection explicitly with `context --memory-db` when applicable. Honor source scope, validity and current owner authority.
+- For alternative selection, simulation, prioritization, risk evaluation, supervised learning or action preparation, use the selected operation under `cognition --contract all` and read `ref-melodiq-cognition`. Effects remain subject to the live authority of the owner.
 
 ## Delegation and invocation
 

@@ -3,12 +3,13 @@ id: pat-design-context-layering
 kind: pattern
 status: active
 owner: engineering
-version: "0.5"
+version: "0.6"
 applies_to:
   - user-facing-surfaces
   - multi-tenant-products
   - vertical-products
 sources:
+  - src-css-color-light-dark-used-scheme
   - src-cssom-adopted-stylesheet-live-rules
   - src-w3c-css-variables-computed-value-invalid
   - src-csswg-cssom-setproperty-priority
@@ -92,6 +93,12 @@ Tenant customization MUST NOT arbitrarily replace accessibility, interaction sem
 A local unit is operational scope, **not a new design-system tier by default**. Give it distinct visual identity only when the product explicitly supports that requirement. Avoid combinatorial theme inheritance for every organizational resource.
 
 ## Design contracts
+
+When theme tokens use light-dark(), read the actual computed foreground from a
+component under each declared color scheme. Include an inheriting component
+and an explicit local override. Compare the rendered result with the intended
+theme after the scheme changes.
+See `src-css-color-light-dark-used-scheme`.
 
 When two rendered roots adopt the same constructed CSSStyleSheet, verify the computed value in each root before and after replacing its rules. Include a root without adoption and remove adoption from one of the original roots. A style element's ordinary sheet needs its own receiver check. See `src-cssom-adopted-stylesheet-live-rules`.
 

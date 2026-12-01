@@ -3,10 +3,11 @@ id: std-ui-ux-quality-baseline
 kind: standard
 status: active
 owner: engineering
-version: "0.33"
+version: "0.34"
 applies_to:
   - user-facing-web-surfaces
 sources:
+  - src-whatwg-html-label-for-first-element
   - src-w3c-css-cascade5-layer-priority
   - src-w3c-wcag-22
   - src-w3c-wcag-label-in-name
@@ -238,6 +239,13 @@ Human-safe presentation MUST NOT turn a security, authorization, integrity or pe
 For operator/admin surfaces where users can encounter backend mutations directly, representative failure-path tests SHOULD assert both the intended recovery copy and the absence of raw technical diagnostics.
 
 ## 4. Accessibility baseline
+
+When a form label uses `for`, check `label.control`, the control's `labels`
+collection and actual label activation. The first element with the matching ID
+in tree order determines the association. If that first element is not
+labelable, a later input with the same ID does not receive the label
+activation. Restore a unique ID and verify the intended control responds.
+See `src-whatwg-html-label-for-first-element`.
 
 Applicable user-facing web content MUST target WCAG 2.2 Level AA unless an explicit external obligation requires a different/higher target or a documented exception is permitted.
 

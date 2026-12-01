@@ -4907,6 +4907,19 @@ sources:
     reuse: synthesize-and-link
 
 
+  - id: src-whatwg-html-label-for-first-element
+    title: "WHATWG HTML label for and first matching element"
+    tier: A
+    kind: official-specification
+    url: https://html.spec.whatwg.org/multipage/forms.html#attr-label-for
+    canonical_language: en
+    applies_to: [web-platform, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-w3c-wcag-label-in-name
     title: "W3C WAI - Understanding WCAG 2.2 SC 2.5.3 Label in Name"
     tier: A

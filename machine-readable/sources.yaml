@@ -5452,6 +5452,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-python-312-path-touch-existing-timestamp
+    title: "Python 3.12 - Path.touch existing file and timestamp"
+    tier: A
+    kind: official-documentation
+    url: https://docs.python.org/3.12/library/pathlib.html#pathlib.Path.touch
+    canonical_language: en
+    applies_to: [repository-adoption, pathlib]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-python-312-pathlib-with-suffix-last-component
     title: "Python 3.12 pathlib PurePath.with_suffix"
     tier: A

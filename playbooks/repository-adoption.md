@@ -3,11 +3,12 @@ id: pb-repository-adoption
 kind: playbook
 status: active
 owner: engineering
-version: "0.7"
+version: "0.8"
 applies_to:
   - all-repositories
   - codex
 sources:
+  - src-python-312-path-touch-existing-timestamp
   - src-node-24141-mkdtempdisposable-actually-removed
   - src-dotnet-10-windows-relative-path-case
   - src-python-312-configparser-read-files
@@ -112,6 +113,8 @@ Prefer a compact command map such as:
 
 ````markdown
 ## Working commands
+
+When an owned file is refreshed with Path.touch, read its modification time and its original contents independently. Verify the existing-file policy, including the exception when the option disallows that file, and read the actual bytes of a fresh file. See `src-python-312-path-touch-existing-timestamp`.
 
 For an owned temporary directory created with Node's mkdtempDisposable, verify the resolved allocated path and read its expected contents inside the scope. Await disposal before asserting the directory was removed. Include ordinary and exceptional scope exit plus a retained sibling control. See `src-node-24141-mkdtempdisposable-actually-removed`.
 

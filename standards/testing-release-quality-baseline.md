@@ -3,7 +3,7 @@ id: std-testing-release-quality-baseline
 kind: standard
 status: active
 owner: engineering
-version: "0.23"
+version: "0.24"
 applies_to:
   - application-repositories
   - services
@@ -16,6 +16,8 @@ sources:
   - src-git-rev-parse-commit-peeling
   - src-github-actions-workflow-run-attempt
   - src-github-actions-workflow-attempt-jobs
+  - src-python-312-unittest-filter
+  - src-cpython-3122-unittest-result-exit
   - src-playwright-test-retry-outcomes
   - src-microsoft-process-waitforexit
   - src-microsoft-robocopy-exit-codes
@@ -177,6 +179,14 @@ A platform build performed by the deployment provider does not automatically req
 ## 6. Test portfolios have a lifecycle
 
 Test count is not a quality objective by itself. Permanent tests SHOULD remain mapped to current product risks and current consumers.
+
+When a release check uses `python -m unittest -k`, record the selected test
+names, skips and process exit code. In CPython 3.12.2, a filter that selects
+no tests exits with code 5. A selected method skipped by the runner can
+count toward the reported total and exit successfully without running its
+body. For a required check, verify which test ran and the result it delivered.
+Exercise unmatched, skipped, passing and failing selections in a fixture.
+See `src-python-312-unittest-filter` and `src-cpython-3122-unittest-result-exit`.
 
 Delete, merge or replace tests when:
 

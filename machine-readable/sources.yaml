@@ -7569,6 +7569,32 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-python-312-unittest-filter
+    title: "Python 3.12 unittest - filter tests by name"
+    tier: A
+    kind: official-documentation
+    url: https://docs.python.org/3.12/library/unittest.html#cmdoption-unittest-k
+    canonical_language: en
+    applies_to: [python, verification, test-selection]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-cpython-3122-unittest-result-exit
+    title: "CPython 3.12.2 unittest - exit status after selection and execution"
+    tier: A
+    kind: official-tool-implementation
+    url: https://github.com/python/cpython/blob/v3.12.2/Lib/unittest/main.py#L281-L290
+    canonical_language: en
+    applies_to: [python, verification, test-selection]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-playwright-test-retry-outcomes
     title: "Playwright - Test retries and outcomes"
     tier: A

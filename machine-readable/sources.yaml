@@ -2650,6 +2650,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-whatwg-fetch-keepalive-inflight-bytes
+    title: "WHATWG Fetch - inflight keepalive body length"
+    tier: A
+    kind: official-standard
+    url: https://fetch.spec.whatwg.org/#http-network-or-cache-fetch
+    canonical_language: en
+    applies_to: [web, conversion-measurement, request-budgets]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-w3c-beacon
     title: "W3C Web Performance Working Group - Beacon (3 August 2022 Candidate Recommendation Draft)"
     tier: A

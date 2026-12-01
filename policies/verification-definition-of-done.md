@@ -3,10 +3,11 @@ id: pol-verification-definition-of-done
 kind: policy
 status: active
 owner: engineering
-version: "0.4"
+version: "0.5"
 applies_to:
   - all-repositories
 sources:
+  - src-python-312-textiowrapper-detach-receiver
   - src-python-312-filecmp-shallow-signature
   - src-node-24-subtest-parent-lifetime
   - src-python-312-unittest-named-loader-errors
@@ -91,6 +92,8 @@ Bad:
 when only one check was run.
 
 ## Scope-sensitive verification
+
+When transferring a Python `TextIOWrapper`'s underlying buffer with `detach()`, verify the bytes at the new owner and the detached wrapper's unusable state. For a required text-to-bytes handoff, include observable delivery of text buffered before detachment in the target runtime. See `src-python-312-textiowrapper-detach-receiver`.
 
 When Python compares files for a claim about exact content, verify current bytes. The default shallow filecmp comparison can accept matching type, size and modification time. Exercise different bytes with equal metadata and an identical-content control. Account for the comparison cache if the application reuses it. See `src-python-312-filecmp-shallow-signature`.
 

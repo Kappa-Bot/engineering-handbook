@@ -3,10 +3,11 @@ id: pb-frontend-quality-review
 kind: playbook
 status: active
 owner: engineering
-version: "0.16"
+version: "0.17"
 applies_to:
   - user-facing-web-surfaces
 sources:
+  - src-whatwg-html-get-form-action-query
   - src-w3c-wcag-22
   - src-w3c-aria-apg
   - src-w3c-css-font-loading
@@ -92,6 +93,14 @@ Optimize for:
 - mobile keyboard behavior.
 
 Creative latitude: **medium** around a strong interaction contract.
+
+For an existing native `GET` search form with a query in its action URL,
+check the actual destination and submitted query after activation. HTML
+replaces the action query with the submitted entries. Use a fixture with
+a preexisting query and a named hidden entry when that value should be
+carried. Exercise a submitter-specific action where the form uses one.
+Compare the raw request with its decoded values and verify the resulting
+search state. See `src-whatwg-html-get-form-action-query`.
 
 ### Kiosk / camera / field / touch-heavy
 

@@ -7154,6 +7154,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-sqlite-total-changes-connection-scope
+    title: "SQLite total changes count and connection scope"
+    tier: A
+    kind: official-documentation
+    url: https://www.sqlite.org/c3ref/total_changes.html
+    canonical_language: en
+    applies_to: [sqlite, durability, observability]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-sqlite-direct-change-count
     title: "SQLite - Direct change count and writes through views"
     tier: A

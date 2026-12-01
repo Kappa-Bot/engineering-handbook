@@ -3,10 +3,11 @@ id: pb-github-repository-lifecycle
 kind: playbook
 status: active
 owner: engineering
-version: "0.5"
+version: "0.6"
 applies_to:
   - github-repositories
 sources:
+  - src-git-244-porcelain-v1-z-rename-order
   - src-git-244-update-ref-transaction
   - src-github-pull-request-merges
   - src-github-auto-delete-branches
@@ -196,6 +197,13 @@ Before requiring one:
 Do not require a future CI job by name before the workflow exists and has proven stable.
 
 ## 8. Keep PR lifecycle aligned with the engineering workflow
+
+When a review tool consumes Git porcelain v1 with `-z`, check the two
+NUL-delimited paths of a detected rename against the committed source and
+staged destination. The destination appears first in this format. Include an
+ordinary modification with one path and verify the consumer attributes the
+change to the intended file.
+See `src-git-244-porcelain-v1-z-rename-order`.
 
 For a normal change:
 

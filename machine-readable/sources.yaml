@@ -4282,6 +4282,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-git-244-porcelain-v1-z-rename-order
+    title: "Git porcelain v1 NUL-delimited rename fields"
+    tier: A
+    kind: official-documentation
+    url: https://github.com/git/git/blob/v2.44.0/Documentation/git-status.txt#L278-L286
+    canonical_language: en
+    applies_to: [git, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-git-244-status-untracked-scope
     title: "Git v2.44.0 - status untracked modes and porcelain path output"
     tier: A

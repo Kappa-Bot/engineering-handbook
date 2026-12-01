@@ -318,6 +318,19 @@ sources:
     volatility: medium
     reuse: synthesize-and-link
 
+  - id: src-python-312-memoryview-cast
+    title: "Python 3.12 memoryview.cast - shape and shared buffer"
+    tier: A
+    kind: official-documentation
+    url: https://docs.python.org/3.12/library/stdtypes.html#memoryview.cast
+    canonical_language: en
+    applies_to: [python, api-contracts, buffers]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-python-312-struct-field-representation
     title: "Python 3.12 struct - byte order, size and alignment"
     tier: A

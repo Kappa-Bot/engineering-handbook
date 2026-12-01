@@ -1480,6 +1480,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-python-312-argparse-filetype-output
+    title: "Python 3.12 argparse FileType and file opening"
+    tier: A
+    kind: official-documentation
+    url: https://docs.python.org/3.12/library/argparse.html#filetype-objects
+    canonical_language: en
+    applies_to: [python, command-line, output-files]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-python-312-argparse-allow-abbrev
     title: "Python 3.12 argparse - allow_abbrev"
     tier: A

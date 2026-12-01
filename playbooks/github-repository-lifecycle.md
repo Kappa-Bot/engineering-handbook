@@ -3,10 +3,11 @@ id: pb-github-repository-lifecycle
 kind: playbook
 status: active
 owner: engineering
-version: "0.4"
+version: "0.5"
 applies_to:
   - github-repositories
 sources:
+  - src-git-244-update-ref-transaction
   - src-github-pull-request-merges
   - src-github-auto-delete-branches
   - src-github-rulesets
@@ -121,6 +122,13 @@ non-persistent branch
 The closure check also accounts for open task PRs, worktrees and local/stash state when those are part of the initiative. A release or initiative is not cleanly closed merely because the default branch is green while unexplained task refs still carry unresolved work.
 
 Do not force-delete or force-move refs to satisfy the allowlist. The purpose is to resolve work and authority, not to erase evidence.
+
+When an already authorized local operation updates several Git refs together,
+include each expected old object ID in the `update-ref` transaction. In a
+disposable repository, make one expected ID stale and inspect every affected
+ref after the rejection. Repeat with all expected IDs current and verify
+every resulting ID. Record the final refs alongside the command status.
+See `src-git-244-update-ref-transaction`.
 
 ## 4. Use auto-merge only when merge requirements exist
 

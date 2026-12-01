@@ -4,9 +4,9 @@ The Engineering Handbook is the canonical cross-repository engineering layer of 
 
 ## Identity and compatibility
 
-- The active repository during Genesis is `Kappa-Bot/engineering-handbook` (GitHub repository ID `1335167910`). Keep the managed skill name `engineering-handbook`, artifact IDs, bootstrap paths, Python module, schemas and historical ADRs compatible. The `source_repository` field of existing v1/v2 install manifests records the historical repository identity. Installers use a separately verified locator.
+- The canonical repository is `Kappa-Bot/melodiq-mindset` (GitHub repository ID `1335167910`). Keep the managed skill name `engineering-handbook`, artifact IDs, bootstrap paths, Python module, schemas and historical ADRs compatible. The `source_repository` field of existing v1/v2 install manifests records the historical repository identity. Installers use a separately verified locator.
 - ChatGPT retrieves canonical engineering sources through its private knowledge router. Codex uses the managed local router and its verified snapshot. Open only the business modules and engineering sources relevant to the task, and link to the canonical policy when extending distribution.
-- The planned transition to `Kappa-Bot/melodiq-mindset` follows the completion of Genesis and its independent final audit. Preserve the repository ID and Git history. Verify the new direct locator, repository ID and expected `main` SHA after the administrative rename. [Explicit locator migration procedure](playbooks/handbook-discovery-and-update.md#explicit-repository-locator-migration)
+- The repository moved after Genesis and its independent audit. The original repository ID and history identify the same source. Verify the direct locator, repository ID and expected `main` SHA when adopting a publication. [Explicit locator migration procedure](playbooks/handbook-discovery-and-update.md#explicit-repository-locator-migration)
 - Run installs, migrations and refreshes explicitly using the manual, reversible procedure.
 - Regenerate and verify the canonical catalog projections and compiled discovery together before merging source changes. A name or branch change is not evidence of completed installation, migration or audit.
 

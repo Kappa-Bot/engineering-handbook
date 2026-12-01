@@ -1,6 +1,6 @@
 # Kappa-Bot Engineering Global Instructions
 
-Canonical source: `Kappa-Bot/engineering-handbook` (GitHub repository ID `1335167910`). Preserve the managed `engineering-handbook` router and manifest identity when verifying a later locator change. Use the explicitly verified locator for manual updates.
+Canonical source: `Kappa-Bot/melodiq-mindset` (GitHub repository ID `1335167910`). Preserve the managed `engineering-handbook` router and historical manifest identity. Use the explicitly verified locator for manual updates.
 
 The Engineering Handbook governs all engineering/repository work. Keep this file small: trivial local work may be decided by this baseline plus repo-local authority, while specialized procedures belong in focused handbook artifacts loaded only when relevant.
 
@@ -52,7 +52,7 @@ The Engineering Handbook governs all engineering/repository work. Keep this file
 
 ## Supabase database branches
 
-**Edgard's explicit prior authorization is required to create any Supabase database branch.** Record the exact project, branch, purpose, scope, lifecycle and cost boundary. The guard covers free, included-quota, paid and temporary branches, including creation triggered by integrations or automation. Check Git and Preview side effects. Stop the operation if unauthorized branch creation cannot be ruled out. Persistent paid remote database topology defaults to **Production only**. Read the Supabase database branches section of `references/policies/agent-operating-model.md` in the selected installed Handbook skill or `policies/agent-operating-model.md` in the selected checkout. The [published policy](https://github.com/Kappa-Bot/engineering-handbook/blob/main/policies/agent-operating-model.md#supabase-database-branches) is available for explicit discovery.
+**Edgard's explicit prior authorization is required to create any Supabase database branch.** Record the exact project, branch, purpose, scope, lifecycle and cost boundary. The guard covers free, included-quota, paid and temporary branches, including creation triggered by integrations or automation. Check Git and Preview side effects. Stop the operation if unauthorized branch creation cannot be ruled out. Persistent paid remote database topology defaults to **Production only**. Read the Supabase database branches section of `references/policies/agent-operating-model.md` in the selected installed Handbook skill or `policies/agent-operating-model.md` in the selected checkout. The [published policy](https://github.com/Kappa-Bot/melodiq-mindset/blob/main/policies/agent-operating-model.md#supabase-database-branches) is available for explicit discovery.
 
 Canonical policy IDs:
 `pol-agent-operating-model`, `pol-workspace-git-hygiene`, `pol-reuse-first`, `pol-verification-definition-of-done`, `pol-truthful-engineering`.

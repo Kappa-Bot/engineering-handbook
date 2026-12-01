@@ -4,7 +4,7 @@ Ejecuta esta adopción en el **Windows local del usuario**, sin Cloud Work, sin 
 
 ## Fuente y objetivo
 
-- Fuente: `Kappa-Bot/engineering-handbook` `main` actualizado.
+- Fuente: `Kappa-Bot/melodiq-mindset` `main` actualizado.
 - Normativa: `playbooks/open-design-local-adoption.md`.
 - Kit: `brands/melodiq-systems/open-design/`.
 - Resultado: instalar/configurar OpenDesign en Windows de forma segura, importar el sistema corporativo como **copia derivada**, abrir/revisar el one-pager local y generar una muestra A4 de prueba con datos ficticios.

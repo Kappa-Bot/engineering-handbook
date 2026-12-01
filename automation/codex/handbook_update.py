@@ -1055,7 +1055,7 @@ def install(
     if override.exists() and override.read_text(encoding="utf-8").strip():
         raise UpdateBlocked("AGENTS.override.md shadows global instructions; reconcile it explicitly before enrollment")
     config_path = bootstrap / "config.json"
-    config = {"schema": "handbook-install/v2", "remote": CANONICAL_REMOTE, "bootstrap": str(bootstrap),
+    config = {"schema": "handbook-install/v2", "remote": REPOSITORY_LOCATIONS["mindset"], "bootstrap": str(bootstrap),
               "target": str(skills_home / "engineering-handbook"), "codex_home": str(codex_home),
               "git_executable": shutil.which("git")}
     if not config["git_executable"]:
@@ -1064,7 +1064,7 @@ def install(
         # A locator change is never inferred from redirects, a clone path or
         # remote output. Preserve the installed choice unless the owner
         # explicitly selects an allowed locator and pins the published SHA.
-        previous_remote = CANONICAL_REMOTE
+        previous_remote = config["remote"]
         if config_path.exists():
             prior = read_json(config_path)
             if (any(prior.get(key) != config[key] for key in ("schema", "bootstrap", "target", "codex_home"))

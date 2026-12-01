@@ -1415,6 +1415,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-python-312-bisect-insertion-membership
+    title: "Python bisect sorted insertion boundaries"
+    tier: A
+    kind: official-documentation
+    url: https://docs.python.org/3.12/library/bisect.html#bisect.bisect_left
+    canonical_language: en
+    applies_to: [python, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-python-312-counter-zero-counts
     title: "Python collections.Counter zeros and equality"
     tier: A

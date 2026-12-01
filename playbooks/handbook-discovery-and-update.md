@@ -3,9 +3,9 @@ id: pb-handbook-discovery-and-update
 kind: playbook
 status: active
 owner: engineering
-version: "1.12"
+version: "1.13"
 applies_to: [engineering-handbook, codex, developer-workstations, all-repositories]
-sources: [src-openai-codex-hooks, src-openai-codex-skills, src-openai-codex-agents, src-python-312-tokenize-source-encoding]
+sources: [src-openai-codex-hooks, src-openai-codex-skills, src-openai-codex-agents, src-python-312-tokenize-source-encoding, src-python-312-bisect-insertion-membership]
 last_verified: 2026-11-30
 review_due: 2027-02-19
 ---
@@ -15,6 +15,13 @@ review_due: 2027-02-19
 Operational owner for [ADR 0012](../decisions/0012-handbook-discovery-and-safe-preflight-update.md). Model/effort decisions remain in [the runtime Standard](../standards/agent-runtime-routing.md); this page does not duplicate that matrix.
 
 ## Three views, one set of identities
+
+When an existing Python discovery adapter locates an exact identifier with
+`bisect_left`, verify the index is in bounds and compare the stored identifier
+with the requested value. An absent identifier can have an insertion point
+inside the table. Include misses before, between and after entries and check
+the promised result for a duplicate key.
+See `src-python-312-bisect-insertion-membership`.
 
 | Need | Entry point | What it proves |
 | --- | --- | --- |

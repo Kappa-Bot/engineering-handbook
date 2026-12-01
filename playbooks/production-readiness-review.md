@@ -3,11 +3,12 @@ id: pb-production-readiness-review
 kind: playbook
 status: active
 owner: engineering
-version: "0.8"
+version: "0.9"
 applies_to:
   - production-readiness
   - production-releases
 sources:
+  - src-whatwg-html-img-complete-state-receipt
   - src-whatwg-dom-abort-signal-event-listener-registration
   - src-dotnet-10-channel-writer-trycomplete-fault
   - src-dotnet-10-channel-reader-completion-receipt
@@ -72,6 +73,8 @@ Separate:
 - physical/native/manual checks.
 
 ## 5. Runtime operability
+
+When a browser readiness check uses `HTMLImageElement.complete`, verify the actual image load or error and any decoded dimensions the surface needs. Both a decoded image and a broken image can be complete, so exercise each terminal result in the receiving interface. See `src-whatwg-html-img-complete-state-receipt`.
 
 When a browser interaction uses an abort signal to manage an event listener, verify a real action before and after the abort. Include a signal already aborted at registration and a separate ordinary listener that should continue to receive the action. See `src-whatwg-dom-abort-signal-event-listener-registration`.
 

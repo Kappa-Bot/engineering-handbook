@@ -7507,6 +7507,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-whatwg-html-img-complete-state-receipt
+    title: "HTML image.complete at successful and failed receivers"
+    tier: A
+    kind: official-standard
+    url: https://html.spec.whatwg.org/multipage/embedded-content.html#dom-img-complete
+    canonical_language: en
+    applies_to: [web-platform, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-whatwg-html-image-natural-width-density
     title: "WHATWG HTML \u2014 image natural dimensions"
     tier: A

@@ -3,13 +3,14 @@ id: pb-search-visibility-service-operations
 kind: playbook
 status: active
 owner: engineering
-version: "1.6"
+version: "1.7"
 applies_to:
   - marketing-workflows
   - client-business-websites
   - public-marketing-websites
   - organic-search-services
 sources:
+  - src-whatwg-html-domparser-xml-error-document
   - src-whatwg-html-history-state-methods
   - src-whatwg-html-document-title
   - src-whatwg-html-noscript-parser-state
@@ -73,6 +74,14 @@ Capture: legal/trading name, brand variants, business model, country/regions, ph
 **Sector gate:** if the client cannot verify a service, area, qualification, opening hours, price, team member or case study, the content must omit or qualify that claim. For regulated sectors, require client/legal review before publication. A local landing page is justified by real differentiated information and user intent, **not** by multiplying city names.
 
 ## 2. Discovery and commercial baseline (T01)
+
+When a sitemap audit parses XML with `DOMParser.parseFromString()`, inspect
+the returned document for an XML parsing error and verify the expected sitemap
+root and namespace before reading `loc` entries. A malformed body can return a
+document with a parser-generated error element. Include a valid empty sitemap
+and a valid extension element whose local name also happens to be
+`parsererror`.
+See `src-whatwg-html-domparser-xml-error-document`.
 
 **IndexNow intake is mandatory for SEO/AEO/GEO engagements:** record whether the client has a publicly indexable canonical domain, whether its provider/CMS already sends IndexNow notifications, the actual canonical-host key and any receipts, and who authorizes domain changes, notification delivery and compute spend. Record ineligibility as `N/A`, missing access as `OWNER ACTION`, and inaccessible provider diagnostics as `NOT RUN`; never silently assume notifications work.
 

@@ -8267,6 +8267,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-whatwg-html-domparser-xml-error-document
+    title: "WHATWG HTML DOMParser.parseFromString XML error document"
+    tier: A
+    kind: official-specification
+    url: https://html.spec.whatwg.org/multipage/dynamic-markup-insertion.html#dom-domparser-parsefromstring
+    canonical_language: en
+    applies_to: [web-platform, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-google-sitemaps
     title: "Google Search Central - Build and submit a sitemap"
     tier: A

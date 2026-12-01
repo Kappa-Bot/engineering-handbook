@@ -1116,6 +1116,19 @@ sources:
     volatility: medium
     reuse: synthesize-and-link
 
+  - id: src-dotnet-10-ziparchive-dispose
+    title: "ZipArchive.Dispose completes writing the archive"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/dotnet/api/system.io.compression.ziparchive.dispose?view=net-10.0#system-io-compression-ziparchive-dispose
+    canonical_language: en
+    applies_to: [dotnet, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-dotnet-ziparchive-getentry
     title: "Microsoft .NET - ZipArchive.GetEntry and multiple matching member names"
     tier: A

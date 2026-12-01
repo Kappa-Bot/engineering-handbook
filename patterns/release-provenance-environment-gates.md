@@ -3,12 +3,13 @@ id: pat-release-provenance-environment-gates
 kind: pattern
 status: active
 owner: engineering
-version: "0.6"
+version: "0.7"
 applies_to:
   - ci-cd
   - deployments
   - production-releases
 sources:
+  - src-git-244-mailmap-display-authority
   - src-git-244-checkout-index-temp-mapping
   - src-github-deployment-environments
   - src-github-actions-security
@@ -27,6 +28,8 @@ review_due: 2027-02-15
 Make it possible to answer exactly what was deployed, where, with which protected context and what happened afterwards.
 
 ## Release identity
+
+When Git release evidence includes an author identity, record which view the receiver uses. A mailmap can change the name or email presented by a report. Verify the raw commit and the mapped display against an owned control when provenance depends on the distinction. See `src-git-244-mailmap-display-authority`.
 
 Prefer deployment from an immutable commit/build identity.
 

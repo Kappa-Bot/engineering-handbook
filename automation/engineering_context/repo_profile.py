@@ -102,11 +102,7 @@ def _walk_files(root: Path, start: Path, max_depth: int | None = None) -> list[P
                     or os.path.normcase(name).startswith(".env")
                     or name.endswith((".pyc", ".pyo"))):
                 continue
-            try:
-                relative_depth = len(path.relative_to(root).parts)
-            except ValueError:
-                continue
-            if max_depth is None or relative_depth <= max_depth:
+            if max_depth is None or current_depth < max_depth:
                 files.append(path)
     return files
 

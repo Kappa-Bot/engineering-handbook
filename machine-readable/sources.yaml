@@ -2520,6 +2520,32 @@ sources:
     volatility: medium
     reuse: synthesize-and-link
 
+  - id: src-dotnet-10-incrementalhash-current
+    title: ".NET 10 IncrementalHash.GetCurrentHash - read the accumulated hash"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/dotnet/api/system.security.cryptography.incrementalhash.getcurrenthash?view=net-10.0#system-security-cryptography-incrementalhash-getcurrenthash
+    canonical_language: en
+    applies_to: [dotnet, artifact-verification, supply-chain]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-dotnet-10-incrementalhash-reset
+    title: ".NET 10 IncrementalHash.GetHashAndReset - read and reset the accumulator"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/dotnet/api/system.security.cryptography.incrementalhash.gethashandreset?view=net-10.0#system-security-cryptography-incrementalhash-gethashandreset
+    canonical_language: en
+    applies_to: [dotnet, artifact-verification, supply-chain]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-microsoft-windows-powershell-51-tee-object
     title: "Windows PowerShell 5.1 Tee-Object - file and downstream pipeline"
     tier: A

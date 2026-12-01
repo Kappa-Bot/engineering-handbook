@@ -3,12 +3,14 @@ id: std-dependency-supply-chain-baseline
 kind: standard
 status: active
 owner: engineering
-version: "0.20"
+version: "0.21"
 applies_to:
   - repositories-with-third-party-dependencies
   - ci-cd
   - agent-tooling
 sources:
+  - src-dotnet-10-incrementalhash-current
+  - src-dotnet-10-incrementalhash-reset
   - src-microsoft-windows-powershell-51-tee-object
   - src-microsoft-powershell-76-tee-object
   - src-cpython-3122-zipfile-shared-seek
@@ -187,6 +189,15 @@ repeat, read each required occurrence through its own `ZipInfo` object
 until EOF. Keep established artifact digest and provenance verification
 where required. See
 `src-python-312-zipfile-full-crc-readback`.
+
+When a .NET artifact verifier records a prefix digest and continues hashing
+on the same `IncrementalHash` instance, check which bytes its final digest
+covers. `GetCurrentHash()` reads the digest and preserves accumulated data.
+`GetHashAndReset()` returns the digest and resets the accumulator, so a
+later digest covers only bytes appended since that reset. Compare the
+checkpoint and final digest with independent hashes of the prefix,
+remaining bytes and complete artifact. See `src-dotnet-10-incrementalhash-current` and
+`src-dotnet-10-incrementalhash-reset`.
 
 When signed build provenance is part of distribution acceptance, match the
 digest computed from the received artifact bytes to the attestation subject.

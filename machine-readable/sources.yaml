@@ -1402,6 +1402,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-python-312-graphlib-cycle-recovery
+    title: "Python graphlib recovery after a cycle"
+    tier: A
+    kind: official-documentation
+    url: https://docs.python.org/3.12/library/graphlib.html#graphlib.TopologicalSorter.prepare
+    canonical_language: en
+    applies_to: [python, dependencies, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-python-312-asyncio-task-group
     title: "Python 3.12 - Task groups, cancellation and grouped failures"
     tier: A

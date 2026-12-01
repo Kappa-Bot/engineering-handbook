@@ -3,11 +3,12 @@ id: pat-risk-based-verification-matrix
 kind: pattern
 status: active
 owner: engineering
-version: "0.32"
+version: "0.33"
 applies_to:
   - verification-plans
   - test-strategies
 sources:
+  - src-python-312-graphlib-cycle-recovery
   - src-python-312-argparse-partial-options
   - src-python-312-argparse-allow-abbrev
   - src-rfc-8297-early-hints
@@ -350,6 +351,8 @@ include a control with a full option name at each boundary. See
 `src-python-312-argparse-allow-abbrev`.
 
 ## Status vocabulary
+
+When a Python dependency runner handles a cycle from `TopologicalSorter.prepare()`, verify what its consumer actually receives. Ready nodes can still be processed until the cycle blocks further progress. Check the delivered independent work and the work that remains blocked against the runner's failure policy. See `src-python-312-graphlib-cycle-recovery`.
 
 Prefer:
 

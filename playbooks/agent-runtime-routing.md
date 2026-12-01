@@ -3,12 +3,13 @@ id: pb-agent-runtime-routing
 kind: playbook
 status: active
 owner: engineering
-version: "2.3"
+version: "2.4"
 applies_to:
   - all-repositories
   - codex
   - multi-agent-execution
 sources:
+  - src-python-312-chainmap-layered-receiver
   - src-python-312-filefinder-refresh
   - src-python-312-contextlib-suppress-groups
   - src-python-312-entrypoint-metadata
@@ -133,6 +134,8 @@ Wait for both; deduplicate findings, verify them against the diff, then report b
 ```
 
 ## 5. Send one compact dispatch
+
+When an existing Python runtime uses ChainMap for scoped configuration, verify which layer supplies the visible value and which owns its mutations. Lookups can find fallback layers. Writes and deletions address the first mapping. Check the actual consumer after adding and removing a local override. See `src-python-312-chainmap-layered-receiver`.
 
 ```text
 Delegation authorization: exact user/repo/skill reference.

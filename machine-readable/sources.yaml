@@ -6038,6 +6038,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-whatwg-xhr-formdata-submit-button-receipt
+    title: "WHATWG FormData constructor with an explicit submitter"
+    tier: A
+    kind: official-standard
+    url: https://xhr.spec.whatwg.org/#dom-formdata
+    canonical_language: en
+    applies_to: [operator-console, forms]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-whatwg-html-form-reset
     title: "WHATWG HTML Living Standard - Resetting a form"
     tier: A

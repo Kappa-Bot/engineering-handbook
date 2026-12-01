@@ -5843,6 +5843,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-w3c-css-variables-computed-value-invalid
+    title: "W3C CSS Custom Properties \u2014 invalid at computed-value time"
+    tier: A
+    kind: official-specification
+    url: https://www.w3.org/TR/css-variables-1/#invalid-at-computed-value-time
+    canonical_language: en
+    applies_to: [web-platform, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-w3c-css-cascade5-layer-priority
     title: "W3C CSS Cascade 5 layer priority for normal and important declarations"
     tier: A

@@ -3,10 +3,11 @@ id: pol-verification-definition-of-done
 kind: policy
 status: active
 owner: engineering
-version: "0.2"
+version: "0.3"
 applies_to:
   - all-repositories
 sources:
+  - src-node-24-subtest-parent-lifetime
   - src-python-312-unittest-named-loader-errors
 last_verified: 2026-08-15
 review_due: 2027-02-15
@@ -111,6 +112,13 @@ A concise handoff SHOULD include:
 - Git/workspace state if material.
 
 Do not use confidence, agent self-report, or code appearance as substitutes for verification evidence.
+
+When an existing Node test gate depends on asynchronous subtest completion,
+verify the result under the actual runner. An asynchronous parent can finish
+with outstanding work. Compare a native cancellation case with an awaited
+case and read the actual exit, disposition and receiver evidence. Scope the
+result to the tested parent and child lifecycle. See
+`src-node-24-subtest-parent-lifetime`.
 
 ## Agent context contract
 

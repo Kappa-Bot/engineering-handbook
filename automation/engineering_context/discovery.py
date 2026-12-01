@@ -638,6 +638,7 @@ def build_discovery(
 def search(index: dict, query: str, *, limit: int = 8, historical: bool = False) -> list[dict]:
     exact_id = query.strip().translate(_ASCII_CASE_FOLD)
     query_terms = sorted(set(_terms(query)))
+    long_query = set(query_terms) if len(query_terms) >= 48 else None
     all_documents = index["documents"]
     hidden = set() if historical else {doc["id"] for doc in all_documents if doc["status"] in HISTORICAL}
     documents = [doc for doc in all_documents if doc["id"] not in hidden]
@@ -646,7 +647,10 @@ def search(index: dict, query: str, *, limit: int = 8, historical: bool = False)
     matches = []
     for doc in documents:
         terms = doc["terms"].keys()
-        matched = [term for term in query_terms if term in terms]
+        if long_query is None:
+            matched = [term for term in query_terms if term in terms]
+        else:
+            matched = sorted(long_query & terms)
         if matched or doc["id"] == exact_id:
             matches.append((doc, matched))
             for term in matched:

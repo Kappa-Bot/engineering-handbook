@@ -3,11 +3,12 @@ id: pat-source-of-truth-boundaries
 kind: pattern
 status: active
 owner: engineering
-version: "0.1"
+version: "0.2"
 applies_to:
   - data-backed-products
   - integrated-systems
 sources:
+  - src-rust-195-from-utf8-lossy-replacement
   - src-nist-ssdf-11
 last_verified: 2026-08-15
 review_due: 2027-02-15
@@ -38,6 +39,12 @@ Examples:
 - billing may be owned by a payment provider while the app stores normalized entitlement state;
 - operational records may be owned by the application database while analytics/search indexes are derived;
 - deployment truth belongs to the deployment platform/environment, not to a successful build alone.
+
+When a Rust product displays bytes using String::from_utf8_lossy, preserve
+the original bytes wherever identity or exact recovery matters. Compare
+valid UTF-8 with two distinct invalid byte sequences that yield the same
+replacement rendering. Verify the strict decode and the actual display value
+under the intended policy. See `src-rust-195-from-utf8-lossy-replacement`.
 
 ## Rules of thumb
 

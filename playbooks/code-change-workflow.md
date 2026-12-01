@@ -3,13 +3,14 @@ id: pb-code-change-workflow
 kind: playbook
 status: active
 owner: engineering
-version: "0.3"
+version: "0.4"
 applies_to:
   - application-repositories
   - services
   - libraries
   - engineering-tooling
 sources:
+  - src-dotnet-10-datarow-field-dbnull
   - src-microsoft-powershell-pipeline-property-binding
   - src-nist-ssdf-11
   - src-powershell-76-switch-binding
@@ -89,6 +90,12 @@ only for the key can therefore run on an explicit false. Exercise omission,
 true, false and a splatted false through the wrapper in each supported
 edition. Read the resulting receiver output.
 See `src-powershell-76-switch-binding` and `src-powershell-51-switch-binding`.
+
+When changing a .NET DataRow receiver, check how the chosen Field type reads
+a database-null value. Exercise DBNull through a nullable receiver and a
+required receiver, then read a present typed value. Keep the existing
+contract for missing and valid values. See
+`src-dotnet-10-datarow-field-dbnull`.
 
 ## Navigation and exceptions
 

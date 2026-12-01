@@ -3,11 +3,12 @@ id: pb-modern-web-platform-workflow
 kind: playbook
 status: active
 owner: engineering
-version: "1.20"
+version: "1.21"
 applies_to:
   - user-facing-web-surfaces
   - browser-platform-changes
 sources:
+  - src-whatwg-dom-composed-event-path
   - src-whatwg-html-messageport-start
   - src-whatwg-html-iframe-lazy-loading
   - src-modern-web-guidance
@@ -133,6 +134,12 @@ receipts, including recovery after clearing the dialog's own `inert`.
 See `src-whatwg-html-modal-dialog-inert-subtrees`.
 
 Do not import unpinned CDN polyfills or copy node_modules files. Use a reviewed pinned dependency only if it is the best compatible solution; no automatic polyfill for an optional enhancement. Browser built-in AI, WebMCP and experimental features require their own authority/support/data review; custom product agents do not make them necessary.
+
+When an outer listener consumes clicks from an existing shadow component,
+verify event.target and composedPath from the actual listener scope. Compare
+open and closed roots under real interaction. Keep internal component
+evidence and externally observed host evidence scoped to their recipients.
+See `src-whatwg-dom-composed-event-path`.
 
 ## 5. Verify the whole affected behavior
 

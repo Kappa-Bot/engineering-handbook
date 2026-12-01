@@ -3,12 +3,13 @@ id: pb-marketing-context-and-content
 kind: playbook
 status: active
 owner: engineering
-version: "0.1"
+version: "0.2"
 applies_to:
   - marketing-workflows
   - public-marketing-websites
   - client-business-websites
 sources:
+  - src-python-312-template-missing-placeholders
   - src-marketingskills
 last_verified: 2026-11-09
 review_due: 2027-02-09
@@ -54,6 +55,13 @@ Review in order: message clarity, match to intent, factual proof, action clarity
 For each material competitor claim, record source URL, observation date, region/plan if relevant, and one of **observed / inferred / not observed**. “Not found on the inspected pages” is not “they do not offer it.” Separate the factual difference from its possible customer implication. Recheck changing prices/features before comparing publicly; avoid fabricated weaknesses, deceptive access or unauthorized account/contact actions.
 
 Build collateral for a specific decision: a short proposal, one-page comparison, objection response or demo sequence. State the customer's next action early; explain current capabilities and boundaries rather than promising every possible integration. A demo script identifies real, simulated and unavailable steps. Any ROI example has explicit assumptions and is not a guaranteed saving. Channel qualification and handoff use `pb-lead-qualification-and-handoff`.
+
+When an existing document renderer uses Python string.Template, check the
+exported document for unresolved required fields. A preview through
+safe_substitute can retain a placeholder. Exercise a missing field, a
+deliberately escaped currency sign and a complete approved fixture. Check
+the actual artifact before certifying readiness. See
+`src-python-312-template-missing-placeholders`.
 
 ## 4. Verify and maintain
 

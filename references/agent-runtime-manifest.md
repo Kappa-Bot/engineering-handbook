@@ -3,12 +3,13 @@ id: ref-agent-runtime-manifest
 kind: reference
 status: active
 owner: engineering
-version: "1.2"
+version: "1.3"
 applies_to:
   - agentic-workflows
   - multi-agent-execution
   - codex
 sources:
+  - src-python-312-contextvars-copy-and-run
   - src-powershell-51-common-error-action
   - src-powershell-76-common-error-action
   - src-openai-codex-agents
@@ -108,6 +109,12 @@ delivery. `Ignore` can suppress both. Compare the two with `Continue` using
 an owned error and a following action. Record the edition and the result of
 that action in the worker handoff.
 See `src-powershell-51-common-error-action` and `src-powershell-76-common-error-action`.
+
+When a Python harness copies its execution context for a worker, verify the
+actual bindings before and after the callback. Distinguish rebinding inside
+the copied context from changing a mutable value held by both contexts.
+Scope any isolation claim to the values observed. See
+`src-python-312-contextvars-copy-and-run`.
 
 ## Dispatch template
 

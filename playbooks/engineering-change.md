@@ -3,10 +3,11 @@ id: pb-engineering-change
 kind: playbook
 status: active
 owner: engineering
-version: "0.7"
+version: "0.8"
 applies_to:
   - all-repositories
 sources:
+  - src-dotnet-10-arraypool-rent-minimum
   - src-dotnet-10-file-openwrite-tail
   - src-ponytail
   - src-openai-codex-subagents
@@ -279,6 +280,12 @@ When changing CI or repository automation, verification includes the automation 
 Do not declare CI “optimized” from YAML inspection alone.
 
 Use `std-testing-release-quality-baseline`, `pat-risk-based-verification-matrix` and `pb-quality-release-review` for material CI/release changes.
+
+When a .NET consumer reads data from a rented array, verify the logical
+populated length and the actual receiver bytes. A rental can provide more
+capacity than requested. Use owned marker bytes beyond the payload to
+distinguish a complete receiver contract from a full-capacity read. See
+`src-dotnet-10-arraypool-rent-minimum`.
 
 ## 7. Review and PR
 

@@ -986,6 +986,19 @@ sources:
     volatility: medium
     reuse: synthesize-and-link
 
+  - id: src-python-312-bounded-semaphore-release
+    title: "Python 3.12 bounded semaphore permit release"
+    tier: A
+    kind: official-documentation
+    url: https://docs.python.org/3.12/library/threading.html#threading.BoundedSemaphore
+    canonical_language: en
+    applies_to: [python, concurrency, capacity]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-dotnet-10-blockingcollection-complete-adding
     title: ".NET 10 BlockingCollection.CompleteAdding - close additions"
     tier: A
@@ -1019,6 +1032,19 @@ sources:
     url: https://learn.microsoft.com/en-us/dotnet/api/system.collections.concurrent.blockingcollection-1.iscompleted?view=net-10.0
     canonical_language: en
     applies_to: [dotnet, queues, operability]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-dotnet-10-arraypool-rent-minimum
+    title: "NET 10 ArrayPool Rent capacity and logical payload"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/dotnet/api/system.buffers.arraypool-1.rent?view=net-10.0#system-buffers-arraypool-1-rent(system-int32)
+    canonical_language: en
+    applies_to: [dotnet, buffers, memory]
     status: active
     last_verified: 2026-12-01
     review_due: 2027-06-01
@@ -1233,6 +1259,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-python-312-defaultdict-read-init
+    title: "Python 3.12 defaultdict lookup and factory"
+    tier: A
+    kind: official-documentation
+    url: https://docs.python.org/3.12/library/collections.html#defaultdict-objects
+    canonical_language: en
+    applies_to: [python, data-state, collections]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-python-312-threading-local-data
     title: "Python 3.12 threading - thread-local data"
     tier: A
@@ -1253,6 +1292,19 @@ sources:
     url: https://github.com/python/cpython/blob/v3.12.2/Lib/_threading_local.py#L107-L128
     canonical_language: en
     applies_to: [python, threads, data-integrity]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-python-312-contextvars-copy-and-run
+    title: "Python 3.12 ContextVar bindings and shallow context copy"
+    tier: A
+    kind: official-documentation
+    url: https://docs.python.org/3.12/library/contextvars.html#contextvars.Context
+    canonical_language: en
+    applies_to: [python, agent-runtime, context-state]
     status: active
     last_verified: 2026-12-01
     review_due: 2027-06-01
@@ -1292,6 +1344,19 @@ sources:
     url: https://docs.python.org/3.12/library/unittest.mock.html#unittest.mock.AsyncMock.assert_awaited
     canonical_language: en
     applies_to: [python, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-python-312-mock-patch-consumer-binding
+    title: "Python 3.12 unittest.mock patch and lookup scope"
+    tier: A
+    kind: official-documentation
+    url: https://docs.python.org/3.12/library/unittest.mock.html#where-to-patch
+    canonical_language: en
+    applies_to: [python, testing, dependency-binding]
     status: active
     last_verified: 2026-12-01
     review_due: 2027-06-01
@@ -2351,6 +2416,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-python-312-weakkey-equal-key-lifetime
+    title: "Python 3.12 WeakKeyDictionary equivalent-key reference lifecycle"
+    tier: A
+    kind: official-documentation
+    url: https://docs.python.org/3.12/library/weakref.html#weakref.WeakKeyDictionary
+    canonical_language: en
+    applies_to: [python, collections, lifecycle]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-python-312-lru-cache-concurrent-miss
     title: "Python 3.12 - lru_cache and concurrent calls before a result is stored"
     tier: A
@@ -2962,6 +3040,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-dotnet-10-datarow-field-dbnull
+    title: "NET 10 DataRow.Field nullable and required reads"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/dotnet/api/system.data.datarowextensions.field?view=net-10.0#system-data-datarowextensions-field-1(system-data-datarow-system-string)
+    canonical_language: en
+    applies_to: [dotnet, typed-data, data-shape]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-dotnet-10-hashset-lookup-stored-value
     title: ".NET HashSet.TryGetValue and the stored value"
     tier: A
@@ -3497,6 +3588,19 @@ sources:
     volatility: high
     reuse: synthesize-and-link
 
+  - id: src-python-312-template-missing-placeholders
+    title: "Python 3.12 string.Template missing placeholders"
+    tier: A
+    kind: official-documentation
+    url: https://docs.python.org/3.12/library/string.html#template-strings
+    canonical_language: en
+    applies_to: [python, commercial-content, document-verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-ecc
     title: "ECC - selective agent workflow reference (Affaan Mustafa)"
     tier: B
@@ -3645,6 +3749,19 @@ sources:
     volatility: high
     reuse: synthesize-and-link
 
+  - id: src-python-312-configparser-literal-values
+    title: "Python 3.12 ConfigParser interpolation and raw retrieval"
+    tier: A
+    kind: official-documentation
+    url: https://docs.python.org/3.12/library/configparser.html#interpolation-of-values
+    canonical_language: en
+    applies_to: [python, config, local-adoption]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-python-312-venv-running-prefix
     title: "Python 3.12 venv interpreter and prefixes"
     tier: A
@@ -3691,6 +3808,19 @@ sources:
     url: https://docs.python.org/3.12/library/inspect.html#inspect.getattr_static
     canonical_language: en
     applies_to: [python, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-python-312-filefinder-refresh
+    title: "Python 3.12 FileFinder cache refresh"
+    tier: A
+    kind: official-documentation
+    url: https://docs.python.org/3.12/library/importlib.html#importlib.machinery.FileFinder
+    canonical_language: en
+    applies_to: [python, tool-discovery, filesystem]
     status: active
     last_verified: 2026-12-01
     review_due: 2027-06-01
@@ -4608,6 +4738,19 @@ sources:
     volatility: medium
     reuse: synthesize-and-link
 
+  - id: src-whatwg-dom-composed-event-path
+    title: "WHATWG DOM event composedPath and retargeting"
+    tier: A
+    kind: official-standard
+    url: https://dom.spec.whatwg.org/#dom-event-composedpath
+    canonical_language: en
+    applies_to: [web, components, events]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-whatwg-html-messageport-start
     title: "HTML MessagePort start and activation"
     tier: A
@@ -4803,6 +4946,19 @@ sources:
     volatility: high
     reuse: synthesize-and-link
 
+  - id: src-w3c-selection-api-native-input-change
+    title: "W3C Selection API events at element and document boundaries"
+    tier: A
+    kind: official-standard
+    url: https://www.w3.org/TR/selection-api/#dfn-fire-a-selectionchange-event
+    canonical_language: en
+    applies_to: [web, text-editing, accessibility]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-whatwg-html-input-commit-events
     title: "WHATWG HTML Living Standard - input and change event behaviors"
     tier: A
@@ -4853,6 +5009,19 @@ sources:
     last_verified: 2026-11-21
     review_due: 2027-02-21
     volatility: medium
+    reuse: synthesize-and-link
+
+  - id: src-w3c-css-cascade5-layer-priority
+    title: "W3C CSS Cascade 5 layer priority for normal and important declarations"
+    tier: A
+    kind: official-standard
+    url: https://www.w3.org/TR/2022/CR-css-cascade-5-20220113/#cascade-sort
+    canonical_language: en
+    applies_to: [web, cascade, visual-verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
     reuse: synthesize-and-link
 
   - id: src-w3c-css-overflow-wrap-intrinsic
@@ -5109,6 +5278,19 @@ sources:
     url: https://docs.python.org/3.12/library/weakref.html#weakref.finalize
     canonical_language: en
     applies_to: [python, lifecycle, performance]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-node-24-timerify-promise-completion
+    title: "Node v24.14.1 timerify timing through asynchronous settlement"
+    tier: A
+    kind: official-documentation
+    url: https://github.com/nodejs/node/blob/v24.14.1/doc/api/perf_hooks.md#L1795-L1835
+    canonical_language: en
+    applies_to: [node, performance, async]
     status: active
     last_verified: 2026-12-01
     review_due: 2027-06-01
@@ -6699,6 +6881,19 @@ sources:
     volatility: medium
     reuse: synthesize-and-link
 
+  - id: src-cpython-3122-sqlite-row-name-lookup
+    title: "CPython v3.12.2 sqlite Row repeated name lookup"
+    tier: A
+    kind: official-documentation
+    url: https://github.com/python/cpython/blob/v3.12.2/Modules/_sqlite/row.c#L128-L203
+    canonical_language: en
+    applies_to: [python, sqlite, result-shape]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-python-312-sqlite-executescript
     title: "Python 3.12 - sqlite3 executescript and legacy transaction control"
     tier: A
@@ -8167,6 +8362,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-rust-195-refcell-try-borrow-mut
+    title: "Rust 1.95 RefCell runtime borrow guard"
+    tier: A
+    kind: official-documentation
+    url: https://doc.rust-lang.org/1.95.0/std/cell/struct.RefCell.html#method.try_borrow_mut
+    canonical_language: en
+    applies_to: [rust, borrowing, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-rust-std-mutex-poison-recovery
     title: "Rust standard library - Mutex poisoning and clear_poison"
     tier: A
@@ -8216,6 +8424,19 @@ sources:
     status: active
     last_verified: 2026-11-30
     review_due: 2027-05-30
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-rust-195-from-utf8-lossy-replacement
+    title: "Rust 1.95 String.from_utf8_lossy replacement and borrowed values"
+    tier: A
+    kind: official-documentation
+    url: https://doc.rust-lang.org/1.95.0/std/string/struct.String.html#method.from_utf8_lossy
+    canonical_language: en
+    applies_to: [rust, text-decoding, data-integrity]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
     volatility: low
     reuse: synthesize-and-link
 
@@ -8291,6 +8512,19 @@ sources:
     url: https://docs.python.org/3.12/library/unittest.html#unittest.TestLoader.loadTestsFromName
     canonical_language: en
     applies_to: [python, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-node-24-subtest-parent-lifetime
+    title: "Node v24.14.1 test runner parent and outstanding subtests"
+    tier: A
+    kind: official-documentation
+    url: https://github.com/nodejs/node/blob/v24.14.1/doc/api/test.md#L110-L121
+    canonical_language: en
+    applies_to: [node, test-runner, execution-evidence]
     status: active
     last_verified: 2026-12-01
     review_due: 2027-06-01
@@ -8385,6 +8619,19 @@ sources:
     status: active
     last_verified: 2026-11-22
     review_due: 2027-05-22
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-python-312-struct-iter-unpack-record-size
+    title: "Python 3.12 struct.iter_unpack complete records"
+    tier: A
+    kind: official-documentation
+    url: https://docs.python.org/3.12/library/struct.html#struct.iter_unpack
+    canonical_language: en
+    applies_to: [python, api-contract, binary-input]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
     volatility: low
     reuse: synthesize-and-link
 

@@ -3,11 +3,12 @@ id: pat-interaction-continuity
 kind: pattern
 status: active
 owner: engineering
-version: "0.17"
+version: "0.18"
 applies_to:
   - user-facing-web-surfaces
   - interactive-web-controls
 sources:
+  - src-w3c-selection-api-native-input-change
   - src-whatwg-html-empty-navigation-response
   - src-rfc-9110
   - src-ecma402-list-format-parts
@@ -152,6 +153,13 @@ the next intended action. Compare an ordinary HTML navigation that creates
 a new document. Check a Fetch response separately when the workflow also
 uses Fetch. See `src-whatwg-html-empty-navigation-response` and §15.3.5
 of `src-rfc-9110`.
+
+When an existing text input needs to preserve an editing selection, exercise
+real keyboard selection and read the input's selection range. If a
+selectionchange handler drives the feature, observe the event target and
+delivered range. Include the separate document selection so a document-wide
+read cannot stand in for the input. See
+`src-w3c-selection-api-native-input-change`.
 
 ## Disclosures and search
 

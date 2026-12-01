@@ -3,10 +3,11 @@ id: pat-performance-budgeting
 kind: pattern
 status: active
 owner: engineering
-version: "0.31"
+version: "0.32"
 applies_to:
   - performance-sensitive-products
 sources:
+  - src-node-24-timerify-promise-completion
   - src-python-312-weakref-finalize-owner
   - src-w3c-resource-timing-buffer-full
   - src-w3c-wd-server-timing-exposure
@@ -337,6 +338,12 @@ buffered observer after `resourcetimingbufferfull`. Test subsequent
 collection after clearing the timeline. Record the observed gap between the
 requests and the entries each consumer receives. See
 `src-w3c-resource-timing-buffer-full`.
+
+When measuring a promise-returning function with Node timerify, verify when
+its actual function timing entry reaches the observer. Hold the completion,
+compare a synchronous control, then release the operation and read both its
+result and timing. Use the snapshot to describe the measured scope. See
+`src-node-24-timerify-promise-completion`.
 
 ## Budgets
 

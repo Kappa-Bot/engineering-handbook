@@ -3,12 +3,13 @@ id: pat-api-contract-evolution
 kind: pattern
 status: active
 owner: engineering
-version: "0.58"
+version: "0.59"
 applies_to:
   - http-apis
   - external-integrations
   - multi-consumer-interfaces
 sources:
+  - src-python-312-struct-iter-unpack-record-size
   - src-dotnet-10-base64-try-decode-destination
   - src-python-312-inspect-signature-wrapped
   - src-python-312-functools-wraps
@@ -636,6 +637,12 @@ inspection. Compare `follow_wrapped=False` when the wrapper itself
 adapts the arguments, then bind and invoke the intended interface with
 a controlled input. See `src-python-312-inspect-signature-wrapped` and
 `src-python-312-functools-wraps`.
+
+When a fixed-size Python binary record consumer requires the complete
+payload, include a trailing partial record. Verify what unpack_from can read
+at a selected offset and whether struct.iter_unpack rejects the incomplete
+full payload. Read back the exact decoded fields in the complete control.
+See `src-python-312-struct-iter-unpack-record-size`.
 
 ## Agent context contract
 

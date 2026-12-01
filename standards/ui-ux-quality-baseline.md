@@ -3,10 +3,11 @@ id: std-ui-ux-quality-baseline
 kind: standard
 status: active
 owner: engineering
-version: "0.32"
+version: "0.33"
 applies_to:
   - user-facing-web-surfaces
 sources:
+  - src-w3c-css-cascade5-layer-priority
   - src-w3c-wcag-22
   - src-w3c-wcag-label-in-name
   - src-w3c-accname-11
@@ -536,6 +537,12 @@ A user-facing visual change is complete only when:
 Apply the reconstruction contract to new and materially redesigned surfaces through the normal Handbook refresh. Do not grandfather weak visual choices into future work, but do not mutate unrelated products or silently expand a small fix. Audit-only or scheduled reviews may record actionable, deduplicated findings when issue creation is authorized; they do not gain implementation authority from this Standard.
 
 The design method materially adapts Unslop by Damir Sokolovsky (@heydamir), CC BY 4.0. [Source, attribution, changes and evidence limits](../references/unslop-adoption-assessment.md#attribution-and-reuse) identify the adapted portions; this does not relicense the entire Handbook.
+
+When an existing design relies on cascade layers, inspect the actual
+computed property in each supported browser. Normal declarations prefer the
+later layer and important declarations prefer the earlier layer within their
+relevant cascade ordering. Include a fixture where both precedence paths
+affect one component. See `src-w3c-css-cascade5-layer-priority`.
 
 ## Agent context contract
 

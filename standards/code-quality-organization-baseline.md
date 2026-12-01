@@ -3,13 +3,14 @@ id: std-code-quality-organization-baseline
 kind: standard
 status: active
 owner: engineering
-version: "0.63"
+version: "0.64"
 applies_to:
   - application-repositories
   - services
   - libraries
   - engineering-tooling
 sources:
+  - src-python-312-weakkey-equal-key-lifetime
   - src-python-312-argparse-filetype-output
   - src-node-2414-process-execargv
   - src-node-2414-process-argv
@@ -659,6 +660,12 @@ and may already truncate it before a later option fails. Keep the output
 path unmodified until validation is complete where the CLI requires that
 boundary. Read exact bytes after rejection and after a successful
 invocation. See `src-python-312-argparse-filetype-output`.
+
+When a Python worker uses WeakKeyDictionary for identity-sensitive receipts,
+exercise equal but distinct keys. Verify which actual key remains after
+updating the value and which receipt survives when the original key is
+released. Use an owned object lifetime and an explicit live-key control. See
+`src-python-312-weakkey-equal-key-lifetime`.
 
 ## Agent context contract
 

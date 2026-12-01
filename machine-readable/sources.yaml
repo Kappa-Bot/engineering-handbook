@@ -1467,6 +1467,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-python-312-mock-patch-dict-restoration
+    title: "Python 3.12 unittest.mock.patch.dict restoration"
+    tier: A
+    kind: official-documentation
+    url: https://docs.python.org/3.12/library/unittest.mock.html#patch-dict
+    canonical_language: en
+    applies_to: [python, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-python-312-mock-patch-consumer-binding
     title: "Python 3.12 unittest.mock patch and lookup scope"
     tier: A

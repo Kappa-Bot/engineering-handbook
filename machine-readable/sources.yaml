@@ -3619,6 +3619,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-git-244-config-multivalue-reader
+    title: "Git 2.44 git-config - single and multiple matching values"
+    tier: A
+    kind: official-documentation
+    url: https://git-scm.com/docs/git-config/2.44.0#Documentation/git-config.txt---get-all
+    canonical_language: en
+    applies_to: [git, configuration, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-git-244-bundle-recipient-prerequisites
     title: "Git 2.44 bundle - verify recipient prerequisites and list advertised refs"
     tier: A

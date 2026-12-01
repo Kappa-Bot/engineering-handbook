@@ -635,6 +635,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-cpython-3122-zipfile-shared-seek
+    title: "CPython 3.12.2 zipfile - shared seek implementation"
+    tier: A
+    kind: official-tool-implementation
+    url: https://github.com/python/cpython/blob/v3.12.2/Lib/zipfile/__init__.py#L783-L791
+    canonical_language: en
+    applies_to: [python, archive-integrity, release]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-python-312-zipfile-full-crc-readback
     title: "Python 3.12 zipfile - full member CRC and header check"
     tier: A

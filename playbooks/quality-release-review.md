@@ -3,12 +3,13 @@ id: pb-quality-release-review
 kind: playbook
 status: active
 owner: engineering
-version: "0.11"
+version: "0.12"
 applies_to:
   - release-reviews
   - ci-cd-changes
   - high-risk-changes
 sources:
+  - src-python-312-mock-default-side-effect-dispatch
   - src-python-312-mock-iterable-side-effects
   - src-python-312-unittest-mock-contiguous-calls
   - src-powershell-51-select-string-allmatches
@@ -136,6 +137,12 @@ Remove or consolidate when appropriate:
 Git history is normally the archive. A repository should not pay maintenance or CI cost to keep completed execution machinery alive without a current consumer.
 
 ## 8. Run gates
+
+When a release test uses a mock side effect to select a result, distinguish
+DEFAULT from an explicitly returned None. Exercise the configured return value
+and any permitted wrapped callable, then verify both the caller-visible values
+and which callable actually ran.
+See `src-python-312-mock-default-side-effect-dispatch`.
 
 When a release test gives a mock an iterable `side_effect`, compare the call
 record with the values and exceptions delivered to the consumer. Exhausting

@@ -1675,6 +1675,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-python-312-mock-default-side-effect-dispatch
+    title: "Python 3.12 Mock side effect, return value and wraps precedence"
+    tier: A
+    kind: official-documentation
+    url: https://docs.python.org/3.12/library/unittest.mock.html#order-of-precedence-of-side-effect-return-value-and-wraps
+    canonical_language: en
+    applies_to: [python, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-python-312-mock-mutable-call-arguments
     title: "Python 3.12 unittest.mock - recorded calls with mutable arguments"
     tier: A

@@ -3523,6 +3523,19 @@ sources:
     volatility: high
     reuse: synthesize-and-link
 
+  - id: src-python-312-template-missing-placeholders
+    title: "Python 3.12 string.Template missing placeholders"
+    tier: A
+    kind: official-documentation
+    url: https://docs.python.org/3.12/library/string.html#template-strings
+    canonical_language: en
+    applies_to: [python, commercial-content, document-verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-ecc
     title: "ECC - selective agent workflow reference (Affaan Mustafa)"
     tier: B

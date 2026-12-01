@@ -3,7 +3,7 @@ id: std-public-web-discoverability-baseline
 kind: standard
 status: active
 owner: engineering
-version: "0.16"
+version: "0.17"
 applies_to:
   - public-marketing-websites
   - indexable-product-vertical-pages
@@ -11,6 +11,8 @@ applies_to:
   - public-documentation-and-apis
   - public-agent-services
 sources:
+  - src-ecma402-canonical-locale-list
+  - src-ecma402-numberformat-supported-locales
   - src-whatwg-html-rel-keyword-comparison
   - src-whatwg-dom-rellist-membership
   - src-w3c-selectors-ascii-case
@@ -123,6 +125,14 @@ actual token spelling. Verify the matched elements and their declared target
 URLs against the scoped route fixture. Record external search evidence
 separately. See `src-whatwg-html-rel-keyword-comparison`,
 `src-whatwg-dom-rellist-membership`, `src-w3c-selectors-ascii-case`.
+
+When locale-aware content uses `Intl`, test canonicalized input, support for
+the constructor in use and its resolved locale. Include an invalid tag and a
+valid tag unsupported by the tested runtime. Verify the served route's
+language and alternate declarations through the route evidence above,
+including the actual content selected when a formatter falls back. See
+`src-ecma402-canonical-locale-list`,
+`src-ecma402-numberformat-supported-locales`.
 
 ## 3. Page metadata and genuinely useful information
 

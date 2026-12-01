@@ -149,6 +149,32 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-ecma402-canonical-locale-list
+    title: "ECMA-402 Intl.getCanonicalLocales - normalize and deduplicate locale input"
+    tier: A
+    kind: official-standard
+    url: https://tc39.es/ecma402/#sec-intl.getcanonicallocales
+    canonical_language: en
+    applies_to: [localization, discoverability, api-contracts]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-ecma402-numberformat-supported-locales
+    title: "ECMA-402 Intl.NumberFormat supportedLocalesOf - constructor support"
+    tier: A
+    kind: official-standard
+    url: https://tc39.es/ecma402/#sec-intl.numberformat.supportedlocalesof
+    canonical_language: en
+    applies_to: [localization, discoverability, api-contracts]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-ecma402-locale-collation-comparison
     title: "ECMA-402 CompareStrings - locale collation and equivalence"
     tier: A

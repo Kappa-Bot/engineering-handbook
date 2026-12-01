@@ -5495,6 +5495,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-python-312-asyncio-timeout-scope
+    title: "Python 3.12 asyncio timeout cancellation scope"
+    tier: A
+    kind: official-docs
+    url: https://docs.python.org/3.12/library/asyncio-task.html#timeouts
+    canonical_language: en
+    applies_to: [python, operability, cancellation]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-nist-ssdf-11
     title: "NIST SP 800-218 - Secure Software Development Framework (SSDF) Version 1.1"
     tier: A

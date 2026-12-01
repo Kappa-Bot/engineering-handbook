@@ -1064,6 +1064,19 @@ sources:
     volatility: medium
     reuse: synthesize-and-link
 
+  - id: src-python-312-deque-bounded-overflow-operations
+    title: "Python 3.12 collections deque maximum length"
+    tier: A
+    kind: official-documentation
+    url: https://docs.python.org/3.12/library/collections.html#collections.deque
+    canonical_language: en
+    applies_to: [python, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-python-312-bounded-semaphore-release
     title: "Python 3.12 bounded semaphore permit release"
     tier: A

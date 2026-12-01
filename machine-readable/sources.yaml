@@ -4841,6 +4841,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-git-244-log-first-parent-projection
+    title: "Git 2.44 git log first-parent history"
+    tier: A
+    kind: official-documentation
+    url: https://git-scm.com/docs/git-log/2.44.0#Documentation/git-log.txt---first-parent
+    canonical_language: en
+    applies_to: [git, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-git-244-symbolic-ref-detached
     title: "Git symbolic-ref status and detached HEAD"
     tier: A

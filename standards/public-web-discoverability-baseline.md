@@ -3,7 +3,7 @@ id: std-public-web-discoverability-baseline
 kind: standard
 status: active
 owner: engineering
-version: "0.15"
+version: "0.16"
 applies_to:
   - public-marketing-websites
   - indexable-product-vertical-pages
@@ -169,6 +169,12 @@ A technically correct site with a generic globe icon, broken social card or misl
 - Company/logo structured-data assets, if present, MUST be genuine and available over the declared canonical origin; validate the current engine's resolution/crawl requirements separately from favicon requirements.
 - Every **intentionally shareable public URL**, including a demo or draft deliberately kept `noindex`, MUST have a recognisable, truthful social preview as a release deliverable. An authenticated/private URL is not a shareable public surface: never loosen access just to render a card.
 - The served HTML MUST expose coherent Open Graph data (`og:title`, `og:description`, `og:type`, `og:url`, absolute HTTPS `og:image`, and descriptive `og:image:alt`). Specify image type/width/height when the framework supports them; provide a large-image Twitter card where applicable. Deep links SHOULD carry context-specific titles while using a reusable on-brand card when appropriate.
+- When the served HTML declares several Open Graph images, group each
+  image's structured properties under its own root in document order.
+  Inspect the first preferred declaration and its own alternative text,
+  dimensions and type where required. Exercise a reordered fixture and an
+  absent field. Record the image actually selected by a specific external
+  preview separately. See `src-open-graph-protocol`, “Arrays”.
 - The actual image MUST show the right product/client identity, readable typography at message-thumbnail size, truthful visual copy and generous crop-safe margins. A 1200×630 landscape composition is a useful **design target**, not a universal protocol requirement. PNG/JPEG outputs are appropriate for social-platform compatibility even when normal in-page images are served as WebP/AVIF; avoid unnecessary large assets.
 - Verify the **deployed origin**, not just source metadata: status 200, real image bytes/MIME/dimensions, absolute live image URL and share rendering/crop in a representative messenger such as WhatsApp when available. Verify the homepage and at least one important deep link; log `PASS` / `FAIL` / `NOT RUN`. Platform caches, crawler access restrictions and user preview settings can prevent a client from rendering a card; do not promise identical previews on every device.
 - Never silently remove `noindex`, widen `robots.txt`, bypass authentication or expose unpublished data to satisfy a social scraper. If sharing is intentionally blocked, record the preview as `BLOCKED` and obtain a separate authorized publication/access decision.

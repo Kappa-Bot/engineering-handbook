@@ -6951,6 +6951,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-python-312-hashlib-copy-owned-prefix
+    title: "Python 3.12 hashlib hash.copy"
+    tier: A
+    kind: official-documentation
+    url: https://docs.python.org/3.12/library/hashlib.html#hashlib.hash.copy
+    canonical_language: en
+    applies_to: [python, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-dotnet-10-fixedtimeequals-width
     title: ".NET 10 CryptographicOperations.FixedTimeEquals - byte sequences and length"
     tier: A

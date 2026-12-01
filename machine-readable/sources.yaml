@@ -8870,6 +8870,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-sqlite-pragma-defer-foreign-keys
+    title: "SQLite defer_foreign_keys transaction scope"
+    tier: A
+    kind: official-documentation
+    url: https://www.sqlite.org/pragma.html#pragma_defer_foreign_keys
+    canonical_language: en
+    applies_to: [sqlite, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-sqlite-pragma-data-version
     title: "SQLite - PRAGMA data_version on the observing connection"
     tier: A

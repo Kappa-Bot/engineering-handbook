@@ -8921,6 +8921,19 @@ sources:
     volatility: medium
     reuse: synthesize-and-link
 
+  - id: src-whatwg-html-meta-refresh-processing
+    title: "WHATWG HTML \u2014 refresh pragma directive"
+    tier: A
+    kind: official-specification
+    url: https://html.spec.whatwg.org/multipage/semantics.html#attr-meta-http-equiv-refresh
+    canonical_language: en
+    applies_to: [web-platform, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-whatwg-html-empty-navigation-response
     title: "WHATWG HTML Living Standard - empty navigation response"
     tier: A

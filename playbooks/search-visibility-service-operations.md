@@ -3,13 +3,14 @@ id: pb-search-visibility-service-operations
 kind: playbook
 status: active
 owner: engineering
-version: "1.7"
+version: "1.8"
 applies_to:
   - marketing-workflows
   - client-business-websites
   - public-marketing-websites
   - organic-search-services
 sources:
+  - src-whatwg-html-meta-refresh-processing
   - src-whatwg-html-domparser-xml-error-document
   - src-whatwg-html-history-state-methods
   - src-whatwg-html-document-title
@@ -74,6 +75,13 @@ Capture: legal/trading name, brand variants, business model, country/regions, ph
 **Sector gate:** if the client cannot verify a service, area, qualification, opening hours, price, team member or case study, the content must omit or qualify that claim. For regulated sectors, require client/legal review before publication. A local landing page is justified by real differentiated information and user intent, **not** by multiplying city names.
 
 ## 2. Discovery and commercial baseline (T01)
+
+When auditing a public move that reaches the expected destination, inspect the
+navigation response sequence. An HTML response with a refresh directive can be
+served with status 200 and start another navigation. Compare its initial
+status and document with a real HTTP redirect, and confirm the final URL and
+body independently of any indexing claim.
+See `src-whatwg-html-meta-refresh-processing`.
 
 When a sitemap audit parses XML with `DOMParser.parseFromString()`, inspect
 the returned document for an XML parsing error and verify the expected sitemap

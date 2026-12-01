@@ -3,11 +3,12 @@ id: pb-lead-qualification-and-handoff
 kind: playbook
 status: active
 owner: engineering
-version: "0.1"
+version: "0.2"
 applies_to:
   - marketing-workflows
   - business-development
 sources:
+  - src-whatwg-html-form-owner-association
   - src-marketingskills
   - src-boe-lssi
   - src-eu-gdpr
@@ -56,6 +57,13 @@ When authorized to update records, check identity/deduplication and fresh activi
 Handoff format: **business and fit evidence → current stage → permitted next action → owner → unresolved question**. Use dates or response targets only when the owner actually agreed them. Sending, enrollment in a sequence and reminders require their own authorization; no default cadence follows from this playbook.
 
 ## Verification
+
+When a lead form uses an external native input with a `form` attribute, read
+the input's current `form` owner and the fields received on submission. If the
+interface retargets the input, submit each form before and after the change.
+Include an unresolved form ID and keep one local field in each form so the
+receipt identifies which form actually submitted.
+See `src-whatwg-html-form-owner-association`.
 
 Use synthetic or minimized examples. Check source/date and business identity, honest unknowns, priority under the approved strategy, no duplicate stage owner, channel gate independent of fit, suppression handling and readback of authorized CRM edits. Report draft/researched/updated/sent distinctly; retain confidential evidence only in its authorized system. Commercial success requires actual outcome evidence, not an attractive record.
 

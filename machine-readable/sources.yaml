@@ -10078,6 +10078,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-service-workers-respondwith-network-error
+    title: "Service Workers FetchEvent.respondWith"
+    tier: A
+    kind: official-draft-specification
+    url: https://w3c.github.io/ServiceWorker/#dom-fetchevent-respondwith
+    canonical_language: en
+    applies_to: [web-platform, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-whatwg-html-text-control-selection
     title: "WHATWG HTML Standard - APIs for the text control selections"
     tier: A

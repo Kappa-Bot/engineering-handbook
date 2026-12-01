@@ -3,12 +3,13 @@ id: pb-open-design-local-adoption
 kind: playbook
 status: active
 owner: engineering
-version: "1.2"
+version: "1.3"
 applies_to:
   - developer-workstations
   - design-production
   - all-repositories
 sources:
+  - src-pillow-imageops-fit-centering-crop
   - src-pillow-indexed-image-transparency
   - src-pillow-imageops-exif-transpose
   - src-open-design
@@ -80,6 +81,13 @@ Products/tenants require distinct derivations and owner-approved acceptance. Nev
 It does **not** overwrite or replace an existing approved Gmail proposal/template.
 
 ## Acceptance sequence
+
+When importing a non-square image into a fixed target, compare the exported
+dimensions and visible crop under the intended fit and centering. Use a known
+off-center subject or color markers, then reopen the delivered asset and
+verify both edges. Compare a contained version if the alternatives could be
+confused.
+See `src-pillow-imageops-fit-centering-crop`.
 
 When an adopted visual asset is a paletted PNG, inspect the reopened file's
 transparency information before deciding that its pixels are opaque. A `P`

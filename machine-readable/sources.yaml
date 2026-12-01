@@ -4881,6 +4881,19 @@ sources:
     volatility: high
     reuse: synthesize-and-link
 
+  - id: src-w3c-selection-api-native-input-change
+    title: "W3C Selection API events at element and document boundaries"
+    tier: A
+    kind: official-standard
+    url: https://www.w3.org/TR/selection-api/#dfn-fire-a-selectionchange-event
+    canonical_language: en
+    applies_to: [web, text-editing, accessibility]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-whatwg-html-input-commit-events
     title: "WHATWG HTML Living Standard - input and change event behaviors"
     tier: A

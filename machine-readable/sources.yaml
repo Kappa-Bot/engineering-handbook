@@ -8726,6 +8726,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-rust-peekable-pull-receiver
+    title: "Rust Peekable lookahead and underlying next"
+    tier: A
+    kind: official-documentation
+    url: https://doc.rust-lang.org/std/iter/struct.Peekable.html#method.peek
+    canonical_language: en
+    applies_to: [rust, iterators, state-verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-rust-195-iterator-nth-cursor
     title: "Rust 1.95 Iterator::nth - consumed prefix and advancing cursor"
     tier: A

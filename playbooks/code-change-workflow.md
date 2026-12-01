@@ -3,13 +3,14 @@ id: pb-code-change-workflow
 kind: playbook
 status: active
 owner: engineering
-version: "0.5"
+version: "0.6"
 applies_to:
   - application-repositories
   - services
   - libraries
   - engineering-tooling
 sources:
+  - src-rust-peekable-pull-receiver
   - src-node-24-parseargs-token-order
   - src-dotnet-10-datarow-field-dbnull
   - src-microsoft-powershell-pipeline-property-binding
@@ -66,6 +67,8 @@ Before adding, removing or replacing a package:
 The normative details and exceptions belong in [Dependency and Software Supply-Chain Baseline](../standards/dependency-supply-chain-baseline.md), not in another policy here.
 
 ## 5. Close the actual failure classes
+
+When an existing Rust Peekable wrapper exposes lookahead, compare underlying next calls with values delivered by the wrapper. An initial peek can pull and cache a value. Exercise repeated peek, consumption and exhaustion while recording calls at the owned source. See `src-rust-peekable-pull-receiver`.
 
 When a Node command needs the origin or order of individual option occurrences, compare the tokens from util.parseArgs with its aggregated values. Check repeated options, short aliases, inline values and the actual positional boundary. Use the resulting value and provenance the caller contract requires. See `src-node-24-parseargs-token-order`.
 

@@ -3,12 +3,13 @@ id: pb-agent-runtime-routing
 kind: playbook
 status: active
 owner: engineering
-version: "2.5"
+version: "2.6"
 applies_to:
   - all-repositories
   - codex
   - multi-agent-execution
 sources:
+  - src-python-312-argparse-boolean-optional-action
   - src-python-312-deque-bounded-overflow-operations
   - src-python-312-chainmap-layered-receiver
   - src-python-312-filefinder-refresh
@@ -135,6 +136,8 @@ Wait for both; deduplicate findings, verify them against the diff, then report b
 ```
 
 ## 5. Send one compact dispatch
+
+When a Python dispatch CLI uses BooleanOptionalAction and an existing option layer distinguishes absence from explicit false, inspect the parsed namespace and the effective option. Verify the positive and negative forms, the declared omission default, and repeated contradictory forms if that input is accepted. See `src-python-312-argparse-boolean-optional-action`.
 
 When an existing Python runtime uses ChainMap for scoped configuration, verify which layer supplies the visible value and which owns its mutations. Lookups can find fallback layers. Writes and deletions address the first mapping. Check the actual consumer after adding and removing a local override. See `src-python-312-chainmap-layered-receiver`.
 

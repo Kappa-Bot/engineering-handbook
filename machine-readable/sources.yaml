@@ -10819,6 +10819,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-rust-195-hashmap-get-disjoint-mut
+    title: "Rust HashMap get_disjoint_mut checked key access"
+    tier: A
+    kind: official-documentation
+    url: https://doc.rust-lang.org/1.95.0/std/collections/struct.HashMap.html#method.get_disjoint_mut
+    canonical_language: en
+    applies_to: [rust, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-rust-195-iterator-try-fold-continuation
     title: "Rust 1.95 Iterator.try_fold resumable order"
     tier: A

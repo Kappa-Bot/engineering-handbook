@@ -3,12 +3,13 @@ id: pat-durable-logical-agent-handoff
 kind: pattern
 status: active
 owner: engineering
-version: "1.6"
+version: "1.7"
 applies_to:
   - agentic-workflows
   - long-running-tasks
   - multi-agent-execution
 sources:
+  - src-rust-195-hashmap-get-disjoint-mut
   - src-rust-195-result-inspect-err
   - src-ecma262-serialize-json-property-tojson-order
   - src-rust-mpsc-receiver-try-iter
@@ -133,6 +134,8 @@ new milestone/task range
 Do not paste the entire handbook, spec, plan or prior messages again when stable paths and hashes are sufficient.
 
 ## Ownership transfer
+
+When a Rust adapter updates multiple map entries through `get_disjoint_mut`, check the values the map retains after the borrows end. Exercise distinct present keys, a missing key and duplicate lookup rejection under the supported checked API. See `src-rust-195-hashmap-get-disjoint-mut`.
 
 A path transfer is explicit:
 

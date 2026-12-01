@@ -3,11 +3,12 @@ id: pb-repository-adoption
 kind: playbook
 status: active
 owner: engineering
-version: "0.1"
+version: "0.2"
 applies_to:
   - all-repositories
   - codex
 sources:
+  - src-python-312-venv-running-prefix
   - src-openai-codex-agents
 last_verified: 2026-08-15
 review_due: 2026-11-15
@@ -143,6 +144,13 @@ codex --ask-for-approval never "Summarize the current instructions and distingui
 ```
 
 Check that the observed local guidance matches the repository contract. Do not treat the file merely existing in Git as proof that the intended instruction chain is active.
+
+If a repository verifier depends on a Python virtual environment, record the
+interpreter actually used. Invoke the approved environment executable
+directly in an owned fixture without shell activation. Read its sys.prefix,
+sys.base_prefix and relevant site directories. A shell label alone leaves
+the interpreter identity unverified. See
+`src-python-312-venv-running-prefix`.
 
 ## Existing repositories vs new repositories
 

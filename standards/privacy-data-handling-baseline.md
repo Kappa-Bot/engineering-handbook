@@ -3,7 +3,7 @@ id: std-privacy-data-handling-baseline
 kind: standard
 status: active
 owner: engineering
-version: "0.10"
+version: "0.11"
 applies_to:
   - applications
   - services
@@ -11,6 +11,7 @@ applies_to:
   - connected-products
   - ai-agentic-workflows
 sources:
+  - src-python-312-formatter-exception-text-cache
   - src-python-312-dataclasses-asdict-recursive-export
   - src-whatwg-html-history-state-methods
   - src-whatwg-html-link-noreferrer
@@ -57,6 +58,13 @@ For each material purpose, identify actual data fields/categories, controller an
 Do not infer that a product stores no personal data because its public form is absent or its analytics SDK claims to use no cookies. Do not invent vendors, data locations, legal bases, DPA acceptance or fixed universal retention periods.
 
 ## 2. Minimum necessary data and purpose-specific behavior
+
+When two Python log handlers require different exception disclosure, capture
+the formatted output of both handlers from the same synthetic exception
+record. Formatter.format can reuse cached exception text. Check the second
+handler's actual text with a fresh record or a controlled copy whose exception
+text cache is cleared.
+See `src-python-312-formatter-exception-text-cache`.
 
 When an approved data handoff exports a dataclass, inspect the actual
 serialized fields at the receiving boundary. A field excluded from repr can

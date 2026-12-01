@@ -11600,6 +11600,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-python-312-formatter-exception-text-cache
+    title: "Python 3.12 Formatter.format cached exception text"
+    tier: A
+    kind: official-documentation
+    url: https://docs.python.org/3.12/library/logging.html#logging.Formatter.format
+    canonical_language: en
+    applies_to: [python, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-whatwg-html-history-state-methods
     title: "WHATWG HTML Living Standard - History state navigation methods"
     tier: A

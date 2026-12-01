@@ -1506,6 +1506,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-python-312-dict-missing-subscription-only
+    title: "CPython 3.12 - dict.__missing__ dispatch"
+    tier: A
+    kind: official-documentation
+    url: https://docs.python.org/3.12/library/stdtypes.html#mapping-types-dict
+    canonical_language: en
+    applies_to: [code-quality, python]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-python-312-defaultdict-read-init
     title: "Python 3.12 defaultdict lookup and factory"
     tier: A

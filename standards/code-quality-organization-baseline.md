@@ -3,13 +3,14 @@ id: std-code-quality-organization-baseline
 kind: standard
 status: active
 owner: engineering
-version: "0.67"
+version: "0.68"
 applies_to:
   - application-repositories
   - services
   - libraries
   - engineering-tooling
 sources:
+  - src-python-312-dict-missing-subscription-only
   - src-node-2414-buffer-swap16-owner-bytes
   - src-dotnet-10-ordinal-ignore-case
   - src-dotnet-10-array-constrained-copy
@@ -143,6 +144,8 @@ When an existing .NET identifier map uses case-insensitive lookup, verify the co
 **Illustrative only:** a feature-oriented repository may colocate `features/billing/invoice.*` and its tests; a conventional Python package or Java module may group by package instead. The right layout is what makes the *actual* owners and boundaries discoverable, not what matches this example.
 
 ## 4. Functions, errors, state and comments
+
+When an existing Python mapping subclass defines __missing__, compare subscription, get and membership for the same missing key. Verify what the actual value receiver gets, whether the mapping changed and an explicit hook failure. Exercise an existing value and any intended insertion behavior independently. See `src-python-312-dict-missing-subscription-only`.
 
 When an existing Node tool swaps words through Buffer.swap16, verify the actual changed bytes and the shared owner of any view. Include an odd-length control and read whether the receiver was changed after rejection. Record the observed bytes before handing them to the intended parser. See `src-node-2414-buffer-swap16-owner-bytes`.
 

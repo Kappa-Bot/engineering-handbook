@@ -7895,6 +7895,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-sqlite-pragma-index-xinfo-keys
+    title: "SQLite PRAGMA index_xinfo and auxiliary columns"
+    tier: A
+    kind: official-documentation
+    url: https://www.sqlite.org/pragma.html#pragma_index_xinfo
+    canonical_language: en
+    applies_to: [sqlite, indexes, data-integrity]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-sqlite-explain-query-plan
     title: "SQLite EXPLAIN QUERY PLAN - observed index use and output scope"
     tier: A

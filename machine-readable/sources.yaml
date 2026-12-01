@@ -2819,6 +2819,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-dotnet-10-file-openwrite-tail
+    title: "File.OpenWrite and existing file length"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/dotnet/api/system.io.file.openwrite?view=net-10.0#system-io-file-openwrite(system-string)
+    canonical_language: en
+    applies_to: [dotnet, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-dotnet-10-fileinfo-cached-length
     title: "Microsoft .NET 10 FileInfo.Length - cached byte length"
     tier: A

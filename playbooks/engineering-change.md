@@ -3,10 +3,11 @@ id: pb-engineering-change
 kind: playbook
 status: active
 owner: engineering
-version: "0.6"
+version: "0.7"
 applies_to:
   - all-repositories
 sources:
+  - src-dotnet-10-file-openwrite-tail
   - src-ponytail
   - src-openai-codex-subagents
 last_verified: 2026-11-19
@@ -239,6 +240,13 @@ For behavior whose correctness depends on wiring, verify the configured entrypoi
 For asynchronous operations, distinguish accepted, persisted, dispatched, applied and completed. Completion evidence identifies the relevant producer and consumer revisions, durable operation and observed result. A successful HTTP acceptance or a desired-state row cannot stand in for consumer application. Reconciliation must compare intended and observed state rather than merely repeat the producer's status.
 
 Where public packages are the boundary, verify a consumer outside the producer workspace using the approved distribution mechanism. A producer build alone does not prove a real consumer can install, authenticate or use the contract. Keep unverified deployment and consumer facts explicit even when local tests pass.
+
+When changing a .NET producer that promises a complete replacement file, test
+a shorter output against a longer existing file. `File.OpenWrite` starts at
+the beginning of an existing file and can leave its old suffix in place.
+Close the writer and read the complete bytes through the recipient. Compare
+with a fresh destination and with the producer's intended replacement path.
+See `src-dotnet-10-file-openwrite-tail`.
 
 ### Lifecycle and boundary failure classes
 

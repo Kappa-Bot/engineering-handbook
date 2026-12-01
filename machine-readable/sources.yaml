@@ -6174,6 +6174,32 @@ sources:
     volatility: high
     reuse: synthesize-and-link
 
+  - id: src-rfc-9309-rule-precedence
+    title: "RFC 9309 Robots Exclusion Protocol - rule specificity"
+    tier: A
+    kind: official-standard
+    url: https://www.rfc-editor.org/rfc/rfc9309.html#section-2.2.2
+    canonical_language: en
+    applies_to: [seo, robots, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-cpython-3122-robotparser-first-match
+    title: "CPython 3.12.2 RobotFileParser - ordered rule matching"
+    tier: A
+    kind: official-tool-implementation
+    url: https://github.com/python/cpython/blob/v3.12.2/Lib/urllib/robotparser.py#L266-L273
+    canonical_language: en
+    applies_to: [python, seo, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-google-sitemaps
     title: "Google Search Central - Build and submit a sitemap"
     tier: A

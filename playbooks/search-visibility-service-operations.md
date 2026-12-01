@@ -3,13 +3,15 @@ id: pb-search-visibility-service-operations
 kind: playbook
 status: active
 owner: engineering
-version: "1.2"
+version: "1.3"
 applies_to:
   - marketing-workflows
   - client-business-websites
   - public-marketing-websites
   - organic-search-services
 sources:
+  - src-rfc-9309-rule-precedence
+  - src-cpython-3122-robotparser-first-match
   - src-google-seo-starter-guide
   - src-google-sitemaps
   - src-google-block-indexing
@@ -95,6 +97,15 @@ Capture: legal/trading name, brand variants, business model, country/regions, ph
 - For crawl incidents, compare actual verified bot logs/CDN/WAF, server errors, throttling, rendered resources and GSC inspection when authorized. `site:` search is a rough discovery check, **not** an exhaustive index audit.
 - JavaScript rendering: compare initial HTML and rendered DOM; essential content and links must be discoverable; don't depend exclusively on client-side events. Check crawlable `a href` links, pagination, infinite scroll and media.
 - Evaluate international: unique locale URLs, translated content, self/reciprocal hreflang, correct canonical per language, optional `x-default`; no automatic language redirects that block crawlers.
+
+For a public robots rule review with overlapping literal paths, check the
+most specific matching rule. Reverse rule order in an owned fixture and read
+the audit parser's verdict for the same paths. Include an equivalent
+allow/disallow pair and an unaffected public route. RFC 9309 prefers allow
+for equal rules. A parser that takes the first matching rule can report a
+different result. Pin the parser version and separate its observed verdict
+from the intended policy. See `src-rfc-9309-rule-precedence`,
+`src-cpython-3122-robotparser-first-match`.
 
 ### B. Search appearance and entity
 

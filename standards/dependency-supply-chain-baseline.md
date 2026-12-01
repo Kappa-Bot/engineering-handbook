@@ -3,12 +3,13 @@ id: std-dependency-supply-chain-baseline
 kind: standard
 status: active
 owner: engineering
-version: "0.24"
+version: "0.25"
 applies_to:
   - repositories-with-third-party-dependencies
   - ci-cd
   - agent-tooling
 sources:
+  - src-git-244-describe-exact-tag-policy
   - src-git-244-notes-separate-provenance-ref
   - src-node-24-module-is-builtin
   - src-microsoft-powershell-51-command-precedence
@@ -133,6 +134,14 @@ A Scorecard result MUST NOT be treated as proof that a dependency is safe or uns
 Combine automated signals with applicability, maintenance, provenance and the security sensitivity of the dependency.
 
 ## 6. Artifact provenance, SBOMs and signing
+
+When a dependency release must carry an exact tag, check the selected commit
+with the tag policy that the release accepts. By default, `git describe
+--exact-match` considers annotated tags. Add `--tags` when lightweight tags
+are also eligible. Retain the exit status and returned tag, and resolve that
+tag to the intended commit. A description based on an earlier tag can still
+identify a commit between releases.
+See `src-git-244-describe-exact-tag-policy`.
 
 When a release consumer relies on an existing Git note for artifact
 provenance, record the notes ref and verify the note from the receiving

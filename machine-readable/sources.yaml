@@ -4607,6 +4607,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-git-244-describe-exact-tag-policy
+    title: "Git 2.44 git-describe tag selection and exact matches"
+    tier: A
+    kind: official-documentation
+    url: https://raw.githubusercontent.com/git/git/v2.44.0/Documentation/git-describe.txt
+    canonical_language: en
+    applies_to: [git, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-git-archive-attributes
     title: "Git archive - attributes for file inclusion and content substitution"
     tier: A

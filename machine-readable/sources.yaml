@@ -110,6 +110,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-ecma402-relative-time-format-parts
+    title: "ECMA-402 Intl.RelativeTimeFormat.prototype.formatToParts"
+    tier: A
+    kind: official-specification
+    url: https://tc39.es/ecma402/#sec-Intl.RelativeTimeFormat.prototype.formatToParts
+    canonical_language: en
+    applies_to: [web-platform, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-ecma402-intl-segmenter-preview
     title: "ECMA-402 Intl.Segmenter - locale and granularity"
     tier: A

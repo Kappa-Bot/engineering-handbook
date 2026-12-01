@@ -3,12 +3,13 @@ id: pb-agent-runtime-routing
 kind: playbook
 status: active
 owner: engineering
-version: "2.2"
+version: "2.3"
 applies_to:
   - all-repositories
   - codex
   - multi-agent-execution
 sources:
+  - src-python-312-filefinder-refresh
   - src-python-312-contextlib-suppress-groups
   - src-python-312-entrypoint-metadata
   - src-openai-codex-agents
@@ -88,6 +89,13 @@ selected distribution, import marker and callable result. Listing a metadata
 record leaves activation unverified. Keep tool authority and approval checks
 in the existing activation boundary. See
 `src-python-312-entrypoint-metadata`.
+
+When a Python harness deliberately creates a trusted local module during its
+run, verify discovery and execution separately. Use the existing
+importlib.invalidate_caches operation if the harness requires the new module
+to be discoverable within the same filesystem timestamp window. Check its
+resolved origin and the explicit import result. See
+`src-python-312-filefinder-refresh`.
 
 ## 3. Select the specialist and contract
 

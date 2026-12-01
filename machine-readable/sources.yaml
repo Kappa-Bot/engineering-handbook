@@ -3697,6 +3697,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-python-312-filefinder-refresh
+    title: "Python 3.12 FileFinder cache refresh"
+    tier: A
+    kind: official-documentation
+    url: https://docs.python.org/3.12/library/importlib.html#importlib.machinery.FileFinder
+    canonical_language: en
+    applies_to: [python, tool-discovery, filesystem]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-python-312-find-spec-parent-import
     title: "Python 3.12 importlib dotted find_spec and parent import"
     tier: A

@@ -2910,6 +2910,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-dotnet-10-array-copy-overlapping-source-receiver
+    title: ".NET Array.Copy valid overlapping source intervals"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/dotnet/api/system.array.copy?view=net-10.0
+    canonical_language: en
+    applies_to: [code-quality, dotnet]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-dotnet-10-array-constrained-copy
     title: ".NET Array.ConstrainedCopy failure preservation"
     tier: A

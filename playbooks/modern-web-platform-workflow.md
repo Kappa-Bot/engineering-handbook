@@ -3,11 +3,12 @@ id: pb-modern-web-platform-workflow
 kind: playbook
 status: active
 owner: engineering
-version: "1.24"
+version: "1.25"
 applies_to:
   - user-facing-web-surfaces
   - browser-platform-changes
 sources:
+  - src-whatwg-dom-transient-subtree-observer
   - src-whatwg-dom-event-dispatch
   - src-whatwg-url-search-params
   - src-whatwg-html-slot-flattened-elements
@@ -147,6 +148,8 @@ evidence and externally observed host evidence scoped to their recipients.
 See `src-whatwg-dom-composed-event-path`.
 
 ## 5. Verify the whole affected behavior
+
+When a browser observer consumes mutation records from a subtree, verify whether the removal and any mutation made before its notification arrive together. Exercise a later mutation of the detached node and a connected control to establish the actual receipt boundary. See `src-whatwg-dom-transient-subtree-observer`.
 
 When an existing browser contract sends an event with dispatchEvent, read the returned boolean and the event's defaultPrevented state. Include ordinary cancelable and noncancelable controls while the same listener requests prevention. Capture the actual listener order and the programmatic event's trust state where those details matter. See `src-whatwg-dom-event-dispatch`.
 

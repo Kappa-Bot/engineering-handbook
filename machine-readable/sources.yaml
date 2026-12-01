@@ -7026,6 +7026,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-whatwg-dom-transient-subtree-observer
+    title: "DOM transient registered observer"
+    tier: A
+    kind: official-standard
+    url: https://dom.spec.whatwg.org/#transient-registered-observer
+    canonical_language: en
+    applies_to: [web-platform, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-w3c-performanceobserver-buffered-type
     title: "W3C Performance Timeline - observer mode and buffered registration"
     tier: A

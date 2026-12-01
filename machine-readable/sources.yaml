@@ -5271,6 +5271,19 @@ sources:
     volatility: medium
     reuse: synthesize-and-link
 
+  - id: src-whatwg-html-date-state-utc-conversion
+    title: "WHATWG HTML \u2014 Date state and conversion to a Date object"
+    tier: A
+    kind: official-specification
+    url: https://html.spec.whatwg.org/multipage/input.html#date-state-(type=date)
+    canonical_language: en
+    applies_to: [web-platform, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-whatwg-html-get-form-action-query
     title: "WHATWG HTML Living Standard - native GET form action query"
     tier: A

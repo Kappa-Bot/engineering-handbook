@@ -6220,6 +6220,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-node-24141-mkdtempdisposable-actually-removed
+    title: "Node.js 24.14.1 - mkdtempDisposable receipt"
+    tier: A
+    kind: official-documentation
+    url: https://github.com/nodejs/node/blob/v24.14.1/doc/api/fs.md#fspromisesmkdtempdisposableprefix-options
+    canonical_language: en
+    applies_to: [repository-adoption, tooling]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-node-2414-filehandle-readv-position
     title: "Node.js 24.14.1 FileHandle.readv - position and bytesRead"
     tier: A

@@ -9779,6 +9779,19 @@ sources:
     volatility: medium
     reuse: synthesize-and-link
 
+  - id: src-python-312-operator-length-hint-estimated
+    title: "Python 3.12 operator.length_hint estimate"
+    tier: A
+    kind: official-documentation
+    url: https://docs.python.org/3.12/library/operator.html#operator.length_hint
+    canonical_language: en
+    applies_to: [python, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-python-312-itertools-groupby
     title: "Python 3.12 itertools.groupby - contiguous groups and shared source"
     tier: A

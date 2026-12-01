@@ -6428,6 +6428,19 @@ sources:
     volatility: medium
     reuse: synthesize-and-link
 
+  - id: src-node-24141-fs-cp-existing-destination-policy
+    title: "Node.js 24.14.1 fs.promises.cp destination options"
+    tier: A
+    kind: official-documentation
+    url: https://nodejs.org/download/release/v24.14.1/docs/api/fs.html#fspromisescpsrc-dest-options
+    canonical_language: en
+    applies_to: [node, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-nodejs-24-fs-positional-write
     title: "Node.js v24 - FileHandle writes, numeric position and append behavior"
     tier: A

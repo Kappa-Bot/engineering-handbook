@@ -791,6 +791,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-dotnet-10-regex-nonbacktracking-capture-history
+    title: ".NET 10 RegexOptions NonBacktracking capture behavior"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/dotnet/standard/base-types/regular-expression-options#nonbacktracking-mode
+    canonical_language: en
+    applies_to: [dotnet, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-microsoft-dotnet-regex-compilation-reuse
     title: ".NET - Compilation and reuse in regular expressions"
     tier: A

@@ -3,12 +3,13 @@ id: pat-capability-environment-integrity
 kind: pattern
 status: active
 owner: engineering
-version: "0.4"
+version: "0.5"
 applies_to:
   - multi-environment-repositories
   - demos
   - production-applications
 sources:
+  - src-w3c-mediarecorder-is-type-supported
   - src-w3c-serviceworker-cachestorage-match-order
   - src-dotnet-jsonserializer-options-first-use
   - src-python-312-typing-runtime-protocol
@@ -25,6 +26,13 @@ review_due: 2027-02-15
 Allow demos, mocks, previews and staged rollouts without allowing them to impersonate production capability.
 
 ## Capability matrix
+
+When a capability report includes an existing media recording export, record
+the result of `MediaRecorder.isTypeSupported()` separately from the completed
+operation. Capture the chosen MIME type, terminal events and bytes. Reopen the
+output in the intended reader and check an expected property such as frame
+dimensions before reporting a working export.
+See `src-w3c-mediarecorder-is-type-supported`.
 
 When a claimed offline capability depends on one named cache revision, verify
 what the caller reads while two caches contain the same public request.

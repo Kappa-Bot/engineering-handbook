@@ -3,11 +3,13 @@ id: pat-interaction-continuity
 kind: pattern
 status: active
 owner: engineering
-version: "0.18"
+version: "0.19"
 applies_to:
   - user-facing-web-surfaces
   - interactive-web-controls
 sources:
+  - src-whatwg-html-history-state-methods
+  - src-whatwg-html-hashchange-event
   - src-w3c-selection-api-native-input-change
   - src-whatwg-html-empty-navigation-response
   - src-rfc-9110
@@ -40,6 +42,13 @@ review_due: 2027-05-13
 Apply when motion, a transient layer or multiple input sources can change what the user sees or controls. The [UI baseline](../standards/ui-ux-quality-baseline.md) defines the quality floor. The product owns the visual direction, input priorities and timing.
 
 ## Commit the interaction independently of the effect
+
+When an interaction updates its state from `hashchange`, exercise a normal
+fragment link and any `history.pushState()` path that changes the fragment.
+Read the URL and the events received by the consumer after each action.
+`pushState()` can change the fragment without firing `hashchange`. Verify a
+subsequent ordinary navigation reaches the expected state.
+See `src-whatwg-html-history-state-methods` and `src-whatwg-html-hashchange-event`.
 
 Define the trigger, visible and accessible state, input owner, focus destination, and completion or interruption behavior. Apply semantic state and available content when the action takes effect. Let animation explain the result while focus, hit targets, layout and reading remain usable. Limit transitions to the properties with a specific job. Prefer shared, product-owned tokens by purpose such as press, opening and progress.
 

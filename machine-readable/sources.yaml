@@ -3274,6 +3274,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-python-312-tracebackexception-local-capture
+    title: "Python 3.12 TracebackException local capture"
+    tier: A
+    kind: official-documentation
+    url: https://docs.python.org/3.12/library/traceback.html#traceback.TracebackException
+    canonical_language: en
+    applies_to: [python, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-microsoft-csharp-async-exception-observation
     title: "Microsoft C# - Observing exceptions from asynchronous work"
     tier: A

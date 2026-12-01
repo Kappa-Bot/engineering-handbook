@@ -3482,6 +3482,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-python-312-exception-add-note
+    title: "Python BaseException add_note diagnostic receipt"
+    tier: A
+    kind: official-documentation
+    url: https://docs.python.org/3.12/library/exceptions.html#BaseException.add_note
+    canonical_language: en
+    applies_to: [python, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-microsoft-csharp-async-exception-observation
     title: "Microsoft C# - Observing exceptions from asynchronous work"
     tier: A

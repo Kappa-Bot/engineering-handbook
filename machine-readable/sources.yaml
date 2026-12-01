@@ -3014,6 +3014,32 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-powershell-51-outvariable-retained-output
+    title: "Windows PowerShell OutVariable replace and append"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_commonparameters?view=powershell-5.1#-outvariable
+    canonical_language: en
+    applies_to: [powershell, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-powershell-76-outvariable-retained-output
+    title: "PowerShell OutVariable replace and append"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_commonparameters?view=powershell-7.6#-outvariable
+    canonical_language: en
+    applies_to: [powershell, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-powershell-51-common-error-action
     title: "Windows PowerShell 5.1 common parameters and ErrorAction"
     tier: A

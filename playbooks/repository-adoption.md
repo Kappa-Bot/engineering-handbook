@@ -3,11 +3,13 @@ id: pb-repository-adoption
 kind: playbook
 status: active
 owner: engineering
-version: "0.3"
+version: "0.4"
 applies_to:
   - all-repositories
   - codex
 sources:
+  - src-powershell-51-outvariable-retained-output
+  - src-powershell-76-outvariable-retained-output
   - src-python-312-configparser-literal-values
   - src-python-312-venv-running-prefix
   - src-openai-codex-agents
@@ -100,6 +102,13 @@ Prefer a compact command map such as:
 
 ````markdown
 ## Working commands
+
+When an adopted PowerShell command retains pipeline output with
+`-OutVariable`, check both the records delivered downstream and the variable
+after a second invocation. A plain name replaces its earlier contents, while a
+plus-prefixed name appends. Exercise both forms with a seeded variable and
+verify the actual values and ordering.
+See `src-powershell-51-outvariable-retained-output` and `src-powershell-76-outvariable-retained-output`.
 
 ```text
 check: npm run check

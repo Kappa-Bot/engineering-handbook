@@ -3,12 +3,13 @@ id: pb-open-design-local-adoption
 kind: playbook
 status: active
 owner: engineering
-version: "1.0"
+version: "1.1"
 applies_to:
   - developer-workstations
   - design-production
   - all-repositories
 sources:
+  - src-pillow-imageops-exif-transpose
   - src-open-design
   - src-openai-codex-agents
 last_verified: 2026-10-08
@@ -78,6 +79,14 @@ Products/tenants require distinct derivations and owner-approved acceptance. Nev
 It does **not** overwrite or replace an existing approved Gmail proposal/template.
 
 ## Acceptance sequence
+
+When a local design package imports raster artwork with EXIF orientation,
+verify the delivered orientation with an asymmetric fixture. Compare the
+stored dimensions and corner pixels with the oriented image. After applying
+`ImageOps.exif_transpose()`, reopen the actual export, check the resulting
+dimensions and pixels, and verify that a second pass keeps the intended
+orientation.
+See `src-pillow-imageops-exif-transpose`.
 
 | Gate | Evidence | If unavailable |
 |---|---|---|

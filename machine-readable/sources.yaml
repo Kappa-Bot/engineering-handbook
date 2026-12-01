@@ -6597,6 +6597,19 @@ sources:
     volatility: medium
     reuse: synthesize-and-link
 
+  - id: src-pillow-imageops-exif-transpose
+    title: "Pillow ImageOps.exif_transpose and orientation metadata"
+    tier: A
+    kind: official-documentation
+    url: https://pillow.readthedocs.io/en/stable/reference/ImageOps.html#PIL.ImageOps.exif_transpose
+    canonical_language: en
+    applies_to: [image-processing, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-w3c-png-exif
     title: "W3C PNG Third Edition - Exif profile in eXIf"
     tier: A

@@ -1649,6 +1649,19 @@ sources:
     volatility: medium
     reuse: synthesize-and-link
 
+  - id: src-python-312-zip-longest-padding-identity
+    title: "Python 3.12 itertools.zip_longest fill values"
+    tier: A
+    kind: official-documentation
+    url: https://docs.python.org/3.12/library/itertools.html#itertools.zip_longest
+    canonical_language: en
+    applies_to: [python, api-contract, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-python-pep-618-strict-zip
     title: "Python PEP 618 - Optional length checking for zip"
     tier: A

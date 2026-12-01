@@ -3,11 +3,12 @@ id: pb-new-repository-bootstrap
 kind: playbook
 status: active
 owner: engineering
-version: "0.4"
+version: "0.5"
 applies_to:
   - new-repositories
   - all-repositories
 sources:
+  - src-python-312-purepath-relative-match
   - src-python-312-os-fspath-contract
   - src-node-24141-fs-cp-existing-destination-policy
   - src-git-244-ls-remote-match-status
@@ -177,6 +178,8 @@ Delete template placeholders and empty sections before committing.
 Universal instructions belong in the global handbook distribution, not in every new repository.
 
 ## 8. Define the first real verification contract
+
+When a Python inventory uses `PurePath.match` with a relative pattern, verify the paths selected at each intended directory depth. A suffix match may include a nested path that a glob from the selected root would exclude. Read an actual expected file as the receiver control. See `src-python-312-purepath-relative-match`.
 
 When a repository command accepts Python path-like inputs, verify that a supported `__fspath__()` result opens the intended owned file. Include a direct path and a fixture with an invalid return type so a conversion error is visible at the command boundary. See `src-python-312-os-fspath-contract`.
 

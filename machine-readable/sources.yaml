@@ -5569,6 +5569,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-python-312-purepath-relative-match
+    title: "Python PurePath.match relative pattern origin"
+    tier: A
+    kind: official-documentation
+    url: https://docs.python.org/3.12/library/pathlib.html#pathlib.PurePath.match
+    canonical_language: en
+    applies_to: [python, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-python-312-os-fspath-contract
     title: "Python 3.12 os.fspath return contract"
     tier: A

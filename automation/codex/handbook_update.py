@@ -41,7 +41,7 @@ MAX_FILES = 2000
 MAX_FILE_BYTES = 16 * 1024 * 1024
 MAX_BUNDLE_BYTES = 64 * 1024 * 1024
 CACHE_CONFIG = b"[core]\n\trepositoryformatversion = 0\n\tfilemode = true\n\tbare = true\n"
-RUNTIME_MODULES = {"__init__", "__main__", "canonical", "cli", "conformance", "context_solver", "discovery", "discovery_rules", "handbook_compile", "handbook_source", "planning_ir", "repo_profile", "task_descriptor", "visual_directions"}
+RUNTIME_MODULES = {"__init__", "__main__", "canonical", "cli", "conformance", "context_solver", "discovery", "discovery_rules", "handbook_compile", "handbook_source", "memory_cli", "memory_contract", "memory_federation", "memory_graphify", "memory_sources", "memory_store", "planning_ir", "repo_profile", "task_descriptor", "visual_directions"}
 REGISTRIES = {"rules.v1.json": "discovery-rules/v1", "routes.v1.json": "discovery-routes/v1", "landmarks.v1.json": "discovery-landmarks/v1", "taxonomy.v1.json": "discovery-taxonomy/v1"}
 
 

@@ -18,7 +18,8 @@
     {"id":"web","title":"Web platform, PWA and public website delivery","aliases":["plataforma web navegadores compatibilidad html css pwa progressive web app sitios publicos formulario conectado","web platform browser compatibility progressive web app pwa public website delivery connected frontend"],"artifacts":["std-web-pwa-baseline","pb-modern-web-platform-workflow","pb-public-client-website-delivery","ref-connected-product-resource-map"]},
     {"id":"visual-directions","title":"MelodIQ visual direction catalog and material selection","aliases":["glassmorphism neumorphism neomorphism neumorfismo soft ui efecto cristal catálogo visual catalogo materiales elegir estilo consola interna","visual directions glass materials material design internal console selectable styles local DESIGN"],"artifacts":["pat-visual-direction-catalog"]},
     {"id":"release","title":"Verification, CI and release evidence","aliases":["pruebas tests verificacion despliegue produccion ci release evidencias gates workflows"],"artifacts":["pol-verification-definition-of-done","std-testing-release-quality-baseline","pb-quality-release-review"]},
-    {"id":"governance","title":"Governance, authority and knowledge promotion","aliases":["gobernanza autoridad aprendizaje conocimiento fuentes reglas"],"artifacts":["gov-handbook-governance","gov-source-authority","gov-knowledge-promotion","gov-document-lifecycle"]}
+    {"id":"governance","title":"Governance, authority and knowledge promotion","aliases":["gobernanza autoridad aprendizaje conocimiento fuentes reglas"],"artifacts":["gov-handbook-governance","gov-source-authority","gov-knowledge-promotion","gov-document-lifecycle"]},
+    {"id":"melodiq-memory","title":"Temporal and federated organizational memory","aliases":["memoria bitemporal grafo procedencia impacto historial vigencia contradicciones retirada revocacion","temporal memory evidence graph impact provenance history validity conflicts retirement revocation"],"artifacts":["ref-melodiq-memory"]}
   ],
   "edges":[
     {"from":"pb-engineering-quality-audit","to":"pat-risk-based-verification-matrix","type":"requires"},
@@ -47,6 +48,8 @@
     {"from":"adr-0012-handbook-discovery-and-safe-preflight-update","to":"adr-0002-codex-global-distribution","type":"amends"},
     {"from":"adr-0012-handbook-discovery-and-safe-preflight-update","to":"adr-0003-codex-handbook-skill-distribution","type":"amends"},
     {"from":"pb-handbook-discovery-and-update","to":"std-agent-runtime-routing","type":"requires"},
+    {"from":"ref-melodiq-memory","to":"gov-knowledge-promotion","type":"requires"},
+    {"from":"ref-melodiq-memory","to":"std-privacy-data-handling-baseline","type":"related"},
     {"from":"pb-agent-runtime-routing","to":"std-agent-runtime-routing","type":"requires"},
     {"from":"std-agent-runtime-routing","to":"pol-agent-operating-model","type":"requires"},
     {"from":"pb-security-review","to":"std-security-identity-baseline","type":"requires"},

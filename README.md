@@ -30,6 +30,7 @@ Make strong engineering the default across repositories while keeping permanent 
 | Where are specialized UX/accessibility and performance reviews? | [Frontend Quality Review](playbooks/frontend-quality-review.md), [UI Standard](standards/ui-ux-quality-baseline.md), [Performance Budgeting](patterns/performance-budgeting.md) |
 | Where are security, privacy and runtime reviews? | [Security Review](playbooks/security-review.md), [Privacy/Data Handling](standards/privacy-data-handling-baseline.md), [Production Operability](standards/production-operability-baseline.md) |
 | Where does a rule live? | [Catalog](machine-readable/catalog.yaml), [topic aliases](machine-readable/discovery/taxonomy.v1.json) and the knowledge tree |
+| How do I recall prior evidence or trace its impact? | [MelodIQ Memory](references/melodiq-memory.md) |
 | How do I change the Handbook safely? | [Contribution guide](CONTRIBUTING.md), regression tests, compile/check/integrity commands below |
 
 ```mermaid

@@ -7196,6 +7196,19 @@ sources:
     volatility: high
     reuse: synthesize-and-link
 
+  - id: src-w3c-jsonld11-embedded-blocks
+    title: "W3C JSON-LD 1.1 - embedded document script collection"
+    tier: A
+    kind: official-standard
+    url: https://www.w3.org/TR/json-ld11/#embedding-json-ld-in-html-documents
+    canonical_language: en
+    applies_to: [seo, linked-data, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-google-review-structured-data
     title: "Google Search Central - Review snippet structured data and self-serving review rules"
     tier: A

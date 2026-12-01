@@ -3,13 +3,14 @@ id: pb-search-visibility-service-operations
 kind: playbook
 status: active
 owner: engineering
-version: "1.3"
+version: "1.4"
 applies_to:
   - marketing-workflows
   - client-business-websites
   - public-marketing-websites
   - organic-search-services
 sources:
+  - src-w3c-jsonld11-embedded-blocks
   - src-rfc-9309-rule-precedence
   - src-cpython-3122-robotparser-first-match
   - src-google-seo-starter-guide
@@ -114,6 +115,13 @@ from the intended policy. See `src-rfc-9309-rule-precedence`,
 - Schema.org types and Google eligibility: truthful `WebSite`, `Organization` / eligible `LocalBusiness`, `Service`, `Product`, `BreadcrumbList`, `Article` etc. Check visible facts, correct IDs/URLs, no duplicate/conflicting nodes, safe JSON-LD serialization, Rich Results Test where applicable. Schema validity ≠ guaranteed rich result.
 - Do not use self-serving `LocalBusiness` review stars, invented `aggregateRating`, fake awards, fabricated `sameAs` or fictitious office/phone. FAQ content can help readers; FAQ markup is not a guaranteed rich-result tactic.
 - Brand favicon, logo, social preview and actual image bytes; OG/Twitter tags and real thumbnail crops, without opening private resources.
+
+When the served document uses several JSON-LD data blocks, read every block
+that can describe the scoped entity. Include references in `@graph` and
+compare the values for the same `@id` and applicable language against the
+visible fact. Exercise a second block with a conflicting value and a
+separate-entity control. Record the observed declarations within this audit
+scope. See `src-w3c-jsonld11-embedded-blocks`.
 
 ### C. Content, reputation and conversion
 

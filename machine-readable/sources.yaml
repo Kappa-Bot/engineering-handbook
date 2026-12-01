@@ -9467,6 +9467,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-cpython-3122-urllib-head-redirect-method
+    title: "CPython 3.12.2 urllib HTTP redirect request construction"
+    tier: A
+    kind: official-tool-implementation
+    url: https://github.com/python/cpython/blob/v3.12.2/Lib/urllib/request.py#L649-L681
+    canonical_language: en
+    applies_to: [python, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-whatwg-html-empty-navigation-response
     title: "WHATWG HTML Living Standard - empty navigation response"
     tier: A

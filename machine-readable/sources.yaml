@@ -9792,6 +9792,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-rust-195-str-char-indices-byte-boundaries
+    title: "Rust 1.95 str char_indices"
+    tier: A
+    kind: official-documentation
+    url: https://doc.rust-lang.org/1.95.0/std/primitive.str.html#method.char_indices
+    canonical_language: en
+    applies_to: [rust, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-rust-195-from-utf8-lossy-replacement
     title: "Rust 1.95 String.from_utf8_lossy replacement and borrowed values"
     tier: A

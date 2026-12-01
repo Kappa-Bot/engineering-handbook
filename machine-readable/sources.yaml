@@ -5830,6 +5830,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-node-2414-dirent-recursive-parent-path
+    title: "Node.js 24 Dirent.parentPath and recursive entries"
+    tier: A
+    kind: official-documentation
+    url: https://github.com/nodejs/node/blob/v24.14.1/doc/api/fs.md#direntparentpath
+    canonical_language: en
+    applies_to: [node, file-inventory, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-node-2414-filehandle-readv-position
     title: "Node.js 24.14.1 FileHandle.readv - position and bytesRead"
     tier: A

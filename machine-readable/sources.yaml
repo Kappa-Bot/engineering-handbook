@@ -10572,6 +10572,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-whatwg-html-base-target-default-context
+    title: "HTML base target and navigation choice"
+    tier: A
+    kind: official-specification
+    url: https://html.spec.whatwg.org/multipage/semantics.html#attr-base-target
+    canonical_language: en
+    applies_to: [web-platform, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-w3c-wasm-web-api-streaming
     title: "W3C WebAssembly Web API - Streaming Module Compilation and Instantiation"
     tier: A

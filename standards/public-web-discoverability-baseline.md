@@ -3,7 +3,7 @@ id: std-public-web-discoverability-baseline
 kind: standard
 status: active
 owner: engineering
-version: "0.20"
+version: "0.21"
 applies_to:
   - public-marketing-websites
   - indexable-product-vertical-pages
@@ -11,6 +11,7 @@ applies_to:
   - public-documentation-and-apis
   - public-agent-services
 sources:
+  - src-whatwg-html-base-target-default-context
   - src-whatwg-html-reading-plain-text-documents
   - src-ecma402-displaynames-of-fallback
   - src-whatwg-html-parser-document-readiness
@@ -138,6 +139,12 @@ including the actual content selected when a formatter falls back. See
 `src-ecma402-numberformat-supported-locales`.
 
 ## 3. Page metadata and genuinely useful information
+
+When a page defines a default browsing context through base target, verify
+where a targetless link actually navigates. Record the final URLs of the
+parent and the intended named frame, then compare an explicitly targeted link
+and the no-base control.
+See `src-whatwg-html-base-target-default-context`.
 
 When the source of a public page contains an expected anchor but its route is
 missing from the rendered document, check the final response media type.

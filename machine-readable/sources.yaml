@@ -2624,6 +2624,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-whatwg-html-form-text-plain-encoding
+    title: "HTML form text/plain encoding algorithm"
+    tier: A
+    kind: official-specification
+    url: https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#text/plain-encoding-algorithm
+    canonical_language: en
+    applies_to: [web-platform, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-rfc-6266-content-disposition
     title: "RFC 6266 - HTTP Content-Disposition"
     tier: A

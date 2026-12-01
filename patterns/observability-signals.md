@@ -3,11 +3,12 @@ id: pat-observability-signals
 kind: pattern
 status: active
 owner: engineering
-version: "0.19"
+version: "0.20"
 applies_to:
   - production-applications
   - services
 sources:
+  - src-ecma402-number-sign-display
   - src-dotnet-10-captured-exception-stack-dispatch
   - src-python-312-counter-zero-counts
   - src-whatwg-html-input-commit-events
@@ -55,6 +56,8 @@ Examples:
 Then choose signals.
 
 ## Signal guide
+
+When a report uses Intl.NumberFormat signDisplay, test native negative zero and a small negative value that rounds to zero. Read the returned sign and magnitude parts under the configured modes. Verify a nonzero signed control and keep the input value available for decisions that use its underlying sign. See `src-ecma402-number-sign-display`.
 
 ### Logs / error events
 

@@ -8311,6 +8311,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-sqlite-case-expression-branch-evaluation
+    title: "SQLite CASE expression evaluation"
+    tier: A
+    kind: official-documentation
+    url: https://www.sqlite.org/lang_expr.html#the_case_expression
+    canonical_language: en
+    applies_to: [sqlite, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-sqlite-null-membership
     title: "SQLite - NULL results for IN and NOT IN and row existence"
     tier: A

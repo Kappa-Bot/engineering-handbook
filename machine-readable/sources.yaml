@@ -2624,6 +2624,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-dotnet-10-priorityqueue-combined-ops
+    title: ".NET PriorityQueue combined operation receiver"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.priorityqueue-2.enqueuedequeue?view=net-10.0
+    canonical_language: en
+    applies_to: [dotnet, priorities, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-dotnet-10-priorityqueue-equal-priorities
     title: ".NET 10 PriorityQueue - dequeue and equal-priority ordering"
     tier: A

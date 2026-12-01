@@ -3,13 +3,14 @@ id: pat-public-service-gallery-selector
 kind: pattern
 status: active
 owner: engineering
-version: "0.6"
+version: "0.7"
 applies_to:
   - public-marketing-websites
   - client-business-websites
   - product-vertical-public-pages
   - demos
 sources:
+  - src-svg2-screen-ctm-pointer-coordinates
   - src-whatwg-html-canvas-toblob-format-fallback
   - src-whatwg-html-image-natural-width-density
   - src-w3c-css-images-object-fit-content-box
@@ -29,6 +30,12 @@ Use this Pattern when a public service website has **three to five visually dist
 The reference is [Interactive Selector by @minhxthanh](https://21st.dev/@minhxthanh/components/interactive-selector). Its public page documents a premium-camping React/Tailwind selector; its component source requires an account and its reuse license was not verified. Rebuild the observed **interaction grammar**, never reproduce the camping wording/assets, assume its source is licensed or force a React dependency onto a static site. The first independently implemented reference is **Pinturas García**: `Kappa-Bot/pinturas-garcia` at commit `ea4f3ac408a5aa4ee52394bbaf0f8a0289691304` (gallery and responsive fix). It is an implementation example, not a global visual theme.
 
 ## 1. Content and image contract
+
+When an SVG gallery interprets a pointer location in SVG coordinates, apply
+the inverse screen transformation to the actual viewport coordinates of the
+event. Verify the selected item at two rendered placements and include a
+neighboring item to catch an incorrect coordinate conversion.
+See `src-svg2-screen-ctm-pointer-coordinates`.
 
 When exporting a gallery image from a canvas, read the emitted Blob type and
 reopen its actual bytes. If an unsupported requested type is admissible,

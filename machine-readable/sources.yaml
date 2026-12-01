@@ -7338,6 +7338,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-svg2-screen-ctm-pointer-coordinates
+    title: "SVG 2 getScreenCTM"
+    tier: A
+    kind: official-draft-specification
+    url: https://svgwg.org/svg2-draft/types.html#__svg__SVGGraphicsElement__getScreenCTM
+    canonical_language: en
+    applies_to: [web-platform, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-whatwg-html-native-image-lazy-loading
     title: "WHATWG HTML Living Standard - Native lazy image loading and resumption"
     tier: A

@@ -3,10 +3,11 @@ id: pb-engineering-change
 kind: playbook
 status: active
 owner: engineering
-version: "0.12"
+version: "0.13"
 applies_to:
   - all-repositories
 sources:
+  - src-python-312-shlex-join-posix
   - src-python-312-operator-length-hint-estimated
   - src-rust-195-hashmap-remove-entry-key
   - src-dotnet-10-linkedlist-addlast-node-ownership
@@ -209,6 +210,8 @@ Use TDD when the behavior can be expressed meaningfully and the red/green cycle 
 When behavior is broken or a test unexpectedly fails, diagnose before changing multiple unrelated things. Reproduce the symptom, identify evidence, form a hypothesis, test it, then apply the narrowest justified correction.
 
 ## 6. Verify before claiming completion
+
+When a Python diagnostic needs a POSIX-style representation of arguments, verify the `shlex.join` and `shlex.split` round trip with empty, spaced and quoted tokens. Exercise that text as display data without invoking a shell. See `src-python-312-shlex-join-posix`.
 
 When a Python iterator consumer uses `operator.length_hint()`, verify sizing input separately from the received items. Include an iterator whose estimate differs from its delivered count before using a count as completion evidence. See `src-python-312-operator-length-hint-estimated`.
 

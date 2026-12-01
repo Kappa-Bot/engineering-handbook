@@ -3,12 +3,13 @@ id: std-dependency-supply-chain-baseline
 kind: standard
 status: active
 owner: engineering
-version: "0.22"
+version: "0.23"
 applies_to:
   - repositories-with-third-party-dependencies
   - ci-cd
   - agent-tooling
 sources:
+  - src-node-24-module-is-builtin
   - src-microsoft-powershell-51-command-precedence
   - src-microsoft-powershell-75-module-qualified-command
   - src-dotnet-10-incrementalhash-current
@@ -310,6 +311,13 @@ Before enabling such a change, engineers MUST establish and review the effective
 Unreviewed material permission, hook, dependency or data-flow changes MUST remain disabled until reviewed. Existing approved tooling does not require blanket replacement/reinstallation: apply this review to the changed boundary. If the host cannot provide a needed isolation or permission control, reduce scope or defer; documenting the limitation does not grant the missing authority. Task authorization and `pol-agent-operating-model` continue to govern actions requiring separate permission.
 
 This extends the existing privileged-automation and secret-isolation baseline; it does not mandate ECC, a scanner, an MCP server, a plugin runtime or a new CI job. `ref-ecc-adoption-assessment` records the motivating external evidence and its limits.
+
+If an existing Node tool classifies native modules during dependency
+inventory, check each actual specifier in its supported runtime. Exercise a
+regular builtin name, its node-prefixed spelling and a builtin that requires
+the prefix. Include an owned ordinary module with the same bare spelling and
+read its resolved source. Module classification leaves actual resolution and
+invocation to separate evidence. See `src-node-24-module-is-builtin`.
 
 ## 10. Definition of done
 

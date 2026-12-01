@@ -3768,6 +3768,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-microsoft-powershell-76-switch-loop-receipt
+    title: "PowerShell switch per-input continue and whole statement break"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_switch?view=powershell-7.6
+    canonical_language: en
+    applies_to: [powershell, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-microsoft-powershell-convertto-json-depth
     title: "Microsoft PowerShell 7.6 - ConvertTo-Json serialization depth"
     tier: A

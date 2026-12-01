@@ -843,6 +843,19 @@ sources:
     volatility: medium
     reuse: synthesize-and-link
 
+  - id: src-dotnet-10-cancellation-registration-unregister
+    title: "CancellationTokenRegistration.Unregister return and running callbacks"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtokenregistration.unregister?view=net-10.0#system-threading-cancellationtokenregistration-unregister
+    canonical_language: en
+    applies_to: [dotnet, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-dotnet-10-cancellation-source-tryreset
     title: ".NET 10 CancellationTokenSource.TryReset - prior registration and token scope"
     tier: A

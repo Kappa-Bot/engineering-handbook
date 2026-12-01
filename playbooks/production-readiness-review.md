@@ -3,11 +3,12 @@ id: pb-production-readiness-review
 kind: playbook
 status: active
 owner: engineering
-version: "0.3"
+version: "0.4"
 applies_to:
   - production-readiness
   - production-releases
 sources:
+  - src-dotnet-10-cancellation-registration-unregister
   - src-python-312-asyncio-timeout-scope
   - src-nist-ssdf-11
   - src-openssf-secure-software-guiding-principles
@@ -82,6 +83,13 @@ cleanup inside the scope and the exception caught by its caller. The scope
 converts its own cancellation to TimeoutError outside the context. Preserve
 the existing disposition for external cancellation and verify a completing
 control on the same path. See `src-python-312-asyncio-timeout-scope`.
+
+When a .NET shutdown path needs a registered callback to finish, record both
+the `Unregister` result and the callback's completion. A callback already
+executing can continue after `Unregister` returns false. Compare successful
+removal before cancellation with a callback held at a known step. Release the
+held callback and verify its final effect before reporting quiescence.
+See `src-dotnet-10-cancellation-registration-unregister`.
 
 ## 6. Dependency/supply-chain review
 

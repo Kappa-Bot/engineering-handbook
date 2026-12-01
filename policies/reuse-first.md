@@ -3,10 +3,11 @@ id: pol-reuse-first
 kind: policy
 status: active
 owner: engineering
-version: "0.3"
+version: "0.4"
 applies_to:
   - all-repositories
 sources:
+  - src-rust-195-vec-swap-remove-order
   - src-ponytail
 last_verified: 2026-11-17
 review_due: 2027-02-17
@@ -91,6 +92,8 @@ An intentional `shortcut:` or debt comment is evidence to inspect, not an exempt
 This method is adapted from Ponytail under [ADR 0010 and the attributed assessment](../references/modern-web-ponytail-adoption-assessment.md); it introduces no persona, hook, mode or line-count metric.
 
 ## Evaluation criteria
+
+When substituting Rust `Vec::swap_remove()` for an existing removal operation, compare the removed value and remaining sequence at the actual consumer. `swap_remove()` fills the removed slot with the last element. Use an order-preserving removal when the existing consumer relies on that sequence. See `src-rust-195-vec-swap-remove-order`.
 
 Before adopting an internal or external solution, evaluate the dimensions that matter to the task:
 

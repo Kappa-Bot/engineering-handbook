@@ -6649,6 +6649,19 @@ sources:
     volatility: medium
     reuse: synthesize-and-link
 
+  - id: src-whatwg-storage-traversable-session-clone
+    title: "WHATWG Storage \u2014 cloning a traversable storage shed"
+    tier: A
+    kind: official-specification
+    url: https://storage.spec.whatwg.org/#legacy-clone-a-traversable-storage-shed
+    canonical_language: en
+    applies_to: [web-platform, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-whatwg-html-web-storage
     title: "WHATWG HTML Living Standard - Web Storage events"
     tier: A

@@ -3,13 +3,14 @@ id: pb-spanish-client-website-privacy-consent-audit
 kind: playbook
 status: active
 owner: engineering
-version: "0.1"
+version: "0.2"
 applies_to:
   - client-business-websites
   - public-marketing-websites
   - spain
   - lead-generation
 sources:
+  - src-whatwg-storage-traversable-session-clone
   - src-boe-lssi
   - src-eu-gdpr
   - src-aepd-cookie-guide
@@ -114,6 +115,13 @@ AI chatbot, **only if actually deployed**:
 Do not publish bracketed text on a live commercial site.
 
 ## 5. Verify consent and form behavior, not just appearance
+
+When an approved preference uses `sessionStorage` across a same-origin popup,
+read the initial value and subsequent changes in both windows. A popup created
+with an opener can receive an initial copy. Later edits can leave the windows
+with different values. Compare a fresh window opened with `noopener` before
+reporting which browsing contexts received the preference.
+See `src-whatwg-storage-traversable-session-clone`.
 
 Capture browser network requests and cookies/localStorage/IndexedDB **before** scripts run and after each transition. Test at least:
 

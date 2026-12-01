@@ -3274,6 +3274,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-ecma262-error-iserror-cross-realm
+    title: "ECMAScript Error.isError"
+    tier: A
+    kind: official-standard
+    url: https://tc39.es/ecma262/multipage/fundamental-objects.html#sec-error.iserror
+    canonical_language: en
+    applies_to: [javascript, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-node-24-uncaught-exception-monitor
     title: "Node.js 24.14.1 - Uncaught exception observation and process outcome"
     tier: A

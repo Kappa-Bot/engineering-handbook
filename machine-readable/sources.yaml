@@ -1779,6 +1779,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-python-312-repeated-warning-criteria
+    title: "Python 3.12 repeated warning suppression criteria"
+    tier: A
+    kind: official-documentation
+    url: https://docs.python.org/3.12/library/warnings.html#repeated-warning-suppression-criteria
+    canonical_language: en
+    applies_to: [python, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-python-312-mock-mutable-call-arguments
     title: "Python 3.12 unittest.mock - recorded calls with mutable arguments"
     tier: A

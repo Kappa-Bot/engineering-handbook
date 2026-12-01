@@ -6142,6 +6142,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-w3c-uievents-focusin-delivery
+    title: "UI Events focusin event"
+    tier: A
+    kind: official-draft-specification
+    url: https://w3c.github.io/uievents/#event-type-focusin
+    canonical_language: en
+    applies_to: [web-platform, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-w3c-uievents-keyboardevent-repeat-delivery
     title: "UI Events KeyboardEvent repeat state"
     tier: A

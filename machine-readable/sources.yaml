@@ -1064,6 +1064,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-python-pep567-contextvar-token-owner
+    title: "Python PEP 567 - ContextVar reset token ownership and one-time use"
+    tier: A
+    kind: official-documentation
+    url: https://peps.python.org/pep-0567/#contextvars-contextvar
+    canonical_language: en
+    applies_to: [python, observability, context-propagation]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-python-312-logrecord-filter-replacement
     title: "Python 3.12 logging - replacement LogRecord from handler filters"
     tier: A

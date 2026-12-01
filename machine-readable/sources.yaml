@@ -8401,6 +8401,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-rust-std-bufread-read-until-delimiter
+    title: "Rust BufRead read_until delimiter and append behavior"
+    tier: A
+    kind: official-documentation
+    url: https://doc.rust-lang.org/std/io/trait.BufRead.html#method.read_until
+    canonical_language: en
+    applies_to: [rust, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-rust-195-read-to-end-partial-buffer
     title: "Rust 1.95.0 Read::read_to_end - appended bytes and error outcome"
     tier: A

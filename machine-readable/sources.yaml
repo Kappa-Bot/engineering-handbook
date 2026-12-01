@@ -10468,6 +10468,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-whatwg-html-canvas-putimagedata-pixel-placement
+    title: "HTML canvas putImageData coordinates"
+    tier: A
+    kind: official-specification
+    url: https://html.spec.whatwg.org/multipage/canvas.html#dom-context-2d-putimagedata
+    canonical_language: en
+    applies_to: [web-platform, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-pillow-image-alpha-composite
     title: "Pillow Image.alpha_composite"
     tier: A

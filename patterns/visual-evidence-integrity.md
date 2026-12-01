@@ -3,11 +3,12 @@ id: pat-visual-evidence-integrity
 kind: pattern
 status: active
 owner: engineering
-version: "0.4"
+version: "0.5"
 applies_to:
   - visual-regression
   - ui-acceptance
 sources:
+  - src-whatwg-html-canvas-bitmap-dimensions
   - src-pillow-image-alpha-composite
   - src-pillow-image-masked-paste
   - src-w3c-png3-static-image-animation
@@ -129,6 +130,12 @@ Duplicate detection is not a visual-regression algorithm; it is a guard against:
 - stale captures.
 
 ## 7. Review boards/contact sheets
+
+When a review board exports a canvas after resizing, read a known pixel from
+the actual export. Assigning the intrinsic `width` can reset the bitmap and
+drawing state even when the numeric width stays the same. Compare a CSS
+display resize and a deliberate redraw before accepting the export.
+See `src-whatwg-html-canvas-bitmap-dimensions`.
 
 When a visual evidence export overlays translucent RGBA pixels, verify the
 reopened image against the intended compositing operation. Pasting an RGBA

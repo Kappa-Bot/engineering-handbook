@@ -3,7 +3,7 @@ id: pb-codex-global-adoption
 kind: playbook
 status: active
 owner: engineering
-version: "0.5"
+version: "0.6"
 applies_to:
   - codex
   - developer-workstations
@@ -42,7 +42,7 @@ Codex checks `AGENTS.override.md` before `AGENTS.md` at global scope and uses th
 
 ## Preconditions
 
-- Run from a local checkout of `Kappa-Bot/engineering-handbook`.
+- Run from a local checkout of `Kappa-Bot/melodiq-mindset`.
 - Use PowerShell (`pwsh` recommended; Windows PowerShell is acceptable if the script runs correctly in the local environment).
 - Update the checkout to the handbook revision you intend to adopt before synchronizing.
 - If a non-empty global `AGENTS.override.md` exists, understand why before changing or removing it. This workflow never edits that file.

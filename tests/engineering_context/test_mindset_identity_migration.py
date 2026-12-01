@@ -145,9 +145,36 @@ class MindsetIdentityMigrationTests(unittest.TestCase):
         self.assertEqual(hooks.read_bytes(), hook_bytes)
         self.assertEqual(self.u.verify_snapshot(Path(self.state["snapshot"]), self.state["manifest_sha256"])["revision"], "a" * 40)
 
-    def test_new_locator_cannot_be_silently_selected_for_first_install(self):
-        with patch.object(self.u, "fetch_revision", side_effect=AssertionError("unpinned new installation fetch")), self.assertRaisesRegex(self.u.UpdateBlocked, "expected-revision"):
-            self.u.install(self.root / "fresh-codex", self.root / "fresh-skills", repository_location="mindset")
+    def test_fresh_install_uses_the_active_locator_and_keeps_manifest_identity(self):
+        home = self.root / "fresh-codex"
+        skills = self.root / "fresh-skills"
+        with (
+            patch.object(self.u, "fetch_revision", return_value=(PIN, self.root / "cache")) as fetch,
+            patch.object(self.u, "bundle_from_git", return_value=self.files),
+        ):
+            result = self.u.install(home, skills)
+        self.assertEqual(fetch.call_args.args[0]["remote"], NEW)
+        self.assertEqual(result["revision"], PIN)
+        self.assertEqual(self.u.load_config(home / "handbook-bootstrap/config.json")["remote"], NEW)
+        manifest = json.loads((skills / "engineering-handbook/install-manifest.json").read_bytes())
+        self.assertEqual(manifest["source_repository"], OLD)
+
+    def test_existing_legacy_locator_stays_selected_without_migration(self):
+        with (
+            patch.object(self.u, "fetch_revision", return_value=("a" * 40, self.root / "cache")) as fetch,
+            patch.object(self.u, "bundle_from_git", return_value=self.files),
+            patch.object(self.u, "require_fast_forward"),
+        ):
+            self.u.install(self.home, self.skills)
+        self.assertEqual(fetch.call_args.args[0]["remote"], OLD)
+        self.assertEqual(self.u.load_config(self.config_path)["remote"], OLD)
+
+    def test_explicit_legacy_locator_for_fresh_install_requires_a_pin(self):
+        with (
+            patch.object(self.u, "fetch_revision", side_effect=AssertionError("unverified legacy fetch")),
+            self.assertRaisesRegex(self.u.UpdateBlocked, "expected-revision"),
+        ):
+            self.u.install(self.root / "fresh-codex", self.root / "fresh-skills", repository_location="legacy")
 
     def test_legacy_config_cannot_be_edited_into_unapproved_locator(self):
         self.config_path.write_bytes(self.u.json_bytes({**self.config, "remote": "https://example.org/repo.git"}))

@@ -973,6 +973,32 @@ sources:
     volatility: medium
     reuse: synthesize-and-link
 
+  - id: src-dotnet-10-blockingcollection-complete-adding
+    title: ".NET 10 BlockingCollection.CompleteAdding - close additions"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/dotnet/api/system.collections.concurrent.blockingcollection-1.completeadding?view=net-10.0
+    canonical_language: en
+    applies_to: [dotnet, queues, operability]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-dotnet-10-blockingcollection-is-completed
+    title: ".NET 10 BlockingCollection.IsCompleted - closed and empty"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/dotnet/api/system.collections.concurrent.blockingcollection-1.iscompleted?view=net-10.0
+    canonical_language: en
+    applies_to: [dotnet, queues, operability]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-dotnet-10-bounded-channel-trywrite
     title: ".NET runtime 10.0.7 - bounded channel TryWrite outcomes"
     tier: B

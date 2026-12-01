@@ -3,7 +3,7 @@ id: std-production-operability-baseline
 kind: standard
 status: active
 owner: engineering
-version: "0.20"
+version: "0.21"
 applies_to:
   - production-applications
   - production-services
@@ -21,6 +21,8 @@ sources:
   - src-python-312-asyncio-wait-results
   - src-python-312-logging-memoryhandler-delivery
   - src-python-312-asyncio-queue-completion
+  - src-dotnet-10-blockingcollection-complete-adding
+  - src-dotnet-10-blockingcollection-is-completed
   - src-dotnet-10-cancellation-source-dispose
   - src-dotnet-10-cancellation-source-tryreset
   - src-dotnet-10-cancellation-source-cancel
@@ -226,6 +228,16 @@ Check the post-close operation and capture its error code. Reopen a
 directory handle if another consumer needs traversal and verify the reopened
 inventory. A collected entry and the handle that delivered it have separate
 lifetimes. See `src-node-2414-fs-dir-iterator-close`.
+
+When a service closes a .NET `BlockingCollection<T>`, distinguish the
+end of adding, an empty collection and completed consumer work.
+`CompleteAdding()` closes admission. `IsCompleted` becomes true once
+adding has ended and the collection is empty, which can occur as the
+consumer takes its last item. Verify the last item's promised result at
+the consumer. Exercise a closed empty collection and a last item taken
+without acknowledgement.
+See `src-dotnet-10-blockingcollection-complete-adding` and
+`src-dotnet-10-blockingcollection-is-completed`.
 
 ## 7. Data durability
 

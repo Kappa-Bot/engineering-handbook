@@ -3,11 +3,12 @@ id: pb-production-readiness-review
 kind: playbook
 status: active
 owner: engineering
-version: "0.5"
+version: "0.6"
 applies_to:
   - production-readiness
   - production-releases
 sources:
+  - src-node-24141-event-emitter-capture-rejections
   - src-rust-std-bufread-read-until-delimiter
   - src-dotnet-10-cancellation-registration-unregister
   - src-python-312-asyncio-timeout-scope
@@ -68,6 +69,8 @@ Separate:
 - physical/native/manual checks.
 
 ## 5. Runtime operability
+
+For a Node.js EventEmitter deliberately configured with `captureRejections`, confirm the actual receiver for a rejected asynchronous listener and the ordinary successful listener path. The truthy return from `emit()` reports listener presence. Verify the rejection receiver and any successful downstream outcome separately. See `src-node-24141-event-emitter-capture-rejections`.
 
 For a Rust record reader using `BufRead::read_until`, verify the bytes newly
 appended on each call and the payload handed to the next consumer. A found

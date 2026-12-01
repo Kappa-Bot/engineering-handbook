@@ -1311,6 +1311,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-python-312-mock-patch-consumer-binding
+    title: "Python 3.12 unittest.mock patch and lookup scope"
+    tier: A
+    kind: official-documentation
+    url: https://docs.python.org/3.12/library/unittest.mock.html#where-to-patch
+    canonical_language: en
+    applies_to: [python, testing, dependency-binding]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-python-312-mock-mutable-call-arguments
     title: "Python 3.12 unittest.mock - recorded calls with mutable arguments"
     tier: A

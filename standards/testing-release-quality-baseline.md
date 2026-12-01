@@ -3,12 +3,13 @@ id: std-testing-release-quality-baseline
 kind: standard
 status: active
 owner: engineering
-version: "0.26"
+version: "0.27"
 applies_to:
   - application-repositories
   - services
   - releaseable-products
 sources:
+  - src-python-312-mock-patch-consumer-binding
   - src-dotnet-10-ziparchive-dispose
   - src-nist-ssdf-11
   - src-owasp-asvs-500
@@ -441,6 +442,12 @@ A release-relevant change is complete when:
 - remote/native/visual gates are either executed or explicitly unrun;
 - no evidence claim exceeds what the gates actually demonstrated;
 - verification cadence did not silently omit a required risk boundary merely to reduce CI cost.
+
+When testing a Python consumer's imported dependency with unittest.mock,
+patch the binding the consumer actually looks up. Verify calls and returned
+behavior with an owned consumer. Include a control where the defining module
+is patched after the consumer has already bound the original name. See
+`src-python-312-mock-patch-consumer-binding`.
 
 ## Agent context contract
 

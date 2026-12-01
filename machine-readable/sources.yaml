@@ -188,6 +188,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-ecma402-displaynames-of-fallback
+    title: "ECMA-402 Intl.DisplayNames.prototype.of and fallback"
+    tier: A
+    kind: official-specification
+    url: https://tc39.es/ecma402/#sec-Intl.DisplayNames.prototype.of
+    canonical_language: en
+    applies_to: [web-platform, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-ecma402-numberformat-supported-locales
     title: "ECMA-402 Intl.NumberFormat supportedLocalesOf - constructor support"
     tier: A

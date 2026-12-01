@@ -3,10 +3,11 @@ id: pb-frontend-quality-review
 kind: playbook
 status: active
 owner: engineering
-version: "0.18"
+version: "0.19"
 applies_to:
   - user-facing-web-surfaces
 sources:
+  - src-whatwg-html-fieldset-form-attribute-ownership
   - src-whatwg-html-form-entry-list
   - src-whatwg-html-get-form-action-query
   - src-w3c-wcag-22
@@ -83,6 +84,8 @@ Optimize for:
 Creative latitude: **medium**, but "operational" does not mean generic SaaS.
 
 ### Form / wizard / intake
+
+For a fieldset outside its associated form, verify the form owner of each named control and the submitted fields at the receiver. The fieldset can have its own explicit `form` association while its controls keep separate owners. Exercise an ordinary explicitly associated input when that shape is part of the supported form. See `src-whatwg-html-fieldset-form-attribute-ownership`.
 
 When an existing native form changes entries in a formdata listener, verify the actual request received by the form destination. Compare an ordinary submit with and without the intended entry changes. Check the displayed controls and the submitted named values separately. See `src-whatwg-html-form-entry-list`.
 

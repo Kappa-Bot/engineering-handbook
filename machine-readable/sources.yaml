@@ -5219,6 +5219,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-whatwg-html-fieldset-form-attribute-ownership
+    title: "HTML association of controls and forms"
+    tier: A
+    kind: official-standard
+    url: https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#attr-fae-form
+    canonical_language: en
+    applies_to: [web-platform, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-whatwg-html-form-entry-list
     title: "WHATWG HTML Living Standard - Form entry list and multipart encoding"
     tier: A

@@ -3047,6 +3047,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-git-244-clean-preview-scope
+    title: "Git 2.44 git clean - dry run, directories, ignore rules and pathspec"
+    tier: A
+    kind: official-tool-implementation
+    url: https://github.com/git/git/blob/v2.44.0/Documentation/git-clean.txt#L28-L62
+    canonical_language: en
+    applies_to: [git, workspace-hygiene, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-git-stash-apply-index
     title: "Git - Stash apply and index restoration"
     tier: A

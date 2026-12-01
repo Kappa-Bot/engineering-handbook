@@ -3,10 +3,11 @@ id: pol-workspace-git-hygiene
 kind: policy
 status: active
 owner: engineering
-version: "0.16"
+version: "0.17"
 applies_to:
   - all-repositories
 sources:
+  - src-git-244-clean-preview-scope
   - src-git-worktree
   - src-git-branch
   - src-git-244-merge-base-is-ancestor
@@ -150,6 +151,14 @@ classification against the tracked and untracked inventories. See
 `src-git-check-ignore-records` and `src-git-ignore-negated-patterns`.
 
 ## Cleanup safety
+
+When inventorying possible Git cleanup, run `git clean -n` with the
+intended directory, ignore and pathspec options. Without a pathspec,
+`-d` includes untracked directories. `-x` includes paths excluded by the
+standard ignore rules. With a pathspec, verify the paths selected by that
+scope and compare them with the current file inventory. Treat the preview as scope evidence. Establish ownership and authorization
+before any removal.
+See `src-git-244-clean-preview-scope`.
 
 When recovering a stash and its staged changes matter for resuming work,
 check the saved index and working-tree versions separately. A plain

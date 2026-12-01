@@ -3,10 +3,11 @@ id: pol-workspace-git-hygiene
 kind: policy
 status: active
 owner: engineering
-version: "0.24"
+version: "0.25"
 applies_to:
   - all-repositories
 sources:
+  - src-git-244-blame-ignore-one-rev-attribution
   - src-git-244-log-first-parent-projection
   - src-git-244-symbolic-ref-detached
   - src-git-244-for-each-ref-merged
@@ -173,6 +174,8 @@ a repeated key with a value from an included file.
 See `src-git-244-config-multivalue-reader`.
 
 ## Repository artifacts
+
+When a historical review uses Git blame with an explicit formatting revision excluded, retain the ignored-revision setting with the reported attribution. Check an ordinary blame result and the exact historical file and commit objects when the attribution affects a decision. See `src-git-244-blame-ignore-one-rev-attribution`.
 
 - Scratch, temporary, review, generated inspection, and disposable files SHOULD live in OS temp or another non-repo location when practical.
 - Any file intentionally left in the repository MUST be a real product, source, configuration, test, documentation, or other deliberate artifact.

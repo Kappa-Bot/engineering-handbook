@@ -4672,6 +4672,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-git-244-blame-ignore-one-rev-attribution
+    title: "Git 2.44 blame explicit ignored revision"
+    tier: A
+    kind: official-documentation
+    url: https://git-scm.com/docs/git-blame/2.44.0
+    canonical_language: en
+    applies_to: [git, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-git-244-mailmap-display-authority
     title: "Git mailmap display identity and original commit"
     tier: A

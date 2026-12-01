@@ -526,6 +526,32 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-dotnet-10-channel-writer-trycomplete-fault
+    title: ".NET 10 ChannelWriter TryComplete"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/dotnet/api/system.threading.channels.channelwriter-1.trycomplete?view=net-10.0
+    canonical_language: en
+    applies_to: [dotnet, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-dotnet-10-channel-reader-completion-receipt
+    title: ".NET 10 ChannelReader Completion"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/dotnet/api/system.threading.channels.channelreader-1.completion?view=net-10.0
+    canonical_language: en
+    applies_to: [dotnet, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-dotnet-10-task-waitasync
     title: "Microsoft .NET 10 Task<TResult>.WaitAsync - wait and operation outcomes"
     tier: A

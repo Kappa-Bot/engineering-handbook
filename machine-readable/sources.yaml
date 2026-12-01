@@ -3840,6 +3840,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-git-244-checkout-index-temp-mapping
+    title: "Git v2.44 checkout-index temporary path mapping"
+    tier: A
+    kind: official-documentation
+    url: https://github.com/git/git/blob/v2.44.0/Documentation/git-checkout-index.txt#L100-L145
+    canonical_language: en
+    applies_to: [git, release-provenance, index]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-git-244-cat-file-batch-missing
     title: "Git 2.44 cat-file - missing object in batch output"
     tier: A

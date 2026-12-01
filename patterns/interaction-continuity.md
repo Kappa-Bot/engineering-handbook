@@ -3,11 +3,13 @@ id: pat-interaction-continuity
 kind: pattern
 status: active
 owner: engineering
-version: "0.16"
+version: "0.17"
 applies_to:
   - user-facing-web-surfaces
   - interactive-web-controls
 sources:
+  - src-whatwg-html-empty-navigation-response
+  - src-rfc-9110
   - src-ecma402-list-format-parts
   - src-ecma402-intl-segmenter-preview
   - src-ecma402-intl-segmenter-source-index
@@ -142,6 +144,14 @@ programmatic scrolling can reveal the target. An axis computed as `clip`
 keeps its offset fixed. Try the actual scroll and read the container offset,
 control geometry and the next intended user action. Include mixed axis
 values when the layout uses them. See `src-csswg-overflow-clip` §3.1.
+
+When an existing link can receive HTTP `204`, check the response status
+and the active document separately. The navigation keeps the original
+document in place. Observe its address and retained state, then exercise
+the next intended action. Compare an ordinary HTML navigation that creates
+a new document. Check a Fetch response separately when the workflow also
+uses Fetch. See `src-whatwg-html-empty-navigation-response` and §15.3.5
+of `src-rfc-9110`.
 
 ## Disclosures and search
 

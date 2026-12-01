@@ -6763,6 +6763,19 @@ sources:
     volatility: medium
     reuse: synthesize-and-link
 
+  - id: src-whatwg-html-empty-navigation-response
+    title: "WHATWG HTML Living Standard - empty navigation response"
+    tier: A
+    kind: official-standard
+    url: https://html.spec.whatwg.org/multipage/browsing-the-web.html#populating-a-session-history-entry
+    canonical_language: en
+    applies_to: [html, navigation, interaction]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-whatwg-html-focus-prevent-scroll
     title: "WHATWG HTML Standard - FocusOptions preventScroll and focus management"
     tier: A

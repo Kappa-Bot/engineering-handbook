@@ -3,12 +3,13 @@ id: std-security-identity-baseline
 kind: standard
 status: active
 owner: engineering
-version: "0.7"
+version: "0.8"
 applies_to:
   - applications
   - services
   - authenticated-surfaces
 sources:
+  - src-python-312-tracebackexception-local-capture
   - src-python-312-hashlib-copy-owned-prefix
   - src-nist-ssdf-11
   - src-owasp-asvs-500
@@ -74,6 +75,8 @@ Local snapshots MUST NOT silently override provider identity/security state with
 Sensitive account lifecycle changes SHOULD have clear reconciliation behavior.
 
 ## 5. Secrets and privileged credentials
+
+When Python traceback formatting enables local capture, use an owned synthetic marker to check the diagnostic actually emitted. Verify that the marker appears with `capture_locals=True` and observe the ordinary output with capture disabled. Use the existing diagnostic data policy to decide what may be retained or shared. See `src-python-312-tracebackexception-local-capture`.
 
 Secrets MUST:
 

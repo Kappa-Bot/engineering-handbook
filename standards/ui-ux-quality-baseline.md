@@ -3,10 +3,11 @@ id: std-ui-ux-quality-baseline
 kind: standard
 status: active
 owner: engineering
-version: "0.35"
+version: "0.36"
 applies_to:
   - user-facing-web-surfaces
 sources:
+  - src-whatwg-html-inputmode-hint-receiver
   - src-whatwg-html-datalist-suggestions
   - src-whatwg-html-label-for-first-element
   - src-w3c-css-cascade5-layer-priority
@@ -240,6 +241,12 @@ Human-safe presentation MUST NOT turn a security, authorization, integrity or pe
 For operator/admin surfaces where users can encounter backend mutations directly, representative failure-path tests SHOULD assert both the intended recovery copy and the absence of raw technical diagnostics.
 
 ## 4. Accessibility baseline
+
+When a numeric input hint is used on a text control, verify accepted values
+and actual form delivery under the declared validation rules. Exercise an
+alphanumeric entry and a valid digit sequence. Record any separately tested
+virtual keyboard behavior against the actual device.
+See `src-whatwg-html-inputmode-hint-receiver`.
 
 When a form provides a `datalist`, test a listed value and an unlisted value
 through actual submission. The list supplies suggestions. A separate

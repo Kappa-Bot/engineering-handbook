@@ -3,11 +3,12 @@ id: pat-risk-based-verification-matrix
 kind: pattern
 status: active
 owner: engineering
-version: "0.37"
+version: "0.38"
 applies_to:
   - verification-plans
   - test-strategies
 sources:
+  - src-rust-195-btreemap-range-bounds
   - src-sqlite-case-expression-branch-evaluation
   - src-sqlite-name-resolution-temp-main-qualified
   - src-rust-195-path-join-rooted-receiver
@@ -94,6 +95,8 @@ Example:
 | grounding of in-product AI answers | approved-source claims and missing-source abstention | local fixture / separately authorized model or hosted environment | affected answer or source behavior |
 
 ## Principles
+
+When a Rust `BTreeMap` range contributes to a boundary-sensitive result, verify which keys and values the recipient receives. Include a stored key at each relevant inclusion or exclusion boundary and a legitimate empty range. See `src-rust-195-btreemap-range-bounds`.
 
 When a SQLite CASE expression is used to conditionally compute a value, test the returned value and which branch expressions actually execute. Include a NULL condition and a positive branch control when relevant. For a CASE with a base expression, verify the base evaluation when the caller depends on it. See `src-sqlite-case-expression-branch-evaluation`.
 

@@ -3,12 +3,13 @@ id: pb-marketing-context-and-content
 kind: playbook
 status: active
 owner: engineering
-version: "0.4"
+version: "0.5"
 applies_to:
   - marketing-workflows
   - public-marketing-websites
   - client-business-websites
 sources:
+  - src-ecma402-rounded-increment-tie-direction
   - src-ecma402-plural-rules-select-category
   - src-ecma402-relative-time-format-parts
   - src-python-312-template-missing-placeholders
@@ -66,6 +67,12 @@ the actual artifact before certifying readiness. See
 `src-python-312-template-missing-placeholders`.
 
 ## 4. Verify and maintain
+
+When localized amount copy promises a specific rounding increment and tie
+rule, verify the resolved options and the rendered values for exact decimal
+ties on both sides of an even increment. Include a non-tie control and retain
+the original value alongside the displayed result.
+See `src-ecma402-rounded-increment-tie-direction`.
 
 For localized copy that uses both counts and positions, verify the category
 selected for each use and read the complete visible label. `Intl.PluralRules`

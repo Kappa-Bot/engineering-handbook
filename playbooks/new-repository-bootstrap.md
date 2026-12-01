@@ -3,11 +3,12 @@ id: pb-new-repository-bootstrap
 kind: playbook
 status: active
 owner: engineering
-version: "0.3"
+version: "0.4"
 applies_to:
   - new-repositories
   - all-repositories
 sources:
+  - src-python-312-os-fspath-contract
   - src-node-24141-fs-cp-existing-destination-policy
   - src-git-244-ls-remote-match-status
 last_verified: 2026-08-15
@@ -176,6 +177,8 @@ Delete template placeholders and empty sections before committing.
 Universal instructions belong in the global handbook distribution, not in every new repository.
 
 ## 8. Define the first real verification contract
+
+When a repository command accepts Python path-like inputs, verify that a supported `__fspath__()` result opens the intended owned file. Include a direct path and a fixture with an invalid return type so a conversion error is visible at the command boundary. See `src-python-312-os-fspath-contract`.
 
 A repository is not required to have every possible gate on day one. It is required to be truthful about the gates it actually has.
 

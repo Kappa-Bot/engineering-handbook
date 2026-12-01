@@ -3,11 +3,12 @@ id: pat-editorial-reading-navigation
 kind: pattern
 status: active
 owner: engineering
-version: "0.10"
+version: "0.11"
 applies_to:
   - long-form-web-documents
   - editorial-reference-surfaces
 sources:
+  - src-w3c-font-loading-ready-cycle-receipt
   - src-css-scroll-anchoring-overflow-anchor
   - src-whatwg-html-anchor-href
   - src-whatwg-url-relative-state
@@ -45,6 +46,8 @@ Use for regulations, manuals, technical references, procedures, and learning seq
 For in-product discovery, test natural queries, exact titles or numbered targets, and near-misses where the same number occurs in body text. Prefer an exact intent match over incidental terms when the product recognizes that intent. Return the corresponding real destination and offer an actionable empty state. Use [Interaction Continuity](interaction-continuity.md) for the search input and results.
 
 ## Acceptance
+
+When editorial geometry depends on fonts added after an earlier readiness receipt, check the `FontFaceSet.ready` promise for the later load. Observe an actual font change and the resulting geometry before using that geometry for reading or navigation verification. See `src-w3c-font-loading-ready-cycle-receipt`.
 
 For an editorial reading surface that inserts content above the current reader position, check the visible content marker and scroll offset before and after the insertion with the shipped `overflow-anchor` policy. Exercise an explicit opt-out control when isolating the browser's scroll adjustment. Keep the verdict scoped to the supported layouts and browser evidence exercised. See `src-css-scroll-anchoring-overflow-anchor`.
 

@@ -3,10 +3,11 @@ id: pol-reuse-first
 kind: policy
 status: active
 owner: engineering
-version: "0.5"
+version: "0.6"
 applies_to:
   - all-repositories
 sources:
+  - src-dotnet-10-stream-readbyte-eof
   - src-dotnet-10-streamwriter-autoflush-encoder-state
   - src-rust-195-vec-swap-remove-order
   - src-ponytail
@@ -93,6 +94,8 @@ An intentional `shortcut:` or debt comment is evidence to inspect, not an exempt
 This method is adapted from Ponytail under [ADR 0010 and the attributed assessment](../references/modern-web-ponytail-adoption-assessment.md); it introduces no persona, hook, mode or line-count metric.
 
 ## Evaluation criteria
+
+When reusing a .NET `Stream.ReadByte()` consumer, verify the received `int` before narrowing it to a byte. A supported final byte of `255` and the end-of-stream value `-1` must take different receiver branches. See `src-dotnet-10-stream-readbyte-eof`.
 
 When reusing a .NET StreamWriter with AutoFlush in a byte-sensitive path, inspect the bytes received at the chosen handoff. AutoFlush can pass buffered bytes while retaining an incomplete character in the encoder. Check the completed character and the explicit flush outcome under the encoding policy the consumer uses. See `src-dotnet-10-streamwriter-autoflush-encoder-state`.
 

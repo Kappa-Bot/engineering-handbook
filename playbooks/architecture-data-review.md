@@ -3,12 +3,13 @@ id: pb-architecture-data-review
 kind: playbook
 status: active
 owner: engineering
-version: "0.7"
+version: "0.8"
 applies_to:
   - architecture-changes
   - data-model-changes
   - persistence-changes
 sources:
+  - src-sqlite-pragma-application-id-file-header
   - src-node-2414-dirent-recursive-parent-path
   - src-python-312-sqlite-cursor-row-factory
   - src-rust-195-btreemap-append-owner
@@ -33,6 +34,8 @@ Write the concrete behavior that must remain true.
 Avoid beginning with a technology choice.
 
 ## 2. Map authoritative owners
+
+When an owned SQLite format uses application_id, compare the actual file header and a reopened reader as well as the writer's pragma result. Verify uncommitted and rolled-back settings separately from the committed value. Preserve the independent user_version field and check the existing business rows in the intended environment. See `src-sqlite-pragma-application-id-file-header`.
 
 When an existing recursive Node readdir consumer receives Dirent objects, bind each basename to its own parentPath before opening a file. Exercise same-named files in separate owned directories. Read the actual bytes at each resulting path and check the nonrecursive receiver when it is also supported. See `src-node-2414-dirent-recursive-parent-path`.
 

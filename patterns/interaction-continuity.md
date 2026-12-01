@@ -3,11 +3,12 @@ id: pat-interaction-continuity
 kind: pattern
 status: active
 owner: engineering
-version: "0.20"
+version: "0.21"
 applies_to:
   - user-facing-web-surfaces
   - interactive-web-controls
 sources:
+  - src-whatwg-dom-text-normalize-live-range
   - src-whatwg-html-text-range-replacement-selection
   - src-whatwg-html-history-state-methods
   - src-whatwg-html-hashchange-event
@@ -43,6 +44,8 @@ review_due: 2027-05-13
 Apply when motion, a transient layer or multiple input sources can change what the user sees or controls. The [UI baseline](../standards/ui-ux-quality-baseline.md) defines the quality floor. The product owns the visual direction, input priorities and timing.
 
 ## Commit the interaction independently of the effect
+
+When a text interaction normalizes adjacent DOM text nodes while keeping a live Range, verify both the selected text and the endpoint containers and offsets after normalization. Include an empty text node and another element that should keep neighboring text separate. See `src-whatwg-dom-text-normalize-live-range`.
 
 When a text-editing action uses `setRangeText()`, verify the next keystroke as
 well as the replacement text. The `select` and `end` modes can produce

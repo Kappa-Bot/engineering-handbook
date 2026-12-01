@@ -3,13 +3,14 @@ id: pb-public-client-website-delivery
 kind: playbook
 status: active
 owner: engineering
-version: "0.8"
+version: "0.9"
 applies_to:
   - public-marketing-websites
   - client-business-websites
   - product-vertical-public-pages
   - demos
 sources:
+  - src-whatwg-html-form-text-plain-encoding
   - src-whatwg-html-downloading-resources
   - src-whatwg-html-form-dirname-entry
   - src-w3c-wcag-22
@@ -140,6 +141,12 @@ Consult `pat-public-client-reviews-marquee` for spacing, CSS-only animation, pau
 Visual polish is not permission to fabricate social proof. The García demo’s original decorative review styling is a design precedent only; apply the stricter demo-safe trust contract above on new sites.
 
 ## 6. Lead flow and release
+
+When a client form submits plain text, verify the actual content type and body
+at the receiving endpoint. Exercise a field containing spaces, an ampersand
+and an equals sign. Compare the supported URL-encoded path if both formats are
+accepted and verify which interpretation the receiver uses.
+See `src-whatwg-html-form-text-plain-encoding`.
 
 When a client page offers a same-origin file for download, activate its link
 and check the suggested filename and bytes of the completed download. An

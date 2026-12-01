@@ -3,12 +3,13 @@ id: pat-design-context-layering
 kind: pattern
 status: active
 owner: engineering
-version: "0.4"
+version: "0.5"
 applies_to:
   - user-facing-surfaces
   - multi-tenant-products
   - vertical-products
 sources:
+  - src-cssom-adopted-stylesheet-live-rules
   - src-w3c-css-variables-computed-value-invalid
   - src-csswg-cssom-setproperty-priority
   - src-awesome-design-md
@@ -91,6 +92,8 @@ Tenant customization MUST NOT arbitrarily replace accessibility, interaction sem
 A local unit is operational scope, **not a new design-system tier by default**. Give it distinct visual identity only when the product explicitly supports that requirement. Avoid combinatorial theme inheritance for every organizational resource.
 
 ## Design contracts
+
+When two rendered roots adopt the same constructed CSSStyleSheet, verify the computed value in each root before and after replacing its rules. Include a root without adoption and remove adoption from one of the original roots. A style element's ordinary sheet needs its own receiver check. See `src-cssom-adopted-stylesheet-live-rules`.
 
 When a design token is used through `var()`, check the resolved property on
 the rendered element. A missing variable can select the written fallback. A

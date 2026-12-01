@@ -3,12 +3,13 @@ id: pat-release-provenance-environment-gates
 kind: pattern
 status: active
 owner: engineering
-version: "0.9"
+version: "0.10"
 applies_to:
   - ci-cd
   - deployments
   - production-releases
 sources:
+  - src-git-get-tar-commit-id-receipt
   - src-python-312-zipfile-date-time
   - src-cpython-3122-zipfile-dos-time-packing
   - src-python-312-pathlib-with-suffix-last-component
@@ -31,6 +32,8 @@ review_due: 2027-02-15
 Make it possible to answer exactly what was deployed, where, with which protected context and what happened afterwards.
 
 ## Release identity
+
+When a Git tar archive must carry a commit identity, read it with `git get-tar-commit-id` and match the expected commit. Check the recipient's files separately. Archiving the source tree can deliver the same files without the commit identity recorded for an archive of a commit. See `src-git-get-tar-commit-id-receipt`.
 
 When archive timestamps are part of an artifact receipt, compare the entry timestamp read from the generated archive with the original metadata and check the actual entry bytes separately. Include odd and even seconds when verifying a Python ZIP writer that uses the DOS timestamp fields. See `src-python-312-zipfile-date-time` and `src-cpython-3122-zipfile-dos-time-packing`.
 

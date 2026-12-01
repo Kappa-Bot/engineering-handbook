@@ -3,13 +3,14 @@ id: pb-code-change-workflow
 kind: playbook
 status: active
 owner: engineering
-version: "0.7"
+version: "0.8"
 applies_to:
   - application-repositories
   - services
   - libraries
   - engineering-tooling
 sources:
+  - src-python-312-buffered-reader-peek-cursors
   - src-dotnet-10-priorityqueue-combined-ops
   - src-rust-peekable-pull-receiver
   - src-node-24-parseargs-token-order
@@ -68,6 +69,8 @@ Before adding, removing or replacing a package:
 The normative details and exceptions belong in [Dependency and Software Supply-Chain Baseline](../standards/dependency-supply-chain-baseline.md), not in another policy here.
 
 ## 5. Close the actual failure classes
+
+When a CPython buffered binary reader uses peek, check the positions reported by the buffered consumer and the raw file independently. The raw read can advance without changing the logical position. Record the bytes returned by peek separately from the next actual read and include an EOF control. See `src-python-312-buffered-reader-peek-cursors`.
 
 When changing an existing .NET PriorityQueue operation, verify both the returned item and the remaining priorities. EnqueueDequeue can return the incoming item. DequeueEnqueue first removes a queued item. Compare both calls on the intended input order and verify the ordinary empty-queue control. See `src-dotnet-10-priorityqueue-combined-ops`.
 

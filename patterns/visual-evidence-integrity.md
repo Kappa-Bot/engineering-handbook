@@ -3,11 +3,12 @@ id: pat-visual-evidence-integrity
 kind: pattern
 status: active
 owner: engineering
-version: "0.5"
+version: "0.6"
 applies_to:
   - visual-regression
   - ui-acceptance
 sources:
+  - src-whatwg-html-canvas-putimagedata-pixel-placement
   - src-whatwg-html-canvas-bitmap-dimensions
   - src-pillow-image-alpha-composite
   - src-pillow-image-masked-paste
@@ -130,6 +131,12 @@ Duplicate detection is not a visual-regression algorithm; it is a guard against:
 - stale captures.
 
 ## 7. Review boards/contact sheets
+
+When producing a visual comparison with putImageData, verify the actual
+destination pixels while a transform and global alpha are active. Compare an
+ordinary drawing operation under the same context state and sample the
+intended pixel, its transformed counterpart and an untouched control.
+See `src-whatwg-html-canvas-putimagedata-pixel-placement`.
 
 When a review board exports a canvas after resizing, read a known pixel from
 the actual export. Assigning the intrinsic `width` can reset the bitmap and

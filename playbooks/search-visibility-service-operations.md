@@ -3,13 +3,14 @@ id: pb-search-visibility-service-operations
 kind: playbook
 status: active
 owner: engineering
-version: "1.8"
+version: "1.9"
 applies_to:
   - marketing-workflows
   - client-business-websites
   - public-marketing-websites
   - organic-search-services
 sources:
+  - src-cpython-3122-urllib-head-redirect-method
   - src-whatwg-html-meta-refresh-processing
   - src-whatwg-html-domparser-xml-error-document
   - src-whatwg-html-history-state-methods
@@ -75,6 +76,12 @@ Capture: legal/trading name, brand variants, business model, country/regions, ph
 **Sector gate:** if the client cannot verify a service, area, qualification, opening hours, price, team member or case study, the content must omit or qualify that claim. For regulated sectors, require client/legal review before publication. A local landing page is justified by real differentiated information and user intent, **not** by multiplying city names.
 
 ## 2. Discovery and commercial baseline (T01)
+
+When checking a redirect chain with a Python HEAD probe, capture the method
+actually received at the final URL. Compare a direct HEAD, a redirected HEAD
+and a GET control. Retain the intermediate status and final method and body
+when interpreting the observed response.
+See `src-cpython-3122-urllib-head-redirect-method`.
 
 When auditing a public move that reaches the expected destination, inspect the
 navigation response sequence. An HTML response with a refresh directive can be

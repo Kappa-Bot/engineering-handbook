@@ -3,12 +3,13 @@ id: ref-agent-runtime-manifest
 kind: reference
 status: active
 owner: engineering
-version: "1.5"
+version: "1.6"
 applies_to:
   - agentic-workflows
   - multi-agent-execution
   - codex
 sources:
+  - src-microsoft-powershell-76-foreach-object-four-blocks
   - src-powershell-76-get-command-list-imported
   - src-windows-powershell-51-get-command-list-imported
   - src-powershell-76-convertto-json-enums-as-strings
@@ -122,6 +123,8 @@ Scope any isolation claim to the values observed. See
 `src-python-312-contextvars-copy-and-run`.
 
 ## Dispatch template
+
+When a worker receipt uses multiple positional PowerShell `ForEach-Object` script blocks, verify the actual begin, per-item, and end output. Compare the receiver with explicit named blocks if the first or last script block could otherwise be mistaken for per-item work. See `src-microsoft-powershell-76-foreach-object-four-blocks`.
 
 When serializing PowerShell enum values as part of an agent receipt, verify the type and value parsed by the actual JSON receiver. Use the supported PowerShell edition and the selected representation explicitly if the contract distinguishes names from numbers. Include an ordinary string and numeric field as controls. See `src-powershell-76-convertto-json-enums-as-strings`.
 

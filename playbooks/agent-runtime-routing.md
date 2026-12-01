@@ -3,12 +3,14 @@ id: pb-agent-runtime-routing
 kind: playbook
 status: active
 owner: engineering
-version: "2.6"
+version: "2.7"
 applies_to:
   - all-repositories
   - codex
   - multi-agent-execution
 sources:
+  - src-dotnet-10-taskcompletionsource-trysetresult
+  - src-dotnet-10-taskcompletionsource-setresult
   - src-python-312-argparse-boolean-optional-action
   - src-python-312-deque-bounded-overflow-operations
   - src-python-312-chainmap-layered-receiver
@@ -158,6 +160,8 @@ Return: diff/commits, real command results, findings/blockers, next action.
 Use the Standard's enlarged advisory dispatch/handoff budgets, citing source paths and evidence rather than pasting them. Include any material fact needed for correctness even when it exceeds the budget; record the reason. No hidden reasoning, secrets, full transcripts or unbounded logs in handoffs.
 
 ## 6. Execute with sufficient depth and diagnose by cause
+
+When a .NET worker adapter admits completion through `TaskCompletionSource<T>`, verify that the caller receives the first accepted result. Exercise a second attempt on that source and check the `TrySetResult` Boolean or the `SetResult` exception at the reporting boundary. See `src-dotnet-10-taskcompletionsource-trysetresult` and `src-dotnet-10-taskcompletionsource-setresult`.
 
 Keep one worker for its cohesive responsibility. Send only changed authority, head or blocker information. Use focused checks while fixing and completion events/waits rather than repeated progress polling. Serialize shared writes. Never let a worker spawn an uncontrolled second hierarchy.
 

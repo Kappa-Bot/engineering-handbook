@@ -3,13 +3,14 @@ id: pb-spanish-client-website-privacy-consent-audit
 kind: playbook
 status: active
 owner: engineering
-version: "0.2"
+version: "0.3"
 applies_to:
   - client-business-websites
   - public-marketing-websites
   - spain
   - lead-generation
 sources:
+  - src-xhr-formdata-delete-all-named-entries
   - src-whatwg-storage-traversable-session-clone
   - src-boe-lssi
   - src-eu-gdpr
@@ -115,6 +116,12 @@ AI chatbot, **only if actually deployed**:
 Do not publish bracketed text on a live commercial site.
 
 ## 5. Verify consent and form behavior, not just appearance
+
+When an approved privacy control removes a field from FormData before
+submission, inspect the resulting request at its receiver. Exercise repeated
+entries with the exact field name, a differently cased name and an already
+absent key. Verify which remaining names and values were delivered.
+See `src-xhr-formdata-delete-all-named-entries`.
 
 When an approved preference uses `sessionStorage` across a same-origin popup,
 read the initial value and subsequent changes in both windows. A popup created

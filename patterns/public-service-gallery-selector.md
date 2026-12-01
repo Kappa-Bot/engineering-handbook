@@ -3,13 +3,14 @@ id: pat-public-service-gallery-selector
 kind: pattern
 status: active
 owner: engineering
-version: "0.5"
+version: "0.6"
 applies_to:
   - public-marketing-websites
   - client-business-websites
   - product-vertical-public-pages
   - demos
 sources:
+  - src-whatwg-html-canvas-toblob-format-fallback
   - src-whatwg-html-image-natural-width-density
   - src-w3c-css-images-object-fit-content-box
   - src-21st-minhxthanh-interactive-selector
@@ -28,6 +29,12 @@ Use this Pattern when a public service website has **three to five visually dist
 The reference is [Interactive Selector by @minhxthanh](https://21st.dev/@minhxthanh/components/interactive-selector). Its public page documents a premium-camping React/Tailwind selector; its component source requires an account and its reuse license was not verified. Rebuild the observed **interaction grammar**, never reproduce the camping wording/assets, assume its source is licensed or force a React dependency onto a static site. The first independently implemented reference is **Pinturas García**: `Kappa-Bot/pinturas-garcia` at commit `ea4f3ac408a5aa4ee52394bbaf0f8a0289691304` (gallery and responsive fix). It is an implementation example, not a global visual theme.
 
 ## 1. Content and image contract
+
+When exporting a gallery image from a canvas, read the emitted Blob type and
+reopen its actual bytes. If an unsupported requested type is admissible,
+compare it with a supported PNG export and verify the decoded dimensions and a
+known pixel before labelling the delivered file.
+See `src-whatwg-html-canvas-toblob-format-fallback`.
 
 When a gallery evidence sheet cites an image size, distinguish the pixel
 dimensions of the received file from the element's density-corrected

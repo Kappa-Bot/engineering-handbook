@@ -3,12 +3,13 @@ id: pat-durable-logical-agent-handoff
 kind: pattern
 status: active
 owner: engineering
-version: "1.5"
+version: "1.6"
 applies_to:
   - agentic-workflows
   - long-running-tasks
   - multi-agent-execution
 sources:
+  - src-rust-195-result-inspect-err
   - src-ecma262-serialize-json-property-tojson-order
   - src-rust-mpsc-receiver-try-iter
   - src-ecma262-promise-any-reason-order
@@ -115,6 +116,8 @@ Keep a live role active when:
 Do not keep a role alive merely to preserve identity. Park or close it after its workstream ends, after final handoff, or when stale assumptions make a clean replacement safer.
 
 ## Delta handoffs
+
+When a Rust handoff observes a failure with `Result::inspect_err`, check both the observation and the receiving result. Verify that the callback received the error, the caller still received that error, and an ordinary successful value bypassed the error callback. See `src-rust-195-result-inspect-err`.
 
 After the kickoff packet, send only deltas:
 

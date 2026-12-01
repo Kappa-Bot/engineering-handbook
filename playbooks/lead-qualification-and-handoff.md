@@ -3,11 +3,12 @@ id: pb-lead-qualification-and-handoff
 kind: playbook
 status: active
 owner: engineering
-version: "0.3"
+version: "0.4"
 applies_to:
   - marketing-workflows
   - business-development
 sources:
+  - src-whatwg-html-textarea-wrap-hard-form-value
   - src-whatwg-html-textarea-default-live-value
   - src-whatwg-html-form-owner-association
   - src-marketingskills
@@ -58,6 +59,12 @@ When authorized to update records, check identity/deduplication and fresh activi
 Handoff format: **business and fit evidence → current stage → permitted next action → owner → unresolved question**. Use dates or response targets only when the owner actually agreed them. Sending, enrollment in a sequence and reminders require their own authorization; no default cadence follows from this playbook.
 
 ## Verification
+
+When exact line breaks matter in a lead handoff, compare the edited textarea
+value with the decoded field received by the submission endpoint. Exercise
+hard and soft wrapping with the same long line and a short manually broken
+control. Record the observed wrap positions on the tested browser.
+See `src-whatwg-html-textarea-wrap-hard-form-value`.
 
 When a lead form updates the default text of an existing `textarea`, check the
 live draft and the value actually submitted. After an edit, changing

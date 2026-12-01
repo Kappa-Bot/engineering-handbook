@@ -3,12 +3,13 @@ id: std-architecture-data-integrity-baseline
 kind: standard
 status: active
 owner: engineering
-version: "0.52"
+version: "0.53"
 applies_to:
   - application-repositories
   - services
   - data-backed-products
 sources:
+  - src-rust-195-iterator-zip-unpaired-progress
   - src-sqlite-pragma-index-xinfo-keys
   - src-sqlite-unique-constraints-null-distinct
   - src-sqlite-pragma-query-only-scope
@@ -133,6 +134,8 @@ When reuse emerges, identify:
 - what evidence demonstrates the abstraction is better than duplication.
 
 ## 5. Data integrity before convenience
+
+When Rust zip pairs two stateful iterators and one can end early, check delivered pairs and each underlying reader's progress separately. A short right input can consume one unmatched left item. Compare completing the zip with stopping immediately after the final expected pair. See `src-rust-195-iterator-zip-unpaired-progress`.
 
 When an existing SQLite inventory reads index_xinfo, verify the key flag on each reported column. Auxiliary columns can appear alongside declared keys. Include a rowid table and an ordinary composite WITHOUT ROWID control and confirm the metadata through the expected row receiver. See `src-sqlite-pragma-index-xinfo-keys`.
 

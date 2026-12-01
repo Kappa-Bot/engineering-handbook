@@ -7364,6 +7364,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-w3c-cssom-live-computed-style
+    title: "CSSOM computed style live receiver"
+    tier: A
+    kind: official-standard
+    url: https://drafts.csswg.org/cssom/#dom-window-getcomputedstyle
+    canonical_language: en
+    applies_to: [web-platform, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-w3c-performanceobserver-buffered-type
     title: "W3C Performance Timeline - observer mode and buffered registration"
     tier: A

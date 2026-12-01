@@ -3,10 +3,11 @@ id: pol-workspace-git-hygiene
 kind: policy
 status: active
 owner: engineering
-version: "0.18"
+version: "0.19"
 applies_to:
   - all-repositories
 sources:
+  - src-git-244-cat-file-batch-missing
   - src-git-244-log-single-path-follow
   - src-git-244-clean-preview-scope
   - src-git-worktree
@@ -140,6 +141,13 @@ Verify the expected commits and path transitions and inspect the relevant
 tree objects. Use one literal file selection and an unrelated-path control.
 Treat rename detection as an observed result for the chosen history and diff
 settings. See `src-git-244-log-single-path-follow`.
+
+When a release check uses `git cat-file --batch-check` to verify required
+objects, match each input object ID to its output record in order. Git can
+exit successfully and emit `<object> missing` for an absent object. Check
+the reported type when the handoff requires a blob, tree or commit. Exercise
+a mixed batch containing a present and an absent ID, and an all-present
+control. See `src-git-244-cat-file-batch-missing`.
 
 ## Repository artifacts
 

@@ -3,11 +3,13 @@ id: pat-risk-based-verification-matrix
 kind: pattern
 status: active
 owner: engineering
-version: "0.29"
+version: "0.30"
 applies_to:
   - verification-plans
   - test-strategies
 sources:
+  - src-dotnet-10-fileinfo-cached-length
+  - src-dotnet-10-filesysteminfo-refresh
   - src-dotnet-10-sortedset-bounded-view
   - src-dotnet-10-memorystream-exposed-segment
   - src-dotnet-10-memorystream-complete-copy
@@ -318,6 +320,14 @@ through the view and one through the set. Read both ordered results and an
 earlier copied control. Where the operation can insert into the view,
 exercise an out-of-range insertion and capture the actual error. See
 `src-dotnet-10-sortedset-bounded-view`.
+
+When verifying a replaced or rewritten file with a previously enumerated
+.NET `FileInfo`, record the cached metadata and refresh it before comparing
+current length. Reopen the file to check the bytes that the consumer reads.
+Use a changed length and fresh metadata control. A metadata refresh
+establishes the observed snapshot at that point. See
+`src-dotnet-10-fileinfo-cached-length`,
+`src-dotnet-10-filesysteminfo-refresh`.
 
 ## Status vocabulary
 

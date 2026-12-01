@@ -3,13 +3,14 @@ id: std-code-quality-organization-baseline
 kind: standard
 status: active
 owner: engineering
-version: "0.59"
+version: "0.60"
 applies_to:
   - application-repositories
   - services
   - libraries
   - engineering-tooling
 sources:
+  - src-python-312-itertools-groupby
   - src-rust-195-btreemap-split-off
   - src-whatwg-encodeinto-progress
   - src-rust-195-iterator-nth-cursor
@@ -568,6 +569,13 @@ See `src-rust-195-option-take-if`.
   key-value pairs in both owners and an empty-result control. Verify where a
   moved value is subsequently consumed or mutated. See
   `src-rust-195-btreemap-split-off`.
+
+- When an existing Python consumer retains a group from `itertools.groupby`,
+  collect its needed values before advancing the outer iterator. A group
+  shares the source cursor. Exercise advancement past a partially read group
+  and verify that an earlier materialized copy still contains its values.
+  Include a repeated key after a different key when the consumer relies on
+  contiguous grouping. See `src-python-312-itertools-groupby`.
 
 ## 5. Libraries and toolchain are not style accessories
 

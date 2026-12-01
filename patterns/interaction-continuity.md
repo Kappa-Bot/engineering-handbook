@@ -3,11 +3,12 @@ id: pat-interaction-continuity
 kind: pattern
 status: active
 owner: engineering
-version: "0.15"
+version: "0.16"
 applies_to:
   - user-facing-web-surfaces
   - interactive-web-controls
 sources:
+  - src-ecma402-list-format-parts
   - src-ecma402-intl-segmenter-preview
   - src-ecma402-intl-segmenter-source-index
   - src-w3c-wcag-22
@@ -172,6 +173,13 @@ exactly-fitting control and use the real control to expand and collapse.
 Verify the exact text and the control's expanded state after each action.
 See `src-ecma402-intl-segmenter-preview`,
 `src-ecma402-intl-segmenter-source-index`.
+
+When a localized list contains links or controls, use the `element` parts
+from `Intl.ListFormat.formatToParts()` to place each item and preserve the
+`literal` parts as surrounding text. Track item identity by occurrence so
+repeated labels can have distinct destinations. Check a label containing
+punctuation, read the rendered list, and activate each action in the
+supported locale. See `src-ecma402-list-format-parts`.
 
 ## Agent context contract
 

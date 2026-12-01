@@ -3,11 +3,12 @@ id: std-production-operability-baseline
 kind: standard
 status: active
 owner: engineering
-version: "0.18"
+version: "0.19"
 applies_to:
   - production-applications
   - production-services
 sources:
+  - src-node-2414-fs-dir-iterator-close
   - src-nist-ssdf-11
   - src-opentelemetry-signals
   - src-opentelemetry-semantic-conventions
@@ -209,6 +210,13 @@ no other work keeping the loop alive with one where another referenced
 handle allows the callback to run. See `src-node-24-timer-reference`.
 
 For an external job, HTTP `202 Accepted` records acceptance for processing. RFC 9110 recommends that the response describe the current state and point to or embed a status monitor. To verify completion, match the operation to the observed downstream result using the service's documented evidence. Record a confirmed terminal failure as failed. If the available evidence ends at acceptance, pending work or an inaccessible monitor, keep the last known state, mark completion unverified and identify any documented reconciliation path. [RFC 9110 §15.3.3](https://www.rfc-editor.org/rfc/rfc9110.html#section-15.3.3) and [consumer evidence](../playbooks/engineering-change.md#composition-and-consumer-evidence).
+
+When an existing Node.js consumer traverses an `fs.Dir` with `for
+await...of`, verify handle closure on normal exhaustion and an early exit.
+Check the post-close operation and capture its error code. Reopen a
+directory handle if another consumer needs traversal and verify the reopened
+inventory. A collected entry and the handle that delivered it have separate
+lifetimes. See `src-node-2414-fs-dir-iterator-close`.
 
 ## 7. Data durability
 

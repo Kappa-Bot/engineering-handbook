@@ -3,12 +3,14 @@ id: std-dependency-supply-chain-baseline
 kind: standard
 status: active
 owner: engineering
-version: "0.19"
+version: "0.20"
 applies_to:
   - repositories-with-third-party-dependencies
   - ci-cd
   - agent-tooling
 sources:
+  - src-microsoft-windows-powershell-51-tee-object
+  - src-microsoft-powershell-76-tee-object
   - src-cpython-3122-zipfile-shared-seek
   - src-nist-ssdf-11
   - src-rfc-5280-x509-path-time
@@ -245,6 +247,14 @@ handles as an isolation control. Exercise the supported compression modes
 and check a new open on the closed archive separately from reads by retained
 readers. See `src-python-312-zipfile-entries`,
 `src-cpython-3122-zipfile-shared-seek`.
+
+When `Tee-Object -FilePath` captures evidence for a later reader, verify the
+downstream objects and reopen the saved file in each supported edition. Use
+text outside ASCII and check the agreed encoding, preamble and line
+boundaries. Where the required encoding cannot be selected through the
+supported cmdlet, use an explicit byte-writing boundary and verify the
+actual saved artifact. See `src-microsoft-windows-powershell-51-tee-object`,
+`src-microsoft-powershell-76-tee-object`.
 
 ## 7. CI/CD is privileged software
 

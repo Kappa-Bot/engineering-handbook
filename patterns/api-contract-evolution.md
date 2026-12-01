@@ -3,12 +3,13 @@ id: pat-api-contract-evolution
 kind: pattern
 status: active
 owner: engineering
-version: "0.53"
+version: "0.54"
 applies_to:
   - http-apis
   - external-integrations
   - multi-consumer-interfaces
 sources:
+  - src-python-312-memoryview-cast
   - src-microsoft-powershell-validateset-ignorecase
   - src-node-2414-remove-listener-during-emit
   - src-openapi-spec
@@ -596,6 +597,14 @@ allowed, differently cased and nonmember inputs. Exercise `IgnoreCase =
 $false` when exact spelling forms part of the existing contract and compare
 both supported shell editions. See
 `src-microsoft-powershell-validateset-ignorecase`.
+
+When an existing Python buffer boundary uses `memoryview.cast`, verify the
+requested format and shape against the actual byte span. For a
+multidimensional view, compare `shape`, `strides` and `nbytes` and exercise
+a write through a writable alias. Check an invalid extent and an unsupported
+noncontiguous cast. When a caller needs a stable snapshot, verify that its
+copied bytes survive a later change to the original. See
+`src-python-312-memoryview-cast`.
 
 ## Agent context contract
 

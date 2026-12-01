@@ -84,6 +84,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-ecma402-list-format-parts
+    title: "ECMA-402 Intl.ListFormat - ordered element and literal parts"
+    tier: A
+    kind: official-standard
+    url: https://tc39.es/ecma402/#sec-Intl.ListFormat.prototype.formatToParts
+    canonical_language: en
+    applies_to: [localization, accessible-interaction, web]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-ecma402-intl-segmenter-preview
     title: "ECMA-402 Intl.Segmenter - locale and granularity"
     tier: A
@@ -133,6 +146,32 @@ sources:
     status: active
     last_verified: 2026-11-30
     review_due: 2027-05-30
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-ecma402-canonical-locale-list
+    title: "ECMA-402 Intl.getCanonicalLocales - normalize and deduplicate locale input"
+    tier: A
+    kind: official-standard
+    url: https://tc39.es/ecma402/#sec-intl.getcanonicallocales
+    canonical_language: en
+    applies_to: [localization, discoverability, api-contracts]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-ecma402-numberformat-supported-locales
+    title: "ECMA-402 Intl.NumberFormat supportedLocalesOf - constructor support"
+    tier: A
+    kind: official-standard
+    url: https://tc39.es/ecma402/#sec-intl.numberformat.supportedlocalesof
+    canonical_language: en
+    applies_to: [localization, discoverability, api-contracts]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
     volatility: low
     reuse: synthesize-and-link
 
@@ -303,6 +342,19 @@ sources:
     last_verified: 2026-11-30
     review_due: 2027-05-30
     volatility: medium
+    reuse: synthesize-and-link
+
+  - id: src-python-312-memoryview-cast
+    title: "Python 3.12 memoryview.cast - shape and shared buffer"
+    tier: A
+    kind: official-documentation
+    url: https://docs.python.org/3.12/library/stdtypes.html#memoryview.cast
+    canonical_language: en
+    applies_to: [python, api-contracts, buffers]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
     reuse: synthesize-and-link
 
   - id: src-python-312-struct-field-representation
@@ -2429,6 +2481,32 @@ sources:
     volatility: medium
     reuse: synthesize-and-link
 
+  - id: src-microsoft-windows-powershell-51-tee-object
+    title: "Windows PowerShell 5.1 Tee-Object - file and downstream pipeline"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/tee-object?view=powershell-5.1
+    canonical_language: en
+    applies_to: [powershell, artifact-verification, dependency-management]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-microsoft-powershell-76-tee-object
+    title: "PowerShell 7.6 Tee-Object - file encoding and downstream pipeline"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/tee-object?view=powershell-7.6
+    canonical_language: en
+    applies_to: [powershell, artifact-verification, dependency-management]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-microsoft-powershell-native-redirection
     title: "Microsoft PowerShell - about_Redirection, native command byte streams"
     tier: A
@@ -2449,6 +2527,32 @@ sources:
     url: https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.sortedset-1.getviewbetween?view=net-10.0
     canonical_language: en
     applies_to: [dotnet, testing, collection-ownership]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-dotnet-10-fileinfo-cached-length
+    title: "Microsoft .NET 10 FileInfo.Length - cached byte length"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/dotnet/api/system.io.fileinfo.length?view=net-10.0
+    canonical_language: en
+    applies_to: [dotnet, testing, file-metadata]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-dotnet-10-filesysteminfo-refresh
+    title: "Microsoft .NET 10 FileSystemInfo.Refresh - observed metadata snapshot"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/dotnet/api/system.io.filesysteminfo.refresh?view=net-10.0
+    canonical_language: en
+    applies_to: [dotnet, testing, file-metadata]
     status: active
     last_verified: 2026-12-01
     review_due: 2027-06-01
@@ -3200,6 +3304,19 @@ sources:
     status: active
     last_verified: 2026-11-24
     review_due: 2027-05-24
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-git-244-log-single-path-follow
+    title: "Git 2.44 log --follow - single-path history beyond renames"
+    tier: A
+    kind: official-tool-implementation
+    url: https://github.com/git/git/blob/v2.44.0/Documentation/git-log.txt#L30-L32
+    canonical_language: en
+    applies_to: [git, review, path-history]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
     volatility: low
     reuse: synthesize-and-link
 
@@ -4086,6 +4203,19 @@ sources:
     last_verified: 2026-11-21
     review_due: 2027-02-21
     volatility: medium
+    reuse: synthesize-and-link
+
+  - id: src-node-2414-fs-dir-iterator-close
+    title: "Node.js 24.14.1 fs.Dir - asynchronous iteration closes the directory"
+    tier: A
+    kind: official-tool-implementation
+    url: https://github.com/nodejs/node/blob/v24.14.1/doc/api/fs.md#L6675-L6859
+    canonical_language: en
+    applies_to: [nodejs, resource-lifecycle, filesystem]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
     reuse: synthesize-and-link
 
   - id: src-node-2414-filehandle-readv-position
@@ -6683,6 +6813,19 @@ sources:
     last_verified: 2026-11-21
     review_due: 2027-02-21
     volatility: medium
+    reuse: synthesize-and-link
+
+  - id: src-python-312-itertools-groupby
+    title: "Python 3.12 itertools.groupby - contiguous groups and shared source"
+    tier: A
+    kind: official-documentation
+    url: https://docs.python.org/3.12/library/itertools.html#itertools.groupby
+    canonical_language: en
+    applies_to: [python, code-quality, iterators]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
     reuse: synthesize-and-link
 
   - id: src-python-312-itertools-tee

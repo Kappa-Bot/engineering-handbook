@@ -6194,6 +6194,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-node-2414-buffer-swap16-owner-bytes
+    title: "Node.js 24 Buffer swap16 in-place changes"
+    tier: A
+    kind: official-documentation
+    url: https://github.com/nodejs/node/blob/v24.14.1/doc/api/buffer.md#bufswap16
+    canonical_language: en
+    applies_to: [node, byte-order, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-nodejs-24-buffer-range-views
     title: "Node.js 24.14.1 - Buffer and TypedArray range views and copies"
     tier: A

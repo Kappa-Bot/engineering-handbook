@@ -6623,6 +6623,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-whatwg-html-indicated-fragment-selection
+    title: "WHATWG HTML \u2014 selecting the indicated part of a document"
+    tier: A
+    kind: official-specification
+    url: https://html.spec.whatwg.org/multipage/browsing-the-web.html#the-indicated-part-of-the-document
+    canonical_language: en
+    applies_to: [web-platform, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-whatwg-html-fragment-scroll-focus
     title: "WHATWG HTML Living Standard - Scrolling to a fragment and focus"
     tier: A

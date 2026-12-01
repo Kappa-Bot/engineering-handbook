@@ -1168,6 +1168,32 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-python-312-threading-local-data
+    title: "Python 3.12 threading - thread-local data"
+    tier: A
+    kind: official-documentation
+    url: https://docs.python.org/3.12/library/threading.html#thread-local-data
+    canonical_language: en
+    applies_to: [python, threads, data-integrity]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-cpython-3122-threading-local-slots
+    title: "CPython v3.12.2 threading - local subclasses and shared slots"
+    tier: A
+    kind: official-tool-implementation
+    url: https://github.com/python/cpython/blob/v3.12.2/Lib/_threading_local.py#L107-L128
+    canonical_language: en
+    applies_to: [python, threads, data-integrity]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-python-312-asyncio-thread-context
     title: "Python 3.12 asyncio - to_thread and context propagation"
     tier: A

@@ -3,7 +3,7 @@ id: std-privacy-data-handling-baseline
 kind: standard
 status: active
 owner: engineering
-version: "0.9"
+version: "0.10"
 applies_to:
   - applications
   - services
@@ -11,6 +11,7 @@ applies_to:
   - connected-products
   - ai-agentic-workflows
 sources:
+  - src-python-312-dataclasses-asdict-recursive-export
   - src-whatwg-html-history-state-methods
   - src-whatwg-html-link-noreferrer
   - src-whatwg-html-link-noopener
@@ -56,6 +57,12 @@ For each material purpose, identify actual data fields/categories, controller an
 Do not infer that a product stores no personal data because its public form is absent or its analytics SDK claims to use no cookies. Do not invent vendors, data locations, legal bases, DPA acceptance or fixed universal retention periods.
 
 ## 2. Minimum necessary data and purpose-specific behavior
+
+When an approved data handoff exports a dataclass, inspect the actual
+serialized fields at the receiving boundary. A field excluded from repr can
+still appear in asdict, including in a nested dataclass. Exercise a synthetic
+marker and verify the explicitly permitted output projection.
+See `src-python-312-dataclasses-asdict-recursive-export`.
 
 When an approved same-document workflow uses `history.pushState()`, inspect
 the data associated with the history entry as well as the visible URL. The

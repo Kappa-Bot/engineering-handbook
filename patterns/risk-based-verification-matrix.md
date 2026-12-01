@@ -3,11 +3,12 @@ id: pat-risk-based-verification-matrix
 kind: pattern
 status: active
 owner: engineering
-version: "0.28"
+version: "0.29"
 applies_to:
   - verification-plans
   - test-strategies
 sources:
+  - src-dotnet-10-sortedset-bounded-view
   - src-dotnet-10-memorystream-exposed-segment
   - src-dotnet-10-memorystream-complete-copy
   - src-dotnet-10-stream-copyto-position
@@ -310,6 +311,13 @@ retains. Include a stream that denies backing-buffer exposure.
 See `src-dotnet-10-memorystream-exposed-segment`,
 `src-dotnet-10-memorystream-complete-copy` and
 `src-dotnet-10-stream-copyto-position`.
+
+When a .NET consumer reads `SortedSet<T>.GetViewBetween`, use entries on
+both endpoints and on each side under the intended comparer. Make a change
+through the view and one through the set. Read both ordered results and an
+earlier copied control. Where the operation can insert into the view,
+exercise an out-of-range insertion and capture the actual error. See
+`src-dotnet-10-sortedset-bounded-view`.
 
 ## Status vocabulary
 

@@ -2442,6 +2442,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-dotnet-10-sortedset-bounded-view
+    title: "Microsoft .NET 10 SortedSet.GetViewBetween - shared bounded view"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.sortedset-1.getviewbetween?view=net-10.0
+    canonical_language: en
+    applies_to: [dotnet, testing, collection-ownership]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-dotnet-10-memorystream-exposed-segment
     title: "Microsoft .NET 10 MemoryStream.TryGetBuffer - exposed ArraySegment"
     tier: A

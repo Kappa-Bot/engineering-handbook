@@ -3,13 +3,14 @@ id: pb-code-change-workflow
 kind: playbook
 status: active
 owner: engineering
-version: "0.8"
+version: "0.9"
 applies_to:
   - application-repositories
   - services
   - libraries
   - engineering-tooling
 sources:
+  - src-rust-195-vec-retain-mut-retained-receipt
   - src-python-312-buffered-reader-peek-cursors
   - src-dotnet-10-priorityqueue-combined-ops
   - src-rust-peekable-pull-receiver
@@ -69,6 +70,8 @@ Before adding, removing or replacing a package:
 The normative details and exceptions belong in [Dependency and Software Supply-Chain Baseline](../standards/dependency-supply-chain-baseline.md), not in another policy here.
 
 ## 5. Close the actual failure classes
+
+For Rust Vec::retain_mut, verify the order of native visits, the decision made for each record and the values delivered to the retained sequence. Compare a filter with the same selection and no mutation. Verify business state in the retained records independently of the count. See `src-rust-195-vec-retain-mut-retained-receipt`.
 
 When a CPython buffered binary reader uses peek, check the positions reported by the buffered consumer and the raw file independently. The raw read can advance without changing the logical position. Record the bytes returned by peek separately from the next actual read and include an EOF control. See `src-python-312-buffered-reader-peek-cursors`.
 

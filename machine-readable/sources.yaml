@@ -10481,6 +10481,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-rust-195-vec-retain-mut-retained-receipt
+    title: "Rust 1.95 Vec::retain_mut visit and output order"
+    tier: A
+    kind: official-documentation
+    url: https://doc.rust-lang.org/1.95.0/std/vec/struct.Vec.html#method.retain_mut
+    canonical_language: en
+    applies_to: [code-change, rust]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-rust-195-vec-swap-remove-order
     title: "Rust 1.95 Vec.swap_remove order"
     tier: A

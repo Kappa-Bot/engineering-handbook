@@ -7219,6 +7219,19 @@ sources:
     volatility: medium
     reuse: synthesize-and-link
 
+  - id: src-python-312-sqlite-cursor-row-factory
+    title: "Python 3.12 sqlite3 connection row_factory and existing cursors"
+    tier: A
+    kind: official-documentation
+    url: https://docs.python.org/3.12/library/sqlite3.html#sqlite3.Connection.row_factory
+    canonical_language: en
+    applies_to: [python, sqlite, architecture-data, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-cpython-3122-sqlite-row-name-lookup
     title: "CPython v3.12.2 sqlite Row repeated name lookup"
     tier: A

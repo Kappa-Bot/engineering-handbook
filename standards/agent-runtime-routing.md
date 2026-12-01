@@ -3,12 +3,13 @@ id: std-agent-runtime-routing
 kind: standard
 status: active
 owner: engineering
-version: "2.0"
+version: "2.1"
 applies_to:
   - all-repositories
   - codex
   - multi-agent-execution
 sources:
+  - src-python-312-asyncio-as-completed-receipt
   - src-openai-codex-agents
   - src-openai-codex-skills
   - src-openai-models
@@ -181,6 +182,8 @@ Independent model review is risk-triggered, not universal. Require an independen
 A deterministic low/medium-risk change may close with tests plus controller diff inspection. A mandatory review cannot be removed to meet the token budget. The author is not its own independent reviewer. The controller qualifies only when it did not author the implementation under review. Route the reviewer independently using the same dimensions: bounded evidence review may use Terra/high; integrated correctness/security review normally uses Sol/high–xhigh; Astra/xhigh is justified for materially complex, adversarial or high-impact risk. The reviewer must see the complete relevant contract, not just the author's summary.
 
 ## Adoption and completion
+
+When assigning Python 3.12 asynchronous results to originating dispatches through the ordinary `asyncio.as_completed()` iterator, verify the identity carried by each awaited outcome. The yielded awaitables can be different objects from the submitted tasks. A receiver that depends on the originating work item should check the carried identifier against its dispatch record. See `src-python-312-asyncio-as-completed-receipt`.
 
 At the next cohesive boundary, controllers adopt this revision for **new workers** and reconcile defaults/overrides before reuse. Do not hot-swap instructions or cancel useful in-flight work solely to change a label. Resume the existing repository session, preserve work and independent-review obligations, and record whether local configuration has actually been applied.
 

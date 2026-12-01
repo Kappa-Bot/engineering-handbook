@@ -8142,6 +8142,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-sqlite-name-resolution-temp-main-qualified
+    title: "SQLite object naming and qualified schema lookup"
+    tier: A
+    kind: official-documentation
+    url: https://www.sqlite.org/lang_naming.html
+    canonical_language: en
+    applies_to: [sqlite, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-sqlite-pragma-table-xinfo
     title: "SQLite - complete table column inventory with table_xinfo"
     tier: A

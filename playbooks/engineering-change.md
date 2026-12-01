@@ -3,10 +3,11 @@ id: pb-engineering-change
 kind: playbook
 status: active
 owner: engineering
-version: "0.10"
+version: "0.11"
 applies_to:
   - all-repositories
 sources:
+  - src-rust-195-hashmap-remove-entry-key
   - src-dotnet-10-linkedlist-addlast-node-ownership
   - src-dotnet-10-string-split-options
   - src-dotnet-10-arraypool-rent-minimum
@@ -207,6 +208,8 @@ Use TDD when the behavior can be expressed meaningfully and the red/green cycle 
 When behavior is broken or a test unexpectedly fails, diagnose before changing multiple unrelated things. Reproduce the symptom, identify evidence, form a hypothesis, test it, then apply the narrowest justified correction.
 
 ## 6. Verify before claiming completion
+
+When a Rust map removal publishes information from the stored key, verify the key and value returned by HashMap::remove_entry. Use an ordinary equivalent lookup key with distinct display data and confirm the stored representation, absence after removal and unaffected entries. See `src-rust-195-hashmap-remove-entry-key`.
 
 Apply `pol-verification-definition-of-done` literally: evidence before claims.
 

@@ -9441,6 +9441,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-rust-195-hashmap-remove-entry-key
+    title: "Rust 1.95 HashMap remove_entry"
+    tier: A
+    kind: official-documentation
+    url: https://doc.rust-lang.org/1.95.0/std/collections/struct.HashMap.html#method.remove_entry
+    canonical_language: en
+    applies_to: [rust, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-rust-std-hashmap-entry-default
     title: "Rust standard library HashMap Entry - eager and factory defaults"
     tier: A

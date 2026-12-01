@@ -4139,6 +4139,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-git-244-notes-separate-provenance-ref
+    title: "Git notes storage in a separate ref"
+    tier: A
+    kind: official-documentation
+    url: https://github.com/git/git/blob/v2.44.0/Documentation/git-notes.txt#L26-L34
+    canonical_language: en
+    applies_to: [git, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-git-244-bundle-recipient-prerequisites
     title: "Git 2.44 bundle - verify recipient prerequisites and list advertised refs"
     tier: A

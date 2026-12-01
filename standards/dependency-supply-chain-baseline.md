@@ -3,12 +3,13 @@ id: std-dependency-supply-chain-baseline
 kind: standard
 status: active
 owner: engineering
-version: "0.23"
+version: "0.24"
 applies_to:
   - repositories-with-third-party-dependencies
   - ci-cd
   - agent-tooling
 sources:
+  - src-git-244-notes-separate-provenance-ref
   - src-node-24-module-is-builtin
   - src-microsoft-powershell-51-command-precedence
   - src-microsoft-powershell-75-module-qualified-command
@@ -132,6 +133,13 @@ A Scorecard result MUST NOT be treated as proof that a dependency is safe or uns
 Combine automated signals with applicability, maintenance, provenance and the security sensitivity of the dependency.
 
 ## 6. Artifact provenance, SBOMs and signing
+
+When a release consumer relies on an existing Git note for artifact
+provenance, record the notes ref and verify the note from the receiving
+repository. An update to that ref can change the supplied evidence while the
+annotated commit and tree stay the same. Compare a branch-only transfer with
+one that explicitly includes the required notes ref.
+See `src-git-244-notes-separate-provenance-ref`.
 
 SBOMs, build provenance/attestations, signed releases and artifact verification SHOULD be adopted when distribution model, customer/compliance needs, artifact risk or supply-chain threat justifies them.
 

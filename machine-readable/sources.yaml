@@ -4920,6 +4920,19 @@ sources:
     volatility: medium
     reuse: synthesize-and-link
 
+  - id: src-w3c-css-cascade5-layer-priority
+    title: "W3C CSS Cascade 5 layer priority for normal and important declarations"
+    tier: A
+    kind: official-standard
+    url: https://www.w3.org/TR/2022/CR-css-cascade-5-20220113/#cascade-sort
+    canonical_language: en
+    applies_to: [web, cascade, visual-verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-w3c-css-overflow-wrap-intrinsic
     title: "W3C CSS Text 3 - Overflow wrapping and min-content sizing"
     tier: A

@@ -3,12 +3,13 @@ id: pat-capability-environment-integrity
 kind: pattern
 status: active
 owner: engineering
-version: "0.6"
+version: "0.7"
 applies_to:
   - multi-environment-repositories
   - demos
   - production-applications
 sources:
+  - src-css-register-property-typed-value
   - src-cssom-mediaquerylist-change-transition
   - src-w3c-mediarecorder-is-type-supported
   - src-w3c-serviceworker-cachestorage-match-order
@@ -27,6 +28,12 @@ review_due: 2027-02-15
 Allow demos, mocks, previews and staged rollouts without allowing them to impersonate production capability.
 
 ## Capability matrix
+
+When presentation depends on a registered CSS custom property's syntax, verify
+its computed value with an accepted and a rejected declaration. Compare an
+unregistered property holding the same tokens, and record the result of a
+repeated registration when the setup path can run twice.
+See `src-css-register-property-typed-value`.
 
 When a capability matrix relies on a media query change event, verify initial
 matches, a real boundary crossing and a resize that stays on the same side.

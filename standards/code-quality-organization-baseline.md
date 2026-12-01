@@ -3,13 +3,14 @@ id: std-code-quality-organization-baseline
 kind: standard
 status: active
 owner: engineering
-version: "0.65"
+version: "0.66"
 applies_to:
   - application-repositories
   - services
   - libraries
   - engineering-tooling
 sources:
+  - src-dotnet-10-ordinal-ignore-case
   - src-dotnet-10-array-constrained-copy
   - src-python-312-weakkey-equal-key-lifetime
   - src-python-312-argparse-filetype-output
@@ -120,6 +121,8 @@ Before a non-trivial change or review, identify the behavior being preserved or 
 Follow [Reuse First § Minimum complete change](../policies/reuse-first.md#minimum-complete-change) for dynamic consumers, unknown dead code, current invariants, duplication and least complete scope. A cleanup request alone does not authorize unrelated behavior changes, package upgrades, migrations, interface breaks or aesthetic redesigns. A read-only review does not authorize mutation.
 
 ## 2. Names are a domain interface
+
+When an existing .NET identifier map uses case-insensitive lookup, verify the comparer actually attached to the receiving map. Compare an ordinal comparer with the explicit culture comparer whenever both are supported inputs. Exercise the accepted language-specific character and the ordinary identifier against the stored value. See `src-dotnet-10-ordinal-ignore-case`.
 
 - Use the *established language/project naming convention* (including case, spelling, public API compatibility and generated names). Do not introduce a global `camelCase`, `snake_case` or folder-renaming rule into a different ecosystem.
 - Names SHOULD convey domain role and intent, not just type or how a value was computed. Distinguish `accountId`, `tenantId` and `userId`; avoid hiding multiple concepts under `data`, `temp`, `utils` or `manager` where a precise name is available.

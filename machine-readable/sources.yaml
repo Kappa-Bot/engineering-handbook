@@ -84,6 +84,32 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-ecma402-intl-segmenter-preview
+    title: "ECMA-402 Intl.Segmenter - locale and granularity"
+    tier: A
+    kind: official-documentation
+    url: https://tc39.es/ecma402/#sec-intl.segmenter.prototype.segment
+    canonical_language: en
+    applies_to: [localization, preview, accessibility]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-ecma402-intl-segmenter-source-index
+    title: "ECMA-402 Segment Data - original string index"
+    tier: A
+    kind: official-documentation
+    url: https://tc39.es/ecma402/#sec-createsegmentdataobject
+    canonical_language: en
+    applies_to: [localization, preview, accessibility]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-ecma402-numeric-range-partition
     title: "ECMA-402 - numeric range partition and approximate presentation"
     tier: A

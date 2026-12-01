@@ -3,11 +3,13 @@ id: pat-interaction-continuity
 kind: pattern
 status: active
 owner: engineering
-version: "0.14"
+version: "0.15"
 applies_to:
   - user-facing-web-surfaces
   - interactive-web-controls
 sources:
+  - src-ecma402-intl-segmenter-preview
+  - src-ecma402-intl-segmenter-source-index
   - src-w3c-wcag-22
   - src-w3c-aria-apg
   - src-w3c-css-view-transitions-1
@@ -161,6 +163,15 @@ no event for its own write, and repeating the stored value with `setItem()`
 queues no event. Record observed events and applied theme separately. Keep
 the existing preference precedence and save-failure behavior. See
 `src-whatwg-html-web-storage` §12.2.1.
+
+When an existing preview shortens text by graphemes, check the selected
+cutoff with text combining a base letter, a joined emoji or a flag.
+`Intl.Segmenter` supplies the source index for the next grapheme. Add the
+ellipsis only when text is omitted under that preview contract. Exercise an
+exactly-fitting control and use the real control to expand and collapse.
+Verify the exact text and the control's expanded state after each action.
+See `src-ecma402-intl-segmenter-preview`,
+`src-ecma402-intl-segmenter-source-index`.
 
 ## Agent context contract
 

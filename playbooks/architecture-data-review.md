@@ -3,12 +3,13 @@ id: pb-architecture-data-review
 kind: playbook
 status: active
 owner: engineering
-version: "0.2"
+version: "0.3"
 applies_to:
   - architecture-changes
   - data-model-changes
   - persistence-changes
 sources:
+  - src-dotnet-10-hashset-lookup-stored-value
   - src-python-312-threading-local-data
   - src-cpython-3122-threading-local-slots
   - src-nist-ssdf-11
@@ -28,6 +29,8 @@ Write the concrete behavior that must remain true.
 Avoid beginning with a technology choice.
 
 ## 2. Map authoritative owners
+
+When a .NET set supplies the retained value for a lookup, verify the value actually returned by `HashSet<T>.TryGetValue()`. A configured comparer can accept an equal probe with a different spelling or object reference. Check the receiver preserves the stored value when the contract requires it. See `src-dotnet-10-hashset-lookup-stored-value`.
 
 For each affected concern, identify:
 

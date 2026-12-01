@@ -7245,6 +7245,45 @@ sources:
     volatility: high
     reuse: synthesize-and-link
 
+  - id: src-whatwg-html-rel-keyword-comparison
+    title: "WHATWG HTML link type keywords and ASCII comparison"
+    tier: A
+    kind: official-standard
+    url: https://html.spec.whatwg.org/multipage/links.html#linkTypes
+    canonical_language: en
+    applies_to: [html, discoverability, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-whatwg-dom-rellist-membership
+    title: "WHATWG DOMTokenList.contains - literal token membership"
+    tier: A
+    kind: official-standard
+    url: https://dom.spec.whatwg.org/#dom-domtokenlist-contains
+    canonical_language: en
+    applies_to: [dom, discoverability, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-w3c-selectors-ascii-case
+    title: "W3C Selectors - explicit ASCII case-insensitive attributes"
+    tier: A
+    kind: official-draft-specification
+    url: https://www.w3.org/TR/selectors-4/#attribute-case
+    canonical_language: en
+    applies_to: [css, discoverability, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-google-canonical-url-guidance
     title: "Google Search Central - How to specify a canonical URL with rel=canonical and other methods"
     tier: A

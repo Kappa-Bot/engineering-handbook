@@ -3222,6 +3222,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-dotnet-10-datatable-getchanges-copy
+    title: "DataTable.GetChanges copied rows and local tracking baseline"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/dotnet/api/system.data.datatable.getchanges?view=net-10.0
+    canonical_language: en
+    applies_to: [dotnet, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-dotnet-10-sortedset-bounded-view
     title: "Microsoft .NET 10 SortedSet.GetViewBetween - shared bounded view"
     tier: A

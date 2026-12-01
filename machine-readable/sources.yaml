@@ -4660,6 +4660,32 @@ sources:
     volatility: medium
     reuse: synthesize-and-link
 
+  - id: src-node-2414-process-execargv
+    title: "Node.js v24.14.1 process - execArgv"
+    tier: A
+    kind: official-documentation
+    url: https://nodejs.org/download/release/v24.14.1/docs/api/process.html#processexecargv
+    canonical_language: en
+    applies_to: [node, cli, arguments]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-node-2414-process-argv
+    title: "Node.js v24.14.1 process - argv"
+    tier: A
+    kind: official-documentation
+    url: https://nodejs.org/download/release/v24.14.1/docs/api/process.html#processargv
+    canonical_language: en
+    applies_to: [node, cli, arguments]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-node-24-process-memory-and-peak-rss
     title: "Node.js 24.14.1 - Process memoryUsage and resourceUsage maximum resident set size"
     tier: A

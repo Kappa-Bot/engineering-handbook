@@ -3,12 +3,13 @@ id: pat-capability-environment-integrity
 kind: pattern
 status: active
 owner: engineering
-version: "0.3"
+version: "0.4"
 applies_to:
   - multi-environment-repositories
   - demos
   - production-applications
 sources:
+  - src-w3c-serviceworker-cachestorage-match-order
   - src-dotnet-jsonserializer-options-first-use
   - src-python-312-typing-runtime-protocol
   - src-nist-ssdf-11
@@ -24,6 +25,14 @@ review_due: 2027-02-15
 Allow demos, mocks, previews and staged rollouts without allowing them to impersonate production capability.
 
 ## Capability matrix
+
+When a claimed offline capability depends on one named cache revision, verify
+what the caller reads while two caches contain the same public request.
+Without `cacheName`, `CacheStorage.match()` searches caches in creation order
+and can return an earlier revision. Compare exact response bytes with the
+lookup restricted to the intended cache and show which marker reaches the
+consumer.
+See `src-w3c-serviceworker-cachestorage-match-order`.
 
 For non-trivial repositories, keep an explicit mental or documented matrix:
 

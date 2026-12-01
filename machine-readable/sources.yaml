@@ -6712,6 +6712,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-python-312-dataclasses-replace-init-false
+    title: "Python dataclasses.replace and fields excluded from initialization"
+    tier: A
+    kind: official-documentation
+    url: https://docs.python.org/3.12/library/dataclasses.html#dataclasses.replace
+    canonical_language: en
+    applies_to: [python, data-integrity]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-sqlite-foreign-keys
     title: "SQLite - Foreign Key Support"
     tier: A

@@ -7117,6 +7117,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-xhr-formdata-delete-all-named-entries
+    title: "XMLHttpRequest FormData.delete algorithm"
+    tier: A
+    kind: official-specification
+    url: https://xhr.spec.whatwg.org/#dom-formdata-delete
+    canonical_language: en
+    applies_to: [web-platform, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-whatwg-html-web-storage
     title: "WHATWG HTML Living Standard - Web Storage events"
     tier: A

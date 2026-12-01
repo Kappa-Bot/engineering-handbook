@@ -1038,6 +1038,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-dotnet-10-arraypool-rent-minimum
+    title: "NET 10 ArrayPool Rent capacity and logical payload"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/dotnet/api/system.buffers.arraypool-1.rent?view=net-10.0#system-buffers-arraypool-1-rent(system-int32)
+    canonical_language: en
+    applies_to: [dotnet, buffers, memory]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-dotnet-10-bounded-channel-trywrite
     title: ".NET runtime 10.0.7 - bounded channel TryWrite outcomes"
     tier: B

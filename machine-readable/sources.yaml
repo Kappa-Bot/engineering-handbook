@@ -3170,6 +3170,19 @@ sources:
     volatility: medium
     reuse: synthesize-and-link
 
+  - id: src-powershell-76-convertto-json-enums-as-strings
+    title: "PowerShell 7.6 ConvertTo-Json EnumsAsStrings"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/convertto-json?view=powershell-7.5#-enumsasstrings
+    canonical_language: en
+    applies_to: [powershell, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-microsoft-powershell-convertto-json-depth
     title: "Microsoft PowerShell 7.6 - ConvertTo-Json serialization depth"
     tier: A

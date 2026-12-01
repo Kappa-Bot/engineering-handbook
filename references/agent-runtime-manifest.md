@@ -3,12 +3,13 @@ id: ref-agent-runtime-manifest
 kind: reference
 status: active
 owner: engineering
-version: "1.3"
+version: "1.4"
 applies_to:
   - agentic-workflows
   - multi-agent-execution
   - codex
 sources:
+  - src-powershell-76-convertto-json-enums-as-strings
   - src-python-312-contextvars-copy-and-run
   - src-powershell-51-common-error-action
   - src-powershell-76-common-error-action
@@ -117,6 +118,8 @@ Scope any isolation claim to the values observed. See
 `src-python-312-contextvars-copy-and-run`.
 
 ## Dispatch template
+
+When serializing PowerShell enum values as part of an agent receipt, verify the type and value parsed by the actual JSON receiver. Use the supported PowerShell edition and the selected representation explicitly if the contract distinguishes names from numbers. Include an ordinary string and numeric field as controls. See `src-powershell-76-convertto-json-enums-as-strings`.
 
 ```text
 Delegation authority: <explicit authorization reference>.

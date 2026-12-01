@@ -8544,6 +8544,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-rust-195-btreemap-append-owner
+    title: "Rust BTreeMap.append whole-map handoff"
+    tier: A
+    kind: official-documentation
+    url: https://doc.rust-lang.org/1.95.0/std/collections/struct.BTreeMap.html#method.append
+    canonical_language: en
+    applies_to: [rust, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-rust-195-btreemap-split-off
     title: "Rust 1.95 BTreeMap::split_off - inclusive boundary"
     tier: A

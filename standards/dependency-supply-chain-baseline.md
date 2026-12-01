@@ -3,12 +3,14 @@ id: std-dependency-supply-chain-baseline
 kind: standard
 status: active
 owner: engineering
-version: "0.21"
+version: "0.22"
 applies_to:
   - repositories-with-third-party-dependencies
   - ci-cd
   - agent-tooling
 sources:
+  - src-microsoft-powershell-51-command-precedence
+  - src-microsoft-powershell-75-module-qualified-command
   - src-dotnet-10-incrementalhash-current
   - src-dotnet-10-incrementalhash-reset
   - src-microsoft-windows-powershell-51-tee-object
@@ -93,6 +95,14 @@ while the committed gitlink stays fixed. A matching `git submodule status`
 compares against the index, which may already hold a different staged
 gitlink. Check the submodule worktree separately when claiming exact
 dependency contents. See `src-git-submodule`, `status` and `update`.
+
+When an existing PowerShell procedure depends on a command from a
+specific module, check the ordinary resolution and inspect the candidates
+with `Get-Command -All`. Record the resolved command type and module. In an
+isolated fixture, compare the ordinary invocation with the intended
+module-qualified invocation and check the returned values. See
+`src-microsoft-powershell-51-command-precedence` and
+`src-microsoft-powershell-75-module-qualified-command`.
 
 ## 3. Maintain supported dependencies
 

@@ -2390,6 +2390,32 @@ sources:
     volatility: medium
     reuse: synthesize-and-link
 
+  - id: src-microsoft-powershell-51-command-precedence
+    title: "Microsoft PowerShell 5.1 - discover hidden commands"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_command_precedence?view=powershell-5.1#find-hidden-commands
+    canonical_language: en
+    applies_to: [powershell, command-resolution, dependencies]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-microsoft-powershell-75-module-qualified-command
+    title: "Microsoft PowerShell 7.5 - module-qualified commands"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_command_precedence?view=powershell-7.5#use-module-qualified-names
+    canonical_language: en
+    applies_to: [powershell, command-resolution, dependencies]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-microsoft-powershell-get-filehash-stream
     title: "Microsoft PowerShell 7.6 - Get-FileHash input streams and literal paths"
     tier: A

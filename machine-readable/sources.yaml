@@ -2299,6 +2299,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-python-312-difflib-autojunk-alignment
+    title: "Python 3.12 difflib.SequenceMatcher automatic junk"
+    tier: A
+    kind: official-documentation
+    url: https://docs.python.org/3.12/library/difflib.html#difflib.SequenceMatcher
+    canonical_language: en
+    applies_to: [python, review-evidence, diffs]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-python-312-lru-cache-concurrent-miss
     title: "Python 3.12 - lru_cache and concurrent calls before a result is stored"
     tier: A

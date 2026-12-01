@@ -3378,6 +3378,32 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-powershell-76-get-command-list-imported
+    title: "PowerShell 7.6 Get-Command ListImported"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/get-command?view=powershell-7.6#-listimported
+    canonical_language: en
+    applies_to: [powershell, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-windows-powershell-51-get-command-list-imported
+    title: "Windows PowerShell 5.1 Get-Command ListImported"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/get-command?view=powershell-5.1#-listimported
+    canonical_language: en
+    applies_to: [powershell, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-microsoft-powershell-76-select-object-wait
     title: "Microsoft PowerShell 7.6 - Select-Object -Wait"
     tier: A

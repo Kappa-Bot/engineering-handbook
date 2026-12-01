@@ -3,7 +3,7 @@ id: std-public-web-discoverability-baseline
 kind: standard
 status: active
 owner: engineering
-version: "0.21"
+version: "0.22"
 applies_to:
   - public-marketing-websites
   - indexable-product-vertical-pages
@@ -11,6 +11,7 @@ applies_to:
   - public-documentation-and-apis
   - public-agent-services
 sources:
+  - src-whatwg-urlsearchparams-record-sequence
   - src-whatwg-html-base-target-default-context
   - src-whatwg-html-reading-plain-text-documents
   - src-ecma402-displaynames-of-fallback
@@ -139,6 +140,14 @@ including the actual content selected when a formatter falls back. See
 `src-ecma402-numberformat-supported-locales`.
 
 ## 3. Page metadata and genuinely useful information
+
+When a faceted link must carry repeated values, inspect the destination
+request created from the chosen URLSearchParams initializer. Use two entries
+with the same name and a single value containing a literal comma. Read the
+decoded entries in order at the receiver. A record initialized with an array
+of strings produces one comma-joined value, while repeated name/value pairs
+produce separate entries.
+See `src-whatwg-urlsearchparams-record-sequence`.
 
 When a page defines a default browsing context through base target, verify
 where a targetless link actually navigates. Record the final URLs of the

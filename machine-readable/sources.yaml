@@ -1298,6 +1298,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-python-312-timedelta-total-signed-seconds
+    title: "Python 3.12 timedelta total_seconds"
+    tier: A
+    kind: official-documentation
+    url: https://docs.python.org/3.12/library/datetime.html#datetime.timedelta.total_seconds
+    canonical_language: en
+    applies_to: [python, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-python-312-datetime-fold-comparison
     title: "Python 3.12 datetime - aware comparison and fold"
     tier: A

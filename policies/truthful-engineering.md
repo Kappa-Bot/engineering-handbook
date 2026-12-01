@@ -3,10 +3,11 @@ id: pol-truthful-engineering
 kind: policy
 status: active
 owner: engineering
-version: "0.3"
+version: "0.4"
 applies_to:
   - all-repositories
 sources:
+  - src-python-312-timedelta-total-signed-seconds
   - src-powershell-select-object-expandproperty-source-object
   - src-python-312-json-raw-decode-end-index
   - src-nist-ssdf-11
@@ -66,6 +67,8 @@ Durable architecture/operations documentation SHOULD state the active source of 
 When a capability transitions from mock/scaffold to real production behavior, update the corresponding decisions, verification and operational docs in the same change where practical.
 
 ## Verification
+
+When a Python report promises total signed elapsed seconds, verify the value delivered for a positive duration spanning days and a negative duration. timedelta.seconds is the normalized seconds component. Read total_seconds for the total and include an ordinary sub-day case. See `src-python-312-timedelta-total-signed-seconds`.
 
 When PowerShell `Select-Object` expands an object with `-ExpandProperty` and also projects `-Property`, check the expanded result and the original nested object after the operation. Selected properties can be added to the expanded object itself. Where the source must stay unchanged, verify an explicitly constructed projection against both objects. See `src-powershell-select-object-expandproperty-source-object`.
 

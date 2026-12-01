@@ -4348,6 +4348,19 @@ sources:
     volatility: medium
     reuse: synthesize-and-link
 
+  - id: src-w3c-resource-timing-opaque-status
+    title: "W3C Resource Timing - response status exposure"
+    tier: A
+    kind: official-candidate-recommendation
+    url: https://www.w3.org/TR/2026/CRD-resource-timing-20261130/#dom-performanceresourcetiming-responsestatus
+    canonical_language: en
+    applies_to: [web-performance, http, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-w3c-resource-timing
     title: "W3C Web Performance Working Group - Resource Timing"
     tier: A

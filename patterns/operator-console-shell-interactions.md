@@ -3,12 +3,13 @@ id: pat-operator-console-shell-interactions
 kind: pattern
 status: active
 owner: engineering
-version: "0.5"
+version: "0.6"
 applies_to:
   - authenticated-operational-consoles
   - admin-workspaces
   - vertical-products
 sources:
+  - src-whatwg-xhr-formdata-submit-button-receipt
   - src-w3c-uievents-keyboardevent-repeat-delivery
   - src-whatwg-html-output-form-control
   - src-whatwg-html-meter-actual-value
@@ -93,6 +94,8 @@ Treat route changes as state transitions with consistent shell, not page flashes
 - Reduced-motion, browser history, slow data, authorization failures, hard refresh and theme changes must keep truthful content and operable controls. Do not let transitions capture stale or unauthorized tenant information.
 
 ## 4. Adoption workflow for any console
+
+When a console serializes a form through FormData, verify the received fields for each button whose name and value identify the action. Compare the form-only construction and explicit submitter cases, and check the receiver for a control of the wrong kind or belonging to another form. See `src-whatwg-xhr-formdata-submit-button-receipt`.
 
 When a console action promises a single change per key press, verify its
 receiver with a held key and two distinct presses. Record keydown repeat

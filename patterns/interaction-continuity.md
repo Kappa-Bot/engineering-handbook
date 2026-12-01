@@ -3,11 +3,12 @@ id: pat-interaction-continuity
 kind: pattern
 status: active
 owner: engineering
-version: "0.21"
+version: "0.22"
 applies_to:
   - user-facing-web-surfaces
   - interactive-web-controls
 sources:
+  - src-w3c-uievents-focusin-delivery
   - src-whatwg-dom-text-normalize-live-range
   - src-whatwg-html-text-range-replacement-selection
   - src-whatwg-html-history-state-methods
@@ -44,6 +45,12 @@ review_due: 2027-05-13
 Apply when motion, a transient layer or multiple input sources can change what the user sees or controls. The [UI baseline](../standards/ui-ux-quality-baseline.md) defines the quality floor. The product owns the visual direction, input priorities and timing.
 
 ## Commit the interaction independently of the effect
+
+When a component tracks descendant focus changes at a shared parent, verify
+which listener actually receives keyboard focus. Exercise a capturing focus
+listener, an ordinary bubbling focus listener and focusin. Record the active
+control and complete its next keyboard action.
+See `src-w3c-uievents-focusin-delivery`.
 
 When a text interaction normalizes adjacent DOM text nodes while keeping a live Range, verify both the selected text and the endpoint containers and offsets after normalization. Include an empty text node and another element that should keep neighboring text separate. See `src-whatwg-dom-text-normalize-live-range`.
 

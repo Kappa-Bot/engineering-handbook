@@ -3,12 +3,13 @@ id: pat-release-provenance-environment-gates
 kind: pattern
 status: active
 owner: engineering
-version: "0.10"
+version: "0.11"
 applies_to:
   - ci-cd
   - deployments
   - production-releases
 sources:
+  - src-git-244-ls-files-index-eol
   - src-git-get-tar-commit-id-receipt
   - src-python-312-zipfile-date-time
   - src-cpython-3122-zipfile-dos-time-packing
@@ -32,6 +33,8 @@ review_due: 2027-02-15
 Make it possible to answer exactly what was deployed, where, with which protected context and what happened afterwards.
 
 ## Release identity
+
+When a release review depends on line-ending preservation, read the index, working-tree and attribute fields of `git ls-files --eol` separately. Check the actual indexed and working bytes for a relevant file and include an unchanged control. See `src-git-244-ls-files-index-eol`.
 
 When a Git tar archive must carry a commit identity, read it with `git get-tar-commit-id` and match the expected commit. Check the recipient's files separately. Archiving the source tree can deliver the same files without the commit identity recorded for an archive of a commit. See `src-git-get-tar-commit-id-receipt`.
 

@@ -3,12 +3,13 @@ id: pb-open-design-local-adoption
 kind: playbook
 status: active
 owner: engineering
-version: "1.3"
+version: "1.4"
 applies_to:
   - developer-workstations
   - design-production
   - all-repositories
 sources:
+  - src-pillow-verify-and-reopen-image
   - src-pillow-imageops-fit-centering-crop
   - src-pillow-indexed-image-transparency
   - src-pillow-imageops-exif-transpose
@@ -81,6 +82,12 @@ Products/tenants require distinct derivations and owner-approved acceptance. Nev
 It does **not** overwrite or replace an existing approved Gmail proposal/template.
 
 ## Acceptance sequence
+
+When an image asset must deliver decoded pixels, reopen it after
+Image.verify() and read the dimensions and representative pixels from the
+reopened image. Record the verification outcome and the content actually
+delivered to the consumer for the same asset bytes.
+See `src-pillow-verify-and-reopen-image`.
 
 When importing a non-square image into a fixed target, compare the exported
 dimensions and visible crop under the intended fit and centering. Use a known

@@ -3,12 +3,13 @@ id: std-testing-release-quality-baseline
 kind: standard
 status: active
 owner: engineering
-version: "0.31"
+version: "0.32"
 applies_to:
   - application-repositories
   - services
   - releaseable-products
 sources:
+  - src-python-312-unittest-assert-raises-regex-search
   - src-python-312-unittest-assertlogs-scope
   - src-python-312-unittest-subtest-result-count
   - src-python-312-mock-patch-dict-restoration
@@ -79,6 +80,13 @@ Rules involving money, permissions, tenant isolation, history, scheduling confli
 Happy-path-only coverage is insufficient for permission/integrity-sensitive behavior.
 
 ## 3. Clean and reproducible setup
+
+When a test requires an exact exception message, include a longer incorrect
+message containing the intended phrase. assertRaisesRegex uses
+regular-expression search. Verify the intended exception type and the matching
+rule against the exact positive case, the longer message and an ordinary
+successful call.
+See `src-python-312-unittest-assert-raises-regex-search`.
 
 When a test uses assertLogs as a delivery receipt, verify the captured logger
 name, severity and message. Compare the selected logger with a propagating

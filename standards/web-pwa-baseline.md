@@ -3,11 +3,12 @@ id: std-web-pwa-baseline
 kind: standard
 status: active
 owner: engineering
-version: "0.7"
+version: "0.8"
 applies_to:
   - installable-web-surfaces
   - pwa-capable-web-apps
 sources:
+  - src-service-workers-respondwith-network-error
   - src-fetch-null-body-status-response-construction
   - src-w3c-appmanifest
   - src-w3c-service-workers
@@ -89,6 +90,12 @@ An installed web app keeps the web application's security model unless the produ
 Install UI SHOULD communicate only what installation actually changes (for example launch convenience or standalone display) and MUST NOT imply unsupported offline/security capabilities.
 
 ## 4. Service workers are optional capabilities
+
+When a service worker handles a fetch, distinguish a network error from an
+HTTP error response at the calling page. Exercise Response.error(), an
+explicit error status with a body and a successful response. Record whether
+fetch rejected or fulfilled and which status and body the caller received.
+See `src-service-workers-respondwith-network-error`.
 
 When a service worker constructs a no-content response, exercise a null body
 and explicit zero-length body inputs with the intended status. Verify whether

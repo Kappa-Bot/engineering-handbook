@@ -175,6 +175,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-ecma402-numberformat-currency-display-options
+    title: "ECMA-402 currency display in NumberFormat"
+    tier: A
+    kind: official-specification
+    url: https://tc39.es/ecma402/#sec-initializenumberformat
+    canonical_language: en
+    applies_to: [web-platform, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-ecma402-rounded-increment-tie-direction
     title: "ECMA-402 unsigned rounding mode on ties"
     tier: A
@@ -182,6 +195,19 @@ sources:
     url: https://tc39.es/ecma402/#sec-applyunsignedroundingmode
     canonical_language: en
     applies_to: [web-platform, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-ecma402-locale-week-info-first-day
+    title: "ECMA-402 Intl.Locale.getWeekInfo and effective first day"
+    tier: A
+    kind: official-standard
+    url: https://tc39.es/ecma402/#sec-intl.locale.prototype.getweekinfo
+    canonical_language: en
+    applies_to: [ui, localization]
     status: active
     last_verified: 2026-12-01
     review_due: 2027-06-01
@@ -960,6 +986,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-dotnet-10-ordered-dictionary-get-at
+    title: "NET OrderedDictionary GetAt positional receiver"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ordereddictionary-2.getat?view=net-10.0
+    canonical_language: en
+    applies_to: [dotnet, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-dotnet-10-linq-groupby-deferred
     title: "LINQ GroupBy and deferred execution"
     tier: A
@@ -1194,6 +1233,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-dotnet-10-path-fully-qualified-windows
+    title: "NET Windows fully qualified file paths"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/dotnet/api/system.io.path.ispathfullyqualified?view=net-10.0
+    canonical_language: en
+    applies_to: [dotnet, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-dotnet-10-stream-read-exactly
     title: ".NET 10 - Stream.ReadExactly and incomplete reads"
     tier: A
@@ -1253,6 +1305,19 @@ sources:
     url: https://docs.python.org/3.12/library/threading.html#threading.Barrier.abort
     canonical_language: en
     applies_to: [python, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-dotnet-10-task-from-canceled
+    title: "NET Task FromCanceled precondition"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task.fromcanceled?view=net-10.0
+    canonical_language: en
+    applies_to: [dotnet, verification]
     status: active
     last_verified: 2026-12-01
     review_due: 2027-06-01
@@ -1766,6 +1831,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-python-312-repeated-warning-criteria
+    title: "Python 3.12 repeated warning suppression criteria"
+    tier: A
+    kind: official-documentation
+    url: https://docs.python.org/3.12/library/warnings.html#repeated-warning-suppression-criteria
+    canonical_language: en
+    applies_to: [python, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-python-312-mock-mutable-call-arguments
     title: "Python 3.12 unittest.mock - recorded calls with mutable arguments"
     tier: A
@@ -2033,6 +2111,19 @@ sources:
     url: https://docs.python.org/3.12/library/argparse.html#argparse.BooleanOptionalAction
     canonical_language: en
     applies_to: [python, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-python-312-functools-partial-override-receiver
+    title: "Python 3.12 functools.partial actual argument binding"
+    tier: A
+    kind: official-documentation
+    url: https://docs.python.org/3.12/library/functools.html#functools.partial
+    canonical_language: en
+    applies_to: [agent-runtime, python]
     status: active
     last_verified: 2026-12-01
     review_due: 2027-06-01
@@ -2468,6 +2559,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-css-register-property-typed-value
+    title: "CSS Properties and Values API registerProperty"
+    tier: A
+    kind: official-draft-specification
+    url: https://drafts.css-houdini.org/css-properties-values-api/#dom-css-registerproperty
+    canonical_language: en
+    applies_to: [web-platform, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-whatwg-streams-pipe-to
     title: "WHATWG Streams Standard - ReadableStream pipeTo and error propagation"
     tier: A
@@ -2728,6 +2832,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-whatwg-html-readonly-validation-state
+    title: "HTML readonly input attribute"
+    tier: A
+    kind: official-specification
+    url: https://html.spec.whatwg.org/multipage/input.html#attr-input-readonly
+    canonical_language: en
+    applies_to: [web-platform, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-rfc-6266-content-disposition
     title: "RFC 6266 - HTTP Content-Disposition"
     tier: A
@@ -2904,6 +3021,19 @@ sources:
     url: https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.linkedlist-1.addlast?view=net-10.0
     canonical_language: en
     applies_to: [dotnet, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-dotnet-10-array-copy-overlapping-source-receiver
+    title: ".NET Array.Copy valid overlapping source intervals"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/dotnet/api/system.array.copy?view=net-10.0
+    canonical_language: en
+    applies_to: [code-quality, dotnet]
     status: active
     last_verified: 2026-12-01
     review_due: 2027-06-01
@@ -3170,6 +3300,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-python-312-make-archive-root-members
+    title: "Python 3.12 make_archive root_dir and base_dir"
+    tier: A
+    kind: official-documentation
+    url: https://docs.python.org/3.12/library/shutil.html#shutil.make_archive
+    canonical_language: en
+    applies_to: [python, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-python-312-hashlib-file-digest
     title: "Python 3.12 hashlib - binary file digest and resulting stream state"
     tier: A
@@ -3248,6 +3391,19 @@ sources:
     volatility: medium
     reuse: synthesize-and-link
 
+  - id: src-node-24141-http-headers-distinct-receivers
+    title: "Node.js 24.14.1 - IncomingMessage.headersDistinct"
+    tier: A
+    kind: official-tool-implementation
+    url: https://raw.githubusercontent.com/nodejs/node/v24.14.1/doc/api/http.md
+    canonical_language: en
+    applies_to: [api-contracts, http]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-node-24-http-trailers-distinct
     title: "Node.js 24.14.1 HTTP - trailersDistinct and terminal field values"
     tier: A
@@ -3279,6 +3435,19 @@ sources:
     tier: A
     kind: official-standard
     url: https://tc39.es/ecma262/multipage/fundamental-objects.html#sec-error.iserror
+    canonical_language: en
+    applies_to: [javascript, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-ecma262-map-foreach-loop-receipt
+    title: "ECMAScript Map forEach additions and removals"
+    tier: A
+    kind: official-standard
+    url: https://tc39.es/ecma262/multipage/keyed-collections.html#sec-map.prototype.foreach
     canonical_language: en
     applies_to: [javascript, verification]
     status: active
@@ -3357,6 +3526,19 @@ sources:
     tier: A
     kind: official-documentation
     url: https://docs.python.org/3.12/library/traceback.html#traceback.TracebackException
+    canonical_language: en
+    applies_to: [python, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-python-312-exception-add-note
+    title: "Python BaseException add_note diagnostic receipt"
+    tier: A
+    kind: official-documentation
+    url: https://docs.python.org/3.12/library/exceptions.html#BaseException.add_note
     canonical_language: en
     applies_to: [python, verification]
     status: active
@@ -3599,6 +3781,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-microsoft-powershell-76-switch-loop-receipt
+    title: "PowerShell switch per-input continue and whole statement break"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_switch?view=powershell-7.6
+    canonical_language: en
+    applies_to: [powershell, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-microsoft-powershell-convertto-json-depth
     title: "Microsoft PowerShell 7.6 - ConvertTo-Json serialization depth"
     tier: A
@@ -3708,6 +3903,19 @@ sources:
     tier: A
     kind: official-documentation
     url: https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/foreach-object?view=powershell-7.6#description
+    canonical_language: en
+    applies_to: [powershell, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-microsoft-powershell-76-group-object-case-receipt
+    title: "PowerShell Group-Object case-sensitive receiver keys"
+    tier: A
+    kind: official-documentation
+    url: https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/group-object?view=powershell-7.6
     canonical_language: en
     applies_to: [powershell, verification]
     status: active
@@ -4815,6 +5023,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-python-312-os-walk-directory-frontier
+    title: "Python os.walk mutable directory frontier"
+    tier: A
+    kind: official-documentation
+    url: https://docs.python.org/3.12/library/os.html#os.walk
+    canonical_language: en
+    applies_to: [python, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-python-312-pathfinder-locator
     title: "Python 3.12 PathFinder.find_spec path entries"
     tier: A
@@ -5335,6 +5556,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-git-244-ls-files-index-eol
+    title: "Git index and working line ending inventory"
+    tier: A
+    kind: official-documentation
+    url: https://git-scm.com/docs/git-ls-files
+    canonical_language: en
+    applies_to: [git, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-git-archive-attributes
     title: "Git archive - attributes for file inclusion and content substitution"
     tier: A
@@ -5439,6 +5673,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-python-312-purepath-relative-match
+    title: "Python PurePath.match relative pattern origin"
+    tier: A
+    kind: official-documentation
+    url: https://docs.python.org/3.12/library/pathlib.html#pathlib.PurePath.match
+    canonical_language: en
+    applies_to: [python, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-python-312-os-fspath-contract
     title: "Python 3.12 os.fspath return contract"
     tier: A
@@ -5446,6 +5693,19 @@ sources:
     url: https://docs.python.org/3.12/library/os.html#os.fspath
     canonical_language: en
     applies_to: [python, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-python-312-path-touch-existing-timestamp
+    title: "Python 3.12 - Path.touch existing file and timestamp"
+    tier: A
+    kind: official-documentation
+    url: https://docs.python.org/3.12/library/pathlib.html#pathlib.Path.touch
+    canonical_language: en
+    applies_to: [repository-adoption, pathlib]
     status: active
     last_verified: 2026-12-01
     review_due: 2027-06-01
@@ -5726,6 +5986,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-css-color-light-dark-used-scheme
+    title: "CSS Color Module Level 5 light-dark"
+    tier: A
+    kind: official-draft-specification
+    url: https://drafts.csswg.org/css-color-5/#light-dark
+    canonical_language: en
+    applies_to: [web-platform, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-whatwg-html-custom-form-validity
     title: "WHATWG HTML Living Standard - Constraint validation and custom error messages"
     tier: A
@@ -5796,6 +6069,19 @@ sources:
     tier: A
     kind: official-specification
     url: https://html.spec.whatwg.org/multipage/input.html#dom-input-stepup
+    canonical_language: en
+    applies_to: [web-platform, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-whatwg-html-native-range-default
+    title: "HTML range input value sanitization and default"
+    tier: A
+    kind: official-specification
+    url: https://html.spec.whatwg.org/multipage/input.html#range-state-(type=range)
     canonical_language: en
     applies_to: [web-platform, verification]
     status: active
@@ -5986,6 +6272,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-w3c-uievents-focusin-delivery
+    title: "UI Events focusin event"
+    tier: A
+    kind: official-draft-specification
+    url: https://w3c.github.io/uievents/#event-type-focusin
+    canonical_language: en
+    applies_to: [web-platform, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-w3c-uievents-keyboardevent-repeat-delivery
     title: "UI Events KeyboardEvent repeat state"
     tier: A
@@ -5993,6 +6292,19 @@ sources:
     url: https://w3c.github.io/uievents/#dom-keyboardevent-repeat
     canonical_language: en
     applies_to: [web-platform, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-whatwg-xhr-formdata-submit-button-receipt
+    title: "WHATWG FormData constructor with an explicit submitter"
+    tier: A
+    kind: official-standard
+    url: https://xhr.spec.whatwg.org/#dom-formdata
+    canonical_language: en
+    applies_to: [operator-console, forms]
     status: active
     last_verified: 2026-12-01
     review_due: 2027-06-01
@@ -6368,6 +6680,19 @@ sources:
     tier: A
     kind: official-documentation
     url: https://docs.python.org/3.12/library/glob.html#glob.glob
+    canonical_language: en
+    applies_to: [python, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-python-312-seal-mock-child-receivers
+    title: "Python 3.12 sealing mocks"
+    tier: A
+    kind: official-documentation
+    url: https://docs.python.org/3.12/library/unittest.mock.html#unittest.mock.seal
     canonical_language: en
     applies_to: [python, verification]
     status: active
@@ -7039,6 +7364,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-w3c-cssom-live-computed-style
+    title: "CSSOM computed style live receiver"
+    tier: A
+    kind: official-standard
+    url: https://drafts.csswg.org/cssom/#dom-window-getcomputedstyle
+    canonical_language: en
+    applies_to: [web-platform, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-w3c-performanceobserver-buffered-type
     title: "W3C Performance Timeline - observer mode and buffered registration"
     tier: A
@@ -7182,6 +7520,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-whatwg-html-img-complete-state-receipt
+    title: "HTML image.complete at successful and failed receivers"
+    tier: A
+    kind: official-standard
+    url: https://html.spec.whatwg.org/multipage/embedded-content.html#dom-img-complete
+    canonical_language: en
+    applies_to: [web-platform, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-whatwg-html-image-natural-width-density
     title: "WHATWG HTML \u2014 image natural dimensions"
     tier: A
@@ -7200,6 +7551,19 @@ sources:
     tier: A
     kind: official-specification
     url: https://html.spec.whatwg.org/multipage/canvas.html#dom-canvas-toblob
+    canonical_language: en
+    applies_to: [web-platform, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-svg2-screen-ctm-pointer-coordinates
+    title: "SVG 2 getScreenCTM"
+    tier: A
+    kind: official-draft-specification
+    url: https://svgwg.org/svg2-draft/types.html#__svg__SVGGraphicsElement__getScreenCTM
     canonical_language: en
     applies_to: [web-platform, verification]
     status: active
@@ -7390,6 +7754,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-cssom-escaped-identifier-selector
+    title: "CSSOM CSS.escape for selector identifiers"
+    tier: A
+    kind: official-draft-specification
+    url: https://drafts.csswg.org/cssom/#dom-css-escape
+    canonical_language: en
+    applies_to: [web-platform, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-whatwg-html-fragment-scroll-focus
     title: "WHATWG HTML Living Standard - Scrolling to a fragment and focus"
     tier: A
@@ -7455,6 +7832,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-python-312-urlsplit-authority-fields
+    title: "Python 3.12 urlsplit hostname and netloc"
+    tier: A
+    kind: official-documentation
+    url: https://docs.python.org/3.12/library/urllib.parse.html#urllib.parse.urlsplit
+    canonical_language: en
+    applies_to: [python, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-whatwg-html-web-storage
     title: "WHATWG HTML Living Standard - Web Storage events"
     tier: A
@@ -7512,6 +7902,19 @@ sources:
     tier: A
     kind: official-standard
     url: https://drafts.csswg.org/css-font-loading/#dom-fontfaceset-ready
+    canonical_language: en
+    applies_to: [web-platform, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-whatwg-dom-treewalker-filter-receipt
+    title: "DOM TreeWalker skip versus reject traversal"
+    tier: A
+    kind: official-standard
+    url: https://dom.spec.whatwg.org/#dom-treewalker-nextnode
     canonical_language: en
     applies_to: [web-platform, verification]
     status: active
@@ -7676,6 +8079,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-pillow-verify-and-reopen-image
+    title: "Pillow Image.verify"
+    tier: A
+    kind: official-documentation
+    url: https://pillow.readthedocs.io/en/stable/reference/Image.html#PIL.Image.Image.verify
+    canonical_language: en
+    applies_to: [image-processing, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-pillow-imageops-exif-transpose
     title: "Pillow ImageOps.exif_transpose and orientation metadata"
     tier: A
@@ -7759,6 +8175,19 @@ sources:
     tier: A
     kind: official-standard
     url: https://drafts.csswg.org/resize-observer/#resize-observer-interface
+    canonical_language: en
+    applies_to: [web-platform, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-cssom-view-offsetparent-fixed-geometry
+    title: "CSSOM View offsetParent and actual fixed geometry"
+    tier: A
+    kind: official-standard
+    url: https://drafts.csswg.org/cssom-view/#dom-htmlelement-offsetparent
     canonical_language: en
     applies_to: [web-platform, verification]
     status: active
@@ -8558,6 +8987,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-sqlite-pragma-defer-foreign-keys
+    title: "SQLite defer_foreign_keys transaction scope"
+    tier: A
+    kind: official-documentation
+    url: https://www.sqlite.org/pragma.html#pragma_defer_foreign_keys
+    canonical_language: en
+    applies_to: [sqlite, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-sqlite-pragma-data-version
     title: "SQLite - PRAGMA data_version on the observing connection"
     tier: A
@@ -9124,6 +9566,19 @@ sources:
     url: https://www.sqlite.org/pragma.html#pragma_table_list
     canonical_language: en
     applies_to: [sqlite, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-sqlite-pragma-encoding-initial-database-write
+    title: "SQLite PRAGMA encoding and file creation boundary"
+    tier: A
+    kind: official-documentation
+    url: https://www.sqlite.org/pragma.html#pragma_encoding
+    canonical_language: en
+    applies_to: [architecture-data, sqlite]
     status: active
     last_verified: 2026-12-01
     review_due: 2027-06-01
@@ -9740,6 +10195,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-python-312-urlparse-plus-decoding
+    title: "Python 3.12 unquote_plus form decoding"
+    tier: A
+    kind: official-documentation
+    url: https://docs.python.org/3.12/library/urllib.parse.html#urllib.parse.unquote_plus
+    canonical_language: en
+    applies_to: [python, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-whatwg-html-empty-navigation-response
     title: "WHATWG HTML Living Standard - empty navigation response"
     tier: A
@@ -9773,6 +10241,19 @@ sources:
     url: https://dom.spec.whatwg.org/#dom-node-normalize
     canonical_language: en
     applies_to: [interaction-continuity, dom]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-whatwg-html-translate-effective-mode
+    title: "WHATWG translate attribute and inherited translation mode"
+    tier: A
+    kind: official-standard
+    url: https://html.spec.whatwg.org/multipage/dom.html#the-translate-attribute
+    canonical_language: en
+    applies_to: [frontend-quality, localization]
     status: active
     last_verified: 2026-12-01
     review_due: 2027-06-01
@@ -9823,6 +10304,19 @@ sources:
     tier: A
     kind: official-specification
     url: https://fetch.spec.whatwg.org/#initialize-a-response
+    canonical_language: en
+    applies_to: [web-platform, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-service-workers-respondwith-network-error
+    title: "Service Workers FetchEvent.respondWith"
+    tier: A
+    kind: official-draft-specification
+    url: https://w3c.github.io/ServiceWorker/#dom-fetchevent-respondwith
     canonical_language: en
     applies_to: [web-platform, verification]
     status: active
@@ -9953,6 +10447,19 @@ sources:
     tier: A
     kind: official-documentation
     url: https://docs.python.org/3.12/library/operator.html#operator.length_hint
+    canonical_language: en
+    applies_to: [python, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-python-312-shlex-join-posix
+    title: "Python shlex.join POSIX token round trip"
+    tier: A
+    kind: official-documentation
+    url: https://docs.python.org/3.12/library/shlex.html#shlex.join
     canonical_language: en
     applies_to: [python, verification]
     status: active
@@ -10096,6 +10603,19 @@ sources:
     tier: A
     kind: official-documentation
     url: https://doc.rust-lang.org/1.95.0/std/option/enum.Option.html#method.transpose
+    canonical_language: en
+    applies_to: [rust, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-rust-195-str-split-terminator
+    title: "Rust str split_terminator final separator"
+    tier: A
+    kind: official-documentation
+    url: https://doc.rust-lang.org/1.95.0/std/primitive.str.html#method.split_terminator
     canonical_language: en
     applies_to: [rust, verification]
     status: active
@@ -10390,6 +10910,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-rust-195-iterator-max-by-key-ties
+    title: "Rust Iterator max_by_key equal maxima"
+    tier: A
+    kind: official-documentation
+    url: https://doc.rust-lang.org/1.95.0/std/iter/trait.Iterator.html#method.max_by_key
+    canonical_language: en
+    applies_to: [rust, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-rust-195-btreemap-append-owner
     title: "Rust BTreeMap.append whole-map handoff"
     tier: A
@@ -10397,6 +10930,19 @@ sources:
     url: https://doc.rust-lang.org/1.95.0/std/collections/struct.BTreeMap.html#method.append
     canonical_language: en
     applies_to: [rust, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-rust-195-vec-retain-mut-retained-receipt
+    title: "Rust 1.95 Vec::retain_mut visit and output order"
+    tier: A
+    kind: official-documentation
+    url: https://doc.rust-lang.org/1.95.0/std/vec/struct.Vec.html#method.retain_mut
+    canonical_language: en
+    applies_to: [code-change, rust]
     status: active
     last_verified: 2026-12-01
     review_due: 2027-06-01
@@ -10460,6 +11006,19 @@ sources:
     tier: A
     kind: official-documentation
     url: https://doc.rust-lang.org/1.95.0/std/result/enum.Result.html#method.inspect_err
+    canonical_language: en
+    applies_to: [rust, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-rust-195-hashmap-get-disjoint-mut
+    title: "Rust HashMap get_disjoint_mut checked key access"
+    tier: A
+    kind: official-documentation
+    url: https://doc.rust-lang.org/1.95.0/std/collections/struct.HashMap.html#method.get_disjoint_mut
     canonical_language: en
     applies_to: [rust, verification]
     status: active
@@ -10741,6 +11300,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-python-312-unittest-assert-raises-regex-search
+    title: "Python 3.12 assertRaisesRegex matching"
+    tier: A
+    kind: official-documentation
+    url: https://docs.python.org/3.12/library/unittest.html#unittest.TestCase.assertRaisesRegex
+    canonical_language: en
+    applies_to: [python, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-python-312-unittest-setup-cleanups
     title: "Python unittest registered cleanups after setup failure"
     tier: A
@@ -10884,6 +11456,19 @@ sources:
     volatility: low
     reuse: synthesize-and-link
 
+  - id: src-whatwg-canvas-smoothing-enabled
+    title: "HTML Canvas image smoothing enabled"
+    tier: A
+    kind: official-specification
+    url: https://html.spec.whatwg.org/multipage/canvas.html#dom-context-2d-imagesmoothingenabled
+    canonical_language: en
+    applies_to: [web-platform, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
   - id: src-pillow-image-alpha-composite
     title: "Pillow Image.alpha_composite"
     tier: A
@@ -10954,6 +11539,19 @@ sources:
     tier: A
     kind: official-specification
     url: https://html.spec.whatwg.org/multipage/semantics.html#attr-base-target
+    canonical_language: en
+    applies_to: [web-platform, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-whatwg-urlsearchparams-record-sequence
+    title: "URLSearchParams constructor initializer"
+    tier: A
+    kind: official-specification
+    url: https://url.spec.whatwg.org/#dom-urlsearchparams-urlsearchparams
     canonical_language: en
     applies_to: [web-platform, verification]
     status: active
@@ -11345,6 +11943,19 @@ sources:
     tier: A
     kind: official-documentation
     url: https://docs.python.org/3.12/library/dataclasses.html#dataclasses.asdict
+    canonical_language: en
+    applies_to: [python, verification]
+    status: active
+    last_verified: 2026-12-01
+    review_due: 2027-06-01
+    volatility: low
+    reuse: synthesize-and-link
+
+  - id: src-python-312-formatter-exception-text-cache
+    title: "Python 3.12 Formatter.format cached exception text"
+    tier: A
+    kind: official-documentation
+    url: https://docs.python.org/3.12/library/logging.html#logging.Formatter.format
     canonical_language: en
     applies_to: [python, verification]
     status: active

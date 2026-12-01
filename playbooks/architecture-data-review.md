@@ -3,12 +3,13 @@ id: pb-architecture-data-review
 kind: playbook
 status: active
 owner: engineering
-version: "0.8"
+version: "0.9"
 applies_to:
   - architecture-changes
   - data-model-changes
   - persistence-changes
 sources:
+  - src-sqlite-pragma-defer-foreign-keys
   - src-sqlite-pragma-application-id-file-header
   - src-node-2414-dirent-recursive-parent-path
   - src-python-312-sqlite-cursor-row-factory
@@ -66,6 +67,8 @@ For each new abstraction/service/table/queue/package ask:
 - does the abstraction remove meaningful duplication or only rename it?
 
 ## 5. Review data failure modes
+
+When a SQLite operation deliberately defers foreign-key enforcement, verify the rows at the end of the actual transaction. Check the repaired commit and rollback paths and observe the deferral flag in the next transaction before relying on it again. See `src-sqlite-pragma-defer-foreign-keys`.
 
 When a Python SQLite reader changes the connection row_factory, verify which cursor created each result. A connection change supplies the initial factory for new cursors. Read typed values through cursors opened before and after the change, and check any cursor-level override used by the receiver. See `src-python-312-sqlite-cursor-row-factory`.
 

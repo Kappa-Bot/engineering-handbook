@@ -3,11 +3,12 @@ id: pb-modern-web-platform-workflow
 kind: playbook
 status: active
 owner: engineering
-version: "1.25"
+version: "1.26"
 applies_to:
   - user-facing-web-surfaces
   - browser-platform-changes
 sources:
+  - src-w3c-cssom-live-computed-style
   - src-whatwg-dom-transient-subtree-observer
   - src-whatwg-dom-event-dispatch
   - src-whatwg-url-search-params
@@ -148,6 +149,8 @@ evidence and externally observed host evidence scoped to their recipients.
 See `src-whatwg-dom-composed-event-path`.
 
 ## 5. Verify the whole affected behavior
+
+When a browser check compares styles before and after a state change, read the original primitive property value before making the change. Verify the retained `getComputedStyle` object and actual rendered geometry afterward so the check can see the transition. See `src-w3c-cssom-live-computed-style`.
 
 When a browser observer consumes mutation records from a subtree, verify whether the removal and any mutation made before its notification arrive together. Exercise a later mutation of the detached node and a connected control to establish the actual receipt boundary. See `src-whatwg-dom-transient-subtree-observer`.
 

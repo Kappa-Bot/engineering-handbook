@@ -3,11 +3,12 @@ id: std-production-operability-baseline
 kind: standard
 status: active
 owner: engineering
-version: "0.27"
+version: "0.28"
 applies_to:
   - production-applications
   - production-services
 sources:
+  - src-ecma262-map-foreach-loop-receipt
   - src-ecma262-error-iserror-cross-realm
   - src-sqlite-pragma-table-list-strict-rowid
   - src-sqlite-total-changes-connection-scope
@@ -86,6 +87,8 @@ Examples:
 Use `pat-observability-signals`.
 
 ## 3. Observability must be actionable and safe
+
+When an owned JavaScript `Map.forEach` callback can change the map, verify the actual entries delivered during that pass. Include deletion of an unvisited entry, addition of a new entry and a mutation-free pass as a control. See `src-ecma262-map-foreach-loop-receipt`.
 
 When a JavaScript diagnostic receiver accepts Error objects from another realm, verify its classification on an actual cross-realm Error, a local Error, and an ordinary object with similar fields. Where the supported runtime supplies `Error.isError`, check its result separately from `instanceof`. See `src-ecma262-error-iserror-cross-realm`.
 

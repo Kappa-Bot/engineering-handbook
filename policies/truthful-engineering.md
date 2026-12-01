@@ -3,10 +3,11 @@ id: pol-truthful-engineering
 kind: policy
 status: active
 owner: engineering
-version: "0.5"
+version: "0.6"
 applies_to:
   - all-repositories
 sources:
+  - src-rust-195-str-split-terminator
   - src-rust-195-option-transpose-result
   - src-python-312-timedelta-total-signed-seconds
   - src-powershell-select-object-expandproperty-source-object
@@ -56,6 +57,8 @@ The names do not need to be exposed literally to end users, but the behavior and
 - A green CI result MUST be described only as evidence for the gates actually executed.
 
 ## Failure behavior
+
+When a Rust parser uses `split_terminator`, verify the exact slots sent to its receiver. Include an interior empty field, a final terminator and a double terminator to distinguish a real empty slot from the trailing empty substring the method omits. See `src-rust-195-str-split-terminator`.
 
 When an optional supplied value must still be valid, preserve the difference between absence and rejected supplied input. For a Rust `Option<Result<T, E>>` converted with `transpose`, verify the receiving branch for `Ok(None)`, `Ok(Some(value))`, and the original `Err`. See `src-rust-195-option-transpose-result`.
 

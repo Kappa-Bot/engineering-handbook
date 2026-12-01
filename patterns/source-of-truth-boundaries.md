@@ -3,11 +3,12 @@ id: pat-source-of-truth-boundaries
 kind: pattern
 status: active
 owner: engineering
-version: "0.6"
+version: "0.7"
 applies_to:
   - data-backed-products
   - integrated-systems
 sources:
+  - src-microsoft-powershell-76-switch-loop-receipt
   - src-microsoft-powershell-76-convertfrom-stringdata-escapes
   - src-python-312-csv-dialect-strict
   - src-ecma262-set-intersection-order
@@ -51,6 +52,8 @@ replacement rendering. Verify the strict decode and the actual display value
 under the intended policy. See `src-rust-195-from-utf8-lossy-replacement`.
 
 ## Rules of thumb
+
+When a PowerShell `switch` processes several inputs, verify which cases actually deliver output after `continue` or `break`. Include input that matches more than one case and read the outer receiver after the `switch` completes. See `src-microsoft-powershell-76-switch-loop-receipt`.
 
 When PowerShell settings read through `ConvertFrom-StringData` include backslashes, verify both the declared source spelling and the decoded value the consumer receives. Use an ordinary unchanged value and an escaped literal backslash as controls. See `src-microsoft-powershell-76-convertfrom-stringdata-escapes`.
 

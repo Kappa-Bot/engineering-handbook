@@ -3,11 +3,12 @@ id: pat-mobile-responsive-interaction
 kind: pattern
 status: active
 owner: engineering
-version: "0.4"
+version: "0.5"
 applies_to:
   - mobile-web
   - touch-heavy-web-surfaces
 sources:
+  - src-cssom-view-offsetparent-fixed-geometry
   - src-css-resize-observer-content-border-box-receipt
   - src-css-color-4-opacity-interaction
   - src-css-ui-pointer-events-hit-testing-receipt
@@ -130,6 +131,8 @@ For frequent mobile operational controls, prefer generous targets (roughly 44 CS
 Visible focus/keyboard navigation still matter on mobile/tablet because users can attach keyboards, use switch/speech input, or encounter hybrid devices.
 
 ## 9. Verification matrix
+
+When a responsive check uses `offsetParent` for positioned elements, read the viewport geometry separately. Exercise a viewport-fixed element, a fixed element under an ancestor that establishes its containing block, and an ordinary positioned control. See `src-cssom-view-offsetparent-fixed-geometry`.
 
 When a responsive behavior reacts to `ResizeObserver`, compare the selected `content-box` or `border-box` observation with actual layout. Include a padding-only change and a content-width change so the consumer follows the size that governs its behavior. See `src-css-resize-observer-content-border-box-receipt`.
 

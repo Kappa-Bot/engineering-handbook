@@ -3,13 +3,14 @@ id: pb-public-web-discoverability-launch
 kind: playbook
 status: active
 owner: engineering
-version: "0.13"
+version: "0.14"
 applies_to:
   - public-marketing-websites
   - product-vertical-public-pages
   - client-business-websites
   - seo-brand-audits
 sources:
+  - src-cssom-escaped-identifier-selector
   - src-whatwg-html-document-links-image-map-receiver
   - src-whatwg-html-indicated-fragment-selection
   - src-whatwg-html-template-content-fragment
@@ -119,6 +120,12 @@ Determine who owns domain/DNS, Search Console, brand pack, copy, business facts 
 Implement the repo-specific **single source** for host + route eligibility. In Next.js this may use route metadata, `robots.ts` and `sitemap.ts`; in another stack use its native equivalents. Do not refactor a working architecture merely to centralize a small metadata list.
 
 ## T2 — Fix the crawl/index layer with tests
+
+When a navigation check constructs an ID selector from a document identifier,
+escape the identifier with CSS.escape and activate the matched link. Include a
+literal ID containing CSS punctuation and an ordinary ID, then verify the
+destination of the actual activation.
+See `src-cssom-escaped-identifier-selector`.
 
 When navigation depends on an image map, include its linked areas in the
 rendered link inventory. Inspect document.links with anchors and areas that

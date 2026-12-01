@@ -3,10 +3,11 @@ id: std-ui-ux-quality-baseline
 kind: standard
 status: active
 owner: engineering
-version: "0.36"
+version: "0.37"
 applies_to:
   - user-facing-web-surfaces
 sources:
+  - src-ecma402-locale-week-info-first-day
   - src-whatwg-html-inputmode-hint-receiver
   - src-whatwg-html-datalist-suggestions
   - src-whatwg-html-label-for-first-element
@@ -112,6 +113,8 @@ Framework defaults or a generic generated-SaaS composition are not, by themselve
 Consistency means coherent product rules, not identical composition everywhere.
 
 ## 2. Information hierarchy and decision support
+
+When a calendar arranges weekday columns from Intl.Locale.getWeekInfo, verify effective day values and rendered labels in the supported runtime. Include locales with different initial days and one explicit first-day override. Check the actual date range and labels before promoting a locale claim. See `src-ecma402-locale-week-info-first-day`.
 
 Each meaningful screen MUST make its primary purpose understandable without requiring the user to reverse-engineer the layout.
 

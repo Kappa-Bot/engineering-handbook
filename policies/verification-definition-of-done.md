@@ -3,10 +3,11 @@ id: pol-verification-definition-of-done
 kind: policy
 status: active
 owner: engineering
-version: "0.7"
+version: "0.8"
 applies_to:
   - all-repositories
 sources:
+  - src-python-312-seal-mock-child-receivers
   - src-python-312-glob-hidden-inventory
   - src-rust-195-str-char-indices-byte-boundaries
   - src-python-312-textiowrapper-detach-receiver
@@ -94,6 +95,13 @@ Bad:
 when only one check was run.
 
 ## Scope-sensitive verification
+
+When a verification double must acknowledge only prepared operations,
+configure the expected child and its response before calling
+unittest.mock.seal(). Exercise an unexpected attribute on the sealed mock and
+on its existing child. Verify that the expected call still reaches the
+receiver and that the rejected lookup adds no recorded call.
+See `src-python-312-seal-mock-child-receivers`.
 
 When verification relies on a recursive Python glob inventory, exercise
 ordinary paths, dot-prefixed files and a dot-prefixed directory. Compare

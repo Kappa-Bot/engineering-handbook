@@ -3,13 +3,14 @@ id: std-code-quality-organization-baseline
 kind: standard
 status: active
 owner: engineering
-version: "0.68"
+version: "0.69"
 applies_to:
   - application-repositories
   - services
   - libraries
   - engineering-tooling
 sources:
+  - src-dotnet-10-array-copy-overlapping-source-receiver
   - src-python-312-dict-missing-subscription-only
   - src-node-2414-buffer-swap16-owner-bytes
   - src-dotnet-10-ordinal-ignore-case
@@ -144,6 +145,8 @@ When an existing .NET identifier map uses case-insensitive lookup, verify the co
 **Illustrative only:** a feature-oriented repository may colocate `features/billing/invoice.*` and its tests; a conventional Python package or Java module may group by package instead. The right layout is what makes the *actual* owners and boundaries discoverable, not what matches this example.
 
 ## 4. Functions, errors, state and comments
+
+For a valid in-place .NET Array.Copy between overlapping ranges, check every resulting slot in both directions. The original source interval supplies the copied entries. With reference values, verify which object the target slot actually refers to and the later value visible through that reference. See `src-dotnet-10-array-copy-overlapping-source-receiver`.
 
 When an existing Python mapping subclass defines __missing__, compare subscription, get and membership for the same missing key. Verify what the actual value receiver gets, whether the mapping changed and an explicit hook failure. Exercise an existing value and any intended insertion behavior independently. See `src-python-312-dict-missing-subscription-only`.
 

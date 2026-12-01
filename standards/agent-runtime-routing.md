@@ -3,12 +3,13 @@ id: std-agent-runtime-routing
 kind: standard
 status: active
 owner: engineering
-version: "2.2"
+version: "2.3"
 applies_to:
   - all-repositories
   - codex
   - multi-agent-execution
 sources:
+  - src-python-312-threading-barrier-abort
   - src-python-312-inspect-boundarguments-defaults
   - src-python-312-asyncio-as-completed-receipt
   - src-openai-codex-agents
@@ -155,6 +156,8 @@ Budgets apply to coordination, not to truncating material evidence:
 Record input, cached-input, output and reasoning tokens only where observable; otherwise use null/NOT_OBSERVED. Record wall time/retries where observable, with no fabricated pricing. Compare comparable workstreams before claiming savings. A preset, concurrency cap or requested model is configuration evidence, not proof of a percentage reduction.
 
 ## Escalation by cause
+
+When a local worker harness breaks a Python barrier during recovery, verify the outcomes of real waiting workers and a later arrival. Exercise a fresh healthy barrier separately to check the expected normal handoff. See `src-python-312-threading-barrier-abort`.
 
 Never implement an automatic Luna → Sol → Astra ladder.
 

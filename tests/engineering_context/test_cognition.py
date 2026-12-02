@@ -60,6 +60,24 @@ class CognitionTests(FixtureStore):
         self.assertEqual(outcome["sources"][0]["locator"], "synthetic/adr-orchid.txt#L1")
         self.assertEqual(outcome["sources"][0]["revision"], "v1")
 
+    def test_recall_limits_available_excerpts_instead_of_selected_references(self):
+        self.register("private-record", note="Private excerpt", scope="lab.alpha")
+        unavailable = ("private-record", "missing-1", "missing-2", "missing-3", "missing-4")
+        available = tuple(f"available-{index}" for index in range(6))
+        for key in available:
+            self.register(key, note=f"Public excerpt for {key}")
+
+        for count, status, truncated in ((0, "UNAVAILABLE", False), (1, "FOUND", False), (6, "FOUND", True)):
+            with self.subTest(available=count):
+                outcome = self.run_case("recall", {}, *unavailable, *available[:count])
+                result = outcome["result"]
+                self.assertEqual(result["status"], status)
+                self.assertEqual([row["id"] for row in result["excerpts"]], list(available[:min(count, 5)]))
+                self.assertEqual(result["truncated"], truncated)
+                self.assertEqual(outcome["sources"][:5], [
+                    {"id": key, "key": key, "status": "UNAVAILABLE"} for key in unavailable
+                ])
+
     def test_impact_traces_two_edges_and_hides_unauthorized_endpoints(self):
         self.register("shared")
         self.register("interface", facts=(relation("interface", "depends_on", "shared", "interface.py#L2"),))

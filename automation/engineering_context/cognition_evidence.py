@@ -71,8 +71,6 @@ def same_authorized_revision(first: dict, second: dict) -> bool:
 
 def recall(evidence: dict) -> dict:
     # The source body is data for the caller. It never becomes an operation or permission.
-    records = []
-    for row in list(evidence.values())[:5]:
-        if "excerpt" in row:
-            records.append({key: row[key] for key in ("id", "key", "kind", "status", "excerpt")})
-    return {"status": "FOUND" if records else "UNAVAILABLE", "excerpts": records, "truncated": len(evidence) > 5}
+    available = [row for row in evidence.values() if "excerpt" in row]
+    records = [{key: row[key] for key in ("id", "key", "kind", "status", "excerpt")} for row in available[:5]]
+    return {"status": "FOUND" if records else "UNAVAILABLE", "excerpts": records, "truncated": len(available) > 5}
